@@ -2643,6 +2643,13 @@ html.cute-theme.app-root {
   .cute-theme #companion-home { align-self: start; align-content: start; }
 }
 
+/* 手機首頁：底部導覽佔了約 70px，精簡上方留白，讓第一組標題與第一排方塊仍在第一個畫面 */
+@media (max-width: 599.98px) {
+  .cute-theme .app-group-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .cute-theme #companion-home { gap: 6px; }
+  .cute-theme #page-home .offline-status { padding-block: 6px; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#211915">
