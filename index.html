@@ -1821,8 +1821,8 @@ select.tk-field { min-height: 52px; }
 .app-wrap { width: min(100%, 1300px); margin-inline: auto; padding: 0 clamp(18px, 4vw, 48px) 48px; }
 .app-header {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 14px;
   align-items: center;
   padding-block: max(12px, env(safe-area-inset-top)) 12px;
   border-block-end: 1px solid var(--app-rule);
@@ -1846,7 +1846,6 @@ select.tk-field { min-height: 52px; }
   transition: border-color var(--app-motion) ease, box-shadow var(--app-motion) ease;
 }
 .app-icon-button { inline-size: 48px; padding: 0; border-radius: 50%; font-size: 1.35rem; }
-.app-settings-button { min-block-size: 49px; padding: 6px 12px; gap: 6px; border-radius: 999px; white-space: nowrap; line-height: 1; font-size: 1.125rem; }
 .app-button:disabled { cursor: default; opacity: .6; }
 .app-button--primary {
   width: 100%;
@@ -2035,7 +2034,7 @@ select.tk-field { min-height: 52px; }
   .app-side { display: grid; gap: 2px; }
   .app-side a { min-height: 48px; display: flex; gap: 10px; align-items: center; padding: 6px 9px; border: 1px solid transparent; border-radius: 12px; }
   .app-side .app-glyph { color: var(--app-teal); width: 22px; text-align: center; }
-  .app-header { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .app-header { grid-template-columns: 48px minmax(0, 1fr) 48px; }
   .app-brand { visibility: hidden; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
@@ -2065,9 +2064,6 @@ select.tk-field { min-height: 52px; }
 .app-header { position: sticky; top: 0; z-index: 6; background: var(--app-bg); margin-bottom: 4px; }
 .app-brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.125rem; }
 .app-icon-button .tk-icon { width: 26px; height: 26px; }
-.app-settings-button .tk-icon { width: 22px; height: 22px; }
-.app-root[data-font-size="26"] .app-header { gap: 8px; }
-.app-root[data-font-size="26"] .app-settings-button { padding-inline: 10px; gap: 4px; }
 .app-icon-button[aria-current="page"] { color: var(--app-teal); border-color: var(--app-teal); background: var(--app-teal-bg); }
 
 /* 功能頁 */
@@ -2914,7 +2910,7 @@ html.cute-theme.app-root {
       <header class="app-header">
         <a class="app-icon-button" id="go-home" href="#home" aria-label="回首頁" title="回首頁"><svg class="tk-icon" aria-hidden="true"><use href="#icon-home"/></svg></a>
         <p class="app-brand" id="trip-title">捷匈奧行程</p>
-        <button class="app-button app-settings-button" id="open-settings" type="button" title="設定" aria-haspopup="dialog" aria-controls="settings-sheet"><svg class="tk-icon" aria-hidden="true"><use href="#icon-gear"/></svg><span>設定</span></button>
+        <button class="app-icon-button" id="open-settings" type="button" aria-label="設定" title="設定" aria-haspopup="dialog" aria-controls="settings-sheet"><svg class="tk-icon" aria-hidden="true"><use href="#icon-gear"/></svg></button>
       </header>
       <main id="app-pages">
         <section class="app-page" id="page-home" data-page="home">
