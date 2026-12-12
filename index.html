@@ -1739,6 +1739,15 @@ select.tk-field { min-height: 52px; }
   background: rgba(128, 128, 128, 0.08);
 }
 
+/* 動漫加密語音包與小紅電車音效設定區 */
+.vp-settings { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(128, 128, 128, 0.35); }
+.vp-sfx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.vp-sfx-test, .vp-zh-btn, .vp-foreign-btn, .vp-preload, .vp-remove-key, .vp-key-apply { min-height: 48px; }
+.vp-choice-group { gap: 8px; }
+.vp-paste-box summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; }
+.vp-key-input { width: 100%; min-height: 48px; }
+
+
 
 .app-root {
   color-scheme: dark;
@@ -2650,7 +2659,7 @@ html.cute-theme.app-root {
 /* 橫向手機：導覽改成圖示＋文字並排，少佔一點高度 */
 @media (max-width: 1024px) and (orientation: landscape) and (max-height: 520px) {
   .cute-theme:not([data-cute-keyboard]) .cute-nav { padding-block: 5px calc(4px + var(--cute-nav-safe)); }
-  .cute-theme .cute-nav-link { flex-direction: row; gap: 6px; min-block-size: 48px; }
+  .cute-theme .cute-nav-link { flex-direction: row; gap: 6px; min-block-size: 49px; }
 }
 
 /* ── 4) 大字級：減少裝飾留白（不傾斜、收起紙膠帶、卡片內距縮小、首頁吉祥物收起） ── */
@@ -13508,15 +13517,15 @@ function setSpeaking(button, on) {
 }
 
 function stopSpeech() {
-  if (!canSpeak) return
   speechSession++
-  speechSynthesis.cancel()
+  if (typeof vpStopAudio === 'function') vpStopAudio()
+  if (canSpeak) speechSynthesis.cancel()
   setSpeaking(speakingButton, false)
   speakingButton = null
 }
 
-function speak(text, lang = 'zh-TW', button = null, rate = null) {
-  if (!canSpeak || !text) return
+function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') {
+  if (!text) return
   if (button && speakingButton === button) {
     stopSpeech()
     return
@@ -13526,56 +13535,68 @@ function speak(text, lang = 'zh-TW', button = null, rate = null) {
   const mySession = speechSession
   const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
   const isZh = base === 'zh'
-  const run = voices => {
-    if (mySession !== speechSession) return
-    const voice = pickVoice(lang, voices)
-    // 外語找不到對應語音時不硬念（避免用中文語音亂念捷克／匈牙利文），引導改出示大字卡
-    if (!isZh && !voice) {
-      const name = speechLangLabel[base] || lang
-      showSpeechNotice(button, '這支手機沒有' + name + '語音，可以直接把大字卡給對方看。', true)
-      return
-    }
-    const spokenText = isZh ? speakableZh(text) : String(text)
-    const chunks = splitSpeechChunks(spokenText, isZh)
-    if (!chunks.length) return
-    speakingButton = button
-    setSpeaking(button, true)
-    let index = 0
-    const finish = () => {
+  const fallbackWebSpeech = () => {
+    if (!canSpeak || mySession !== speechSession) return
+    const run = voices => {
       if (mySession !== speechSession) return
-      if (speakingButton === button) {
-        setSpeaking(button, false)
-        speakingButton = null
+      const voice = pickVoice(lang, voices)
+      // 外語找不到對應語音時不硬念（避免用中文語音亂念捷克／匈牙利文），引導改出示大字卡
+      if (!isZh && !voice) {
+        const name = speechLangLabel[base] || lang
+        showSpeechNotice(button, '這支手機沒有' + name + '語音，可以直接把大字卡給對方看。', true)
+        return
       }
-    }
-    const playNext = () => {
-      if (mySession !== speechSession) return
-      if (index >= chunks.length) { finish(); return }
-      const utterance = new SpeechSynthesisUtterance(chunks[index++])
-      // 有找到語音時同步 utterance.lang = voice.lang（例如 de-AT 退回 de-DE）
-      utterance.lang = voice ? voice.lang : lang
-      utterance.rate = rate ?? speechRate
-      if (voice) { try { utterance.voice = voice } catch {} }
-      utterance.onend = () => {
+      const spokenText = isZh ? speakableZh(text) : String(text)
+      const chunks = splitSpeechChunks(spokenText, isZh)
+      if (!chunks.length) return
+      speakingButton = button
+      setSpeaking(button, true)
+      let index = 0
+      const finish = () => {
         if (mySession !== speechSession) return
-        if (index < chunks.length) playNext()
-        else finish()
-      }
-      utterance.onerror = event => {
-        if (mySession !== speechSession) return
-        const code = event?.error
-        finish()
-        if (code && code !== 'canceled' && code !== 'interrupted') {
-          showSpeechNotice(button, '這次語音朗讀失敗，請再點一次，或直接把大字卡給對方看。', !isZh)
+        if (speakingButton === button) {
+          setSpeaking(button, false)
+          speakingButton = null
         }
       }
-      speechSynthesis.speak(utterance)
+      const playNext = () => {
+        if (mySession !== speechSession) return
+        if (index >= chunks.length) { finish(); return }
+        const utterance = new SpeechSynthesisUtterance(chunks[index++])
+        // 有找到語音時同步 utterance.lang = voice.lang（例如 de-AT 退回 de-DE）
+        utterance.lang = voice ? voice.lang : lang
+        utterance.rate = rate ?? speechRate
+        if (voice) { try { utterance.voice = voice } catch {} }
+        utterance.onend = () => {
+          if (mySession !== speechSession) return
+          if (index < chunks.length) playNext()
+          else finish()
+        }
+        utterance.onerror = event => {
+          if (mySession !== speechSession) return
+          const code = event?.error
+          finish()
+          if (code && code !== 'canceled' && code !== 'interrupted') {
+            showSpeechNotice(button, '這次語音朗讀失敗，請再點一次，或直接把大字卡給對方看。', !isZh)
+          }
+        }
+        speechSynthesis.speak(utterance)
+      }
+      playNext()
     }
-    playNext()
+    const immediate = refreshVoices()
+    if (immediate.length || voicesReady) run(immediate)
+    else ensureVoices().then(run)
   }
-  const immediate = refreshVoices()
-  if (immediate.length || voicesReady) run(immediate)
-  else ensureVoices().then(run)
+
+  // 有金鑰時優先嘗試加密動漫語音包（無金鑰時不發任何網路請求，同步走原生語音）
+  if (typeof vpTrySpeak === 'function' && typeof vpHasKey === 'function' && vpHasKey()) {
+    vpTrySpeak(text, lang, button, rate, mySession, voiceKey).then(handled => {
+      if (!handled && mySession === speechSession) fallbackWebSpeech()
+    })
+    return
+  }
+  fallbackWebSpeech()
 }
 
 function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact = false, rate = null) {
@@ -14349,6 +14370,7 @@ function renderMenus(body, ctx) {
       row.classList.toggle('is-ordered', order.qty[key] > 0)
       syncMinus()
       refresh()
+      if (typeof playTramSfx === 'function') playTramSfx(delta > 0 ? 'tip' : 'cancel')
     }
     syncMinus()
     minus.addEventListener('click', () => change(-1))
@@ -14439,7 +14461,7 @@ function renderOrderSummary(summary, menu, country, rates, onUpdate = null) {
   show.classList.add('order-show')
   show.addEventListener('click', () => showWaiter(menu, orderTotals(menu)))
   const clear = tkButton('清空點菜單', 'secondary')
-  clear.addEventListener('click', () => { order.qty = {}; order.tip = 0; showTool('menu', true) })
+  clear.addEventListener('click', () => { order.qty = {}; order.tip = 0; if (typeof playTramSfx === 'function') playTramSfx('cancel'); showTool('menu', true) })
   summary.append(show, clear)
 }
 
@@ -15032,6 +15054,7 @@ function renderSettings(body) {
     voice.append(label, test, auto, element('p', '這支手機目前的語音狀態', 'app-muted speech-voice-heading'), voiceList,
       paragraph('沒有聲音時：請確認手機沒有靜音；在博物館裡記得戴耳機。若念外語沒有聲音，可到手機的「設定 → 輔助使用 → 朗讀內容 → 聲音」下載捷克語、德語或匈牙利語的免費語音。', 'app-muted'))
   }
+  if (typeof mountVoicePackSettings === 'function') mountVoicePackSettings(voice, refreshers)
   voiceGroup.append(voice)
 
   // 旅途設定：匯率、模擬日期
@@ -15176,6 +15199,7 @@ async function clearLocalData() {
   if (failed) left.push('設定與勾選紀錄 ' + failed + ' 項')
   if ('indexedDB' in window) {
     try { await mediaDo('readwrite', store => store.clear()) } catch { left.push('票券與回憶照片') }
+    if (typeof vpCacheClear === 'function') { try { await vpCacheClear() } catch {} }
   }
   return left
 }
@@ -15277,6 +15301,516 @@ function initToolkit() {
   addEventListener('pagehide', stopSpeech)
   addEventListener('online', () => renderCompanion())
 }
+
+// ════════════════════════════════════════════════════════════════════
+// 動漫加密語音包（AES-GCM + WebCrypto + IndexedDB）＆ 小紅電車 Web Audio 音效
+// ・金鑰僅由 #vk=… 專屬連結或設定頁貼上存入本機，絕不寫入任何專案檔或日誌
+// ・無金鑰時不發出任何 audio/manifest.json 或 .enc 請求，完全照舊使用原生語音
+// ・只下載並快取使用者目前選用的單一角色（甘雨 或 楓原萬葉）
+// ════════════════════════════════════════════════════════════════════
+
+const VP = {
+  key: 'itinerary.voiceKey.v1',
+  prefs: 'itinerary.voicePrefs.v1',
+  dbName: 'itinerary-voice-cache',
+  store: 'audio',
+  manifestUrl: './audio/manifest.json',
+}
+
+const VP_DEFAULT_PREFS = { zhVoice: 'ganyu', foreignMode: 'system', sfx: true }
+let vpCryptoKeyPromise = null
+let vpManifestPromise = null
+let vpDbPromise = null
+let vpActiveAudio = null
+let vpActiveUrl = ''
+let vpUnlockBanner = ''
+
+function vpLoadPrefs() {
+  const saved = readJSON(VP.prefs, null)
+  return {
+    zhVoice: ['ganyu', 'kazuha', 'system'].includes(saved?.zhVoice) ? saved.zhVoice : VP_DEFAULT_PREFS.zhVoice,
+    foreignMode: ['system', 'anime'].includes(saved?.foreignMode) ? saved.foreignMode : VP_DEFAULT_PREFS.foreignMode,
+    sfx: typeof saved?.sfx === 'boolean' ? saved.sfx : VP_DEFAULT_PREFS.sfx,
+  }
+}
+
+function vpSavePrefs(next) {
+  const merged = { ...vpLoadPrefs(), ...next }
+  storeJSON(VP.prefs, merged)
+  return merged
+}
+
+function vpBase64UrlToBytes(str) {
+  const clean = String(str || '').trim().replace(/-/g, '+').replace(/_/g, '/')
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null
+  const pad = clean.length % 4 ? clean + '='.repeat(4 - (clean.length % 4)) : clean
+  try {
+    const bin = atob(pad)
+    const out = new Uint8Array(bin.length)
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+    return out
+  } catch {
+    return null
+  }
+}
+
+function vpStoredKeyStr() {
+  try { return localStorage.getItem(VP.key) || '' } catch { return '' }
+}
+
+function vpHasKey() {
+  const bytes = vpBase64UrlToBytes(vpStoredKeyStr())
+  return !!(bytes && bytes.length === 32)
+}
+
+function vpGetCryptoKey() {
+  if (!vpHasKey() || !crypto?.subtle) return Promise.resolve(null)
+  if (!vpCryptoKeyPromise) {
+    const bytes = vpBase64UrlToBytes(vpStoredKeyStr())
+    vpCryptoKeyPromise = crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, false, ['decrypt']).catch(() => {
+      vpCryptoKeyPromise = null
+      return null
+    })
+  }
+  return vpCryptoKeyPromise
+}
+
+function vpExtractKeyFromString(input) {
+  const text = String(input || '').trim()
+  if (!text) return ''
+  const match = text.match(/(?:^|[#?&])vk=([A-Za-z0-9_-]{40,64})(?:[&#?]|$)/)
+  if (match) return match[1]
+  // 若使用者直接貼上純 43–44 字元 Base64URL 金鑰
+  if (/^[A-Za-z0-9_-]{42,46}$/.test(text)) return text
+  return ''
+}
+
+function vpStoreKey(rawKeyStr) {
+  const bytes = vpBase64UrlToBytes(rawKeyStr)
+  if (!bytes || bytes.length !== 32) return false
+  try {
+    localStorage.setItem(VP.key, rawKeyStr.replace(/=+$/, ''))
+    vpCryptoKeyPromise = null
+    vpManifestPromise = null
+    return true
+  } catch {
+    return false
+  }
+}
+
+// 頁面啟動（早於 appRoute）與 hashchange 時擷取 #vk=… 並立即從網址列清除
+function vpCaptureHashKey() {
+  const hash = String(location.hash || '')
+  if (!hash || !hash.includes('vk=')) return false
+  const extracted = vpExtractKeyFromString(hash)
+  if (!extracted) return false
+  const ok = vpStoreKey(extracted)
+  // 立即從網址列移除金鑰片段（防截圖或轉分享外洩）
+  let cleaned = hash
+    .replace(/([#?&])vk=[A-Za-z0-9_-]+(&?)/g, (_, pre, post) => (pre === '#' ? (post ? '#' : '') : (post ? pre : '')))
+    .replace(/[?&]$/, '')
+  if (!cleaned || cleaned === '#') cleaned = '#home'
+  try { history.replaceState(history.state, '', location.pathname + location.search + cleaned) } catch {}
+  if (ok) {
+    vpUnlockBanner = '✅ 已啟用專屬導遊語音（甘雨／楓原萬葉），可到「設定 → 朗讀」切換角色。'
+    if (typeof renderVoicePackUI === 'function') renderVoicePackUI()
+  }
+  return ok
+}
+
+// ── IndexedDB 離線解密快取（只存使用者選用角色） ──
+function vpOpenDb() {
+  if (!('indexedDB' in window)) return Promise.resolve(null)
+  vpDbPromise = vpDbPromise || new Promise(resolve => {
+    try {
+      const req = indexedDB.open(VP.dbName, 1)
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(VP.store)) req.result.createObjectStore(VP.store) }
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch { resolve(null) }
+  })
+  return vpDbPromise
+}
+
+async function vpCacheGet(cacheKey) {
+  const db = await vpOpenDb()
+  if (!db) return null
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(VP.store, 'readonly')
+      const req = tx.objectStore(VP.store).get(cacheKey)
+      req.onsuccess = () => resolve(req.result || null)
+      req.onerror = () => resolve(null)
+    } catch { resolve(null) }
+  })
+}
+
+async function vpCachePut(cacheKey, blob) {
+  const db = await vpOpenDb()
+  if (!db) return false
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(VP.store, 'readwrite')
+      tx.objectStore(VP.store).put(blob, cacheKey)
+      tx.oncomplete = () => resolve(true)
+      tx.onerror = tx.onabort = () => resolve(false)
+    } catch { resolve(false) }
+  })
+}
+
+async function vpCacheClear() {
+  const db = await vpOpenDb()
+  if (!db) return
+  await new Promise(resolve => {
+    try {
+      const tx = db.transaction(VP.store, 'readwrite')
+      tx.objectStore(VP.store).clear()
+      tx.oncomplete = tx.onerror = tx.onabort = () => resolve()
+    } catch { resolve() }
+  })
+}
+
+async function vpClearAll() {
+  vpStopAudio()
+  try { localStorage.removeItem(VP.key) } catch {}
+  try { localStorage.removeItem(VP.prefs) } catch {}
+  vpCryptoKeyPromise = null
+  vpManifestPromise = null
+  await vpCacheClear()
+  if (typeof renderVoicePackUI === 'function') renderVoicePackUI()
+}
+
+// ── 讀取 manifest.json（無金鑰時絕不發出請求） ──
+async function vpLoadManifest() {
+  if (!vpHasKey()) return null
+  if (!vpManifestPromise) {
+    vpManifestPromise = fetch(VP.manifestUrl)
+      .then(res => res.ok ? res.json() : null)
+      .catch(() => null)
+      .then(data => { if (!data) vpManifestPromise = null; return data })
+  }
+  return vpManifestPromise
+}
+
+async function vpTextHash(langBase, text) {
+  if (!crypto?.subtle) return ''
+  const norm = String(text || '').trim().replace(/\s+/g, ' ')
+  const bytes = new TextEncoder().encode(langBase + '|' + norm)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return [...new Uint8Array(digest)].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+async function vpDecryptFile(relPath, mime = 'audio/mp4') {
+  const key = await vpGetCryptoKey()
+  if (!key) return null
+  const res = await fetch('./audio/' + relPath)
+  if (!res.ok) return null
+  const raw = new Uint8Array(await res.arrayBuffer())
+  if (raw.length <= 28) return null
+  const iv = raw.slice(0, 12)
+  const ciphertext = raw.slice(12)
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext)
+  return new Blob([plain], { type: mime })
+}
+
+async function vpGetAudioBlob(charId, segId, manifest) {
+  const entry = manifest?.entries?.[segId]
+  const relPath = entry?.files?.[charId]
+  if (!relPath) return null
+  const cacheKey = charId + '/' + segId
+  const hit = await vpCacheGet(cacheKey)
+  if (hit) return hit
+  try {
+    const blob = await vpDecryptFile(relPath, manifest.mime || 'audio/mp4')
+    if (blob) await vpCachePut(cacheKey, blob)
+    return blob
+  } catch {
+    return null
+  }
+}
+
+function vpStopAudio() {
+  if (vpActiveAudio) {
+    try { vpActiveAudio.pause(); vpActiveAudio.src = '' } catch {}
+    vpActiveAudio = null
+  }
+  if (vpActiveUrl) {
+    try { URL.revokeObjectURL(vpActiveUrl) } catch {}
+    vpActiveUrl = ''
+  }
+}
+
+// 供 toolkit.js 的 speak() 呼叫：回傳 true 表示由加密語音包接手播放；false 表示退回原生語音
+async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '') {
+  if (!vpHasKey() || !crypto?.subtle) return false
+  const prefs = vpLoadPrefs()
+  const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
+  const isZh = base === 'zh'
+  if (isZh && prefs.zhVoice === 'system') return false
+  if (!isZh && prefs.foreignMode !== 'anime') return false
+  const charId = prefs.zhVoice !== 'system' ? prefs.zhVoice : 'ganyu'
+  const manifest = await vpLoadManifest()
+  if (!manifest || mySession !== speechSession) return false
+
+  let segId = voiceKey && manifest.entries?.[voiceKey] ? voiceKey : ''
+  if (!segId) {
+    const lookupText = isZh ? speakableZh(text) : String(text || '').trim()
+    const h = await vpTextHash(base, lookupText)
+    if (h && manifest.byHash?.[h]) segId = manifest.byHash[h]
+  }
+  if (!segId || mySession !== speechSession) return false
+
+  const blob = await vpGetAudioBlob(charId, segId, manifest)
+  if (!blob || mySession !== speechSession) return false
+
+  vpStopAudio()
+  const url = URL.createObjectURL(blob)
+  vpActiveUrl = url
+  const audio = new Audio(url)
+  audio.playbackRate = Math.max(0.5, Math.min(2, Number(rate ?? speechRate) || 1))
+  vpActiveAudio = audio
+  speakingButton = button
+  setSpeaking(button, true)
+  window.__vpPlayed = (window.__vpPlayed || []).concat([{ charId, segId, lang: base, rate: audio.playbackRate }])
+
+  const cleanup = () => {
+    if (vpActiveAudio === audio) vpStopAudio()
+    if (mySession === speechSession && speakingButton === button) {
+      setSpeaking(button, false)
+      speakingButton = null
+    }
+  }
+  audio.addEventListener('ended', cleanup, { once: true })
+  audio.addEventListener('error', cleanup, { once: true })
+  try {
+    await audio.play()
+    return true
+  } catch {
+    cleanup()
+    return false
+  }
+}
+
+// 只預載目前選用的單一角色（不載入另一角色，節省空間與流量）
+async function vpPreloadSelected(onProgress) {
+  if (!vpHasKey()) return { ok: 0, total: 0, error: '尚未啟用金鑰' }
+  const prefs = vpLoadPrefs()
+  const charId = prefs.zhVoice !== 'system' ? prefs.zhVoice : 'ganyu'
+  const manifest = await vpLoadManifest()
+  if (!manifest?.entries) return { ok: 0, total: 0, error: '找不到語音清單' }
+  const wantForeign = prefs.foreignMode === 'anime'
+  const ids = Object.entries(manifest.entries)
+    .filter(([, e]) => e.files?.[charId] && (e.lang === 'zh' || wantForeign))
+    .map(([id]) => id)
+  let done = 0
+  let ok = 0
+  onProgress?.(0, ids.length, charId)
+  for (const id of ids) {
+    const blob = await vpGetAudioBlob(charId, id, manifest)
+    if (blob) ok++
+    done++
+    onProgress?.(done, ids.length, charId)
+  }
+  return { ok, total: ids.length, charId }
+}
+
+// ── 小紅電車可愛音效（Web Audio API 程式合成，0 外部音檔，尊重減少動態與設定開關） ──
+let tramAudioCtx = null
+function tramReducedMotion() {
+  try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
+function playTramSfx(kind = 'tip') {
+  const prefs = vpLoadPrefs()
+  if (!prefs.sfx || tramReducedMotion()) return false
+  window.__lastSfx = { kind, at: Date.now() }
+  const Ctx = window.AudioContext || window.webkitAudioContext
+  if (!Ctx) return true
+  try {
+    tramAudioCtx = tramAudioCtx || new Ctx()
+    if (tramAudioCtx.state === 'suspended') tramAudioCtx.resume().catch(() => {})
+    const ctx = tramAudioCtx
+    const now = ctx.currentTime
+    const tone = (freq, start, dur, vol = 0.08, type = 'sine', endFreq = null) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = type
+      osc.frequency.setValueAtTime(freq, now + start)
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur)
+      gain.gain.setValueAtTime(0.0001, now + start)
+      gain.gain.linearRampToValueAtTime(vol, now + start + 0.012)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(now + start)
+      osc.stop(now + start + dur + 0.02)
+    }
+    if (kind === 'bell') {
+      // 🚃 電車雙音清脆銅鈴（E6 → C6）
+      tone(1318.5, 0, 0.16, 0.07, 'triangle')
+      tone(1046.5, 0.11, 0.22, 0.07, 'triangle')
+    } else if (kind === 'stamp') {
+      // 📮 郵戳蓋章溫潤咚嗒聲
+      tone(175, 0, 0.08, 0.11, 'sine', 68)
+      tone(520, 0.03, 0.06, 0.05, 'triangle', 340)
+    } else if (kind === 'cancel') {
+      // 🔕 柔和微降音
+      tone(392, 0, 0.09, 0.05, 'sine', 293.7)
+    } else {
+      // 🎵 輕快上行提示音（C5 → G5）
+      tone(523.25, 0, 0.09, 0.06, 'sine')
+      tone(783.99, 0.07, 0.12, 0.06, 'sine')
+    }
+    return true
+  } catch {
+    return false
+  }
+}
+window.playTramSfx = playTramSfx
+window.vpHasKey = vpHasKey
+window.vpLoadPrefs = vpLoadPrefs
+
+// ── 設定頁 UI：動漫導遊語音切換＋iPhone 貼上連結備援＋小紅電車音效開關 ──
+let renderVoicePackUI = null
+function mountVoicePackSettings(voicePanel, refreshers) {
+  const wrap = element('div', '', 'vp-settings app-stack')
+
+  // 1) 小紅電車可愛音效開關
+  const sfxBox = element('div', '', 'vp-sfx-row')
+  const sfxLabel = element('label', '', 'app-choice vp-sfx-toggle')
+  const sfxCheck = element('input')
+  sfxCheck.type = 'checkbox'
+  sfxCheck.id = 'vp-sfx-toggle'
+  sfxCheck.checked = vpLoadPrefs().sfx
+  sfxCheck.addEventListener('change', () => {
+    vpSavePrefs({ sfx: sfxCheck.checked })
+    if (sfxCheck.checked) playTramSfx('bell')
+  })
+  sfxLabel.append(sfxCheck, element('span', '🚃 小紅電車可愛音效（電車鈴、蓋章、提示音）'))
+  const sfxTest = element('button', '試聽電車鈴', 'app-button vp-sfx-test')
+  sfxTest.type = 'button'
+  sfxTest.addEventListener('click', () => playTramSfx('bell'))
+  sfxBox.append(sfxLabel, sfxTest)
+
+  // 2) 專屬動漫導遊語音區
+  const packBox = element('div', '', 'vp-pack-box app-stack')
+  const statusEl = element('p', '', 'app-status vp-status')
+  statusEl.setAttribute('role', 'status')
+  statusEl.setAttribute('aria-live', 'polite')
+
+  const draw = () => {
+    const hasKey = vpHasKey()
+    const prefs = vpLoadPrefs()
+    sfxCheck.checked = prefs.sfx
+    packBox.replaceChildren()
+    packBox.append(element('p', '專屬導遊語音（甘雨／楓原萬葉）', 'app-muted speech-voice-heading'))
+
+    if (hasKey) {
+      // 中文語音 3 選 1
+      const zhRow = element('div', '', 'app-stack vp-choice-group')
+      zhRow.append(element('span', '中文語音', 'app-muted'))
+      const zhBtns = element('div', '', 'app-options vp-zh-options')
+      zhBtns.setAttribute('role', 'group')
+      zhBtns.setAttribute('aria-label', '中文語音角色')
+      for (const [val, label] of [['ganyu', '甘雨（溫柔姐姐）'], ['kazuha', '楓原萬葉（清爽少年）'], ['system', '手機預設']]) {
+        const b = element('button', label, 'app-button vp-zh-btn')
+        b.type = 'button'
+        b.dataset.zhVoice = val
+        b.setAttribute('aria-pressed', String(prefs.zhVoice === val))
+        b.addEventListener('click', () => {
+          vpSavePrefs({ zhVoice: val })
+          playTramSfx('tip')
+          draw()
+        })
+        zhBtns.append(b)
+      }
+      zhRow.append(zhBtns)
+
+      // 外語朗讀 2 選 1
+      const fgRow = element('div', '', 'app-stack vp-choice-group')
+      fgRow.append(element('span', '外語朗讀（捷／德／匈／英）', 'app-muted'))
+      const fgBtns = element('div', '', 'app-options vp-foreign-options')
+      fgBtns.setAttribute('role', 'group')
+      fgBtns.setAttribute('aria-label', '外語朗讀模式')
+      for (const [val, label] of [['system', '手機原生（預設、推薦）'], ['anime', '同款動漫聲線＋大字原文']]) {
+        const b = element('button', label, 'app-button vp-foreign-btn')
+        b.type = 'button'
+        b.dataset.foreignMode = val
+        b.setAttribute('aria-pressed', String(prefs.foreignMode === val))
+        b.addEventListener('click', () => {
+          vpSavePrefs({ foreignMode: val })
+          playTramSfx('tip')
+          draw()
+        })
+        fgBtns.append(b)
+      }
+      fgRow.append(fgBtns)
+
+      // 單角色預載與移除金鑰
+      const actRow = element('div', '', 'app-inline vp-actions')
+      const preloadBtn = element('button', '📥 預載目前角色離線語音', 'app-button app-button--primary vp-preload')
+      preloadBtn.type = 'button'
+      preloadBtn.addEventListener('click', async () => {
+        preloadBtn.disabled = true
+        statusEl.textContent = '⏳ 正在下載並解密目前所選角色的離線語音…'
+        const res = await vpPreloadSelected((done, total, cid) => {
+          statusEl.textContent = '⏳ 預載 ' + (cid === 'kazuha' ? '楓原萬葉' : '甘雨') + ' 離線語音：' + done + '／' + total
+        })
+        preloadBtn.disabled = false
+        statusEl.textContent = res.error ? '⚠️ ' + res.error : '✅ 已離線快取 ' + res.ok + '／' + res.total + ' 段，飛航模式也能秒播！'
+      })
+      const removeBtn = element('button', '移除金鑰與快取', 'app-button vp-remove-key')
+      removeBtn.type = 'button'
+      removeBtn.addEventListener('click', async () => {
+        await vpClearAll()
+        playTramSfx('cancel')
+        statusEl.textContent = '已移除專屬語音金鑰，恢復為手機預設語音。'
+      })
+      actRow.append(preloadBtn, removeBtn)
+      packBox.append(zhRow, fgRow, actRow)
+    } else {
+      packBox.append(paragraph('目前使用手機預設語音。若有專屬連結（#vk=…），點開一次或貼在下方即可啟用離線動漫導遊聲。', 'app-muted'))
+    }
+
+    // iPhone 備援：貼上專屬連結啟用（已啟用時收折，避免畫面雜亂）
+    const pasteBox = element(hasKey ? 'details' : 'div', '', 'vp-paste-box app-stack')
+    if (hasKey) pasteBox.append(element('summary', '更換或重新貼上專屬連結（iPhone 備援）'))
+    const field = element('label', '', 'app-field')
+    const input = element('input', '', 'app-control vp-key-input')
+    input.type = 'password'
+    input.autocomplete = 'off'
+    input.placeholder = '貼上完整專屬連結（含 #vk=…）'
+    field.append(element('span', '貼上專屬連結（iPhone 先加入主畫面再貼上）'), input)
+    const applyBtn = element('button', '啟用專屬語音', 'app-button app-button--primary vp-key-apply')
+    applyBtn.type = 'button'
+    applyBtn.addEventListener('click', () => {
+      const extracted = vpExtractKeyFromString(input.value)
+      if (!extracted || !vpStoreKey(extracted)) {
+        statusEl.textContent = '⚠️ 連結格式不正確，請確認已完整複製含 #vk= 的專屬連結。'
+        return
+      }
+      input.value = ''
+      playTramSfx('bell')
+      statusEl.textContent = '✅ 已啟用專屬導遊語音！可以選擇甘雨或楓原萬葉。'
+      draw()
+    })
+    pasteBox.append(field, applyBtn)
+    packBox.append(pasteBox, statusEl)
+    if (vpUnlockBanner) {
+      statusEl.textContent = vpUnlockBanner
+      vpUnlockBanner = ''
+    }
+  }
+
+  renderVoicePackUI = draw
+  refreshers.push(draw)
+  draw()
+  wrap.append(sfxBox, packBox)
+  voicePanel.append(wrap)
+}
+
+// 儘早擷取網址中的 #vk=…（避免 appRoute 先把 hash 正規化掉）
+vpCaptureHashKey()
+addEventListener('hashchange', vpCaptureHashKey)
 
 // ════════════════════════════════════════════════════════════════════
 // 安心與行前功能（T-002 第 7 輪）：
@@ -16728,6 +17262,7 @@ function appReplace(hash, state = history.state) {
 }
 
 function appRoute() {
+  if (typeof vpCaptureHashKey === 'function') vpCaptureHashKey()
   const next = appParse(location.hash)
   // 別名、無效路徑、不存在的日期：用 replaceState 正規化，返回時不會一直被轉走
   if (location.hash !== next.hash) appReplace(next.hash)
@@ -17352,7 +17887,9 @@ function cuteBuildNav() {
   // 首頁鈕和頁首的回首頁一樣：從首頁點進來的，用「返回」回去，歷史紀錄不會越疊越長
   nav.addEventListener('click', event => {
     const link = event.target.closest('a.cute-nav-link')
-    if (!link || link.dataset.nav !== 'home') return
+    if (!link) return
+    if (typeof playTramSfx === 'function' && (link.dataset.nav === 'home' || link.dataset.nav === 'today')) playTramSfx('bell')
+    if (link.dataset.nav !== 'home') return
     if (appState && appState.page !== 'home' && history.state?.from === 'home' && !history.state?.settingsEntry) {
       event.preventDefault()
       history.back()
@@ -17545,7 +18082,10 @@ function initCute() {
     const box = event.target
     if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return
     const row = box.closest(cuteStampSelector)
-    if (row) cuteStamp(cuteStampHost(row), cuteStampWord(row), box.checked, box.checked)
+    if (row) {
+      cuteStamp(cuteStampHost(row), cuteStampWord(row), box.checked, box.checked)
+      if (typeof playTramSfx === 'function') playTramSfx(box.checked ? 'stamp' : 'cancel')
+    }
     if (row?.matches('.sf-pack-row')) cuteSyncPackCheer()
   })
   document.addEventListener('click', cuteTileClick)
