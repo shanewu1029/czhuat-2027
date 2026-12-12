@@ -1821,8 +1821,8 @@ select.tk-field { min-height: 52px; }
 .app-wrap { width: min(100%, 1300px); margin-inline: auto; padding: 0 clamp(18px, 4vw, 48px) 48px; }
 .app-header {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 48px;
-  gap: 14px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 10px;
   align-items: center;
   padding-block: max(12px, env(safe-area-inset-top)) 12px;
   border-block-end: 1px solid var(--app-rule);
@@ -1846,6 +1846,7 @@ select.tk-field { min-height: 52px; }
   transition: border-color var(--app-motion) ease, box-shadow var(--app-motion) ease;
 }
 .app-icon-button { inline-size: 48px; padding: 0; border-radius: 50%; font-size: 1.35rem; }
+.app-settings-button { min-block-size: 49px; padding: 6px 12px; gap: 6px; border-radius: 999px; white-space: nowrap; line-height: 1; font-size: 1.125rem; }
 .app-button:disabled { cursor: default; opacity: .6; }
 .app-button--primary {
   width: 100%;
@@ -2034,7 +2035,7 @@ select.tk-field { min-height: 52px; }
   .app-side { display: grid; gap: 2px; }
   .app-side a { min-height: 48px; display: flex; gap: 10px; align-items: center; padding: 6px 9px; border: 1px solid transparent; border-radius: 12px; }
   .app-side .app-glyph { color: var(--app-teal); width: 22px; text-align: center; }
-  .app-header { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+  .app-header { grid-template-columns: 48px minmax(0, 1fr) auto; }
   .app-brand { visibility: hidden; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
@@ -2064,6 +2065,9 @@ select.tk-field { min-height: 52px; }
 .app-header { position: sticky; top: 0; z-index: 6; background: var(--app-bg); margin-bottom: 4px; }
 .app-brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.125rem; }
 .app-icon-button .tk-icon { width: 26px; height: 26px; }
+.app-settings-button .tk-icon { width: 22px; height: 22px; }
+.app-root[data-font-size="26"] .app-header { gap: 8px; }
+.app-root[data-font-size="26"] .app-settings-button { padding-inline: 10px; gap: 4px; }
 .app-icon-button[aria-current="page"] { color: var(--app-teal); border-color: var(--app-teal); background: var(--app-teal-bg); }
 
 /* 功能頁 */
@@ -2642,6 +2646,7 @@ html.cute-theme.app-root {
 .cute-theme .cute-group-intro .cute-mascot { width: 104px; height: 83px; }
 .cute-theme .cute-group-words { margin: 0; font-size: 18px; font-weight: 750; }
 .cute-theme .cute-group-body { gap: 18px; }
+.cute-theme .cute-group-settings { width: 100%; min-block-size: 52px; }
 @media (min-width: 600px) { .cute-theme .cute-group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .cute-theme .cute-group-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -2836,7 +2841,7 @@ html.cute-theme.app-root {
   <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol>
   <symbol id="icon-bed" viewBox="0 0 24 24"><path d="M3 19V6m18 13v-4a3 3 0 0 0-3-3h-8v5m-7 0h18M5 12h2"/><circle cx="6" cy="10" r="2"/></symbol>
   <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M7 3v8m-2-8v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/></symbol>
-  <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17m10-10 2.1-2.1"/></symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
   <symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1"/></symbol>
   <symbol id="icon-add" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8m-4-4h8"/></symbol>
   <symbol id="icon-tools" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
@@ -2909,7 +2914,7 @@ html.cute-theme.app-root {
       <header class="app-header">
         <a class="app-icon-button" id="go-home" href="#home" aria-label="回首頁" title="回首頁"><svg class="tk-icon" aria-hidden="true"><use href="#icon-home"/></svg></a>
         <p class="app-brand" id="trip-title">捷匈奧行程</p>
-        <button class="app-icon-button" id="open-settings" type="button" aria-label="設定" title="設定" aria-haspopup="dialog" aria-controls="settings-sheet"><svg class="tk-icon" aria-hidden="true"><use href="#icon-gear"/></svg></button>
+        <button class="app-button app-settings-button" id="open-settings" type="button" title="設定" aria-haspopup="dialog" aria-controls="settings-sheet"><svg class="tk-icon" aria-hidden="true"><use href="#icon-gear"/></svg><span>設定</span></button>
       </header>
       <main id="app-pages">
         <section class="app-page" id="page-home" data-page="home">
@@ -18036,7 +18041,18 @@ function cuteRenderGroupPage(id) {
   intro.append(cuteTape(), cuteArt(pose, 'cute-mascot'), element('p', words, 'cute-group-words'))
   const grid = element('div', '', 'app-grid cute-group-grid')
   for (const pageId of group.pages) if (APP_PAGES[pageId]) grid.append(appTile(pageId))
-  box.replaceChildren(intro, grid)
+  const parts = [intro, grid]
+  if (id === 'safety') {
+    const btn = element('button', '', 'app-button cute-group-settings')
+    btn.id = 'safety-open-settings'
+    btn.type = 'button'
+    btn.setAttribute('aria-haspopup', 'dialog')
+    btn.setAttribute('aria-controls', 'settings-sheet')
+    btn.append(tkIcon('gear'), element('span', '設定（字級、外觀、語音與匯率）'))
+    btn.addEventListener('click', appOpenSettings)
+    parts.push(btn)
+  }
+  box.replaceChildren(...parts)
   if (typeof updateBadges === 'function') updateBadges()
 }
 
