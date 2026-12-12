@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW" data-theme="dark" class="app-root">
+<html lang="zh-Hant-TW" data-theme="dark" class="app-root cute-theme cute-has-nav">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -2157,6 +2157,492 @@ select.tk-field { min-height: 52px; }
   .app-page:not([hidden]), .day-preview.is-flash { animation: none; }
 }
 
+/* 在 theme-app.css、app-shell.css 和 toolkit.css 之後載入。根節點加 .cute-theme。 */
+.cute-theme {
+  color-scheme: light;
+  --cute-bg: #f4ead6;
+  --cute-paper: #fff7e7;
+  --cute-paper-alt: #ede0c4;
+  --cute-ink: #30251d;
+  --cute-muted: #5a4837;
+  --cute-line: #bb9e77;
+  --cute-dot: #d9c5a2;
+  --cute-leaf: #254a3b;
+  --cute-leaf-soft: #dce6cf;
+  --cute-rust: #883d2b;
+  --cute-rust-soft: #f5dac6;
+  --cute-gold: #624119;
+  --cute-gold-soft: #f4e2b1;
+  --cute-button: #32614d;
+  --cute-button-ink: #fff7e7;
+  --cute-button-base: #203e33;
+  --cute-focus: #784026;
+  --cute-depth: #d1b88d;
+  --cute-tape-color: #a8783f;
+  --cute-nav-space: 0px;
+  --cute-keyboard-space: 0px;
+  --cute-nav-safe: env(safe-area-inset-bottom, 0px);
+  --cute-dot-pattern: radial-gradient(circle, var(--cute-dot) 1px, transparent 1.3px);
+}
+.cute-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --cute-bg: #252019;
+  --cute-paper: #342b22;
+  --cute-paper-alt: #43362a;
+  --cute-ink: #fff0d9;
+  --cute-muted: #dcc7ac;
+  --cute-line: #97785b;
+  --cute-dot: #45382b;
+  --cute-leaf: #dfedc8;
+  --cute-leaf-soft: #38483c;
+  --cute-rust: #ffd5bb;
+  --cute-rust-soft: #59362d;
+  --cute-gold: #ffe3a0;
+  --cute-gold-soft: #4d3b27;
+  --cute-button: #cfe4b5;
+  --cute-button-ink: #233729;
+  --cute-button-base: #8fa978;
+  --cute-focus: #ffdf9b;
+  --cute-depth: #171410;
+  --cute-tape-color: #ac7945;
+}
+.cute-theme body {
+  color: var(--cute-ink);
+  background-color: var(--cute-bg);
+  background-image: var(--cute-dot-pattern);
+  background-size: 17px 17px;
+  padding-block-end: calc(var(--cute-nav-space) + var(--cute-keyboard-space));
+}
+.cute-theme {
+  scroll-padding-block-end: calc(var(--cute-nav-space) + var(--cute-keyboard-space) + 12px);
+}
+.cute-theme :focus-visible {
+  outline: 3px solid var(--cute-focus);
+  outline-offset: 3px;
+}
+.cute-theme .cute-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: middle;
+}
+.cute-theme .cute-muted { color: var(--cute-muted); }
+.cute-theme .cute-caption {
+  color: var(--cute-rust);
+  font: italic 700 1.125rem/1.2 Georgia, serif;
+  letter-spacing: .065em;
+}
+.cute-theme :is(.cute-paper, .app-tile.cute-tile, .tk-card.cute-card) {
+  color: var(--cute-ink);
+  background: var(--cute-paper);
+  border: 1px solid var(--cute-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--cute-depth);
+}
+.cute-theme .cute-taped { position: relative; }
+.cute-theme .cute-tape {
+  position: absolute;
+  inset-block-start: -.65rem;
+  inset-inline-start: 38%;
+  width: 5rem;
+  height: 1.55rem;
+  color: var(--cute-tape-color);
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+.cute-theme .cute-polaroid {
+  margin: 0;
+  padding: 9px 9px 15px;
+  transform: rotate(-1.5deg);
+  background: var(--cute-paper);
+  border: 1px solid var(--cute-line);
+  box-shadow: 2px 5px 0 var(--cute-depth);
+  border-radius: 5px;
+}
+.cute-theme .cute-polaroid > :is(img, svg):not(.cute-tape) { display: block; width: 100%; height: auto; }
+.cute-theme .cute-polaroid figcaption { color: var(--cute-muted); font-weight: 750; }
+.cute-theme :is(.cute-button, .app-button.cute-button, .tk-button.cute-button, .tk-key.cute-key) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  padding: .45em .85em;
+  border: 1px solid var(--cute-button-base);
+  border-radius: 999px;
+  background: var(--cute-button);
+  color: var(--cute-button-ink);
+  box-shadow: 0 4px 0 var(--cute-button-base);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cute-theme :is(.cute-button, .tk-key.cute-key).cute-button--quiet {
+  border-color: var(--cute-line);
+  background: var(--cute-paper);
+  color: var(--cute-ink);
+  box-shadow: 0 4px 0 var(--cute-depth);
+}
+.cute-theme .cute-button:active:not(:disabled),
+.cute-theme .tk-key.cute-key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--cute-depth);
+}
+.cute-theme .cute-tile { text-decoration: none; cursor: pointer; }
+.cute-theme .cute-pill,
+.cute-theme .cute-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  width: fit-content;
+  padding: .17em .65em;
+  color: var(--cute-leaf);
+  background: var(--cute-leaf-soft);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.cute-theme .cute-stamp {
+  color: var(--cute-rust);
+  background: var(--cute-rust-soft);
+  border: 3px double currentColor;
+  border-radius: .4em;
+  transform: rotate(-4deg);
+}
+.cute-theme .cute-stamp .cute-icon { width: 1.25em; height: 1.25em; }
+.cute-theme .cute-nav {
+  display: none;
+  box-sizing: border-box;
+}
+.cute-theme .cute-nav-link {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  min-block-size: 52px;
+  min-inline-size: 48px;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  color: var(--cute-muted);
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.cute-theme .cute-nav-link .cute-icon { width: 23px; height: 23px; }
+.cute-theme .cute-nav-link:is([aria-current="page"], [aria-current="location"]) {
+  border-color: var(--cute-leaf);
+  color: var(--cute-leaf);
+  background: var(--cute-leaf-soft);
+  box-shadow: 0 3px 0 var(--cute-leaf);
+  transform: translateY(-3px);
+}
+.cute-theme[data-font-size="26"] .cute-nav-label { display: none; }
+.cute-theme[data-font-size="26"] .cute-nav-link .cute-icon { width: 27px; height: 27px; }
+.cute-theme .order-bar.cute-order {
+  bottom: calc((var(--cute-nav-space) + var(--cute-keyboard-space)) / var(--app-zoom, 1) + 8px);
+  color: var(--cute-gold);
+  background: var(--cute-gold-soft);
+  border: 1px solid var(--cute-line);
+  box-shadow: 0 4px 0 var(--cute-depth);
+}
+@media (max-width: 1024px) {
+  .cute-theme:not([data-cute-keyboard]) .cute-nav {
+    position: fixed;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(48px, 1fr));
+    gap: 5px;
+    inset: auto max(0px, env(safe-area-inset-right, 0px)) 0 max(0px, env(safe-area-inset-left, 0px));
+    z-index: 7;
+    padding: 9px 10px calc(7px + var(--cute-nav-safe));
+    border-top: 1px solid var(--cute-line);
+    background: var(--cute-paper);
+  }
+  .cute-theme.cute-has-nav:not([data-cute-keyboard]) {
+    --cute-nav-space: calc(69px + var(--cute-nav-safe));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cute-theme :is(.cute-button, .cute-key) { transition: transform .12s ease, box-shadow .12s ease; }
+  .cute-theme .cute-nav-link:is([aria-current="page"], [aria-current="location"]) { animation: cute-nav-rise .24s ease-out both; }
+  .cute-theme .cute-tile.cute-pop { animation: cute-tile-pop .24s ease-out; }
+  .cute-theme .cute-stamp.cute-pop { animation: cute-stamp-in .28s ease-out both; }
+}
+@keyframes cute-nav-rise {
+  0% { transform: translateY(0); }
+  65% { transform: translateY(-5px); }
+  100% { transform: translateY(-3px); }
+}
+@keyframes cute-tile-pop {
+  45% { transform: translateY(-3px) scale(1.02); }
+}
+@keyframes cute-stamp-in {
+  0% { transform: scale(1.25) rotate(-9deg); opacity: 0; }
+  70% { transform: scale(.96) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+
+/* 可愛手帳主題套用到正式網頁（T-002 第 8 輪）：放在 theme-cute.css 之後。
+   1) 把既有主題變數（theme-warm／theme-app）接到 --cute-* 色票，所有頁面一起換裝，深淺色都適用
+   2) 紙卡、立體膠囊按鈕、方塊、郵戳、拍立得、英文斜體小標
+   3) 底部導覽：26px 仍保留 2 字標籤、橫向手機精簡、組頁
+   4) 大字級減少裝飾留白；所有動畫只在 prefers-reduced-motion: no-preference 時開啟 */
+
+/* ── 1) 變數橋接：數值都取自 cute-spec.md 的深淺對比表 ── */
+html.cute-theme.app-root {
+  --bg: var(--cute-bg);
+  --panel: var(--cute-paper);
+  --surface: var(--cute-paper);
+  --backdrop: var(--cute-bg);
+  --text: var(--cute-ink);
+  --muted: var(--cute-muted);
+  --line: var(--cute-line);
+  --accent: var(--cute-rust);
+  --hero-text: var(--cute-ink);
+  --hero-muted: var(--cute-muted);
+  --hero-accent: var(--cute-rust);
+  --hero-line: var(--cute-line);
+  --hero-edge: var(--cute-line);
+  --hero-box: var(--cute-paper-alt);
+  --hero-bg: var(--cute-paper);
+  --tk-primary: var(--cute-button);
+  --tk-primary-ink: var(--cute-button-ink);
+  --tk-teal: var(--cute-leaf);
+  --tk-teal-bg: var(--cute-leaf-soft);
+  --tk-focus: var(--cute-focus);
+  --tk-gold: var(--cute-gold);
+  --tk-gold-bg: var(--cute-gold-soft);
+  --app-bg: var(--cute-bg);
+  --app-panel: var(--cute-paper);
+  --app-ink: var(--cute-ink);
+  --app-muted: var(--cute-muted);
+  --app-edge: var(--cute-line);
+  --app-rule: var(--cute-line);
+  --app-coral: var(--cute-button);
+  --app-coral-ink: var(--cute-button-ink);
+  --app-cta-shadow: var(--cute-button-base);
+  --app-teal: var(--cute-leaf);
+  --app-teal-bg: var(--cute-leaf-soft);
+  --app-gold: var(--cute-rust);
+  --app-focus: var(--cute-focus);
+  --app-dots: var(--cute-dot);
+  --app-hero: var(--cute-paper);
+  --app-hero-end: var(--cute-paper-alt);
+  --app-hover: var(--cute-paper-alt);
+  --tk-radius: 20px;
+  --cute-cover: #2b4e3f;
+  --cute-cover-dot: #476858;
+  --cute-cover-edge: #203e33;
+  --cute-cover-ink: #fff3dc;
+  --cute-cover-accent: #ffe5a9;
+  --cute-cream: #f8e0a8;
+  --cute-cream-ink: #273a2d;
+  --cute-cream-base: #c69e59;
+}
+
+/* 頁首跟著手帳底色；英文小標用斜體 Georgia（本機字型） */
+.cute-theme .app-header { background: var(--cute-bg); border-block-end: 2px dashed var(--cute-line); }
+.cute-theme .app-caption {
+  color: var(--cute-rust);
+  font: italic 700 1.125rem/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: .065em;
+}
+
+/* ── 2) 紙卡：米白紙、細框、4px 厚底 ── */
+.cute-theme :is(.tk-card, .app-panel, .app-tile, .today-checks, .calendar-panel, .day-preview, .app-empty, .sf-pack-cat) {
+  background-color: var(--cute-paper);
+  border: 1px solid var(--cute-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--cute-depth);
+}
+.cute-theme .tk-card--hero:not(#companion-home) { background: var(--cute-paper); }
+.cute-theme .companion-fact { background: var(--cute-paper-alt); border-color: var(--cute-line); }
+
+/* 立體膠囊按鈕：4px 厚底，按下凹陷 3px */
+.cute-theme :is(.app-button, .tk-button, .app-icon-button, .speech-inline, .tk-chip) {
+  border: 1px solid var(--cute-line);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--cute-depth);
+  font-weight: 800;
+}
+.cute-theme :is(.app-button, .tk-button):not(.app-button--primary, .tk-button--primary, .tk-button--secondary, [aria-pressed="true"]) {
+  color: var(--cute-ink);
+  background: var(--cute-paper);
+}
+.cute-theme :is(.app-button--primary, .tk-button--primary) {
+  color: var(--cute-button-ink);
+  background: var(--cute-button);
+  border-color: var(--cute-button-base);
+  box-shadow: 0 4px 0 var(--cute-button-base);
+}
+.cute-theme .tk-button--secondary {
+  color: var(--cute-leaf);
+  background: var(--cute-leaf-soft);
+  border-color: var(--cute-leaf);
+}
+.cute-theme .app-icon-button { background: var(--cute-paper); color: var(--cute-ink); }
+.cute-theme .tk-key {
+  border: 1px solid var(--cute-line);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--cute-depth);
+}
+.cute-theme :is(.app-button, .tk-button, .app-icon-button, .tk-key, .speech-inline, .tk-chip):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--cute-depth);
+}
+.cute-theme :is(.app-button, .tk-button):disabled { box-shadow: none; }
+
+/* 首頁封面：松綠點陣主卡（深淺色相同，對比見 spec：#fff3dc／#476858 5.64:1） */
+.cute-theme #companion-home {
+  --tk-focus: var(--cute-cover-accent);
+  position: relative;
+  overflow: visible;
+  color: var(--cute-cover-ink);
+  background-color: var(--cute-cover);
+  background-image: radial-gradient(circle, var(--cute-cover-dot) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+  border: 1px solid var(--cute-cover-edge);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--cute-cover-edge);
+}
+.cute-theme #companion-home :is(.companion-home-greet, .companion-home-next, .companion-home-meta) { color: var(--cute-cover-ink); }
+.cute-theme #companion-home .companion-home-title { color: var(--cute-cover-accent); }
+.cute-theme #companion-home .companion-home-next { border-color: #8fae95; }
+.cute-theme #companion-home .companion-home-tag { color: var(--cute-cream-ink); background: var(--cute-cream); }
+.cute-theme #companion-home :is(.companion-home-cta, .companion-med-alert) {
+  color: var(--cute-cream-ink);
+  background: var(--cute-cream);
+  border: 1px solid var(--cute-cream-base);
+  box-shadow: 0 4px 0 var(--cute-cream-base);
+}
+.cute-theme #companion-home .companion-med-alert { border-radius: 16px; }
+/* 小電車蹲在問候語右邊（日期標題保持一行，首頁第一排方塊仍在第一個畫面） */
+.cute-theme #companion-home .companion-home-greet { padding-inline-end: 76px; min-block-size: 30px; }
+.cute-theme .companion-mascot {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-end: 8px;
+  width: 70px;
+  height: 56px;
+  pointer-events: none;
+}
+.cute-theme #companion-home > .cute-tape { inset-inline-start: 30%; }
+
+/* 紙膠帶與拍立得 */
+.cute-theme .cute-taped > .cute-tape { z-index: 1; }
+.cute-theme .app-mini-frame { margin: 8px 6px 4px; }
+.cute-theme .app-mini-frame > .app-mini-map { border-radius: 2px; }
+.cute-theme .memory-entry.cute-polaroid { padding: 18px 12px 14px; margin-block: 10px; border-top: 1px solid var(--cute-line); }
+.cute-theme .memory-entry.cute-polaroid:nth-child(even) { transform: rotate(1.2deg); }
+
+/* 郵戳：旅伴卡「捷匈奧 2027」、回憶日期 */
+.cute-theme .app-stamp {
+  color: var(--cute-rust);
+  background: var(--cute-rust-soft);
+  border: 3px double var(--cute-rust);
+  border-radius: 50%;
+}
+.cute-theme .memory-stamp { color: var(--cute-rust); background: var(--cute-rust-soft); border: 3px double var(--cute-rust); }
+
+/* 方塊：圖示換新、依組上色，按下彈跳 */
+.cute-theme .app-tile { color: var(--cute-ink); }
+.cute-theme .app-tile .app-tile-icon,
+.cute-theme .app-tile:first-child .app-tile-icon {
+  color: var(--cute-leaf);
+  background: var(--cute-leaf-soft);
+  border: 1px solid currentColor;
+  border-radius: 14px;
+}
+.cute-theme .app-tile[data-tone="rust"] .app-tile-icon { color: var(--cute-rust); background: var(--cute-rust-soft); }
+.cute-theme .app-tile[data-tone="gold"] .app-tile-icon { color: var(--cute-gold); background: var(--cute-gold-soft); }
+.cute-theme .app-tile-icon .cute-icon { width: 26px; height: 26px; }
+.cute-theme .app-side-link .cute-icon { width: 22px; height: 22px; }
+.cute-theme .app-tile .app-tile-badge { color: var(--cute-rust); background: var(--cute-rust-soft); border: 1px solid var(--cute-rust); }
+
+/* 郵戳回饋（勾選列） */
+.cute-theme .cute-stamp { font-size: 18px; white-space: nowrap; }
+/* 郵戳蓋在文字區塊最後一行（不擠窄文字） */
+.cute-theme .cute-stamp[hidden] { display: none; }
+.cute-theme .tk-check .cute-stamp { margin-block-start: 6px; }
+.cute-theme .sf-step-check span > .cute-stamp { margin-inline-start: 8px; vertical-align: middle; }
+.cute-theme :is(.sf-pack-text, .sf-med-text) > .cute-stamp { align-self: flex-start; justify-self: start; }
+.cute-theme :is(.todo, .check-item) > .cute-stamp { grid-column: 2; justify-self: start; }
+.cute-theme .ticket-head > .cute-stamp { margin-inline-start: auto; }
+
+/* 空白狀態：吉祥物插圖 */
+.cute-theme .cute-empty-art { display: block; width: min(200px, 64%); height: auto; aspect-ratio: 200 / 160; margin-inline: auto; }
+.cute-theme .app-empty-state > .cute-empty-art { aspect-ratio: auto; }
+.cute-theme .ticket-empty > .cute-empty-art { width: min(240px, 74%); aspect-ratio: 260 / 184; }
+
+/* 打包全部完成 */
+.cute-theme .cute-pack-cheer { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; }
+.cute-theme .cute-pack-cheer .cute-mascot { width: 96px; height: 77px; }
+.cute-theme .cute-pack-cheer-text { margin: 0; font-size: 18px; font-weight: 800; color: var(--cute-leaf); }
+
+/* 組頁（工具、安心） */
+.cute-theme .cute-group-intro { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; padding: 16px; }
+.cute-theme .cute-group-intro .cute-mascot { width: 104px; height: 83px; }
+.cute-theme .cute-group-words { margin: 0; font-size: 18px; font-weight: 750; }
+.cute-theme .cute-group-body { gap: 18px; }
+@media (min-width: 600px) { .cute-theme .cute-group-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .cute-theme .cute-group-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── 3) 底部導覽 ── */
+.cute-theme .cute-nav { box-shadow: 0 -3px 0 var(--cute-depth); }
+.cute-theme .cute-nav-label { font-size: 15px; }
+/* 長輩實測建議：26px 特大字也保留 2 字標籤（只看圖示分不出「工具」和「安心」） */
+.cute-theme[data-font-size="26"] .cute-nav-label,
+.cute-theme[data-font-size="22"] .cute-nav-label { display: inline; font-size: 16px; }
+.cute-theme[data-font-size="26"] .cute-nav-link .cute-icon { width: 25px; height: 25px; }
+@media (max-width: 1024px) {
+  .cute-theme .cute-nav { gap: 4px; padding-inline: 8px; }
+  .cute-theme.cute-has-nav .app-wrap { padding-block-end: 24px; }
+}
+/* 橫向手機：導覽改成圖示＋文字並排，少佔一點高度 */
+@media (max-width: 1024px) and (orientation: landscape) and (max-height: 520px) {
+  .cute-theme:not([data-cute-keyboard]) .cute-nav { padding-block: 5px calc(4px + var(--cute-nav-safe)); }
+  .cute-theme .cute-nav-link { flex-direction: row; gap: 6px; min-block-size: 48px; }
+}
+
+/* ── 4) 大字級：減少裝飾留白（不傾斜、收起紙膠帶、卡片內距縮小、首頁吉祥物收起） ── */
+.cute-theme[data-font-size="26"] :is(.cute-polaroid, .memory-entry.cute-polaroid) { transform: none; }
+.cute-theme[data-font-size="26"] .cute-tape,
+.cute-theme[data-font-size="26"] .companion-mascot { display: none; }
+.cute-theme[data-font-size="26"] #companion-home .companion-home-greet { padding-inline-end: 0; }
+.cute-theme[data-font-size="26"] :is(.tk-card, .app-panel, .cute-group-intro) { padding: 12px; }
+.cute-theme[data-font-size="26"] .cute-group-intro { grid-template-columns: 64px minmax(0, 1fr); }
+.cute-theme[data-font-size="26"] .cute-group-intro .cute-mascot { width: 64px; height: 51px; }
+.cute-theme[data-font-size="26"] .app-wrap { padding-inline: 12px; }
+.cute-theme[data-font-size="22"] .companion-mascot { inset-block-start: 34px; width: 56px; height: 45px; }
+.cute-theme[data-font-size="22"] #companion-home .companion-home-greet { padding-inline-end: 52px; }
+
+/* 動畫：只在沒有要求減少動態時開啟 */
+@media (prefers-reduced-motion: no-preference) {
+  .cute-theme :is(.app-button, .tk-button, .app-icon-button, .tk-key, .speech-inline, .tk-chip) { transition: transform .12s ease, box-shadow .12s ease; }
+  .cute-theme .app-tile { transition: transform .12s ease, box-shadow .12s ease; }
+  .cute-theme .app-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cute-depth); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cute-theme *, .cute-theme *::before, .cute-theme *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+}
+
+/* 空白狀態的大圖示規則（.tk-empty .tk-icon）不要套到按鈕裡的小圖示 */
+.cute-theme .tk-empty :is(.tk-button, .app-button) .tk-icon {
+  width: 1.4em; height: 1.4em; padding: 0; color: inherit; background: none; border-radius: 0;
+}
+/* 平板、電腦：首頁主卡依內容高度，不被旁邊的地圖卡撐出大片空白 */
+@media (min-width: 600px) {
+  .cute-theme #companion-home { align-self: start; align-content: start; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#211915">
@@ -2168,6 +2654,119 @@ select.tk-field { min-height: 52px; }
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="cute-art-library" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="cute-decor-tape" viewBox="0 0 96 30"><path d="m2 2 92 1-4 4 3 4-3 4 3 5-3 4 3 4-91-1 4-4-3-4 3-4-3-4 3-4Z" fill="currentColor"/><path d="M10 8h76m-76 5h76m-76 5h76m-76 5h76" fill="none" stroke="#fff4dc" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7"/></symbol>
+<symbol id="cute-decor-stamp" viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="36" stroke-dasharray="2 2"/><circle cx="40" cy="40" r="29"/><path d="m27 40 9 9 17-19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+<symbol id="cute-decor-polaroid" viewBox="0 0 106 126"><path d="M3 3h100v120H3Z" fill="#fff7e7" stroke="currentColor" stroke-width="2"/><path d="M12 12h82v80H12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M34 108h38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="cute-empty-tickets" viewBox="0 0 260 184"><path d="M29 127Q14 77 55 48c42-31 94-14 121-5 36 12 58 45 48 73-15 42-167 64-195 11Z" fill="#ebdbb9"/><path d="M31 68q-8-17 12-24m171 82q12-10 17-24" fill="none" stroke="#876b45" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/><g transform="translate(29 2)"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
+  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
+  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
+  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
+  <path d="M67 130v10m55-10v10" stroke-width="10"/>
+  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
+  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
+  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
+  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
+  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
+  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
+  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
+</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.6" stroke-linejoin="round"><path d="m119 107 21-5 14 6 19-6 4 33-19 7-16-7-19 6Z" fill="#e4e7bd"/><path d="m140 102 2 33m12-27 4 34" fill="none"/><path d="m128 127 9-7 9 5 8-8 13 5" fill="none" stroke="#9c3e33" stroke-dasharray="3 3"/></g></g><g transform="translate(188 104) rotate(13)" stroke="#54392c" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0h47v8a4 4 0 0 0 0 8v8H0v-8a4 4 0 0 0 0-8Z" fill="#fff3d2"/><path d="M31 1v22" stroke-dasharray="2 3"/><path d="M9 8h14m-14 7h10" stroke-linecap="round"/></g></symbol>
+<symbol id="cute-nav-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 21v-6h4v6"/></g></symbol>
+<symbol id="cute-nav-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></symbol>
+<symbol id="cute-nav-trip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zm6-2v14m6-12v14"/></g></symbol>
+<symbol id="cute-nav-tools" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></g></symbol>
+<symbol id="cute-nav-safe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 18 4 12V6l8-4 8 4v6c0 6-8 10-8 10Z"/><path d="m8 12 2.5 2.5L16 9"/></g></symbol>
+<symbol id="cute-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></g></symbol>
+<symbol id="cute-checks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="3"/><path d="M9 5V3h6v2m-7 8 3 3 5-6"/></g></symbol>
+<symbol id="cute-days" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h3m4 0h3"/></g></symbol>
+<symbol id="cute-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7"/></g></symbol>
+<symbol id="cute-stay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6m0 11h18v3m0-3v-5a2 2 0 0 0-2-2h-7v7M3 14h9"/><circle cx="7.5" cy="10" r="2"/></g></symbol>
+<symbol id="cute-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7-6 17-4-8zM11 13l10-9"/></g></symbol>
+<symbol id="cute-nearby" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></g></symbol>
+<symbol id="cute-phrase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6v8a3 3 0 0 1-3 3h-6l-5 4v-4H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"/><path d="M7 8h10m-10 4h7"/></g></symbol>
+<symbol id="cute-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 1-5 5-5 10h5"/></g></symbol>
+<symbol id="cute-rate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8m-8 5h2m4 0h2m-8 4h2m4 0h2"/></g></symbol>
+<symbol id="cute-weather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11a4 4 0 1 1 8-1m-4-8v1M3 5l1 1m13-1-1 1M2 11h2m3 8a3 3 0 0 1 0-6h1a5 5 0 0 1 9 0h1a3 3 0 0 1 0 6Z"/></g></symbol>
+<symbol id="cute-emergency" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 18 4 12V6l8-4 8 4v6c0 6-8 10-8 10Z"/><path d="M12 8v8m-4-4h8"/></g></symbol>
+<symbol id="cute-lost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2.3 2.3 0 0 1 4 0l7 13a2 2 0 0 1-2 3H5a2 2 0 0 1-2-3Z"/><path d="M12 9v4m0 3h.01"/></g></symbol>
+<symbol id="cute-medicine" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20a5 5 0 0 1-3-8l8-8a5 5 0 0 1 8 7l-8 8a5 5 0 0 1-5 1Zm1-12 8 8m-2-9 2-2"/></g></symbol>
+<symbol id="cute-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9c5 5 5 13 0 18-5-5-5-13 0-18Z"/></g></symbol>
+<symbol id="cute-todo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2m-3 8 1 1 2-2m-3 8 1 1 2-2"/></g></symbol>
+<symbol id="cute-packing" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V4h6v3M8 8v11m8-11v11m-8 1v2m8-2v2"/></g></symbol>
+<symbol id="cute-customs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 16h8M12 7v6m-3-3h6"/></g></symbol>
+<symbol id="cute-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zm3 5h6m-6 4h6m-6 4h3"/></g></symbol>
+<symbol id="cute-expense" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2L5 6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3m-17-7a2 2 0 0 1 2-2h13"/><path d="M22 10h-6a2.5 2.5 0 0 0 0 5h6Zm-6 2.5h.01"/></g></symbol>
+<symbol id="cute-tickets" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v4a2 2 0 1 0 0 4v4H3v-4a2 2 0 1 0 0-4zM15 6v2m0 3v2m0 3v2"/></g></symbol>
+<symbol id="cute-memory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 16 5-3 4 3 4-5 5 5"/></g></symbol>
+<symbol id="cute-theme" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/></g></symbol>
+<symbol id="cute-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></g></symbol>
+<symbol id="cute-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></g></symbol>
+<symbol id="cute-route-art" viewBox="0 0 430 164"><g fill="none" stroke="#a79776" stroke-width="1" opacity=".32"><path d="M-12 110Q65 15 131 41t137 1 169 35M-16 120Q62 32 123 51t140 0 176 40M-11 133Q59 48 118 63t147 1 178 38M-23 146Q49 70 116 77t146 0 180 40M-9 156Q68 80 127 90t140 1 177 43M-4 171q75-70 146-58t119-7 194 45"/></g>
+<g fill="none" stroke="#8aa392" stroke-width="5" opacity=".42"><path d="M293-8q-35 40-4 62t17 35q-11 10 7 33t-9 50"/></g>
+<path d="M64 54q51-24 99 43t88-6 98 25" fill="none" stroke="#943e2d" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9"/>
+<g fill="#fff6df" stroke="#783c2b" stroke-width="3"><circle cx="64" cy="54" r="8"/><circle cx="202" cy="119" r="8"/><circle cx="349" cy="116" r="8"/></g>
+<g fill="#382e23" font-family="system-ui,sans-serif" font-weight="800" font-size="21"><text x="38" y="35">布拉格</text><text x="160" y="149">布達佩斯</text><text x="322" y="152">維也納</text></g>
+<g transform="translate(377 26)" stroke="#635237" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle r="17" stroke-dasharray="2 3"/><path d="M0-12l5 12-5 12-5-12z"/><path d="M0-12v24m-12-12h24"/></g></symbol>
+<symbol id="cute-tram-cheer" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
+  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
+  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
+  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
+  <path d="M67 130v10m55-10v10" stroke-width="10"/>
+  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
+  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
+  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
+  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
+  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
+  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
+  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
+</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M75 89l4-4 4 4m19 0 4-4 4 4m-22 4q5 9 10 0z" fill="#422820"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m31 133-5-52" fill="none"/><path d="m26 82 29-5-8 13 10 7-29 5Z" fill="#e7b95b"/><path d="m152 111 19-16" fill="none" stroke-width="6"/></g><path d="M181 72v14m-7-7h14" stroke="#744f25" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="cute-tram-happy" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
+  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
+  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
+  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
+  <path d="M67 130v10m55-10v10" stroke-width="10"/>
+  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
+  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
+  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
+  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
+  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
+  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
+  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
+</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M29 121v-5h12v5" fill="none"/><rect x="21" y="122" width="29" height="24" rx="5" fill="#e7b95b"/><path d="M28 124v19m15-19v19" stroke="#9c5e34"/><path d="m32 132 7-2 1 5-7 2Z" fill="#fff0d0" stroke-width="1.2"/></g><g fill="none" stroke="#744f25" stroke-width="2.6" stroke-linecap="round"><path d="M177 68v13m-6.5-6.5h13M35 62v8m-4-4h8"/></g></symbol>
+<symbol id="cute-tram-map" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
+  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
+  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
+  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
+  <path d="M67 130v10m55-10v10" stroke-width="10"/>
+  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
+  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
+  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
+  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
+  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
+  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
+  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
+</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.6" stroke-linejoin="round"><path d="m119 107 21-5 14 6 19-6 4 33-19 7-16-7-19 6Z" fill="#e4e7bd"/><path d="m140 102 2 33m12-27 4 34" fill="none"/><path d="m128 127 9-7 9 5 8-8 13 5" fill="none" stroke="#9c3e33" stroke-dasharray="3 3"/></g></symbol>
+<symbol id="cute-tram-sleep" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
+  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
+  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
+  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
+  <path d="M67 130v10m55-10v10" stroke-width="10"/>
+  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
+  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
+  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
+  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
+  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
+  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
+  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
+</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M75 87q4 5 8 0m19 0q4 5 8 0m-19 7h4"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><path d="M57 133q33-25 68-4l16 16q-43 13-84-2Z" fill="#79917d" stroke="#422820" stroke-width="3"/><path d="M67 139q27-16 56-5" fill="none" stroke="#dce4cb" stroke-width="3" stroke-dasharray="4 5"/><path d="M159 47h10l-10 10h10m7-23h12l-12 11h12" fill="none" stroke="#744f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
 <svg width="0" height="0" aria-hidden="true" class="illustration-library" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <symbol id="icon-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="15" rx="3"/><path d="M6 10h12M9 18l-3 3m9-3 3 3M9 14h.01M15 14h.01"/></symbol>
@@ -2335,6 +2934,8 @@ select.tk-field { min-height: 52px; }
     </div>
   </div>
 </div>
+<!-- 第 8 輪 底部五欄導覽：放在會縮放的 .app-shell 外面（字級 A+ 不會把它放大到擠爆） -->
+<nav class="cute-nav" id="cute-nav" aria-label="底部主導覽"></nav>
 
 <dialog class="app-sheet" id="settings-sheet" aria-labelledby="settings-title">
   <div class="app-sheet-head">
@@ -5763,10 +6364,10 @@ select.tk-field { min-height: 52px; }
    "id": "shop-local-currency",
    "cat": "購物結帳",
    "zh": "請用當地貨幣結帳（不要台幣）",
-   "cs": "Prosím účtujte v místní měně (CZK).",
-   "de": "Bitte in lokaler Währung (EUR) abrechnen.",
-   "hu": "Kérem helyi pénznemben (HUF) terhelje.",
-   "en": "Please charge in local currency, not TWD."
+   "cs": "Prosím účtujte v českých korunách.",
+   "de": "Bitte in Euro abrechnen.",
+   "hu": "Kérem forintban terhelje.",
+   "en": "Please charge in local currency, thank you."
   },
   {
    "id": "shop-card",
@@ -5810,7 +6411,7 @@ select.tk-field { min-height: 52px; }
    "zh": "這班車有到…嗎？",
    "cs": "Jede prosím tento spoj do…?",
    "de": "Fährt diese Verbindung bitte nach…?",
-   "hu": "Ez a járat megy ide: …?",
+   "hu": "Ez a járat elmegy ide: …?",
    "en": "Does this train/bus go to…?"
   },
   {
@@ -5917,7 +6518,7 @@ select.tk-field { min-height: 52px; }
    "cat": "禮貌",
    "zh": "您好！非常謝謝您",
    "cs": "Dobrý den! Moc Vám děkuji.",
-   "de": "Guten Tag! Vielen herzlichen Dank.",
+   "de": "Grüß Gott! Vielen herzlichen Dank.",
    "hu": "Jó napot kívánok! Nagyon köszönöm.",
    "en": "Hello! Thank you very much."
   },
@@ -6157,7 +6758,7 @@ select.tk-field { min-height: 52px; }
      "local": "Louvre horká čokoláda",
      "price": null,
      "currency": "CZK",
-     "note": "濃稠香甜如液態巧克力，配蘋果派超搭；含奶（現場看當季價）。"
+     "note": "濃稠香甜如液態巧克力，配蘋果派超搭；含奶（官網參考價 89 Kč，小杯 59 Kč，現場看當季價）。"
     }
    ],
    "source": "https://www.cafelouvre.cz/en",
@@ -6173,14 +6774,14 @@ select.tk-field { min-height: 52px; }
    "items": [
     {
      "zh": "炭火直烤豬頸肉（250g）",
-     "local": "Grilovaná vepřová krkovice",
+     "local": "Grilovaná vepřová krkovička",
      "price": 265,
      "currency": "CZK",
      "note": "地窖明火現烤肉香四溢，分量適中；含豬肉。",
      "signature": true
     },
     {
-     "zh": "麵包碗大蒜／洋蔥濃湯",
+     "zh": "麵包碗大蒜濃湯",
      "local": "Česneková polévka v bochníku chleba",
      "price": 145,
      "currency": "CZK",
@@ -6188,15 +6789,15 @@ select.tk-field { min-height: 52px; }
     },
     {
      "zh": "炭烤厚切牛排（250g）",
-     "local": "Hovězí steak na roštu",
+     "local": "Grilovaný hovězí steak",
      "price": 425,
      "currency": "CZK",
-     "note": "不吃豬肉的好選擇，直火炭烤多汁；含牛肉。"
+     "note": "不吃豬肉的好選擇，直火炭烤附 BBQ 醬多汁；含牛肉。"
     },
     {
-     "zh": "百威原鄉 12° 生啤（500ml）",
-     "local": "Budějovický Budvar 12° (0,5 l)",
-     "price": 49,
+     "zh": "百威原鄉生啤（400ml）",
+     "local": "Budvar Original (0,4 l)",
+     "price": 70,
      "currency": "CZK",
      "note": "南波希米亞在地名酒，清爽解膩；含麩質與酒精。"
     }
@@ -6217,7 +6818,7 @@ select.tk-field { min-height: 52px; }
      "local": "Kacsamell szarvasgombás erdei gombás rizottóval",
      "price": 6790,
      "currency": "HUF",
-     "note": "招牌人氣主餐，帕瑪森起司香氣濃郁；含鴨肉、奶（帳單另加約 13%–15% 服務費）。",
+     "note": "招牌人氣主餐，帕瑪森起司香氣濃郁；含鴨肉、奶（帳單另加 15% 服務費）。",
      "signature": true
     },
     {
@@ -6237,9 +6838,9 @@ select.tk-field { min-height: 52px; }
     {
      "zh": "傳統匈牙利紅椒牛肉湯",
      "local": "Gulyásleves",
-     "price": null,
+     "price": 3590,
      "currency": "HUF",
-     "note": "暖胃必點招牌湯品，微帶紅椒香不嗆辣；含牛肉（依當日菜單價）。",
+     "note": "暖胃必點招牌湯品，附手工麵疙瘩、微帶紅椒香不嗆辣；含牛肉、麩質、蛋。",
      "signature": true
     }
    ],
@@ -6272,16 +6873,16 @@ select.tk-field { min-height: 52px; }
     {
      "zh": "匈牙利傳統多波斯焦糖千層蛋糕",
      "local": "Dobos torta",
-     "price": null,
+     "price": 5250,
      "currency": "HUF",
-     "note": "頂部有脆焦糖層的百年名甜點；含奶、蛋、麩質。"
+     "note": "頂部有脆焦糖層的百年名甜點（另加 15% 服務費）；含奶、蛋、麩質。"
     },
     {
      "zh": "24K 金箔卡布奇諾",
      "local": "24K Gold Cappuccino",
-     "price": null,
+     "price": 4900,
      "currency": "HUF",
-     "note": "拍照打卡招牌華麗飲品（單杯約 4,900–5,500 福林）；含奶、咖啡因。"
+     "note": "拍照打卡招牌華麗飲品（另加 15% 服務費）；含奶、咖啡因。"
     }
    ],
    "source": "https://newyorkcafe.hu/en/",
@@ -6313,9 +6914,9 @@ select.tk-field { min-height: 52px; }
     {
      "zh": "維也納酸甜馬鈴薯沙拉",
      "local": "Erdäpfel-Vogerlsalat",
-     "price": 6.0,
+     "price": 6.9,
      "currency": "EUR",
-     "note": "配炸豬排必點解膩配菜（素食可吃，不含肉）。"
+     "note": "配炸豬排必點解膩配菜（無肉蛋奶，素食可吃，醬汁可能含芥末／亞硫酸鹽）。"
     },
     {
      "zh": "手工維也納蘋果捲",
@@ -6356,7 +6957,7 @@ select.tk-field { min-height: 52px; }
      "local": "Kaiserschmarrn",
      "price": null,
      "currency": "EUR",
-     "note": "鬆軟厚鬆餅撕塊撒糖粉，不吃魚也可當主食；含奶、蛋、麩質。"
+     "note": "奧地利經典厚鬆餅甜點（本店主打湖鮮，甜點品項依現場菜單為準）；含奶、蛋、麩質。"
     }
    ],
    "source": "https://www.zauner.hallstatt.net/",
@@ -6371,37 +6972,248 @@ select.tk-field { min-height: 52px; }
    ],
    "items": [
     {
-     "zh": "招牌香烤豬肋排佐薯塊",
+     "zh": "招牌香烤豬肋排佐薯塊（單人份）",
      "local": "Salm Bräu Spare Ribs",
-     "price": 31.0,
+     "price": 25.5,
      "currency": "EUR",
-     "note": "超大份量附烤馬鈴薯塊與特製醬汁，兩人分食很過癮；含豬肉。",
+     "note": "份量紮實附烤馬鈴薯塊與 2 款沾醬（雙人份 €49.90）；含豬肉、醬汁可能含蛋奶芥末。",
      "signature": true
     },
     {
-     "zh": "百年酒館傳統炸豬排",
-     "local": "Wiener Schnitzel",
-     "price": null,
+     "zh": "正統維也納炸小牛排",
+     "local": "Original Wiener Schnitzel",
+     "price": 29.8,
      "currency": "EUR",
-     "note": "金黃酥脆附馬鈴薯沙拉（現場看當季價）；含豬肉或牛肉、蛋、麩質。"
+     "note": "正統小牛排附巴西里馬鈴薯與蔓越莓醬（若改點豬排 Schweinsschnitzel 為 €20.50）；含牛肉、蛋、麩質。"
     },
     {
-     "zh": "德式烤豬腳",
+     "zh": "奧地利脆皮烤豬腳（單人份）",
      "local": "Schweinsstelze",
-     "price": null,
+     "price": 20.9,
      "currency": "EUR",
-     "note": "外皮酥脆肉多汁，適合多人共享；含豬肉。"
+     "note": "維也納名物酥皮烤豬腳（雙人份 Surstelze 為 €36.90）；含豬肉。"
     },
     {
      "zh": "酒館現釀手工生啤酒",
      "local": "Salm Bräu Hausbier",
      "price": null,
      "currency": "EUR",
-     "note": "本店自有銅鍋釀造，清爽順口；含麩質與酒精。"
+     "note": "本店自有銅鍋釀造（Märzen／Lager 等，依容量現場計價）；含麩質與酒精。"
     }
    ],
    "source": "https://www.salmbraeu.com/en/home/",
    "tip": "豬肋排份量很大適合分著吃，配一杯店裡自己釀的啤酒。"
+  },
+  {
+   "restaurant": "Havelská Koruna",
+   "city": "布拉格",
+   "country": "CZ",
+   "dates": [
+    "2027-05-13"
+   ],
+   "items": [
+    {
+     "zh": "捷克奶油燉牛肉配麵團",
+     "local": "Svíčková na smetaně",
+     "price": 201,
+     "currency": "CZK",
+     "note": "舊城高 CP 自助傳統菜（內用約 201 Kč、外送約 213 Kč）；含牛肉、奶、蛋、麩質。",
+     "signature": true
+    },
+    {
+     "zh": "傳統捷克燉牛肉",
+     "local": "Hovězí guláš",
+     "price": 203,
+     "currency": "CZK",
+     "note": "濃郁下飯可選配麵團或馬鈴薯；含牛肉、麩質。"
+    },
+    {
+     "zh": "爐烤鴨腿配酸菜與麵團",
+     "local": "Pečená kachna",
+     "price": null,
+     "currency": "CZK",
+     "note": "輪替供應（約 220–250 Kč，依當日餐檯價格為準）；含鴨肉、麩質。"
+    }
+   ],
+   "source": "https://www.havelska-koruna.cz/",
+   "tip": "拿托盤在餐檯點餐、最後結帳，平價快速又道地，是第一天午餐好選擇。"
+  },
+  {
+   "restaurant": "Papa's Living Restaurant",
+   "city": "庫倫洛夫",
+   "country": "CZ",
+   "dates": [
+    "2027-05-17"
+   ],
+   "items": [
+    {
+     "zh": "招牌香料慢烤豬肋排",
+     "local": "Papas Ribs",
+     "price": 399,
+     "currency": "CZK",
+     "note": "香料醃漬慢烤附手工麵包與高麗菜沙拉；含豬肉、麩質。",
+     "signature": true
+    },
+    {
+     "zh": "青醬番茄培根手工義大利麵",
+     "local": "Spaghetti con sugo, pesto e pancetta",
+     "price": 329,
+     "currency": "CZK",
+     "note": "自製新鮮義大利麵配番茄青醬與培根；含豬肉、奶、蛋、麩質、可能含堅果。"
+    },
+    {
+     "zh": "鮮蝦小番茄櫛瓜義大利麵",
+     "local": "Spaghetti con gamberi e pomodorini",
+     "price": 359,
+     "currency": "CZK",
+     "note": "不吃紅肉好選擇，清爽蒜香鮮蝦；含甲殼類、蛋、麩質。"
+    },
+    {
+     "zh": "每日現烤肉醬千層麵",
+     "local": "Daily Lasagne alla bolognese",
+     "price": 359,
+     "currency": "CZK",
+     "note": "經典番茄肉醬起司焗烤；含牛肉／豬肉、奶、蛋、麩質。"
+    }
+   ],
+   "source": "https://www.papas.cz/en/",
+   "tip": "就在伏爾塔瓦河畔，傍晚坐露台吃豬肋排或義大利麵配河景很放鬆。"
+  },
+  {
+   "restaurant": "Paprika Vendéglő",
+   "city": "布達佩斯",
+   "country": "HU",
+   "dates": [
+    "2027-05-22"
+   ],
+   "items": [
+    {
+     "zh": "紅椒燉小牛肉配手工麵疙瘩",
+     "local": "Borjúpaprikás nokedlivel",
+     "price": 5790,
+     "currency": "HUF",
+     "note": "招牌濃郁酸奶紅椒醬汁、份量超大；含牛肉、奶、蛋、麩質。",
+     "signature": true
+    },
+    {
+     "zh": "匈牙利紅椒牛肉湯",
+     "local": "Gulyásleves",
+     "price": 2990,
+     "currency": "HUF",
+     "note": "泡完塞切尼溫泉喝一碗超暖胃，附白麵包；含牛肉、麩質、蛋。"
+    },
+    {
+     "zh": "傳統匈牙利紅椒燉雞",
+     "local": "Csirkepaprikás",
+     "price": null,
+     "currency": "HUF",
+     "note": "不吃牛豬的好選擇（依當日菜單價）；含雞肉、奶、蛋、麩質。"
+    }
+   ],
+   "source": "https://www.paprikavendeglo.hu/",
+   "tip": "離塞切尼溫泉走路約 10 分鐘，份量偏大建議兩人分食主餐。"
+  },
+  {
+   "restaurant": "Hungarikum Bisztró",
+   "city": "布達佩斯",
+   "country": "HU",
+   "dates": [
+    "2027-05-24"
+   ],
+   "items": [
+    {
+     "zh": "家常匈牙利紅椒牛肉湯",
+     "local": "Gulyásleves",
+     "price": 4300,
+     "currency": "HUF",
+     "note": "口碑極高的家常風味（帳單另加 15% 服務費）；含牛肉、麩質、蛋。",
+     "signature": true
+    },
+    {
+     "zh": "經典三道式套餐（牛肉湯＋脆皮鴨腿＋蘋果派）",
+     "local": "Hungarikum menü",
+     "price": 13200,
+     "currency": "HUF",
+     "note": "一次吃到三大招牌，若下午要去紐約咖啡館可改單點分食（另加 15% 服務費）；含牛肉、鴨肉、麩質、蛋、奶。"
+    },
+    {
+     "zh": "傳統紅椒燉雞配麵疙瘩",
+     "local": "Csirkepaprikás",
+     "price": null,
+     "currency": "HUF",
+     "note": "國會大廈旁必訂位名店（主餐約 6,000–7,500 福林，依現場價）；含雞肉、奶、蛋、麩質。"
+    }
+   ],
+   "source": "https://hungarikumbisztro.hu/en/",
+   "tip": "國會大廈旁超人氣家常小館，一定要提前訂位，下午有下午茶建議點輕量就好。"
+  },
+  {
+   "restaurant": "Bitzinger Würstelstand",
+   "city": "維也納",
+   "country": "AT",
+   "dates": [
+    "2027-05-27"
+   ],
+   "items": [
+    {
+     "zh": "招牌爆漿起司香腸（可選熱狗堡）",
+     "local": "Käsekrainer",
+     "price": 6.0,
+     "currency": "EUR",
+     "note": "維也納歌劇院散場必吃宵夜，配甜芥末與酸黃瓜（約 €6–7 依配麵包樣式）；含豬肉、奶、麩質、芥末。",
+     "signature": true
+    },
+    {
+     "zh": "奧地利咖哩洋蔥烤腸堡",
+     "local": "Bosna",
+     "price": null,
+     "currency": "EUR",
+     "note": "薩爾茨堡名物烤白腸夾麵包撒咖哩洋蔥（依現場價）；含豬肉、麩質、芥末。"
+    },
+    {
+     "zh": "維也納傳統水煮熱狗腸",
+     "local": "Frankfurter",
+     "price": null,
+     "currency": "EUR",
+     "note": "經典脆口原味（不吃起司可點，依現場價）；含豬肉／牛肉。"
+    }
+   ],
+   "source": "https://www.bitzinger-wien.at/",
+   "tip": "就在歌劇院旁阿爾貝蒂娜樓下，看完演出買一根起司香腸超有維也納儀式感。"
+  },
+  {
+   "restaurant": "Kantýna",
+   "city": "布拉格",
+   "country": "CZ",
+   "dates": [
+    "2027-05-28"
+   ],
+   "items": [
+    {
+     "zh": "肉舖櫃檯現切炭烤牛排（秤重計價）",
+     "local": "Hovězí steak",
+     "price": null,
+     "currency": "CZK",
+     "note": "Ambiente 集團人氣肉舖餐廳，依部位每 100g 秤重計價（約 50–80+ Kč/100g）；含牛肉。",
+     "signature": true
+    },
+    {
+     "zh": "捷克生牛肉韃靼佐炸蒜味麵包",
+     "local": "Tatarák",
+     "price": null,
+     "currency": "CZK",
+     "note": "捷克必試酒館名菜（不吃生食可改熟食肉排，依現場價）；含生牛肉、蛋、麩質、大蒜。"
+    },
+    {
+     "zh": "皮爾森新鮮生啤酒",
+     "local": "Pilsner Urquell",
+     "price": null,
+     "currency": "CZK",
+     "note": "進門先領一張消費紙卡，櫃檯點餐蓋章、離場統一結帳；含麩質與酒精。"
+    }
+   ],
+   "source": "https://www.kantyna.ambi.cz/en/",
+   "tip": "進門會拿到一張紙卡，去肉舖櫃檯挑肉秤重炭烤，離開時拿卡結帳，慶功超爽快。"
   }
  ],
  "tickets": [
@@ -6713,6 +7525,12 @@ select.tk-field { min-height: 52px; }
   "https://www.figlmueller.at/en/",
   "https://www.zauner.hallstatt.net/",
   "https://www.salmbraeu.com/en/home/",
+  "https://www.havelska-koruna.cz/",
+  "https://www.papas.cz/en/",
+  "https://www.paprikavendeglo.hu/",
+  "https://hungarikumbisztro.hu/en/",
+  "https://www.bitzinger-wien.at/",
+  "https://www.kantyna.ambi.cz/en/",
   "https://www.oebb.at/en/",
   "https://regiojet.com/",
   "https://www.ckshuttle.cz/",
@@ -6948,7 +7766,7 @@ select.tk-field { min-height: 52px; }
    ],
    "phrases": [
     {
-     "zh": "我的信用卡遺失了，請不要接受這張卡的交易。",
+     "zh": "我的信用卡遺失了，請幫幫我。",
      "cs": "Ztratil jsem kreditní kartu, prosím o pomoc.",
      "de": "Ich habe meine Kreditkarte verloren, bitte helfen Sie mir.",
      "hu": "Elvesztettem a bankkártyámat, kérem, segítsen.",
@@ -7459,17 +8277,17 @@ select.tk-field { min-height: 52px; }
   },
   {
    "country": "HU",
-   "minSpend": 68001,
+   "minSpend": 64001,
    "currency": "HUF",
-   "rateNote": "匈牙利法定門檻為單張發票含稅金額超過 175 歐元（匈牙利稅務局 NAV 依年度匯率折算約 68,000 福林，實務常以 68,001 HUF 標示，建議結帳前以店內當年最新公告為準）。標準加值稅（VAT）為歐盟最高的 27%，扣除退稅公司手續費後實際約退回 13%–18%。",
+   "rateNote": "匈牙利法定門檻為單張發票含稅金額超過 175 歐元。依匈牙利稅務局（NAV）2026 年 11 月公告之 2027 年度標準（NAV 4004/2026，按 2026/10/1 央行匯率 1 EUR = 368.32 HUF 換算），2027 年 1 月 1 日起門檻為超過 64,000 福林（實務即 64,001 HUF 起；2026 年舊門檻為 68,001 HUF）。標準加值稅（VAT）為歐盟最高的 27%，扣除退稅公司手續費後實際約退回 13%–18%。",
    "steps": [
-    "在布達佩斯貼有 Tax Free 標誌的門市消費超過 €175 等值福林時，出示護照請店員開立外國旅客退稅表與發票。",
+    "在布達佩斯貼有 Tax Free 標誌的門市消費超過 €175（2027 年官方公告為超過 64,000 福林，即 64,001 HUF 起）時，出示護照請店員開立外國旅客退稅表與發票。",
     "商品須保持全新未使用，且須在購買後 90 天內攜帶離開歐盟。",
     "因為我們 5/25 是從布達佩斯搭火車往維也納（仍在歐盟內），不需在匈奧邊境蓋章。",
     "5/29 在最後離境歐盟的「布拉格機場（PRG）第一航廈」人工海關櫃檯出示商品、發票、退稅單與護照完成海關蓋章，再向退稅業者辦理退回信用卡或現金。"
    ],
    "where": "因我們從布拉格離開歐盟，匈牙利開立的退稅單請於 5/29 在「布拉格機場（PRG）第一航廈」海關櫃檯統一辦理出口查驗與蓋章。",
-   "source": "https://nav.gov.hu/en/intormation_on_customs_matters/travel-guides---faq/english/vat-refunds-for-foreign-travellers"
+   "source": "https://nav.gov.hu/pfile/file?path=%2Fszabalyzok%2Ftajekoztatasok%2F40042026.-tajekoztatas"
   }
  ],
  "expenseCategories": [
@@ -7522,7 +8340,8 @@ select.tk-field { min-height: 52px; }
   "https://commission.europa.eu/news-and-media/news/consumer-goods-you-can-carry-your-suitcase-2025-07-22_en",
   "https://www.prg.aero/en/vat",
   "https://www.bmf.gv.at/en/topics/customs/travellers/vat-refund.html",
-  "https://nav.gov.hu/en/intormation_on_customs_matters/travel-guides---faq/english/vat-refunds-for-foreign-travellers"
+  "https://nav.gov.hu/en/intormation_on_customs_matters/travel-guides---faq/english/vat-refunds-for-foreign-travellers",
+  "https://nav.gov.hu/pfile/file?path=%2Fszabalyzok%2Ftajekoztatasok%2F40042026.-tajekoztatas"
  ]
 }
 </script>
@@ -12645,6 +13464,14 @@ function renderCompanion() {
     cta.href = href
     cta.append(tkIcon(iconName), element('span', label))
     parts.push(cta)
+    if (typeof cuteArt === 'function') {
+      // 吉祥物：深夜問候用睡覺版，其他時候提行李的開心版（裝飾，旁邊有問候文字）
+      const pose = greeting.slot === 'night' ? 'tram-sleep' : phase === 'post' ? 'tram-cheer' : 'tram-happy'
+      const mascot = cuteArt(pose, 'cute-mascot companion-mascot')
+      mascot.dataset.pose = pose
+      parts.unshift(cuteTape(), mascot)
+      compactBox.classList.add('cute-taped')
+    }
     compactBox.replaceChildren(...parts)
   }
 
@@ -13185,7 +14012,7 @@ function renderMenus(body, ctx) {
   itemsCard.append(paragraph('價格為參考，以現場菜單為準。', 'tk-note'))
   const summary = element('section', '', 'tk-card tk-stack order-summary')
   // 至少點了一道菜時，底部常駐總計條
-  const bar = element('div', '', 'order-bar')
+  const bar = element('div', '', 'order-bar cute-order')
   bar.setAttribute('role', 'region')
   bar.setAttribute('aria-label', '點菜總計')
   const barText = element('p', '', 'order-bar-text')
@@ -13393,9 +14220,12 @@ function readStored(key, fallback) {
 }
 
 // 空白狀態與讀取失敗：置中的圖示、一句說明、下一步主按鈕
+// 第 8 輪：空白狀態改用小紅電車插圖（讀取失敗仍用原本的線條圖示，避免看起來像沒事）
+const CUTE_EMPTY_ART = { ticket: 'empty-tickets', memory: 'tram-happy', pill: 'tram-cheer', wallet: 'tram-map' }
 function emptyState(iconName, title, text, className = '') {
   const box = element('div', '', 'tk-empty app-empty-state ' + className)
-  box.append(tkIcon(iconName), element('p', title, 'app-empty-title'), paragraph(text, 'tk-muted'))
+  const art = !/-error\b/.test(className) && CUTE_EMPTY_ART[iconName] && typeof cuteArt === 'function'
+  box.append(art ? cuteArt(CUTE_EMPTY_ART[iconName], 'cute-empty-art') : tkIcon(iconName), element('p', title, 'app-empty-title'), paragraph(text, 'tk-muted'))
   return box
 }
 
@@ -13460,6 +14290,8 @@ function ticketCard(ticket, state, isToday) {
   head.append(element('span', ticketTypes[ticket.type] || ticketTypes.other, 'ticket-type'))
   if (isToday) head.append(element('span', '今天', 'tk-badge ticket-today'))
   card.append(head, element('h4', ticket.title, 'ticket-title'))
+  const saved = state.fields[ticket.id] || {}
+  if (typeof cuteStamp === 'function' && (saved.code || saved.photo)) cuteStamp(head, '已收好', true)
   const meta = element('div', '', 'tk-ticket-meta')
   if (ticket.date) meta.append(element('span', '📅 ' + dateLabel(ticket.date) + (ticket.time ? ' ' + ticket.time : '')))
   if (ticket.from || ticket.to) meta.append(element('span', '📍 ' + [ticket.from, ticket.to].filter(Boolean).join(' → ')))
@@ -13523,7 +14355,11 @@ function ticketCard(ticket, state, isToday) {
   save.classList.add('ticket-save')
   save.addEventListener('click', () => {
     state.fields[ticket.id] = { ...(state.fields[ticket.id] || {}), code: code.value.trim(), seat: seat.value.trim(), note: note.value.trim() }
-    saveTickets(state, status)
+    // 儲存成功且有代號或照片：蓋上「已收好」郵戳
+    if (saveTickets(state, status) && typeof cuteStamp === 'function') {
+      const kept = state.fields[ticket.id]
+      cuteStamp(head, '已收好', !!(kept.code || kept.photo), !!(kept.code || kept.photo))
+    }
   })
   const show = tkButton('出示票券（全螢幕）', 'primary', 'ticket')
   show.classList.add('ticket-show')
@@ -15440,6 +16276,9 @@ const APP_PAGES = {
   expense: { title: '記帳分帳', en: 'EXPENSES', hint: '三國花費換算與拆帳', icon: 'wallet', tool: true },
   tickets: { title: '票夾', en: 'TICKETS', hint: '車票與入場券', icon: 'ticket', tool: true },
   memory: { title: '回憶牆', en: 'MEMORIES', hint: '照片與旅途筆記', icon: 'memory', tool: true },
+  // 第 8 輪 組頁：底部導覽「工具」「安心」打開，列出整組功能方塊（group＝APP_GROUPS 的同名組）
+  local: { title: '當地好幫手', en: 'LOCAL HELP', hint: '看不懂、找不到的時候', icon: 'tools', group: 'local' },
+  safety: { title: '安心與緊急', en: 'SAFE & SOUND', hint: '遇到狀況先看這裡', icon: 'shield', group: 'safety' },
 }
 
 // ── 首頁與電腦側欄的分組（使用者指定 6 組；空的組不顯示） ──
@@ -15502,6 +16341,16 @@ function appBuildPages() {
   const main = get('app-pages')
   for (const [id, page] of Object.entries(APP_PAGES)) {
     let section = document.querySelector('.app-page[data-page="' + id + '"]')
+    if (!section && page.group) {
+      section = element('section', '', 'app-page app-group-page')
+      section.id = 'page-' + id
+      section.dataset.page = id
+      section.hidden = true
+      const body = element('div', '', 'app-stack cute-group-body')
+      body.id = 'group-body-' + id
+      section.append(body)
+      main.append(section)
+    }
     if (!section && page.tool) {
       section = element('section', '', 'app-page app-tool-page')
       section.id = 'tool-' + id
@@ -15579,6 +16428,7 @@ function appShowPage(next, prev) {
   if (next.page === 'checks') appPlaceChecks('checks')
   if (next.page === 'days') appShowDays(next.date)
   if (info.tool) showTool(next.page, true)
+  if (info.group) cuteRenderGroupPage(next.page)
   // 回到看過的頁面停在原位（例如 19 天總覽）；第一次開的頁面從標題開始
   const target = appScroll[appKey(next)] || 0
   scrollTo(0, target)
@@ -15600,6 +16450,16 @@ function appFocus(next, prev) {
       return
     }
   }
+  // 組頁：回到剛剛點的方塊
+  if (APP_PAGES[next.page].group && prev && groupReturn[next.page]) {
+    const tile = get('group-body-' + next.page)?.querySelector('.app-tile[data-page="' + groupReturn[next.page] + '"]')
+    if (tile) {
+      tile.focus({ preventScroll: true })
+      const rect = tile.getBoundingClientRect()
+      if (rect.bottom > innerHeight || rect.top < 0) tile.scrollIntoView({ block: 'center' })
+      return
+    }
+  }
   if (next.page === 'days' && !next.date && prev?.page === 'days' && prev.date) {
     const card = get('day-overview').querySelector('.day-preview[data-date="' + prev.date + '"]')
     if (card) { card.focus({ preventScroll: true }); return }
@@ -15617,6 +16477,7 @@ function appMarkCurrent() {
     if (appState?.page === 'home') home.setAttribute('aria-current', 'page')
     else home.removeAttribute('aria-current')
   }
+  cuteMarkNav()
 }
 
 // ── 首頁：今日旅伴卡＋分組方塊；依行前／旅途中／旅後排序（切換階段時才重排） ──
@@ -15631,12 +16492,13 @@ function appGroupsFor(phase) {
 
 function appTile(id) {
   const page = APP_PAGES[id]
-  const tile = element('a', '', 'app-tile')
+  const tile = element('a', '', 'app-tile cute-tile')
   tile.href = '#' + id
   tile.dataset.page = id
+  tile.dataset.tone = cuteTone(id)
   const head = element('span', '', 'app-tile-head')
   const icon = element('span', '', 'app-tile-icon')
-  icon.append(tkIcon(page.icon))
+  icon.append(cutePageIcon(id))
   head.append(icon)
   if (page.tool) {
     const badge = element('span', '✦ 新', 'tk-badge app-tile-badge')
@@ -15706,7 +16568,7 @@ function appRenderRail(phase) {
     anchor.href = '#' + id
     anchor.dataset.page = id
     const glyph = element('span', '', 'app-glyph')
-    glyph.append(tkIcon(APP_PAGES[id].icon))
+    glyph.append(cutePageIcon(id))
     anchor.append(glyph, element('span', id === 'home' ? '首頁' : APP_PAGES[id].title))
     return anchor
   }
@@ -15743,10 +16605,13 @@ function appRenderHomeRoute(force = false) {
   const use = document.createElementNS(ns, 'use')
   use.setAttribute('href', '#route-map-geo')
   map.append(use)
+  // 拍立得相框＋紙膠帶（只當插圖）
+  const frame = element('figure', '', 'cute-polaroid cute-taped app-mini-frame')
+  frame.append(cuteTape(), map)
   const open = element('a', '', 'app-button')
   open.href = '#route'
-  open.append(tkIcon('route'), element('span', '開啟環線地圖'))
-  box.replaceChildren(title, paragraph(where, 'app-muted'), map, stops, open)
+  open.append(cuteIcon('route'), element('span', '開啟環線地圖'))
+  box.replaceChildren(title, paragraph(where, 'app-muted'), frame, stops, open)
 }
 
 // ── 今天行程：「現在」卡（下一站以今天為準）＋可前後翻的當日時間表 ──
@@ -15829,8 +16694,7 @@ function appRefreshChecksEmpty() {
     trip: ['今天沒有特別要帶的東西', '可以看看今天的時間表，確認下一站。', '看今天行程', '#today'],
     post: ['旅程已結束，沒有今天的清單了', '想念的時候，可以到回憶牆看看這一趟。', '看回憶牆', '#memory'],
   }[phase] || []
-  const icon = element('span', '', 'app-glyph')
-  icon.append(tkIcon('check'))
+  const icon = cuteArt(phase === 'post' ? 'tram-happy' : phase === 'pre' ? 'tram-map' : 'tram-cheer', 'cute-empty-art')
   const action = element('a', '', 'app-button app-button--primary')
   action.href = text[3]
   action.textContent = text[2]
@@ -15956,8 +16820,7 @@ function appInitStay() {
   const hasChoice = !!get('staychoice')
   empty.hidden = hasChoice
   if (hasChoice) return
-  const icon = element('span', '', 'app-glyph')
-  icon.append(tkIcon('bed'))
+  const icon = cuteArt('tram-sleep', 'cute-empty-art')
   const action = element('a', '', 'app-button app-button--primary')
   action.href = '#info'
   action.textContent = '看目前的住宿安排'
@@ -16050,6 +16913,7 @@ function initApp() {
   appInitDaysTools()
   appInitStay()
   appInitSettings()
+  initCute()
   // 回首頁：如果是從首頁點進來的，用「返回」回去，歷史紀錄不會越疊越長
   get('go-home')?.addEventListener('click', event => {
     if (appState && appState.page !== 'home' && history.state?.from === 'home' && !history.state?.settingsEntry) {
@@ -16066,6 +16930,291 @@ function initApp() {
   addEventListener('popstate', appRoute)
   addEventListener('hashchange', appRoute)
   appRoute()
+}
+
+// ════════════════════════════════════════════════════════════════════
+// 可愛手帳主題（T-002 第 8 輪）：底部五欄導覽、鍵盤彈出收起導覽、蓋章回饋、
+// 方塊彈跳、吉祥物（小紅電車）、紙膠帶與拍立得。
+// 設計依據：design/research/cute-spec.md、design/theme-cute.css、design/art/*.svg（build.py 內嵌成 symbol）。
+// build.py 把這個檔案接在 design/app-shell.js 之後，可直接使用 APP_PAGES、APP_GROUPS、appState、element、get…
+// 不新增任何儲存鍵值；勾選狀態一律讀現有的勾選框。
+// ════════════════════════════════════════════════════════════════════
+
+const CUTE_NS = 'http://www.w3.org/2000/svg'
+const cuteReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// ── SVG 小工具：圖示（24×24、currentColor）、吉祥物與插圖、紙膠帶 ──
+function cuteSvg(symbol, className, viewBox) {
+  const svg = document.createElementNS(CUTE_NS, 'svg')
+  svg.setAttribute('class', className)
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('focusable', 'false')
+  if (viewBox) svg.setAttribute('viewBox', viewBox)
+  const use = document.createElementNS(CUTE_NS, 'use')
+  use.setAttribute('href', '#' + symbol)
+  svg.append(use)
+  return svg
+}
+const cuteHas = symbol => !!document.getElementById(symbol)
+function cuteIcon(name) { return cuteSvg('cute-' + name, 'cute-icon', '0 0 24 24') }
+// 頁面圖示：有可愛版就用可愛版（22 枚＋首頁），沒有就退回原本的線條圖示
+function cutePageIcon(id) {
+  const name = id === 'home' ? 'nav-home' : APP_PAGES[id]?.group ? (id === 'local' ? 'nav-tools' : 'nav-safe') : id
+  return cuteHas('cute-' + name) ? cuteIcon(name) : tkIcon(APP_PAGES[id]?.icon || 'info')
+}
+// 吉祥物四種姿勢＋票夾空白插圖；裝飾用（旁邊都有狀態文字）
+const CUTE_ART_BOX = { 'cute-empty-tickets': '0 0 260 184' }
+function cuteArt(name, className = '') {
+  const symbol = 'cute-' + name
+  return cuteSvg(symbol, ('cute-art ' + className).trim(), CUTE_ART_BOX[symbol] || '0 0 200 160')
+}
+function cuteTape() { return cuteSvg('cute-decor-tape', 'cute-tape', '0 0 96 30') }
+
+// 首頁各組的色調（圖示底色）：綠＝每天與行程、紅＝安心、金＝工具與花費
+const CUTE_TONES = { now: 'leaf', trip: 'leaf', local: 'gold', safety: 'rust', prep: 'leaf', keep: 'gold' }
+const cuteGroupOf = id => APP_GROUPS.find(group => group.pages.includes(id))
+const cuteTone = id => CUTE_TONES[cuteGroupOf(id)?.id] || 'leaf'
+
+// ── 底部五欄導覽（1024px 以下顯示；電腦用左側清單） ──
+// 「今天」＝每天要看的今天行程；「全程」＝19 天總覽（長輩實測建議：名稱要能分開）
+function cuteNavItems() {
+  const pagesOf = groupId => APP_GROUPS.find(group => group.id === groupId)?.pages || []
+  const items = [
+    { id: 'today', label: '今天', name: '今天行程', icon: 'nav-today', pages: ['today', ...pagesOf('now')] },
+    { id: 'days', label: '全程', name: '全程行程', icon: 'nav-trip', pages: ['days', ...pagesOf('trip')] },
+    { id: 'local', label: '工具', name: '工具', icon: 'nav-tools', pages: ['local', ...pagesOf('local')] },
+    { id: 'safety', label: '安心', name: '安心', icon: 'nav-safe', pages: ['safety', ...pagesOf('safety')] },
+  ]
+  const owned = new Set(items.flatMap(item => item.pages))
+  // 首頁：行前準備、花費與回憶等其他功能都歸在首頁底下
+  items.unshift({ id: 'home', label: '首頁', name: '首頁', icon: 'nav-home', pages: ['home', ...Object.keys(APP_PAGES).filter(id => !owned.has(id))] })
+  return items
+}
+
+let cuteNavList = []
+function cuteNavOwner(page) {
+  return cuteNavList.find(item => item.pages.includes(page))?.id || 'home'
+}
+
+function cuteBuildNav() {
+  const nav = get('cute-nav')
+  if (!nav) return
+  cuteNavList = cuteNavItems()
+  nav.replaceChildren(...cuteNavList.map(item => {
+    const link = element('a', '', 'cute-nav-link')
+    link.href = '#' + item.id
+    link.dataset.nav = item.id
+    link.setAttribute('aria-label', item.name)
+    link.append(cuteIcon(item.icon), element('span', item.label, 'cute-nav-label'))
+    return link
+  }))
+  // 首頁鈕和頁首的回首頁一樣：從首頁點進來的，用「返回」回去，歷史紀錄不會越疊越長
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a.cute-nav-link')
+    if (!link || link.dataset.nav !== 'home') return
+    if (appState && appState.page !== 'home' && history.state?.from === 'home' && !history.state?.settingsEntry) {
+      event.preventDefault()
+      history.back()
+    }
+  })
+}
+
+// 目前所在入口：完全相符＝page；日期次路由或群組子頁＝location
+function cuteMarkNav() {
+  const page = appState?.page
+  if (!page) return
+  const owner = cuteNavOwner(page)
+  for (const link of document.querySelectorAll('.cute-nav-link')) {
+    const id = link.dataset.nav
+    if (id === page && !appState.date) link.setAttribute('aria-current', 'page')
+    else if (id === owner) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  }
+}
+
+// 導覽列實際高度（含安全區）寫進 --cute-nav-space：頁面底部留白、點菜總計條都用它
+function cuteSyncNavSpace() {
+  const nav = get('cute-nav')
+  const root = document.documentElement
+  root.style.setProperty('--cute-nav-space', (nav ? Math.ceil(nav.getBoundingClientRect().height) : 0) + 'px')
+}
+
+// ── 鍵盤彈出：可見高度少了 130px 以上且沒有縮放時，收起導覽，讓輸入框與總計條留在畫面上 ──
+const CUTE_TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"], [type="file"]), textarea, select, [contenteditable="true"]'
+let cuteFocusHeight = 0
+function cuteViewHeight() { return visualViewport?.height ?? innerHeight }
+function cuteSyncKeyboard() {
+  const root = document.documentElement
+  const active = document.activeElement
+  const typing = !!active?.matches?.(CUTE_TEXT_FIELD) && !active.closest('dialog')
+  if (!typing) cuteFocusHeight = cuteViewHeight()
+  const view = visualViewport
+  const cropped = view ? Math.max(0, innerHeight - view.height - view.offsetTop) : 0
+  const shrunk = cuteFocusHeight - cuteViewHeight()
+  const keyboard = typing && Math.abs((view?.scale ?? 1) - 1) < 0.02 && Math.max(shrunk, cropped) > 130
+  root.toggleAttribute('data-cute-keyboard', keyboard)
+  root.style.setProperty('--cute-keyboard-space', (keyboard ? Math.ceil(cropped) : 0) + 'px')
+  cuteSyncNavSpace()
+}
+
+// ── 蓋章回饋：勾選成功後在該列蓋一個郵戳；取消勾選就收起；從資料讀回的完成狀態畫靜態郵戳 ──
+const CUTE_STAMP_ROWS = [
+  ['#today-checks .check-item', '已完成'],
+  ['#page-todo label.todo', '已完成'],
+  ['.sf-pack-row', '已打包'],
+  ['.sf-med-row', '已吃藥'],
+  ['.sf-step-check', '已處理'],
+]
+const cuteStampSelector = CUTE_STAMP_ROWS.map(([selector]) => selector).join(', ')
+
+function cuteStampNode(word) {
+  const stamp = element('span', '', 'cute-stamp')
+  stamp.append(cuteSvg('cute-decor-stamp', 'cute-icon', '0 0 80 80'), element('span', word, 'cute-stamp-word'))
+  return stamp
+}
+// host 內放一個郵戳；on＝顯示與否；pop＝剛剛完成（減少動態時不做動畫）
+function cuteStamp(host, word, on, pop = false) {
+  if (!host) return null
+  let stamp = host.querySelector(':scope > .cute-stamp')
+  if (!on) {
+    if (stamp) stamp.hidden = true
+    return stamp
+  }
+  if (!stamp) {
+    stamp = cuteStampNode(word)
+    host.append(stamp)
+  }
+  stamp.hidden = false
+  if (pop && !cuteReduced()) {
+    stamp.classList.remove('cute-pop')
+    void stamp.offsetWidth
+    stamp.classList.add('cute-pop')
+  } else if (!pop) {
+    stamp.classList.remove('cute-pop')
+  }
+  return stamp
+}
+// 郵戳放在文字區塊的最後（勾選框旁的文字不會被擠窄）；格線排版的列（今日待辦、行前待辦）放在第二欄
+function cuteStampHost(row) {
+  const label = row.matches('label') ? row : row.querySelector('label') || row
+  if (!label.matches('.tk-check')) return label
+  return [...label.children].filter(child => child.tagName !== 'INPUT' && !child.matches('.cute-stamp')).pop() || label
+}
+function cuteStampWord(row) {
+  return CUTE_STAMP_ROWS.find(([selector]) => row.matches(selector))?.[1] || '已完成'
+}
+function cuteSyncStamps(scope = document) {
+  for (const row of scope.querySelectorAll(cuteStampSelector)) {
+    const box = row.querySelector('input[type="checkbox"]')
+    if (!box) continue
+    const host = cuteStampHost(row)
+    const has = host.querySelector(':scope > .cute-stamp')
+    if (box.checked ? !has || has.hidden : has && !has.hidden) cuteStamp(host, cuteStampWord(row), box.checked)
+  }
+  cuteSyncPackCheer()
+}
+
+// 打包全部完成：加油版電車
+function cuteSyncPackCheer() {
+  const body = get('tool-body-packing')
+  if (!body) return
+  const boxes = [...body.querySelectorAll('.sf-pack-row input[type="checkbox"]')]
+  const done = boxes.length > 0 && boxes.every(box => box.checked)
+  let cheer = body.querySelector('.cute-pack-cheer')
+  if (!done) { if (cheer) cheer.remove(); return }
+  if (cheer) return
+  cheer = element('div', '', 'cute-paper cute-pack-cheer')
+  cheer.append(cuteArt('tram-cheer', 'cute-mascot'), element('p', '全部打包好了！小電車幫你加油，安心出發吧。', 'cute-pack-cheer-text'))
+  body.prepend(cheer)
+}
+
+// ── 首頁與組頁的方塊：按下彈跳一下再換頁（鍵盤、程式點擊、減少動態時直接換頁） ──
+function cuteTileClick(event) {
+  const tile = event.target.closest?.('a.app-tile')
+  if (!tile || event.defaultPrevented) return
+  if (cuteReduced() || event.detail === 0 || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  tile.classList.remove('cute-pop')
+  void tile.offsetWidth
+  tile.classList.add('cute-pop')
+  setTimeout(() => {
+    tile.classList.remove('cute-pop')
+    if (tile.isConnected && tile.getClientRects().length) location.hash = tile.hash
+  }, 180)
+}
+
+// ── 組頁：「工具」＝當地好幫手、「安心」＝安心與緊急，列出整組功能方塊 ──
+const CUTE_GROUP_ART = {
+  local: ['tram-map', '小電車拿著地圖陪你找：廁所、藥局、看不懂的菜單和匯率，都在這裡。'],
+  safety: ['tram-happy', '遇到狀況先別慌，照著卡片一步一步來，小電車陪著你。'],
+}
+const groupReturn = {}
+function cuteRenderGroupPage(id) {
+  const box = get('group-body-' + id)
+  const group = APP_GROUPS.find(item => item.id === APP_PAGES[id]?.group)
+  if (!box || !group) return
+  const [pose, words] = CUTE_GROUP_ART[id] || ['tram-happy', group.note]
+  const intro = element('div', '', 'cute-paper cute-taped cute-group-intro')
+  intro.append(cuteTape(), cuteArt(pose, 'cute-mascot'), element('p', words, 'cute-group-words'))
+  const grid = element('div', '', 'app-grid cute-group-grid')
+  for (const pageId of group.pages) if (APP_PAGES[pageId]) grid.append(appTile(pageId))
+  box.replaceChildren(intro, grid)
+  if (typeof updateBadges === 'function') updateBadges()
+}
+
+// ── 點綴：票券收好的郵戳、回憶牆拍立得、空白狀態吉祥物（由渲染後的畫面補上，不動資料） ──
+function cuteDecorate(scope = document) {
+  for (const entry of scope.querySelectorAll('.memory-entry:not(.cute-polaroid)')) {
+    entry.classList.add('cute-polaroid', 'cute-taped')
+    entry.prepend(cuteTape())
+  }
+  cuteSyncStamps(scope)
+}
+
+let cuteDecorPending = false
+function cuteWatch() {
+  const main = get('app-pages')
+  if (!main || typeof MutationObserver !== 'function') return
+  new MutationObserver(() => {
+    if (cuteDecorPending) return
+    cuteDecorPending = true
+    requestAnimationFrame(() => { cuteDecorPending = false; cuteDecorate(main) })
+  }).observe(main, { childList: true, subtree: true })
+}
+
+function initCute() {
+  const root = document.documentElement
+  root.classList.add('cute-theme', 'cute-has-nav')
+  cuteBuildNav()
+  cuteMarkNav()
+  const nav = get('cute-nav')
+  if (nav && typeof ResizeObserver === 'function') new ResizeObserver(cuteSyncNavSpace).observe(nav)
+  cuteFocusHeight = cuteViewHeight()
+  document.addEventListener('focusin', event => {
+    if (event.target.matches?.(CUTE_TEXT_FIELD) && !event.relatedTarget?.matches?.(CUTE_TEXT_FIELD)) cuteFocusHeight = cuteViewHeight()
+    cuteSyncKeyboard()
+  })
+  document.addEventListener('focusout', () => requestAnimationFrame(cuteSyncKeyboard))
+  addEventListener('resize', cuteSyncKeyboard)
+  visualViewport?.addEventListener('resize', cuteSyncKeyboard)
+  visualViewport?.addEventListener('scroll', cuteSyncKeyboard)
+  cuteSyncKeyboard()
+  // 勾選：在各功能自己的儲存分支之後（冒泡到 document）蓋章
+  document.addEventListener('change', event => {
+    const box = event.target
+    if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return
+    const row = box.closest(cuteStampSelector)
+    if (row) cuteStamp(cuteStampHost(row), cuteStampWord(row), box.checked, box.checked)
+    if (row?.matches('.sf-pack-row')) cuteSyncPackCheer()
+  })
+  document.addEventListener('click', cuteTileClick)
+  // 組頁：記住點了哪個方塊，返回時把焦點放回去
+  document.addEventListener('click', event => {
+    const tile = event.target.closest?.('.app-group-page a.app-tile')
+    if (tile) groupReturn[tile.closest('.app-page').dataset.page] = tile.dataset.page
+  })
+  cuteWatch()
+  cuteDecorate()
 }
 
 
