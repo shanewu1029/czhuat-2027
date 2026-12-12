@@ -2741,6 +2741,31 @@ html.cute-theme.app-root {
   .cute-theme #companion-home { gap: 6px; }
   .cute-theme #page-home .offline-status { padding-block: 6px; }
 }
+:is(input, select, textarea, [contenteditable]:not([contenteditable="false" i])) {
+  font-size: max(18px, 1em) !important;
+}
+
+:is(button, a, summary, [role="button"], label, input, select, textarea,
+  [contenteditable]:not([contenteditable="false" i]), .app-tile, .app-side-link,
+  .cute-nav-link, .tk-tool) {
+  touch-action: manipulation;
+}
+
+.translate-languages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.translate-own { margin: 0; font-weight: 750; }
+.translate-other, .translate-input-label { display: grid; gap: 6px; min-width: 0; font-weight: 750; }
+.translate-language, .translate-input { width: 100%; min-width: 0; }
+.translate-swap { min-width: 48px; padding-inline: 8px; }
+.translate-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.translate-actions > .tk-button { flex: 1 1 auto; min-height: 48px; }
+.translate-result h2, .translate-history h2 { margin: 0; font-size: 1.375rem; }
+.translate-result .translate-result-text { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.translate-history .tk-button { justify-content: flex-start; text-align: start; overflow-wrap: anywhere; }
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -13503,6 +13528,7 @@ const TK = {
   rates: 'itinerary.rates.v1',
   weather: 'itinerary.weather.v1',
   speech: 'itinerary.speech.v1',
+  translations: 'itinerary.translations.v1',
   tickets: 'itinerary.tickets.v1',
   memories: 'itinerary.memories.v1',
   seen: 'itinerary.seenTools.v1',
@@ -13821,6 +13847,26 @@ function splitSpeechChunks(text, isZh) {
   const chunks = []
   let buf = ''
   for (const part of parts) {
+    if (part.length > maxLen) {
+      if (buf) chunks.push(buf)
+      buf = ''
+      let fragment = ''
+      for (const character of part) {
+        if (fragment.length + character.length > maxLen) {
+          const space = isZh ? -1 : fragment.lastIndexOf(' ')
+          if (space > 0) {
+            chunks.push(fragment.slice(0, space))
+            fragment = fragment.slice(space + 1)
+          } else {
+            chunks.push(fragment)
+            fragment = ''
+          }
+        }
+        fragment += character
+      }
+      buf = fragment.trim()
+      continue
+    }
     if (buf && (buf.length + part.length + (isZh ? 0 : 1)) > maxLen) {
       chunks.push(buf)
       buf = part
@@ -13878,7 +13924,8 @@ function stopSpeech() {
 }
 
 function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') {
-  if (!text) return
+  const raw = String(text ?? '').trim()
+  if (!raw) return
   if (button && speakingButton === button) {
     stopSpeech()
     return
@@ -13888,6 +13935,18 @@ function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') 
   const mySession = speechSession
   const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
   const isZh = base === 'zh'
+  const unlockSpeech = () => {
+    if (!canSpeak) return
+    const silent = new SpeechSynthesisUtterance(' ')
+    silent.lang = lang
+    silent.volume = 0
+    speechSynthesis.speak(silent)
+  }
+  const finish = () => {
+    if (mySession !== speechSession) return
+    setSpeaking(button, false)
+    speakingButton = null
+  }
   const fallbackWebSpeech = () => {
     if (!canSpeak || mySession !== speechSession) return
     const run = voices => {
@@ -13896,57 +13955,54 @@ function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') 
       // 外語找不到對應語音時不硬念（避免用中文語音亂念捷克／匈牙利文），引導改出示大字卡
       if (!isZh && !voice) {
         const name = speechLangLabel[base] || lang
+        finish()
         showSpeechNotice(button, '這支手機沒有' + name + '語音，可以直接把大字卡給對方看。', true)
         return
       }
-      const spokenText = isZh ? speakableZh(text) : String(text)
+      const spokenText = isZh ? speakableZh(raw) || raw : raw
       const chunks = splitSpeechChunks(spokenText, isZh)
       if (!chunks.length) return
       speakingButton = button
       setSpeaking(button, true)
-      let index = 0
-      const finish = () => {
-        if (mySession !== speechSession) return
-        if (speakingButton === button) {
-          setSpeaking(button, false)
-          speakingButton = null
-        }
-      }
-      const playNext = () => {
-        if (mySession !== speechSession) return
-        if (index >= chunks.length) { finish(); return }
-        const utterance = new SpeechSynthesisUtterance(chunks[index++])
+      for (const [index, chunk] of chunks.entries()) {
+        const utterance = new SpeechSynthesisUtterance(chunk)
         // 有找到語音時同步 utterance.lang = voice.lang（例如 de-AT 退回 de-DE）
         utterance.lang = voice ? voice.lang : lang
         utterance.rate = rate ?? speechRate
         if (voice) { try { utterance.voice = voice } catch {} }
-        utterance.onend = () => {
-          if (mySession !== speechSession) return
-          if (index < chunks.length) playNext()
-          else finish()
-        }
+        if (index === chunks.length - 1) utterance.onend = finish
         utterance.onerror = event => {
           if (mySession !== speechSession) return
           const code = event?.error
-          finish()
+          stopSpeech()
           if (code && code !== 'canceled' && code !== 'interrupted') {
             showSpeechNotice(button, '這次語音朗讀失敗，請再點一次，或直接把大字卡給對方看。', !isZh)
           }
         }
         speechSynthesis.speak(utterance)
       }
-      playNext()
     }
     const immediate = refreshVoices()
-    if (immediate.length || voicesReady) run(immediate)
-    else ensureVoices().then(run)
+    if (immediate.length || voicesReady) {
+      if (!isZh && !pickVoice(lang, immediate)) unlockSpeech()
+      run(immediate)
+    } else {
+      unlockSpeech()
+      speakingButton = button
+      setSpeaking(button, true)
+      ensureVoices().then(run)
+    }
   }
 
   // 有金鑰時優先嘗試加密動漫語音包（無金鑰時不發任何網路請求，同步走原生語音）
-  if (typeof vpTrySpeak === 'function' && typeof vpHasKey === 'function' && vpHasKey()) {
-    vpTrySpeak(text, lang, button, rate, mySession, voiceKey).then(handled => {
-      if (!handled && mySession === speechSession) fallbackWebSpeech()
-    })
+  if (typeof vpWantsPack === 'function' && vpWantsPack(base)) {
+    unlockSpeech()
+    vpUnlockAudio()
+    speakingButton = button
+    setSpeaking(button, true)
+    vpTrySpeak(raw, lang, button, rate, mySession, voiceKey, fallbackWebSpeech).then(handled => {
+      if (!handled) fallbackWebSpeech()
+    }, fallbackWebSpeech)
     return
   }
   fallbackWebSpeech()
@@ -14161,6 +14217,7 @@ const toolList = [
   { id: 'nearby', name: '附近急尋', render: renderNearby },
   { id: 'rate', name: '匯率', render: renderRate },
   { id: 'phrase', name: '大字卡', render: renderPhrases },
+  { id: 'translate', name: '翻譯', render: renderTranslation },
   { id: 'menu', name: '點菜單', render: renderMenus },
   { id: 'tickets', name: '票夾', render: renderTickets },
   { id: 'weather', name: '天氣穿衣', render: renderWeatherTool },
@@ -14452,17 +14509,223 @@ function openBig(lines, options = {}) {
   if (slow) actions.append(slow)
   const close = tkButton('關閉', 'secondary')
   close.classList.add('tk-big-close')
-  close.addEventListener('click', () => dialog.close())
+  close.addEventListener('click', () => { playSfx('cancel'); dialog.close() })
+  dialog.oncancel = () => playSfx('cancel')
   actions.append(close)
   layout.append(top, content, actions)
   dialog.replaceChildren(layout)
   dialog.showModal()
+  playSfx('tip')
   dialog.scrollTop = 0
   content.focus()
   options.after?.(dialog)
   // 設定裡開了「打開大字卡後自動念」才念（預設關閉）
   if (speechAuto && listen && lang) listen.click()
   return dialog
+}
+
+const translationLanguages = { 'zh-TW': '中文（台灣）', ...langName }
+let leaveTranslation = null
+
+function renderTranslation(body, ctx) {
+  leaveTranslation?.()
+  const form = element('form', '', 'tk-card tk-stack translate-form')
+  const languageRow = element('div', '', 'translate-languages')
+  const own = paragraph('我說 中文（台灣）', 'translate-own')
+  const other = element('label', '對方說', 'translate-other')
+  const language = element('select', '', 'tk-field translate-language')
+  for (const [code, name] of Object.entries(langName)) {
+    const option = element('option', name)
+    option.value = code
+    language.append(option)
+  }
+  language.value = langOf[ctx.country] || 'en'
+  other.append(language)
+  const swap = tkButton('⇄', 'secondary')
+  swap.classList.add('translate-swap')
+  swap.setAttribute('aria-label', '切換翻譯方向')
+  languageRow.append(own, swap, other)
+
+  const inputLabel = element('label', '', 'translate-input-label')
+  const sourceLabel = element('span')
+  const input = element('textarea', '', 'tk-field translate-input')
+  input.rows = 3
+  input.placeholder = '輸入要翻譯的文字'
+  inputLabel.append(sourceLabel, input)
+  const actions = element('div', '', 'translate-actions')
+  const submit = tkButton('翻譯', 'primary')
+  submit.type = 'submit'
+  actions.append(submit)
+  const status = tkStatus()
+  const fallback = element('div', '', 'tk-stack translate-fallback')
+  fallback.hidden = true
+  const google = element('a', '開 Google 翻譯 ↗', 'tk-button tk-button--secondary')
+  google.target = '_blank'
+  google.rel = 'noopener noreferrer'
+  const phrases = element('a', '使用離線大字卡', 'tk-button tk-button--secondary')
+  phrases.href = '#phrase'
+  fallback.append(google, phrases)
+  form.append(languageRow, inputLabel, actions, paragraph('要翻譯的文字會送到翻譯服務。', 'tk-muted'), status, fallback)
+
+  const output = element('section', '', 'tk-card tk-stack translate-result')
+  output.hidden = true
+  const historySection = element('section', '', 'tk-card tk-stack translate-history')
+  let reversed = false
+  let request = null
+  let recognizer = null
+  const direction = () => reversed ? [language.value, 'zh-TW'] : ['zh-TW', language.value]
+
+  function drawResult(entry) {
+    const lang = speechLang[entry.to] || entry.to
+    const result = paragraph(entry.result, 'translate-result-text')
+    result.lang = lang
+    const buttons = element('div', '', 'translate-actions')
+    const large = tkButton('全螢幕大字給對方看', 'primary', 'phrase')
+    large.addEventListener('click', () => {
+      openBig([{ text: entry.result, lang }], { eyebrow: translationLanguages[entry.to] + '翻譯', lang })
+    })
+    const listen = speechButton(entry.result, lang, '念出來')
+    buttons.append(large)
+    if (listen) buttons.append(listen)
+    output.replaceChildren(element('h2', translationLanguages[entry.to] + '翻譯'), result, buttons)
+    output.hidden = false
+  }
+
+  function drawHistory() {
+    const entries = array(readJSON(TK.translations, [])).slice(0, 10)
+    historySection.hidden = !entries.length
+    historySection.replaceChildren(element('h2', '最近翻譯'))
+    for (const entry of entries) {
+      const button = tkButton(entry.text)
+      button.lang = speechLang[entry.from] || entry.from
+      button.addEventListener('click', () => {
+        reversed = entry.to === 'zh-TW'
+        language.value = reversed ? entry.from : entry.to
+        input.value = entry.text
+        reset()
+        drawResult(entry)
+        playSfx('tip')
+        output.scrollIntoView({ block: 'nearest' })
+      })
+      historySection.append(button)
+    }
+  }
+
+  function cancelPending() {
+    request?.abort()
+    request = null
+    if (recognizer) {
+      const active = recognizer
+      recognizer = null
+      active.abort()
+    }
+  }
+  leaveTranslation = cancelPending
+
+  function reset() {
+    cancelPending()
+    stopSpeech()
+    const [from, to] = direction()
+    sourceLabel.textContent = (reversed ? '對方說 ' : '我說 ') + translationLanguages[from]
+    input.lang = speechLang[from] || from
+    submit.querySelector('span').textContent = '翻譯成' + translationLanguages[to]
+    submit.disabled = false
+    output.hidden = true
+    output.replaceChildren()
+    fallback.hidden = true
+    setStatus(status, '')
+  }
+
+  swap.addEventListener('click', () => { reversed = !reversed; reset(); playSfx('tip') })
+  language.addEventListener('change', () => { reset(); playSfx('tip') })
+  input.addEventListener('input', reset)
+  if (/Android/i.test(navigator.userAgent) && typeof window.webkitSpeechRecognition === 'function') {
+    const microphone = tkButton('🎙 語音輸入', 'secondary')
+    actions.prepend(microphone)
+    microphone.addEventListener('click', () => {
+      if (recognizer) { recognizer.stop(); return }
+      const active = new window.webkitSpeechRecognition()
+      recognizer = active
+      active.lang = input.lang
+      active.onresult = event => {
+        if (recognizer !== active) return
+        recognizer = null
+        input.value = event.results[0][0].transcript
+        reset()
+      }
+      active.onerror = () => {
+        if (recognizer === active) setStatus(status, '語音輸入無法使用，請用鍵盤輸入。', true)
+      }
+      active.onend = () => {
+        if (recognizer !== active) return
+        recognizer = null
+        if (!status.classList.contains('is-warn')) setStatus(status, '')
+      }
+      try {
+        active.start()
+        setStatus(status, '正在聽，請說話…')
+      } catch {
+        recognizer = null
+        setStatus(status, '無法啟動麥克風，請用鍵盤輸入。', true)
+      }
+    })
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+    reset()
+    const text = input.value.trim()
+    if (!text) { setStatus(status, '請先輸入要翻譯的文字。', true); input.focus(); return }
+    const [from, to] = direction()
+    const googleParams = new URLSearchParams({ sl: from, tl: to, text, op: 'translate' })
+    google.href = 'https://translate.google.com/?' + googleParams
+    if (!navigator.onLine) {
+      fallback.hidden = false
+      setStatus(status, '翻譯需要網路。現在可以先使用離線大字卡。', true)
+      return
+    }
+    if (new TextEncoder().encode(text).length > 500) {
+      fallback.hidden = false
+      setStatus(status, '這段文字太長，請分成幾句翻譯，或開啟 Google 翻譯。', true)
+      return
+    }
+    const controller = new AbortController()
+    request = controller
+    const timeout = setTimeout(() => controller.abort(), 12000)
+    submit.disabled = true
+    setStatus(status, '正在翻譯…')
+    try {
+      const query = new URLSearchParams({ q: text, langpair: from + '|' + to })
+      const response = await fetch('https://api.mymemory.translated.net/get?' + query, { signal: controller.signal })
+      if (!response.ok) throw new Error('翻譯服務連線失敗')
+      const data = await response.json()
+      const translated = data.responseData?.translatedText
+      if (Number(data.responseStatus) !== 200 || typeof translated !== 'string' || !translated.trim()) throw new Error('翻譯服務沒有回傳結果')
+      if (request !== controller || !form.isConnected || currentTool !== 'translate') return
+      const result = new DOMParser().parseFromString(translated.replaceAll('<', '&lt;'), 'text/html').body.textContent.trim()
+      if (!result) throw new Error('翻譯結果為空白')
+      const entry = { text, from, to, result }
+      const recent = array(readJSON(TK.translations, []))
+      const saved = storeJSON(TK.translations, [entry, ...recent].slice(0, 10))
+      drawResult(entry)
+      drawHistory()
+      setStatus(status, saved ? '已完成翻譯。' : '已完成翻譯，但無法儲存到最近翻譯。', !saved)
+      playSfx('tip')
+    } catch {
+      if (request !== controller || !form.isConnected || currentTool !== 'translate') return
+      fallback.hidden = false
+      setStatus(status, '翻譯失敗。請確認網路後重試，或先用離線大字卡。', true)
+    } finally {
+      clearTimeout(timeout)
+      if (request === controller) {
+        request = null
+        submit.disabled = false
+      }
+    }
+  })
+  reset()
+  drawHistory()
+  body.append(form, output, historySection)
 }
 
 // ── B1 大字給對方看 ──
@@ -14723,7 +14986,7 @@ function renderMenus(body, ctx) {
       row.classList.toggle('is-ordered', order.qty[key] > 0)
       syncMinus()
       refresh()
-      if (typeof playTramSfx === 'function') playTramSfx(delta > 0 ? 'tip' : 'cancel')
+      playSfx(delta > 0 ? 'tip' : 'cancel')
     }
     syncMinus()
     minus.addEventListener('click', () => change(-1))
@@ -14814,7 +15077,7 @@ function renderOrderSummary(summary, menu, country, rates, onUpdate = null) {
   show.classList.add('order-show')
   show.addEventListener('click', () => showWaiter(menu, orderTotals(menu)))
   const clear = tkButton('清空點菜單', 'secondary')
-  clear.addEventListener('click', () => { order.qty = {}; order.tip = 0; if (typeof playTramSfx === 'function') playTramSfx('cancel'); showTool('menu', true) })
+  clear.addEventListener('click', () => { order.qty = {}; order.tip = 0; playSfx('cancel'); showTool('menu', true) })
   summary.append(show, clear)
 }
 
@@ -14928,6 +15191,7 @@ function renderTickets(body, ctx) {
   const add = tkButton(all.length ? '新增自訂票券' : '新增第一張票券', 'primary', 'add')
   add.classList.add('ticket-add')
   add.addEventListener('click', () => {
+    playSfx('tip')
     const form = ticketForm(body)
     body.prepend(form)
     form.querySelector('input')?.focus()
@@ -15021,6 +15285,7 @@ function ticketCard(ticket, state, isToday) {
   const removePhoto = tkButton('移除照片', 'secondary')
   removePhoto.hidden = !values.photo
   removePhoto.addEventListener('click', async () => {
+    playSfx('cancel')
     try { await mediaDelete('ticket:' + ticket.id) } catch {}
     state.fields[ticket.id] = { ...(state.fields[ticket.id] || {}), photo: false }
     saveTickets(state, status)
@@ -15035,6 +15300,7 @@ function ticketCard(ticket, state, isToday) {
     if (saveTickets(state, status) && typeof cuteStamp === 'function') {
       const kept = state.fields[ticket.id]
       cuteStamp(head, '已收好', !!(kept.code || kept.photo), !!(kept.code || kept.photo))
+      playSfx(kept.code || kept.photo ? 'stamp' : 'tip')
     }
   })
   const show = tkButton('出示票券（全螢幕）', 'primary', 'ticket')
@@ -15058,6 +15324,7 @@ function ticketCard(ticket, state, isToday) {
   if (String(ticket.id).startsWith('custom-')) {
     const remove = tkButton('刪除這張自訂票券', 'secondary')
     remove.addEventListener('click', async () => {
+      playSfx('cancel')
       state.custom = state.custom.filter(item => item.id !== ticket.id)
       delete state.fields[ticket.id]
       try { await mediaDelete('ticket:' + ticket.id) } catch {}
@@ -15100,14 +15367,14 @@ function ticketForm(body) {
   const save = tkButton('儲存票券', 'primary')
   save.type = 'submit'
   const cancel = tkButton('取消', 'secondary')
-  cancel.addEventListener('click', () => form.remove())
+  cancel.addEventListener('click', () => { playSfx('cancel'); form.remove() })
   form.append(save, cancel, status)
   form.addEventListener('submit', event => {
     event.preventDefault()
     if (!title.value.trim()) { setStatus(status, '請填票券名稱', true); return }
     const state = loadTickets()
     state.custom.push({ id: 'custom-' + Date.now(), type: type.value, title: title.value.trim(), date: date.value, time: time.value, from: from.value.trim(), to: to.value.trim() })
-    if (saveTickets(state, status)) showTool('tickets', true)
+    if (saveTickets(state, status)) { playSfx('tip'); showTool('tickets', true) }
   })
   return form
 }
@@ -15210,6 +15477,7 @@ function renderMemories(body, ctx) {
     if (!current.text && !current.photo) delete all[date]
     else all[date] = current
     if (storeJSON(TK.memories, all)) {
+      playSfx(current.text || current.photo ? 'tip' : 'cancel')
       setStatus(status, '💾 已存在這支手機')
       renderWall(wall)
     } else setStatus(status, '⚠️ 無法儲存（可能是無痕模式或空間已滿）', true)
@@ -15497,7 +15765,7 @@ function clearDataPanel() {
   const panel = settingsPanel('清除本機資料')
   panel.classList.add('clear-data')
   const list = element('ul', '', 'clear-list')
-  for (const text of ['外觀、字級與朗讀設定', '自訂匯率與天氣暫存', '待辦、訂票與今日待辦的勾選', '下一站的手動選擇', '住宿的選定與淘汰', '票夾填的代號、自訂票券與照片', '回憶的文字與照片', '安心卡資料、遺失步驟、吃藥紀錄、打包與記帳']) list.append(element('li', text))
+  for (const text of ['外觀、字級與朗讀設定', '自訂匯率與天氣暫存', '最近翻譯', '待辦、訂票與今日待辦的勾選', '下一站的手動選擇', '住宿的選定與淘汰', '票夾填的代號、自訂票券與照片', '回憶的文字與照片', '安心卡資料、遺失步驟、吃藥紀錄、打包與記帳']) list.append(element('li', text))
   const start = element('button', '清除本機資料…', 'app-button app-button--danger clear-start')
   start.type = 'button'
   const confirm = element('div', '', 'app-stack clear-confirm')
@@ -15512,8 +15780,9 @@ function clearDataPanel() {
   const status = element('p', '', 'app-status clear-status')
   status.setAttribute('role', 'status')
   start.addEventListener('click', () => { confirm.hidden = false; start.hidden = true; cancel.focus() })
-  cancel.addEventListener('click', () => { confirm.hidden = true; start.hidden = false; start.focus() })
+  cancel.addEventListener('click', () => { playSfx('cancel'); confirm.hidden = true; start.hidden = false; start.focus() })
   yes.addEventListener('click', async () => {
+    playSfx('tip')
     yes.disabled = true
     status.textContent = '⏳ 正在清除…'
     const left = await clearLocalData()
@@ -15528,7 +15797,7 @@ function clearDataPanel() {
       location.reload()
     }, 400)
   })
-  panel.append(paragraph('會清掉這個行程存在這支手機的偏好、勾選、住宿選擇、票夾與回憶。', 'app-muted'), start, confirm, status)
+  panel.append(paragraph('會清掉這個行程存在這支手機的偏好、勾選、住宿選擇、票夾、回憶與最近翻譯。', 'app-muted'), start, confirm, status)
   return panel
 }
 
@@ -15676,6 +15945,9 @@ let vpManifestPromise = null
 let vpDbPromise = null
 let vpActiveAudio = null
 let vpActiveUrl = ''
+let vpAudioEvents = null
+let vpSharedAudio = null
+let vpAudioUnlock = null
 let vpUnlockBanner = ''
 
 function vpLoadPrefs() {
@@ -15883,8 +16155,10 @@ async function vpGetAudioBlob(charId, segId, manifest) {
 }
 
 function vpStopAudio() {
+  vpAudioEvents?.abort()
+  vpAudioEvents = null
   if (vpActiveAudio) {
-    try { vpActiveAudio.pause(); vpActiveAudio.src = '' } catch {}
+    try { vpActiveAudio.pause(); vpActiveAudio.removeAttribute('src') } catch {}
     vpActiveAudio = null
   }
   if (vpActiveUrl) {
@@ -15893,8 +16167,38 @@ function vpStopAudio() {
   }
 }
 
+function vpWantsPack(base) {
+  if (!vpHasKey() || !crypto?.subtle) return false
+  const prefs = vpLoadPrefs()
+  return base === 'zh' ? prefs.zhVoice !== 'system' : prefs.foreignMode === 'anime'
+}
+
+function vpUnlockAudio() {
+  if (vpAudioUnlock) return vpAudioUnlock
+  const audio = vpSharedAudio ||= new Audio()
+  const samples = 640
+  const wav = new Uint8Array(44 + samples)
+  const header = new DataView(wav.buffer)
+  for (const [offset, tag] of [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']]) {
+    wav.set(new TextEncoder().encode(tag), offset)
+  }
+  header.setUint32(4, 36 + samples, true)
+  header.setUint32(16, 16, true)
+  header.setUint16(20, 1, true)
+  header.setUint16(22, 1, true)
+  header.setUint32(24, 8000, true)
+  header.setUint32(28, 8000, true)
+  header.setUint16(32, 1, true)
+  header.setUint16(34, 8, true)
+  header.setUint32(40, samples, true)
+  wav.fill(128, 44)
+  audio.src = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...wav))
+  vpAudioUnlock = audio.play().catch(() => { vpAudioUnlock = null })
+  return vpAudioUnlock
+}
+
 // 供 toolkit.js 的 speak() 呼叫：回傳 true 表示由加密語音包接手播放；false 表示退回原生語音
-async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '') {
+async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '', onPlaybackError) {
   if (!vpHasKey() || !crypto?.subtle) return false
   const prefs = vpLoadPrefs()
   const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
@@ -15907,36 +16211,47 @@ async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '') {
 
   let segId = voiceKey && manifest.entries?.[voiceKey] ? voiceKey : ''
   if (!segId) {
-    const lookupText = isZh ? speakableZh(text) : String(text || '').trim()
+    const lookupText = isZh ? speakableZh(text) || text : String(text || '').trim()
     const h = await vpTextHash(base, lookupText)
     if (h && manifest.byHash?.[h]) segId = manifest.byHash[h]
   }
   if (!segId || mySession !== speechSession) return false
 
   const blob = await vpGetAudioBlob(charId, segId, manifest)
+  await vpAudioUnlock
   if (!blob || mySession !== speechSession) return false
 
   vpStopAudio()
   const url = URL.createObjectURL(blob)
   vpActiveUrl = url
-  const audio = new Audio(url)
+  const audio = vpSharedAudio ||= new Audio()
+  audio.src = url
   audio.playbackRate = Math.max(0.5, Math.min(2, Number(rate ?? speechRate) || 1))
   vpActiveAudio = audio
   speakingButton = button
   setSpeaking(button, true)
-  window.__vpPlayed = (window.__vpPlayed || []).concat([{ charId, segId, lang: base, rate: audio.playbackRate }])
-
+  vpAudioEvents = new AbortController()
+  const options = { once: true, signal: vpAudioEvents.signal }
+  let started = false
   const cleanup = () => {
-    if (vpActiveAudio === audio) vpStopAudio()
-    if (mySession === speechSession && speakingButton === button) {
+    if (mySession !== speechSession || vpActiveUrl !== url) return
+    vpStopAudio()
+    if (speakingButton === button) {
       setSpeaking(button, false)
       speakingButton = null
     }
   }
-  audio.addEventListener('ended', cleanup, { once: true })
-  audio.addEventListener('error', cleanup, { once: true })
+  audio.addEventListener('ended', cleanup, options)
+  audio.addEventListener('error', () => {
+    if (!started || mySession !== speechSession || vpActiveUrl !== url) return
+    cleanup()
+    onPlaybackError?.()
+  }, options)
   try {
     await audio.play()
+    if (mySession !== speechSession) return true
+    started = true
+    window.__vpPlayed = (window.__vpPlayed || []).concat([{ charId, segId, lang: base, rate: audio.playbackRate }])
     return true
   } catch {
     cleanup()
@@ -15972,16 +16287,30 @@ let tramAudioCtx = null
 function tramReducedMotion() {
   try { return matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
 }
-function playTramSfx(kind = 'tip') {
+function resumeSfxContext() {
+  const Ctx = window.AudioContext || window.webkitAudioContext
+  if (!Ctx) return null
+  tramAudioCtx ||= new Ctx()
+  if (['suspended', 'interrupted'].includes(tramAudioCtx.state)) tramAudioCtx.resume().catch(() => {})
+  return tramAudioCtx
+}
+function unlockSfxOnGesture() {
+  if (!vpLoadPrefs().sfx || tramReducedMotion()) return
+  try { resumeSfxContext() } catch {}
+  if (tramAudioCtx?.state !== 'running') return
+  document.removeEventListener('pointerdown', unlockSfxOnGesture, true)
+  document.removeEventListener('touchend', unlockSfxOnGesture, true)
+}
+document.addEventListener('pointerdown', unlockSfxOnGesture, { capture: true, passive: true })
+document.addEventListener('touchend', unlockSfxOnGesture, { capture: true, passive: true })
+
+function playSfx(kind = 'tip') {
   const prefs = vpLoadPrefs()
   if (!prefs.sfx || tramReducedMotion()) return false
   window.__lastSfx = { kind, at: Date.now() }
-  const Ctx = window.AudioContext || window.webkitAudioContext
-  if (!Ctx) return true
   try {
-    tramAudioCtx = tramAudioCtx || new Ctx()
-    if (tramAudioCtx.state === 'suspended') tramAudioCtx.resume().catch(() => {})
-    const ctx = tramAudioCtx
+    const ctx = resumeSfxContext()
+    if (!ctx) return true
     const now = ctx.currentTime
     const tone = (freq, start, dur, vol = 0.08, type = 'sine', endFreq = null) => {
       const osc = ctx.createOscillator()
@@ -16018,7 +16347,7 @@ function playTramSfx(kind = 'tip') {
     return false
   }
 }
-window.playTramSfx = playTramSfx
+window.playTramSfx = playSfx
 window.vpHasKey = vpHasKey
 window.vpLoadPrefs = vpLoadPrefs
 
@@ -16036,12 +16365,12 @@ function mountVoicePackSettings(voicePanel, refreshers) {
   sfxCheck.checked = vpLoadPrefs().sfx
   sfxCheck.addEventListener('change', () => {
     vpSavePrefs({ sfx: sfxCheck.checked })
-    if (sfxCheck.checked) playTramSfx('bell')
+    if (sfxCheck.checked) playSfx('bell')
   })
   sfxLabel.append(sfxCheck, element('span', '🚃 小紅電車可愛音效（電車鈴、蓋章、提示音）'))
   const sfxTest = element('button', '試聽電車鈴', 'app-button vp-sfx-test')
   sfxTest.type = 'button'
-  sfxTest.addEventListener('click', () => playTramSfx('bell'))
+  sfxTest.addEventListener('click', () => playSfx('bell'))
   sfxBox.append(sfxLabel, sfxTest)
 
   // 2) 專屬動漫導遊語音區
@@ -16071,7 +16400,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
         b.setAttribute('aria-pressed', String(prefs.zhVoice === val))
         b.addEventListener('click', () => {
           vpSavePrefs({ zhVoice: val })
-          playTramSfx('tip')
+          playSfx('tip')
           draw()
         })
         zhBtns.append(b)
@@ -16091,7 +16420,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
         b.setAttribute('aria-pressed', String(prefs.foreignMode === val))
         b.addEventListener('click', () => {
           vpSavePrefs({ foreignMode: val })
-          playTramSfx('tip')
+          playSfx('tip')
           draw()
         })
         fgBtns.append(b)
@@ -16115,7 +16444,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
       removeBtn.type = 'button'
       removeBtn.addEventListener('click', async () => {
         await vpClearAll()
-        playTramSfx('cancel')
+        playSfx('cancel')
         statusEl.textContent = '已移除專屬語音金鑰，恢復為手機預設語音。'
       })
       actRow.append(preloadBtn, removeBtn)
@@ -16142,7 +16471,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
         return
       }
       input.value = ''
-      playTramSfx('bell')
+      playSfx('bell')
       statusEl.textContent = '✅ 已啟用專屬導遊語音！可以選擇甘雨或楓原萬葉。'
       draw()
     })
@@ -16527,6 +16856,7 @@ function renderMedicine(body, ctx) {
         const cur = loadMedsState()
         cur.list = cur.list.filter(item => item.id !== med.id)
         if (storeJSON(SK.meds, { list: cur.list, taken: cur.taken })) {
+          playSfx('cancel')
           renderCompanion()
           showTool('medicine', true)
         }
@@ -16596,6 +16926,7 @@ function renderMedicine(body, ctx) {
       tz: fTz.value === 'taiwan' ? 'taiwan' : 'local',
     })
     if (storeJSON(SK.meds, { list: cur.list, taken: cur.taken })) {
+      playSfx('tip')
       renderCompanion()
       showTool('medicine', true)
     } else setStatus(formStatus, '⚠️ 無法儲存（可能是無痕模式或空間已滿）', true)
@@ -16831,10 +17162,13 @@ function renderPacking(body) {
   row.append(cancelReset, yesReset)
   confirmBox.append(paragraph('確定要把目前全部勾選清掉嗎？（你新增的自訂項目會保留，只清空打勾）', 'tk-note'), row)
   resetBtn.addEventListener('click', () => { confirmBox.hidden = false; resetBtn.hidden = true; cancelReset.focus() })
-  cancelReset.addEventListener('click', () => { confirmBox.hidden = true; resetBtn.hidden = false; resetBtn.focus() })
+  cancelReset.addEventListener('click', () => { playSfx('cancel'); confirmBox.hidden = true; resetBtn.hidden = false; resetBtn.focus() })
   yesReset.addEventListener('click', () => {
     state.checked.clear()
-    if (savePackingState(state, status, '✅ 已重設全部勾選，可以開始回程打包')) showTool('packing', true)
+    if (savePackingState(state, status, '✅ 已重設全部勾選，可以開始回程打包')) {
+      playSfx('tip')
+      showTool('packing', true)
+    }
   })
   summary.append(progText, bar, mustText, resetBtn, confirmBox, status)
   body.append(summary)
@@ -16893,7 +17227,7 @@ function renderPacking(body) {
         del.addEventListener('click', () => {
           state.custom = state.custom.filter(c => c.id !== item.key)
           state.checked.delete(item.key)
-          if (savePackingState(state, status)) showTool('packing', true)
+          if (savePackingState(state, status)) { playSfx('cancel'); showTool('packing', true) }
         })
         rowEl.append(del)
       }
@@ -16941,7 +17275,7 @@ function renderPacking(body) {
       note: noteIn.value.trim(),
       must: mustIn.checked,
     })
-    if (savePackingState(state, addStatus)) showTool('packing', true)
+    if (savePackingState(state, addStatus)) { playSfx('tip'); showTool('packing', true) }
   })
   body.append(addForm)
 }
@@ -17274,7 +17608,7 @@ function renderExpense(body, ctx) {
   form.append(row1, row2, dateWrap, noteWrap, taxWrap, preview, submit)
   if (editing) {
     const cancel = tkButton('取消編輯', 'secondary')
-    cancel.addEventListener('click', () => { editingExpenseId = ''; showTool('expense', true) })
+    cancel.addEventListener('click', () => { playSfx('cancel'); editingExpenseId = ''; showTool('expense', true) })
     form.append(cancel)
   }
   form.append(formStatus)
@@ -17297,6 +17631,7 @@ function renderExpense(body, ctx) {
     if (editing) cur.items = cur.items.map(i => i.id === editing.id ? record : i)
     else cur.items.unshift(record)
     if (storeJSON(SK.expenses, { payers: cur.payers, items: cur.items })) {
+      playSfx('tip')
       editingExpenseId = ''
       showTool('expense', true)
     } else {
@@ -17401,7 +17736,7 @@ function renderExpense(body, ctx) {
         delBtn.addEventListener('click', () => {
           const cur = loadExpenseState()
           cur.items = cur.items.filter(i => i.id !== item.id)
-          if (storeJSON(SK.expenses, { payers: cur.payers, items: cur.items })) showTool('expense', true)
+          if (storeJSON(SK.expenses, { payers: cur.payers, items: cur.items })) { playSfx('cancel'); showTool('expense', true) }
         })
         btns.append(editBtn, delBtn)
         row.append(left, btns)
@@ -17479,6 +17814,7 @@ const APP_PAGES = {
   info: { title: '航班與旅途資訊', en: 'TRIP INFO', hint: '航班、預算與入境', icon: 'info' },
   nearby: { title: '附近急尋', en: 'NEARBY', hint: '廁所、藥局與超市', icon: 'pin', tool: true },
   guides: { title: '景點導覽', hint: '聽景點故事，找拍照位置', icon: 'sound' },
+  translate: { title: '翻譯', hint: '雙向翻譯與全螢幕出示', icon: 'world', tool: true },
   phrase: { title: '大字卡', en: 'SHOW & SAY', hint: '放大給對方看', icon: 'phrase', tool: true },
   menu: { title: '點菜單', en: 'ORDER', hint: '查菜色與小費', icon: 'menu', tool: true },
   rate: { title: '匯率', en: 'EXCHANGE', hint: '換算成新台幣', icon: 'rate', tool: true },
@@ -17503,7 +17839,7 @@ const APP_PAGES = {
 const APP_GROUPS = [
   { id: 'now', title: '今天', note: '今天去哪、要帶什麼', pages: ['today', 'checks'] },
   { id: 'trip', title: '行程與住宿', note: '全程 19 天（歐洲 17 天 16 夜）與住宿', pages: ['days', 'route', 'stay', 'info'] },
-  { id: 'local', title: '當地好幫手', note: '看不懂、找不到的時候', pages: ['nearby', 'phrase', 'menu', 'rate', 'weather', 'guides'] },
+  { id: 'local', title: '當地好幫手', note: '看不懂、找不到的時候', pages: ['nearby', 'phrase', 'translate', 'menu', 'rate', 'weather', 'guides'] },
   { id: 'safety', title: '安心與緊急', note: '遇到狀況先看這裡', pages: ['emergency', 'lost', 'medicine', 'clock'] },
   { id: 'prep', title: '行前準備', note: '出發前一項一項準備好', pages: ['todo', 'packing', 'customs', 'tax'] },
   { id: 'keep', title: '花費與回憶', note: '票券、花費和照片都在這', pages: ['expense', 'tickets', 'memory'] },
@@ -17649,6 +17985,7 @@ function appShowPage(next, prev) {
     if (typeof stopSpeech === 'function') stopSpeech()
   }
   if (prev && prev.page !== next.page) {
+    if (prev.page === 'translate') leaveTranslation?.()
     if (typeof clockTimer !== 'undefined') clearInterval(clockTimer)
     for (const id of ['today-route', 'route-card']) if (routeViews.get(id)?.playing) pauseRoute(id)
   }
@@ -18312,7 +18649,7 @@ function cuteBuildNav() {
   nav.addEventListener('click', event => {
     const link = event.target.closest('a.cute-nav-link')
     if (!link) return
-    if (typeof playTramSfx === 'function' && (link.dataset.nav === 'home' || link.dataset.nav === 'today')) playTramSfx('bell')
+    if (link.dataset.nav !== appState?.page || appState.date) playSfx('bell')
     if (link.dataset.nav !== 'home') return
     if (appState && appState.page !== 'home' && history.state?.from === 'home' && !history.state?.settingsEntry) {
       event.preventDefault()
@@ -18342,7 +18679,7 @@ function cuteSyncNavSpace() {
 }
 
 // ── 鍵盤彈出：可見高度少了 130px 以上且沒有縮放時，收起導覽，讓輸入框與總計條留在畫面上 ──
-const CUTE_TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"], [type="file"]), textarea, select, [contenteditable="true"]'
+const CUTE_TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"], [type="file"]), textarea, select, [contenteditable]:not([contenteditable="false" i])'
 let cuteFocusHeight = 0
 function cuteViewHeight() { return visualViewport?.height ?? innerHeight }
 function cuteSyncKeyboard() {
@@ -18517,17 +18854,15 @@ function initCute() {
     const control = event.target.closest?.('button, a[class*="button"], .app-tile, .cute-nav-link, .app-side-link, .tk-tool, summary, .slot-actions a')
     if (!control || control.matches(':disabled, [aria-disabled="true"]') || cuteReduced()) return
     if (event.detail > 0 && matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(10)
-    if (control.matches('.slot-guide, .guide-lens-link')) playTramSfx('tip')
+    if (control.matches('.slot-guide, .guide-lens-link')) playSfx('tip')
   }, { capture: true })
   // 勾選：在各功能自己的儲存分支之後（冒泡到 document）蓋章
   document.addEventListener('change', event => {
     const box = event.target
     if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return
     const row = box.closest(cuteStampSelector)
-    if (row) {
-      cuteStamp(cuteStampHost(row), cuteStampWord(row), box.checked, box.checked)
-      if (typeof playTramSfx === 'function') playTramSfx(box.checked ? 'stamp' : 'cancel')
-    }
+    if (row) cuteStamp(cuteStampHost(row), cuteStampWord(row), box.checked, box.checked)
+    if (box.id !== 'vp-sfx-toggle') playSfx(box.checked ? (row ? 'stamp' : 'tip') : 'cancel')
     if (row?.matches('.sf-pack-row')) cuteSyncPackCheer()
   })
   document.addEventListener('click', cuteTileClick)
