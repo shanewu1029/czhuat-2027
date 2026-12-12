@@ -1699,6 +1699,47 @@ select.tk-field { min-height: 52px; }
 .sf-exp-item-btns .tk-button { width: auto; min-width: 68px; padding-inline: 10px; }
 @media (max-width: 420px) { .sf-exp-item { grid-template-columns: minmax(0, 1fr); } }
 
+/* 語音缺聲線／失敗提示與設定頁語音狀態 */
+.speech-notice {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: max(18px, 1rem);
+  line-height: 1.55;
+  border: 1.5px solid currentColor;
+  background: var(--tk-surface-soft, rgba(180, 70, 40, 0.1));
+}
+.speech-notice-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.speech-voice-heading { margin: 12px 0 6px; font-weight: 700; }
+.speech-voice-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.speech-voice-item {
+  font-size: max(18px, 1rem);
+  line-height: 1.5;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+
 .app-root {
   color-scheme: dark;
   --app-bg: var(--bg, #211915);
@@ -4351,15 +4392,16 @@ html.cute-theme.app-root {
     {
      "time": "1230",
      "type": "meal",
-     "text": "午餐：城堡區小館＆Ruszwurm 甜點",
-     "detail": "先吃午餐再朝聖 1827 年百年甜點屋招牌奶油千層酥！",
+     "text": "午餐：Főőrség Kávéház（皇家衛隊咖啡館）",
+     "detail": "位於布達城堡 Hunyadi 庭院的古典宮廷咖啡館，享匈牙利燉牛肉湯與傳統甜點（原 Ruszwurm 已於 2025/8 停業）。",
      "points": [
-      "Ruszwurm 必點招牌 Krémes 千層酥",
-      "城堡區餐費略高，先看菜單再點"
+      "每日 11:00–23:00，午餐配奧匈甜點",
+      "就在布達皇宮旁，吃完直接步行逛皇宮"
      ],
-     "cost": "約 NT$320–500 / 人（3,500–5,500 HUF）",
-     "mapQuery": "Ruszwurm Confectionery Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ruszwurm+Confectionery+Budapest"
+     "cost": "約 NT$450–750 / 人（5,000–8,500 HUF）",
+     "url": "https://foorseg.hu/en/",
+     "mapQuery": "Főőrség Kávéház Royal Guard Café Buda Castle Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=F%C5%91%C5%91rs%C3%A9g+K%C3%A1v%C3%A9h%C3%A1z+Royal+Guard+Caf%C3%A9+Buda+Castle+Budapest"
     },
     {
      "time": "1400",
@@ -11568,7 +11610,7 @@ function nextCard(day, timestamp, localZone) {
   pick.addEventListener('click', () => nextPicker()._open(day, event?.key, auto?.key))
   actions.append(pick)
   const listen = event && typeof speechButton === 'function'
-    ? speechButton(() => '下一站，' + nextWhen(event, day, timestamp, localZone).replace(' · ', '，') + '，' + slotText(event.slot) + '。' + (event.slot.detail || ''), 'zh-TW', '念給我聽', true)
+    ? speechButton(() => '下一站，' + nextWhen(event, day, timestamp, localZone).replace(/ · /g, '，') + '，' + slotText(event.slot) + '。' + (event.slot.detail || ''), 'zh-TW', '念給我聽', true)
     : null
   if (listen) actions.append(listen)
   if (manual) {
@@ -13051,7 +13093,10 @@ function init() {
     get('sim-fields').hidden = !get('sim-toggle').checked
     renderNow()
   })
-  for (const field of [select, get('sim-time')]) field.addEventListener('input', renderNow)
+  for (const field of [select, get('sim-time')]) {
+    field.addEventListener('input', renderNow)
+    field.addEventListener('change', renderNow)
+  }
 
   if (typeof initToolkit === 'function') initToolkit()
 
@@ -13295,8 +13340,165 @@ function dayClimateLine(day) {
 const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'
 let speechRate = Number(readJSON(TK.speech, {})?.rate) || 1
 let speakingButton = null
+let speechSession = 0
+let cachedVoices = []
+let voicesReady = false
+let renderVoiceStatusList = null
+const voiceWaiters = []
 // 🐢 慢慢念：固定 0.65 倍，不受設定頁的語速影響
 const SLOW_RATE = 0.65
+const speechLangLabel = { zh: '中文', cs: '捷克語', de: '德語', hu: '匈牙利語', en: '英語' }
+
+// 統一把中文朗讀中的日期、貨幣、箭頭、範圍與符號轉為自然口語
+function speakableZh(raw) {
+  let s = String(raw || '')
+  if (!s) return ''
+  // 年/月（如 2027/4 月、2027/04）
+  s = s.replace(/(\d{4})\/(\d{1,2})\s*月?/g, '$1年$2月')
+  // 月/日（含星期如 5/14（五）或單獨 5/14，避開 33J/K、€8/人）
+  s = s.replace(/(?<![\dA-Za-z€])(\d{1,2})\/(\d{1,2})(?![\dA-Za-z/])(?:\s*[（(]([日一二三四五六])[）)])?/g,
+    (_, m, d, w) => m + '月' + d + '日' + (w ? '，星期' + w : ''))
+  // 每人幣別（€8/人、3,100 HUF / 人、NT$320–500 / 人）
+  s = s.replace(/€\s*([\d,]+(?:\.\d+)?)\s*\/\s*人/g, '每人$1歐元')
+  s = s.replace(/NT\$\s*([\d,]+(?:[–~-][\d,]+)?)\s*\/\s*人/g, '每人台幣$1元')
+  s = s.replace(/([\d,]+(?:[–~-][\d,]+)?)\s*(?:Kč|CZK)\s*\/\s*人/g, '每人$1克朗')
+  s = s.replace(/([\d,]+(?:[–~-][\d,]+)?)\s*(?:Ft|HUF)\s*\/\s*人/g, '每人$1福林')
+  s = s.replace(/\s*\/\s*人/g, '每人')
+  // 份數（2× → 2份）
+  s = s.replace(/(\d+)\s*×/g, '$1份')
+  // 溫度與常見單位
+  s = s.replace(/(\d+)\s*[–~-]\s*(\d+)\s*°C/g, '$1到$2度')
+  s = s.replace(/(\d+(?:\.\d+)?)\s*°C/g, '$1度')
+  s = s.replace(/(\d+(?:\.\d+)?)\s*kg\b/gi, '$1公斤')
+  s = s.replace(/(\d+)\s*h\s*(\d+)\s*m\b/gi, '$1小時$2分')
+  s = s.replace(/(\d+)\s*h\b/gi, '$1小時')
+  // 幣別與金額
+  s = s.replace(/NT\$\s*([\d,]+(?:\.\d+)?(?:[–~-][\d,]+(?:\.\d+)?)?)/g, '台幣$1元')
+  s = s.replace(/NT\$/g, '台幣')
+  s = s.replace(/€\s*([\d,]+(?:\.\d+)?(?:[–~-][\d,]+(?:\.\d+)?)?)/g, '$1歐元')
+  s = s.replace(/€/g, '歐元')
+  s = s.replace(/([\d,]+(?:\.\d+)?)\s*(?:Kč|CZK\b)/g, '$1克朗')
+  s = s.replace(/(?:Kč|\bCZK\b)/g, '克朗')
+  s = s.replace(/([\d,]+(?:\.\d+)?)\s*(?:Ft|HUF)\b/g, '$1福林')
+  s = s.replace(/(?:\bFt\b|\bHUF\b)/g, '福林')
+  s = s.replace(/\bEUR\b/g, '歐元')
+  // 數值與時間範圍（15–20、14:00–17:00）
+  s = s.replace(/(\d+(?::\d{2})?)\s*[–~]\s*(\d+(?::\d{2})?)/g, '$1到$2')
+  // 箭頭與常見符號
+  s = s.replace(/[➔→⇄]/g, '到')
+  s = s.replace(/≈/g, '約等於')
+  s = s.replace(/\s*[・·]\s*/g, '，')
+  s = s.replace(/[★✦]/g, '')
+  s = s.replace(/\s*[＆&]\s*/g, '和')
+  // 合併重複標點
+  s = s.replace(/。{2,}/g, '。').replace(/，{2,}/g, '，').replace(/，。/g, '。').replace(/。，/g, '。')
+  return s.trim()
+}
+window.speakableZh = speakableZh
+
+function refreshVoices() {
+  if (!canSpeak) return []
+  const list = array(speechSynthesis.getVoices?.())
+  if (list.length) {
+    cachedVoices = list
+    voicesReady = true
+    while (voiceWaiters.length) voiceWaiters.shift()(list)
+  }
+  if (typeof renderVoiceStatusList === 'function') renderVoiceStatusList()
+  return list.length ? list : cachedVoices
+}
+
+function ensureVoices(timeoutMs = 800) {
+  if (!canSpeak) return Promise.resolve([])
+  const now = refreshVoices()
+  if (now.length || voicesReady) return Promise.resolve(now)
+  return new Promise(resolve => {
+    const timer = setTimeout(() => {
+      const idx = voiceWaiters.indexOf(done)
+      if (idx >= 0) voiceWaiters.splice(idx, 1)
+      voicesReady = true
+      resolve(refreshVoices())
+    }, timeoutMs)
+    const done = list => { clearTimeout(timer); resolve(list) }
+    voiceWaiters.push(done)
+  })
+}
+
+function isCantoneseVoice(voice) {
+  const code = String(voice?.lang || '').replace('_', '-').toLowerCase()
+  const name = String(voice?.name || '').toLowerCase()
+  return code === 'zh-hk' || code.startsWith('zh-yue') || code === 'yue' || code.startsWith('yue-')
+    || /cantonese|粵|香港|sin-?ji/.test(name)
+}
+
+function pickVoice(lang, list = null) {
+  const voices = list || refreshVoices()
+  const want = String(lang || 'zh-TW').replace('_', '-').toLowerCase()
+  const norm = voice => String(voice?.lang || '').replace('_', '-').toLowerCase()
+  if (want.startsWith('zh')) {
+    const mandarin = voices.filter(v => !isCantoneseVoice(v))
+    return mandarin.find(v => norm(v) === 'zh-tw')
+      || mandarin.find(v => norm(v) === 'zh-cn' || norm(v).startsWith('cmn'))
+      || mandarin.find(v => norm(v).startsWith('zh'))
+      || null
+  }
+  const base = want.slice(0, 2)
+  return voices.find(v => norm(v) === want)
+    || voices.find(v => norm(v) === base || norm(v).startsWith(base + '-'))
+    || null
+}
+
+// 依句界切成長度安全的片段，避免 Chrome 長段約 15 秒中斷
+function splitSpeechChunks(text, isZh) {
+  const maxLen = isZh ? 80 : 160
+  const clean = String(text || '').trim()
+  if (!clean || clean.length <= maxLen) return clean ? [clean] : []
+  const parts = isZh
+    ? clean.split(/(?<=[。！？；\n])/).map(s => s.trim()).filter(Boolean)
+    : clean.split(/(?<=[.!?;])\s+/).map(s => s.trim()).filter(Boolean)
+  const chunks = []
+  let buf = ''
+  for (const part of parts) {
+    if (buf && (buf.length + part.length + (isZh ? 0 : 1)) > maxLen) {
+      chunks.push(buf)
+      buf = part
+    } else {
+      buf = buf ? (isZh ? buf + part : buf + ' ' + part) : part
+    }
+  }
+  if (buf) chunks.push(buf)
+  return chunks.length ? chunks : [clean]
+}
+
+function showSpeechNotice(button, message, showSettingsLink = false) {
+  const dialog = button?.closest?.('#tk-big')
+  const host = dialog?.querySelector('.tk-phrase-content') || button?.closest?.('.tk-card, .companion, .slot-actions, .next-actions, section') || button?.parentElement
+  if (!host) return
+  let notice = host.querySelector('.speech-notice')
+  if (!notice) {
+    notice = element('p', '', 'tk-status is-error speech-notice')
+    notice.setAttribute('role', 'status')
+    notice.setAttribute('aria-live', 'polite')
+    host.append(notice)
+  }
+  notice.replaceChildren(document.createTextNode(message))
+  if (showSettingsLink && typeof appOpenSettings === 'function') {
+    const btn = element('button', '查看語音下載說明 →', 'speech-notice-link')
+    btn.type = 'button'
+    btn.addEventListener('click', () => {
+      if (dialog?.open) dialog.close()
+      appOpenSettings()
+      setTimeout(() => document.querySelector('.speech-voice-list')?.scrollIntoView({ block: 'center' }), 80)
+    })
+    notice.append(' ', btn)
+  }
+}
+
+function clearSpeechNotice(button) {
+  const dialog = button?.closest?.('#tk-big')
+  const host = dialog?.querySelector('.tk-phrase-content') || button?.closest?.('.tk-card, .companion, .slot-actions, .next-actions, section') || button?.parentElement
+  host?.querySelector('.speech-notice')?.remove()
+}
 
 function setSpeaking(button, on) {
   if (!button) return
@@ -13307,16 +13509,10 @@ function setSpeaking(button, on) {
 
 function stopSpeech() {
   if (!canSpeak) return
+  speechSession++
   speechSynthesis.cancel()
   setSpeaking(speakingButton, false)
   speakingButton = null
-}
-
-function pickVoice(lang) {
-  const voices = speechSynthesis.getVoices()
-  const want = lang.toLowerCase()
-  return voices.find(voice => voice.lang.replace('_', '-').toLowerCase() === want)
-    || voices.find(voice => voice.lang.toLowerCase().startsWith(want.slice(0, 2)))
 }
 
 function speak(text, lang = 'zh-TW', button = null, rate = null) {
@@ -13326,22 +13522,60 @@ function speak(text, lang = 'zh-TW', button = null, rate = null) {
     return
   }
   stopSpeech()
-  const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = lang
-  utterance.rate = rate ?? speechRate
-  const voice = pickVoice(lang)
-  if (voice) utterance.voice = voice
-  speakingButton = button
-  setSpeaking(button, true)
-  const done = () => {
-    if (speakingButton === button) {
-      setSpeaking(button, false)
-      speakingButton = null
+  clearSpeechNotice(button)
+  const mySession = speechSession
+  const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
+  const isZh = base === 'zh'
+  const run = voices => {
+    if (mySession !== speechSession) return
+    const voice = pickVoice(lang, voices)
+    // 外語找不到對應語音時不硬念（避免用中文語音亂念捷克／匈牙利文），引導改出示大字卡
+    if (!isZh && !voice) {
+      const name = speechLangLabel[base] || lang
+      showSpeechNotice(button, '這支手機沒有' + name + '語音，可以直接把大字卡給對方看。', true)
+      return
     }
+    const spokenText = isZh ? speakableZh(text) : String(text)
+    const chunks = splitSpeechChunks(spokenText, isZh)
+    if (!chunks.length) return
+    speakingButton = button
+    setSpeaking(button, true)
+    let index = 0
+    const finish = () => {
+      if (mySession !== speechSession) return
+      if (speakingButton === button) {
+        setSpeaking(button, false)
+        speakingButton = null
+      }
+    }
+    const playNext = () => {
+      if (mySession !== speechSession) return
+      if (index >= chunks.length) { finish(); return }
+      const utterance = new SpeechSynthesisUtterance(chunks[index++])
+      // 有找到語音時同步 utterance.lang = voice.lang（例如 de-AT 退回 de-DE）
+      utterance.lang = voice ? voice.lang : lang
+      utterance.rate = rate ?? speechRate
+      if (voice) { try { utterance.voice = voice } catch {} }
+      utterance.onend = () => {
+        if (mySession !== speechSession) return
+        if (index < chunks.length) playNext()
+        else finish()
+      }
+      utterance.onerror = event => {
+        if (mySession !== speechSession) return
+        const code = event?.error
+        finish()
+        if (code && code !== 'canceled' && code !== 'interrupted') {
+          showSpeechNotice(button, '這次語音朗讀失敗，請再點一次，或直接把大字卡給對方看。', !isZh)
+        }
+      }
+      speechSynthesis.speak(utterance)
+    }
+    playNext()
   }
-  utterance.onend = done
-  utterance.onerror = done
-  speechSynthesis.speak(utterance)
+  const immediate = refreshVoices()
+  if (immediate.length || voicesReady) run(immediate)
+  else ensureVoices().then(run)
 }
 
 function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact = false, rate = null) {
@@ -13372,7 +13606,8 @@ function speakRow(getText, lang) {
 }
 
 function slotSpeech(slot) {
-  return [timeLabel(slot.time), slotText(slot), slot.detail, ...array(slot.points)].filter(Boolean).join('。')
+  const clean = value => String(value || '').trim().replace(/[。．.]+$/, '')
+  return [timeLabel(slot.time), slotText(slot), slot.detail, ...array(slot.points)].map(clean).filter(Boolean).join('。')
 }
 
 // ── 今晚住哪：沿用第 2 輪的 tonightStay（已選方案優先） ──
@@ -13460,7 +13695,10 @@ function renderCompanion() {
     nextLine.append(element('span', '下一站', 'companion-home-tag'), ' ',
       element('strong', (nextShortTime ? nextShortTime + ' ' : '') + nextTitle))
     const wShort = weather ? (weather.kind === 'forecast' ? weather.text.split('・明天')[0] : weather.place.may.lowC + '–' + weather.place.may.highC + '°C') : ''
-    const metaLine = element('p', [wShort ? '🌤️ ' + wShort : '', '💱 ' + rateLine(currency)].filter(Boolean).join('　·　'), 'companion-home-meta')
+    const homeMeta = phase === 'post'
+      ? ['旅程回顧 ' + dateLabel(tripStart) + '–' + dateLabel(tripEnd), '💱 ' + rateLine(currency)].join('　·　')
+      : [wShort ? '🌤️ ' + (phase === 'pre' ? '旅程參考 ' : '') + wShort : '', '💱 ' + rateLine(currency)].filter(Boolean).join('　·　')
+    const metaLine = element('p', homeMeta, 'companion-home-meta')
     const parts = [title, greetEl, nextLine, metaLine]
     if (medDue.length) {
       const medLink = element('a', '💊 吃藥時間到：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + ' →', 'companion-med-alert')
@@ -13508,7 +13746,9 @@ function renderCompanion() {
     facts.append(row)
     return row
   }
-  companionWeatherNode = fact('🌤️ 天氣', weather?.text, weather?.source)
+  const weatherTerm = phase === 'post' ? '🌤️ 旅程天氣資料' : phase === 'pre' ? '🌤️ 旅程參考天氣' : '🌤️ 天氣'
+  const weatherSource = weather ? (phase === 'post' ? '旅程回顧資料・' : phase === 'pre' ? '出發前參考・' : '') + weather.source : ''
+  companionWeatherNode = fact(weatherTerm, weather?.text, weatherSource)
   companionWeatherNode.dataset.kind = weather?.kind || ''
   fact('👕 穿衣', weather?.wear)
   fact('💱 匯率', currencyName[currency] + '　' + rateLine(currency),
@@ -13523,8 +13763,8 @@ function renderCompanion() {
   }
   const listen = speechButton(() => [greeting.text, '今日旅伴卡。', dateLabel(day.date, day.weekday) + '，' + place + '。',
     '下一站：' + nextTitle + '，' + nextTime.replace(/ · /g, '，') + '。',
-    weather ? '天氣：' + weather.text.replace(/–/g, '到').replace(/°C/g, '度') + '。穿衣：' + weather.wear : '',
-    '匯率：' + rateLine(currency).replace('≈', '約等於') + '。', '提醒：' + reminder].join(''), 'zh-TW', '念給我聽')
+    weather ? '天氣：' + weather.text + '。穿衣：' + weather.wear : '',
+    '匯率：' + rateLine(currency) + '。', '提醒：' + reminder].join(''), 'zh-TW', '念給我聽')
   if (listen) actions.append(listen)
   const open = element('a', '', 'tk-button tk-button--secondary companion-go')
   open.href = href
@@ -13628,7 +13868,7 @@ function renderNearby(body, ctx) {
 }
 
 // ── A2 匯率計算機 ──
-const calc = { currency: '', toTWD: true, expr: '' }
+const calc = { currency: '', manual: false, toTWD: true, expr: '' }
 
 function evaluateExpr(expr) {
   const tokens = String(expr).match(/\d*\.?\d+|[+\-×÷]/g) || []
@@ -13654,6 +13894,7 @@ function evaluateExpr(expr) {
 }
 
 function renderRate(body, ctx) {
+  if (!calc.manual) calc.currency = currencyOf[ctx.country] || 'CZK'
   calc.currency = calc.currency || currencyOf[ctx.country] || 'CZK'
   const card = element('section', '', 'tk-card tk-calculator rate-card')
   const chips = element('div', '', 'tk-chips')
@@ -13664,7 +13905,7 @@ function renderRate(body, ctx) {
     chip.type = 'button'
     chip.dataset.currency = code
     chip.setAttribute('aria-pressed', String(code === calc.currency))
-    chip.addEventListener('click', () => { calc.currency = code; showTool('rate', true) })
+    chip.addEventListener('click', () => { calc.currency = code; calc.manual = true; showTool('rate', true) })
     chips.append(chip)
   }
   const fromLabel = element('p', '', 'tk-muted rate-label')
@@ -13824,7 +14065,10 @@ function openBig(lines, options = {}) {
   }
   if (options.extra) content.append(options.extra)
   const actions = element('div', '', 'tk-big-actions')
-  const allText = () => lines.map(line => line.say || line.text).join('。')
+  const joinSep = lang.toLowerCase().startsWith('zh') ? '。' : '. '
+  const allText = () => options.allSay
+    ? (typeof options.allSay === 'function' ? options.allSay() : options.allSay)
+    : lines.map(line => line.say || line.text).join(joinSep)
   const listen = lang ? speechButton(allText, lang, '念出來') : null
   if (listen) {
     listen.className = 'tk-button tk-button--primary tk-speech'
@@ -13853,6 +14097,10 @@ function phraseText(phrase, lang) {
   return phrase?.[lang] || phrase?.en || ''
 }
 
+function autoLangTag(ctx) {
+  return ctx?.phase === 'trip' ? '（今天）' : '（行程預設）'
+}
+
 function renderPhrases(body, ctx) {
   const auto = langOf[ctx.country] || 'cs'
   const lang = phraseLang || auto
@@ -13860,7 +14108,7 @@ function renderPhrases(body, ctx) {
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '選語言')
   for (const code of ['cs', 'de', 'hu', 'en']) {
-    const chip = element('button', langName[code] + (code === auto ? '（今天）' : ''), 'tk-chip')
+    const chip = element('button', langName[code] + (code === auto ? autoLangTag(ctx) : ''), 'tk-chip')
     chip.type = 'button'
     chip.dataset.lang = code
     chip.setAttribute('aria-pressed', String(code === lang))
@@ -13921,17 +14169,39 @@ function renderPhrases(body, ctx) {
 // ── B2 點菜單＋小費 ──
 const order = { menu: -1, qty: {}, tip: 0, custom: '' }
 
-// 自動點餐句：數量一律寫「N×」，避開各語言的數詞變格
+// 自動點餐句：畫面顯示「N×」精簡清楚；朗讀文字改為各國自然份數讀法
 const orderPhrases = {
   cs: { open: 'Dobrý den, dáme si: ', close: 'Prosím.' },
-  de: { open: 'Guten Tag, wir hätten gern: ', close: 'Bitte.' },
-  hu: { open: 'Jó napot, kérünk: ', close: 'Köszönöm.' },
+  de: { open: 'Grüß Gott, wir hätten gerne: ', close: 'Vielen Dank.' },
+  hu: { open: 'Jó napot kívánok, szeretnénk kérni: ', close: 'Köszönjük szépen.' },
   en: { open: 'Hello, we would like: ', close: 'Thank you.' },
+}
+const dishAndWord = { cs: ' a ', de: ' und ', hu: ' és ', en: ' and ' }
+
+function cleanDishSpeech(lang, name) {
+  return String(name || '').replace(/\s*&\s*/g, dishAndWord[lang] || ' and ').replace(/\s+/g, ' ').trim()
+}
+
+function spokenOrderQty(lang, qty) {
+  const n = Number(qty) || 1
+  if (lang === 'cs') return n === 1 ? 'jednu porci' : n === 2 ? 'dvě porce' : n === 3 ? 'tři porce' : n === 4 ? 'čtyři porce' : n + ' porcí'
+  if (lang === 'de') return n === 1 ? 'einmal' : n === 2 ? 'zweimal' : n + ' mal'
+  if (lang === 'hu') return n + ' adag'
+  return String(n)
+}
+
+function spokenOrderItem(lang, item, qty) {
+  return spokenOrderQty(lang, qty) + ' ' + cleanDishSpeech(lang, item.local)
 }
 
 function orderSentence(lang, lines) {
   const phrase = orderPhrases[lang] || orderPhrases.en
   return phrase.open + lines.map(({ item, qty }) => qty + '× ' + item.local).join(', ') + '. ' + phrase.close
+}
+
+function orderSentenceSpoken(lang, lines) {
+  const phrase = orderPhrases[lang] || orderPhrases.en
+  return phrase.open.replace(/:\s*$/, ', ') + lines.map(({ item, qty }) => spokenOrderItem(lang, item, qty)).join(', ') + '. ' + phrase.close
 }
 
 function orderSentenceZh(lines) {
@@ -13941,12 +14211,13 @@ function orderSentenceZh(lines) {
 function showWaiter(menu, totals) {
   const lang = langOf[menu.country] || 'en'
   const sentence = orderSentence(lang, totals.lines)
+  const spokenSentence = orderSentenceSpoken(lang, totals.lines)
   const say = element('section', '', 'order-say')
   say.append(element('p', '點餐開口說', 'order-say-label'))
   const text = element('p', sentence, 'order-say-text')
   text.lang = speechLang[lang]
   say.append(text, element('p', orderSentenceZh(totals.lines), 'order-say-zh'))
-  const row = speakRow(sentence, speechLang[lang])
+  const row = speakRow(spokenSentence, speechLang[lang])
   if (row) say.append(row)
   const phrases = ['meal-bill', 'meal-delicious', 'shop-local-currency'].map(id => array(toolkit.phrases).find(item => item.id === id)).filter(Boolean)
   const extra = element('div', '', 'waiter-phrases')
@@ -13957,8 +14228,8 @@ function showWaiter(menu, totals) {
     if (speakIt) card.append(speakIt)
     extra.append(card)
   }
-  openBig(totals.lines.map(({ item, qty }) => ({ text: qty + ' × ' + item.local, say: item.local, lang })),
-    { eyebrow: '請給服務生看・' + menu.restaurant, paper: true, lang, before: say, extra, speakEach: true })
+  openBig(totals.lines.map(({ item, qty }) => ({ text: qty + ' × ' + item.local, say: spokenOrderItem(lang, item, qty), lang })),
+    { eyebrow: '請給服務生看・' + menu.restaurant, paper: true, lang, before: say, extra, speakEach: true, allSay: spokenSentence })
 }
 
 function menuOrder(ctx) {
@@ -13979,9 +14250,18 @@ function orderTotals(menu) {
     if (Number.isFinite(item.price)) subtotal += item.price * qty
     else unpriced += qty
   })
+  const pricedCount = count - unpriced
   const percent = order.tip === 'custom' ? Math.max(0, Number(order.custom) || 0) : Number(order.tip) || 0
   const tip = subtotal * percent / 100
-  return { subtotal, tip, total: subtotal + tip, percent, count, unpriced, lines, currency: array(menu?.items)[0]?.currency || currencyOf[menu?.country] }
+  return { subtotal, tip, total: subtotal + tip, percent, count, unpriced, pricedCount, lines, currency: array(menu?.items)[0]?.currency || currencyOf[menu?.country] }
+}
+
+function formatOrderBar(totals, rates) {
+  if (!totals.lines.length) return ''
+  if (!totals.pricedCount) return '已點 ' + totals.lines.length + ' 道・價格待確認'
+  const twd = '≈ NT$' + fmtMoney(totals.total * (rates[totals.currency] || 0), 'TWD')
+  if (totals.unpriced) return '已點 ' + totals.lines.length + ' 道・已知小計 ' + moneyText(totals.total, totals.currency) + '（' + twd + '，另 ' + totals.unpriced + ' 份待確認）'
+  return '已點 ' + totals.lines.length + ' 道・總計 ' + moneyText(totals.total, totals.currency) + '（' + twd + '）'
 }
 
 function renderMenus(body, ctx) {
@@ -14028,12 +14308,14 @@ function renderMenus(body, ctx) {
   barShow.classList.add('order-bar-show')
   barShow.addEventListener('click', () => showWaiter(menu, orderTotals(menu)))
   bar.append(barText, barShow)
-  const refresh = () => {
-    renderOrderSummary(summary, menu, country, rates)
+  const syncBar = () => {
     const totals = orderTotals(menu)
     bar.hidden = !totals.lines.length
-    barText.textContent = '已點 ' + totals.lines.length + ' 道・總計 ' + moneyText(totals.total, totals.currency)
-      + '（≈ NT$' + fmtMoney(totals.total * (rates[totals.currency] || 0), 'TWD') + '）'
+    barText.textContent = formatOrderBar(totals, rates)
+  }
+  const refresh = () => {
+    renderOrderSummary(summary, menu, country, rates, syncBar)
+    syncBar()
   }
   array(menu?.items).forEach((item, index) => {
     const key = order.menu + ':' + index
@@ -14087,12 +14369,13 @@ function renderMenus(body, ctx) {
   refresh()
 }
 
-function renderOrderSummary(summary, menu, country, rates) {
+function renderOrderSummary(summary, menu, country, rates, onUpdate = null) {
   const totals = orderTotals(menu)
   const { currency } = totals
   summary.dataset.subtotal = String(round(totals.subtotal, 2))
   summary.dataset.total = String(round(totals.total, 2))
   summary.dataset.unpriced = String(totals.unpriced)
+  summary.dataset.priced = String(totals.pricedCount)
   summary.replaceChildren(element('h3', '我的點菜單（' + totals.count + ' 份）'))
   if (!totals.count) {
     summary.append(paragraph('還沒點菜。按菜名右邊的「＋」加一份。', 'tk-muted'))
@@ -14103,42 +14386,53 @@ function renderOrderSummary(summary, menu, country, rates) {
     list.append(element('li', qty + ' × ' + item.zh + '　' + (Number.isFinite(item.price) ? moneyText(item.price * qty, currency) : '價格以現場為準')))
   }
   summary.append(list)
-  const tipRow = element('div', '', 'tk-chips tip-row')
-  tipRow.setAttribute('role', 'group')
-  tipRow.setAttribute('aria-label', '小費')
-  for (const percent of [...array(country.tipPercents), 'custom']) {
-    const chip = element('button', percent === 'custom' ? '自訂 %' : percent === 0 ? '不加小費' : percent + '%', 'tk-chip')
-    chip.type = 'button'
-    chip.dataset.tip = String(percent)
-    chip.setAttribute('aria-pressed', String(order.tip === percent))
-    chip.addEventListener('click', () => { order.tip = percent; renderOrderSummary(summary, menu, country, rates) })
-    tipRow.append(chip)
+  if (totals.pricedCount) {
+    const tipRow = element('div', '', 'tk-chips tip-row')
+    tipRow.setAttribute('role', 'group')
+    tipRow.setAttribute('aria-label', '小費')
+    for (const percent of [...array(country.tipPercents), 'custom']) {
+      const chip = element('button', percent === 'custom' ? '自訂 %' : percent === 0 ? '不加小費' : percent + '%', 'tk-chip')
+      chip.type = 'button'
+      chip.dataset.tip = String(percent)
+      chip.setAttribute('aria-pressed', String(order.tip === percent))
+      chip.addEventListener('click', () => {
+        order.tip = percent
+        renderOrderSummary(summary, menu, country, rates, onUpdate)
+        onUpdate?.()
+      })
+      tipRow.append(chip)
+    }
+    summary.append(element('p', '小費', 'tk-muted'), tipRow)
+    if (order.tip === 'custom') {
+      const custom = element('input', '', 'tk-field tip-custom')
+      custom.type = 'number'
+      custom.inputMode = 'decimal'
+      custom.min = '0'
+      custom.placeholder = '輸入小費 %'
+      custom.value = order.custom
+      custom.setAttribute('aria-label', '自訂小費百分比')
+      custom.addEventListener('input', () => {
+        order.custom = custom.value
+        const again = orderTotals(menu)
+        summary.dataset.total = String(round(again.total, 2))
+        summary.querySelector('.order-total').textContent = moneyText(again.total, currency)
+        summary.querySelector('.order-twd').textContent = '≈ NT$' + fmtMoney(again.total * (rates[currency] || 0), 'TWD')
+        summary.querySelector('.order-tip').textContent = '小費 ' + again.percent + '%：' + moneyText(again.tip, currency)
+        onUpdate?.()
+      })
+      summary.append(custom)
+    }
+    summary.append(paragraph((totals.unpriced ? '已知小計 ' : '小計 ') + moneyText(totals.subtotal, currency), 'order-sub'),
+      paragraph('小費 ' + totals.percent + '%：' + moneyText(totals.tip, currency), 'order-tip'))
+    const total = element('p', '', 'order-total-row')
+    total.append(element('span', totals.unpriced ? '已知總計 ' : '總計 '), element('strong', moneyText(totals.total, currency), 'tk-amount order-total'),
+      element('span', '≈ NT$' + fmtMoney(totals.total * (rates[currency] || 0), 'TWD'), 'order-twd'))
+    summary.append(total)
+  } else {
+    const total = element('p', '', 'order-total-row')
+    total.append(element('span', '總計 '), element('strong', '價格待確認', 'tk-amount order-total'))
+    summary.append(total)
   }
-  summary.append(element('p', '小費', 'tk-muted'), tipRow)
-  if (order.tip === 'custom') {
-    const custom = element('input', '', 'tk-field tip-custom')
-    custom.type = 'number'
-    custom.inputMode = 'decimal'
-    custom.min = '0'
-    custom.placeholder = '輸入小費 %'
-    custom.value = order.custom
-    custom.setAttribute('aria-label', '自訂小費百分比')
-    custom.addEventListener('input', () => {
-      order.custom = custom.value
-      const again = orderTotals(menu)
-      summary.dataset.total = String(round(again.total, 2))
-      summary.querySelector('.order-total').textContent = moneyText(again.total, currency)
-      summary.querySelector('.order-twd').textContent = '≈ NT$' + fmtMoney(again.total * (rates[currency] || 0), 'TWD')
-      summary.querySelector('.order-tip').textContent = '小費 ' + again.percent + '%：' + moneyText(again.tip, currency)
-    })
-    summary.append(custom)
-  }
-  summary.append(paragraph('小計 ' + moneyText(totals.subtotal, currency), 'order-sub'),
-    paragraph('小費 ' + totals.percent + '%：' + moneyText(totals.tip, currency), 'order-tip'))
-  const total = element('p', '', 'order-total-row')
-  total.append(element('span', '總計 '), element('strong', moneyText(totals.total, currency), 'tk-amount order-total'),
-    element('span', '≈ NT$' + fmtMoney(totals.total * (rates[currency] || 0), 'TWD'), 'order-twd'))
-  summary.append(total)
   if (totals.unpriced) summary.append(paragraph('有 ' + totals.unpriced + ' 份「價格以現場為準」沒有算進總計。', 'tk-note order-unpriced'))
   summary.append(paragraph('價格為參考，以現場菜單為準。', 'tk-muted'))
   const show = tkButton('給服務生看', 'primary', 'phrase')
@@ -14712,7 +15006,31 @@ function renderSettings(body) {
     box.checked = speechAuto
     box.addEventListener('change', () => { speechAuto = box.checked; saveSpeech() })
     auto.append(box, element('span', '打開大字卡後自動念出外語'))
-    voice.append(label, test, auto, paragraph('沒有聲音時：請確認手機沒有靜音；在博物館裡記得戴耳機。若念外語沒有聲音，可到手機的「設定 → 輔助使用 → 朗讀內容 → 聲音」下載捷克語、德語或匈牙利語的免費語音。', 'app-muted'))
+    const voiceList = element('ul', '', 'speech-voice-list')
+    voiceList.setAttribute('aria-label', '各語言可用語音狀態')
+    renderVoiceStatusList = () => {
+      const voices = canSpeak ? array(speechSynthesis.getVoices?.()) : []
+      const effective = voices.length ? voices : cachedVoices
+      const items = [
+        ['zh-TW', '中文（zh-TW）'],
+        ['cs-CZ', '捷克語（cs）'],
+        ['de-AT', '德語（de）'],
+        ['hu-HU', '匈牙利語（hu）'],
+        ['en-GB', '英語（en）'],
+      ]
+      voiceList.replaceChildren(...items.map(([code, title]) => {
+        const hit = pickVoice(code, effective)
+        const li = element('li', '', 'speech-voice-item' + (hit ? ' is-ready' : ' is-missing'))
+        li.dataset.lang = code
+        li.dataset.available = String(!!hit)
+        li.textContent = title + '：' + (hit ? '✅ 有可用語音（' + hit.lang + '）' : '⚠️ 未偵測到語音（可直接秀大字卡）')
+        return li
+      }))
+    }
+    refreshers.push(renderVoiceStatusList)
+    renderVoiceStatusList()
+    voice.append(label, test, auto, element('p', '這支手機目前的語音狀態', 'app-muted speech-voice-heading'), voiceList,
+      paragraph('沒有聲音時：請確認手機沒有靜音；在博物館裡記得戴耳機。若念外語沒有聲音，可到手機的「設定 → 輔助使用 → 朗讀內容 → 聲音」下載捷克語、德語或匈牙利語的免費語音。', 'app-muted'))
   }
   voiceGroup.append(voice)
 
@@ -14952,7 +15270,10 @@ function initToolkit() {
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => { if (themeMode() === 'system') applyTheme('system') })
   renderSettings(get('settings-body'))
   initInstall()
-  if (canSpeak) speechSynthesis.getVoices()
+  if (canSpeak) {
+    speechSynthesis.addEventListener?.('voiceschanged', refreshVoices)
+    refreshVoices()
+  }
   addEventListener('pagehide', stopSpeech)
   addEventListener('online', () => renderCompanion())
 }
@@ -15243,7 +15564,7 @@ function renderLost(body, ctx) {
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '選求助語言')
   for (const code of ['cs', 'de', 'hu', 'en']) {
-    const chip = element('button', langName[code] + (code === auto ? '（今天）' : ''), 'tk-chip')
+    const chip = element('button', langName[code] + (code === auto ? autoLangTag(ctx) : ''), 'tk-chip')
     chip.type = 'button'
     chip.setAttribute('aria-pressed', String(code === lang))
     chip.addEventListener('click', () => { lostLang = code; showTool('lost', true) })
@@ -15403,7 +15724,7 @@ function renderMedicine(body, ctx) {
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '選看診語言')
   for (const code of ['cs', 'de', 'hu', 'en']) {
-    const chip = element('button', langName[code] + (code === auto ? '（今天）' : ''), 'tk-chip')
+    const chip = element('button', langName[code] + (code === auto ? autoLangTag(ctx) : ''), 'tk-chip')
     chip.type = 'button'
     chip.setAttribute('aria-pressed', String(code === lang))
     chip.addEventListener('click', () => { medLang = code; showTool('medicine', true) })
@@ -15797,6 +16118,7 @@ function renderCustoms(body, ctx) {
 const taxRatesEstimate = { CZ: [0.10, 0.14], AT: [0.10, 0.13], HU: [0.13, 0.18] }
 const taxCountryByCurrency = { CZK: 'CZ', EUR: 'AT', HUF: 'HU' }
 let taxCalcCountry = ''
+let taxCalcManual = false
 let taxCalcAmount = ''
 
 function evaluateTaxRefund(countryCode, amount) {
@@ -15819,6 +16141,7 @@ function evaluateTaxRefund(countryCode, amount) {
 
 function renderTax(body, ctx) {
   const rules = array(safety.taxRefund)
+  if (!taxCalcManual) taxCalcCountry = ctx.country || 'CZ'
   taxCalcCountry = taxCalcCountry || ctx.country || 'CZ'
 
   body.append(paragraph('✈️ 重要提醒：我們 5/29 從「布拉格機場（PRG）第一航廈」離境申根區，捷克、奧地利、匈牙利三國的退稅單請全部保留，統一在 5/29 布拉格機場辦理海關查驗與退稅！', 'tk-note sf-tax-exit'))
@@ -15826,7 +16149,7 @@ function renderTax(body, ctx) {
   // 退稅門檻試算
   const calcCard = element('section', '', 'tk-card tk-stack sf-tax-calc')
   calcCard.append(element('h3', '🧮 購物退稅試算'))
-  calcCard.append(countryChips(taxCalcCountry, pick => { taxCalcCountry = pick; showTool('tax', true) }))
+  calcCard.append(countryChips(taxCalcCountry, pick => { taxCalcCountry = pick; taxCalcManual = true; showTool('tax', true) }))
   const activeRule = rules.find(r => r.country === taxCalcCountry) || rules[0]
   const label = element('label', '', 'ticket-field')
   const input = element('input', '', 'tk-field sf-tax-amount')
@@ -16418,8 +16741,10 @@ function appRoute() {
 
 function appShowPage(next, prev) {
   if (prev) appScroll[appKey(prev)] = scrollY
-  if (prev && prev.page !== next.page) {
+  if (prev && (prev.page !== next.page || prev.date !== next.date)) {
     if (typeof stopSpeech === 'function') stopSpeech()
+  }
+  if (prev && prev.page !== next.page) {
     if (typeof clockTimer !== 'undefined') clearInterval(clockTimer)
     for (const id of ['today-route', 'route-card']) if (routeViews.get(id)?.playing) pauseRoute(id)
   }
@@ -16903,14 +17228,23 @@ function appInitSettings() {
 }
 
 // 每次 renderNow（每分鐘、切換模擬日期）之後：階段變了才重排首頁；今天行程沒指定日期時跟著今天
+let appLastCtxKey = ''
 function appAfterNow() {
   if (!appState) return
   appRenderHome()
   appRenderHomeRoute()
-  const base = tkContext().day?.date
+  const ctxNow = tkContext()
+  const base = ctxNow.day?.date
   if (appState.page === 'today' && !planShown.explicit && planShown.base !== base) renderTodayPlan('')
   appRefreshChecksEmpty()
   appSyncDaysTools()
+  const ctxKey = ctxNow.country + '|' + ctxNow.phase + '|' + (base || '')
+  if (ctxKey !== appLastCtxKey) {
+    appLastCtxKey = ctxKey
+    if (currentTool && typeof showTool === 'function' && ['rate', 'phrase', 'nearby', 'emergency', 'lost', 'medicine', 'tax'].includes(currentTool)) {
+      showTool(currentTool, true)
+    }
+  }
 }
 
 function initApp() {
