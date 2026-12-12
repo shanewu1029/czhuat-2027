@@ -1315,10 +1315,10 @@
   max-width: none;
   max-height: none;
   margin: 0;
-  padding-top: max(var(--tk-padding), env(safe-area-inset-top));
-  padding-bottom: max(var(--tk-padding), env(safe-area-inset-bottom));
-  padding-left: max(var(--tk-padding), env(safe-area-inset-left));
-  padding-right: max(var(--tk-padding), env(safe-area-inset-right));
+  padding-top: max(var(--tk-padding), var(--app-safe-top, 0px));
+  padding-bottom: max(var(--tk-padding), var(--app-safe-bottom, 0px));
+  padding-left: max(var(--tk-padding), var(--app-safe-left, 0px));
+  padding-right: max(var(--tk-padding), var(--app-safe-right, 0px));
   background: var(--bg);
   border: 0;
   border-radius: 0;
@@ -1751,6 +1751,10 @@ select.tk-field { min-height: 52px; }
 
 .app-root {
   color-scheme: dark;
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-right: env(safe-area-inset-right, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-left: env(safe-area-inset-left, 0px);
   --app-bg: var(--bg, #211915);
   --app-panel: var(--panel, #30241e);
   --app-ink: var(--text, #fff4e8);
@@ -1824,7 +1828,7 @@ select.tk-field { min-height: 52px; }
   grid-template-columns: 48px minmax(0, 1fr) 48px;
   gap: 14px;
   align-items: center;
-  padding-block: max(12px, env(safe-area-inset-top)) 12px;
+  padding-block: calc(12px + var(--app-safe-top) / var(--app-zoom, 1)) 12px;
   border-block-end: 1px solid var(--app-rule);
 }
 .app-brand { font-weight: 750; text-align: center; }
@@ -1987,7 +1991,7 @@ select.tk-field { min-height: 52px; }
   background: var(--app-bg);
   width: min(100%, 650px);
   max-width: 100%;
-  max-height: min(88dvh, 840px);
+  max-height: min(88dvh, 840px, calc(100dvh - var(--app-safe-top)));
   margin: auto auto 0;
   padding: 0;
   border: 1px solid var(--app-edge);
@@ -1999,8 +2003,8 @@ select.tk-field { min-height: 52px; }
 .app-sheet[open].app-sheet--closing { animation: app-drop var(--app-motion) ease-in both; }
 .app-sheet::backdrop, .app-paper::backdrop { background: #160e0bbc; }
 .app-root:has(.app-sheet[open], .app-paper[open]) .app-body { overflow: hidden; }
-.app-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--app-bg); border-bottom: 1px solid var(--app-rule); padding: 12px 16px; }
-.app-sheet-body { display: grid; gap: 12px; padding: 14px 16px max(16px, env(safe-area-inset-bottom)); }
+.app-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--app-bg); border-bottom: 1px solid var(--app-rule); padding: max(12px, var(--app-safe-top) / var(--app-zoom, 1)) 16px 12px; }
+.app-sheet-body { display: grid; gap: 12px; padding: 14px 16px max(16px, var(--app-safe-bottom) / var(--app-zoom, 1)); }
 .app-theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .app-theme-options .app-button { padding-inline: 4px; }
 .app-field { display: grid; gap: 6px; min-inline-size: 0; }
@@ -2037,7 +2041,7 @@ select.tk-field { min-height: 52px; }
   .app-brand { visibility: hidden; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .app-header { padding-block: 5px; }
+  .app-header { padding-block: calc(5px + var(--app-safe-top) / var(--app-zoom, 1)) 5px; }
   .app-wrap { padding-bottom: 24px; }
   .app-sheet { max-height: calc(100dvh - 12px); }
 }
@@ -2049,10 +2053,22 @@ select.tk-field { min-height: 52px; }
 /* App 式外殼整合（T-002 第 6 輪）：放在 theme-app.css 之後。
    首頁分組方塊、功能頁標題、頁首圓鈕、設定面板分組、字級 A+、三個斷點與橫向手機。 */
 
-.app-root { --app-header-h: 73px; scroll-padding-top: calc(var(--app-header-h) + 12px); }
+.app-root { --app-header-h: 73px; scroll-padding-top: calc(var(--app-header-h) + var(--app-safe-top) + 12px); }
 .app-root[data-font-size="22"] { --app-zoom: 1.2222; --app-header-h: 89px; }
 .app-root[data-font-size="26"] { --app-zoom: 1.4444; --app-header-h: 105px; }
-.app-body { padding: 0; overflow-wrap: anywhere; }
+.app-root body { padding-inline: var(--app-safe-left) var(--app-safe-right); }
+.app-sheet {
+  inset-inline: var(--app-safe-left) var(--app-safe-right);
+  width: min(calc(100% - var(--app-safe-left) - var(--app-safe-right)), 650px);
+  box-sizing: border-box;
+}
+.photo-viewer {
+  inset: 0 var(--app-safe-right) var(--app-safe-bottom) var(--app-safe-left);
+  width: min(calc(96vw - var(--app-safe-left) - var(--app-safe-right)), 900px);
+  max-height: min(96dvh, calc(100dvh - var(--app-safe-bottom)));
+  padding-block-start: var(--app-safe-top);
+  box-sizing: border-box;
+}
 .app-wrap .shell { width: auto; margin-inline: 0; }
 
 /* 字級 A+：整個畫面（含按鈕、間距）一起放大；版面寬度跟著變窄，文字自動換行 */
@@ -2146,7 +2162,7 @@ select.tk-field { min-height: 52px; }
 .day-preview-today { padding: 0 8px; border-radius: 999px; font-weight: 800; color: var(--tk-primary-ink); background: var(--tk-primary); }
 .day-preview.is-flash { animation: day-flash 1.2s ease-out; }
 @keyframes day-flash { 0%, 40% { box-shadow: 0 0 0 4px var(--app-focus); } 100% { box-shadow: 0 0 0 0 transparent; } }
-.app-root .choice-jump { top: var(--app-header-h); }
+.app-root .choice-jump { top: calc(var(--app-header-h) + var(--app-safe-top)); }
 
 /* 住宿選擇頁：比較區塊一直展開 */
 #stay-host > .extra--page > summary { display: none; }
@@ -2199,8 +2215,17 @@ select.tk-field { min-height: 52px; }
   .app-root { --app-header-h: 0px; }
   .app-header { position: static; }
   .app-page > .app-heading { margin-block: 8px 0; }
-  .app-root .app-sheet { max-height: calc(100dvh - 12px); }
+  .app-root .app-sheet { max-height: calc(100dvh - max(12px, var(--app-safe-top))); }
 }
+
+.guide-photo, .guide-card { display: grid; align-content: start; justify-items: start; gap: 12px; min-width: 0; }
+.guide-grid { display: grid; gap: 16px; }
+.guide-card .guide-story { font-size: 1.125rem; line-height: 1.65; }
+.guides-body .app-muted { font-size: 1.125rem; }
+.guide-frame { width: 100%; padding: 6px 6px 10px; background: var(--app-paper); border-radius: 8px; box-sizing: border-box; }
+.guide-frame .city-banner { min-height: 98px; border-radius: 4px; }
+.guide-frame .city-art { width: min(94%, 360px); }
+@media (min-width: 720px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 @media (prefers-reduced-motion: reduce) {
   .app-page:not([hidden]), .day-preview.is-flash { animation: none; }
@@ -2544,7 +2569,6 @@ html.cute-theme.app-root {
   box-shadow: 0 4px 0 var(--cute-depth);
 }
 .cute-theme :is(.app-button, .tk-button, .app-icon-button, .tk-key, .speech-inline, .tk-chip):active:not(:disabled) {
-  transform: translateY(3px);
   box-shadow: 0 1px 0 var(--cute-depth);
 }
 .cute-theme :is(.app-button, .tk-button):disabled { box-shadow: none; }
@@ -2654,11 +2678,15 @@ html.cute-theme.app-root {
 .cute-theme[data-font-size="26"] .cute-nav-link .cute-icon { width: 25px; height: 25px; }
 @media (max-width: 1024px) {
   .cute-theme .cute-nav { gap: 4px; padding-inline: 8px; }
+  .cute-theme:not([data-cute-keyboard]) .cute-nav {
+    inset-inline: var(--app-safe-left) var(--app-safe-right);
+    padding-block-end: calc(7px + var(--app-safe-bottom));
+  }
   .cute-theme.cute-has-nav .app-wrap { padding-block-end: 24px; }
 }
 /* 橫向手機：導覽改成圖示＋文字並排，少佔一點高度 */
 @media (max-width: 1024px) and (orientation: landscape) and (max-height: 520px) {
-  .cute-theme:not([data-cute-keyboard]) .cute-nav { padding-block: 5px calc(4px + var(--cute-nav-safe)); }
+  .cute-theme:not([data-cute-keyboard]) .cute-nav { padding-block: 5px calc(4px + var(--app-safe-bottom)); }
   .cute-theme .cute-nav-link { flex-direction: row; gap: 6px; min-block-size: 49px; }
 }
 
@@ -2679,9 +2707,23 @@ html.cute-theme.app-root {
   .cute-theme :is(.app-button, .tk-button, .app-icon-button, .tk-key, .speech-inline, .tk-chip) { transition: transform .12s ease, box-shadow .12s ease; }
   .cute-theme .app-tile { transition: transform .12s ease, box-shadow .12s ease; }
   .cute-theme .app-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cute-depth); }
+  .cute-theme :is(button, a[class*="button"], .app-tile, .cute-nav-link, .app-side-link, .tk-tool, summary, .slot-actions a) {
+    transition-property: transform, scale, box-shadow, background-color;
+    transition-duration: .12s;
+  }
+  .cute-theme :is(button, a[class*="button"], .app-tile, .cute-nav-link, .app-side-link, .tk-tool, summary, .slot-actions a):active:not(:disabled, [aria-disabled="true"]) {
+    scale: .96;
+    box-shadow: 0 1px 0 var(--cute-depth);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .cute-theme *, .cute-theme *::before, .cute-theme *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+  .cute-theme :is(button, a[class*="button"], .app-tile, .cute-nav-link, .app-side-link, .tk-tool, summary, .slot-actions a):active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+    box-shadow: none;
+    outline: 2px solid var(--app-focus);
+    outline-offset: -2px;
+  }
 }
 
 /* 空白狀態的大圖示規則（.tk-empty .tk-icon）不要套到按鈕裡的小圖示 */
@@ -2706,7 +2748,7 @@ html.cute-theme.app-root {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="捷匈奧">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
@@ -3241,7 +3283,8 @@ html.cute-theme.app-root {
      ],
      "cost": "外觀免費（登塔約 190 CZK）",
      "mapQuery": "Prašná brána Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pra%C5%A1n%C3%A1+br%C3%A1na+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pra%C5%A1n%C3%A1+br%C3%A1na+Praha",
+     "guideId": "powder-gate"
     },
     {
      "time": "1215",
@@ -3269,7 +3312,8 @@ html.cute-theme.app-root {
      ],
      "cost": "廣場免費（登塔約 300–350 CZK）",
      "mapQuery": "Staroměstský orloj Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%BD+orloj+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Starom%C4%9Bstsk%C3%BD+orloj+Praha",
+     "guideId": "astronomical-clock"
     },
     {
      "time": "1530",
@@ -3395,7 +3439,8 @@ html.cute-theme.app-root {
       "走過橋就到小城區豬腳名店"
      ],
      "mapQuery": "Karlův most Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Karl%C5%AFv+most+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Karl%C5%AFv+most+Praha",
+     "guideId": "charles-bridge"
     },
     {
      "time": "1215",
@@ -3439,7 +3484,8 @@ html.cute-theme.app-root {
      "cost": "450 CZK / 人（約 NT$630，需出發前確認）",
      "url": "https://www.hrad.cz/en/prague-castle-for-visitors",
      "mapQuery": "Pražský hrad Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pra%C5%BEsk%C3%BD+hrad+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pra%C5%BEsk%C3%BD+hrad+Praha",
+     "guideId": "prague-castle"
     },
     {
      "time": "1715",
@@ -3451,7 +3497,8 @@ html.cute-theme.app-root {
       "列儂牆旁有小威尼斯水車與咖啡館"
      ],
      "mapQuery": "John Lennon Wall Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=John+Lennon+Wall+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=John+Lennon+Wall+Praha",
+     "guideId": "lennon-wall"
     },
     {
      "time": "1845",
@@ -3563,7 +3610,8 @@ html.cute-theme.app-root {
       "頂樓咖啡廳可選逛（低消約 180 CZK）"
      ],
      "mapQuery": "Tančící dům Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tan%C4%8D%C3%ADc%C3%AD+d%C5%AFm+Praha",
+     "guideId": "dancing-house"
     },
     {
      "time": "1330",
@@ -3590,7 +3638,8 @@ html.cute-theme.app-root {
      ],
      "cost": "入園免費（教堂入內約 130 CZK）",
      "mapQuery": "Vyšehrad Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad+Praha"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehrad+Praha",
+     "guideId": "vysehrad"
     },
     {
      "time": "1600",
@@ -3744,7 +3793,8 @@ html.cute-theme.app-root {
      ],
      "cost": "溫泉杯約 150–300 CZK",
      "mapQuery": "Mlýnská kolonáda Karlovy Vary",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ml%C3%BDnsk%C3%A1+kolon%C3%A1da+Karlovy+Vary"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ml%C3%BDnsk%C3%A1+kolon%C3%A1da+Karlovy+Vary",
+     "guideId": "mill-colonnade"
     },
     {
      "time": "1600",
@@ -3771,7 +3821,8 @@ html.cute-theme.app-root {
      "cost": "約 160–200 CZK / 人（需出發前確認）",
      "url": "https://www.dianakv.cz/en/",
      "mapQuery": "Lanová dráha Diana Karlovy Vary",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lanov%C3%A1+dr%C3%A1ha+Diana+Karlovy+Vary"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lanov%C3%A1+dr%C3%A1ha+Diana+Karlovy+Vary",
+     "guideId": "diana-tower"
     },
     {
      "time": "1845",
@@ -3914,7 +3965,8 @@ html.cute-theme.app-root {
       "彩繪塔留待明天上午再登頂"
      ],
      "mapQuery": "Plášťový most Český Krumlov",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pl%C3%A1%C5%A1%C5%A5ov%C3%BD+most+%C4%8Cesk%C3%BD+Krumlov"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pl%C3%A1%C5%A1%C5%A5ov%C3%BD+most+%C4%8Cesk%C3%BD+Krumlov",
+     "guideId": "cloak-bridge"
     },
     {
      "time": "1830",
@@ -4003,7 +4055,8 @@ html.cute-theme.app-root {
      "cost": "50 CZK（僅塔樓）或 280 CZK（含博物館）",
      "url": "https://www.zamek-ceskykrumlov.cz/en",
      "mapQuery": "Castle Tower Český Krumlov",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Castle+Tower+%C4%8Cesk%C3%BD+Krumlov"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Castle+Tower+%C4%8Cesk%C3%BD+Krumlov",
+     "guideId": "krumlov-tower"
     },
     {
      "time": "1230",
@@ -4196,7 +4249,8 @@ html.cute-theme.app-root {
       "順便在佩斯河岸吃碗熱牛肉湯"
      ],
      "mapQuery": "Széchenyi Lánchíd Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sz%C3%A9chenyi+L%C3%A1nch%C3%ADd+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sz%C3%A9chenyi+L%C3%A1nch%C3%ADd+Budapest",
+     "guideId": "chain-bridge"
     },
     {
      "time": "2200",
@@ -4296,7 +4350,8 @@ html.cute-theme.app-root {
      "cost": "約 2,400–6,000 HUF / 人（需確認）",
      "url": "https://www.bazilika.biz/en",
      "mapQuery": "Szent István-bazilika Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Szent+Istv%C3%A1n-bazilika+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Szent+Istv%C3%A1n-bazilika+Budapest",
+     "guideId": "stephen-basilica"
     },
     {
      "time": "1700",
@@ -4321,7 +4376,8 @@ html.cute-theme.app-root {
       "步行約 15–20 分順路消化開胃"
      ],
      "mapQuery": "Hungarian State Opera Andrássy út Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarian+State+Opera+Andr%C3%A1ssy+%C3%BAt+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarian+State+Opera+Andr%C3%A1ssy+%C3%BAt+Budapest",
+     "guideId": "hungarian-opera"
     },
     {
      "time": "1900",
@@ -4423,7 +4479,8 @@ html.cute-theme.app-root {
      ],
      "cost": "戶外庭院免費",
      "mapQuery": "Budavári Palota Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budav%C3%A1ri+Palota+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budav%C3%A1ri+Palota+Budapest",
+     "guideId": "buda-palace"
     },
     {
      "time": "1530",
@@ -4438,7 +4495,8 @@ html.cute-theme.app-root {
      "cost": "約 3,100 HUF / 人（約 NT$280，需確認）",
      "url": "https://matyas-templom.hu/en",
      "mapQuery": "Mátyás-templom Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=M%C3%A1ty%C3%A1s-templom+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=M%C3%A1ty%C3%A1s-templom+Budapest",
+     "guideId": "matthias-church"
     },
     {
      "time": "1700",
@@ -4450,7 +4508,8 @@ html.cute-theme.app-root {
       "上層尖塔晚間約 19–20 點後多免費"
      ],
      "mapQuery": "Halászbástya Fisherman's Bastion Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hal%C3%A1szb%C3%A1stya+Fisherman%27s+Bastion+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hal%C3%A1szb%C3%A1stya+Fisherman%27s+Bastion+Budapest",
+     "guideId": "fishermans-bastion"
     },
     {
      "time": "1845",
@@ -4473,7 +4532,8 @@ html.cute-theme.app-root {
       "20:15–21:15 藍調到點燈最絕美"
      ],
      "mapQuery": "Halászbástya Fisherman's Bastion Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hal%C3%A1szb%C3%A1stya+Fisherman%27s+Bastion+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hal%C3%A1szb%C3%A1stya+Fisherman%27s+Bastion+Budapest",
+     "guideId": "fishermans-bastion"
     },
     {
      "time": "2145",
@@ -4549,7 +4609,8 @@ html.cute-theme.app-root {
      "cost": "約 14,800–15,800 HUF / 人（需確認）",
      "url": "https://www.szechenyibath.hu/",
      "mapQuery": "Széchenyi Thermal Bath Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sz%C3%A9chenyi+Thermal+Bath+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sz%C3%A9chenyi+Thermal+Bath+Budapest",
+     "guideId": "szechenyi-baths"
     },
     {
      "time": "1515",
@@ -4575,7 +4636,8 @@ html.cute-theme.app-root {
       "傍晚斜陽拍英雄廣場雕像最壯觀"
      ],
      "mapQuery": "Hősök tere Heroes' Square Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=H%C5%91s%C3%B6k+tere+Heroes%27+Square+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=H%C5%91s%C3%B6k+tere+Heroes%27+Square+Budapest",
+     "guideId": "heroes-square"
     },
     {
      "time": "1800",
@@ -4844,7 +4906,8 @@ html.cute-theme.app-root {
      "cost": "約 14,000 HUF / 人（約 NT$1,260，需確認）",
      "url": "https://www.jegymester.hu/en/production/480000/parlamenti-latogatas",
      "mapQuery": "Hungarian Parliament Building Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarian+Parliament+Building+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarian+Parliament+Building+Budapest",
+     "guideId": "hungarian-parliament"
     },
     {
      "time": "1445",
@@ -4856,7 +4919,8 @@ html.cute-theme.app-root {
       "傍晚前順路搭地鐵去紐約咖啡館"
      ],
      "mapQuery": "Shoes on the Danube Bank Budapest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shoes+on+the+Danube+Bank+Budapest"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shoes+on+the+Danube+Bank+Budapest",
+     "guideId": "danube-shoes"
     },
     {
      "time": "1530",
@@ -5043,7 +5107,8 @@ html.cute-theme.app-root {
      ],
      "cost": "前廳免費（登塔約 €6–7）",
      "mapQuery": "Stephansdom Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Stephansdom+Wien"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Stephansdom+Wien",
+     "guideId": "stephens-cathedral"
     },
     {
      "time": "1630",
@@ -5055,7 +5120,8 @@ html.cute-theme.app-root {
       "精簡掉下午茶留肚子吃超大炸豬排"
      ],
      "mapQuery": "Hofburg Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hofburg+Wien"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hofburg+Wien",
+     "guideId": "hofburg"
     },
     {
      "time": "1800",
@@ -5200,7 +5266,8 @@ html.cute-theme.app-root {
       "可順逛天主教堂與人骨屋（約 €2）"
      ],
      "mapQuery": "Aussichtspunkt Hallstatt Gosaumühlstraße",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aussichtspunkt+Hallstatt+Gosaum%C3%BChlstra%C3%9Fe"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aussichtspunkt+Hallstatt+Gosaum%C3%BChlstra%C3%9Fe",
+     "guideId": "hallstatt-viewpoint"
     },
     {
      "time": "1215",
@@ -5358,7 +5425,8 @@ html.cute-theme.app-root {
      "cost": "花園免費（皇宮內部選配 €30–42）",
      "url": "https://www.schoenbrunn.at/en/",
      "mapQuery": "Schloss Schönbrunn Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schloss+Sch%C3%B6nbrunn+Wien"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schloss+Sch%C3%B6nbrunn+Wien",
+     "guideId": "schoenbrunn"
     },
     {
      "time": "1345",
@@ -5401,7 +5469,8 @@ html.cute-theme.app-root {
      "cost": "約 €23 / 人（約 NT$805，需確認）",
      "url": "https://www.belvedere.at/en",
      "mapQuery": "Upper Belvedere Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Upper+Belvedere+Wien"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Upper+Belvedere+Wien",
+     "guideId": "upper-belvedere"
     },
     {
      "time": "1730",
@@ -5439,7 +5508,8 @@ html.cute-theme.app-root {
      ],
      "url": "https://www.wiener-staatsoper.at/en/",
      "mapQuery": "Wiener Staatsoper Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wiener+Staatsoper+Wien"
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wiener+Staatsoper+Wien",
+     "guideId": "vienna-opera"
     },
     {
      "time": "2200",
@@ -6153,6 +6223,278 @@ html.cute-theme.app-root {
   {
    "title": "奧地利 2027 年國定假日查詢（5/27 Fronleichnam 基督聖體聖血節）",
    "url": "https://publicholidays.at/2027-dates/"
+  }
+ ],
+ "attractionGuides": [
+  {
+   "id": "powder-gate",
+   "title": "火藥塔",
+   "source": "https://prague.eu/en/objevujte/powder-gate-tower-prasna-brana",
+   "story": "站在共和國廣場，先看這座深色的尖塔，再看看旁邊明亮的市民會館。同一個路口就能看見兩種很不一樣的布拉格。火藥塔曾是舊城的門，也是國王前往城堡加冕的路線起點。後來塔裡拿來放火藥，大家就這樣叫它。拍照時站在廣場人行區，把塔拱和相鄰會館一起收進畫面。靠近會館那一側時，不妨抬頭找找石雕，有些細節在塔下比遠看更有意思。",
+   "dates": [
+    "2027-05-13"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "astronomical-clock",
+   "title": "布拉格天文鐘",
+   "source": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem",
+   "story": "舊城廣場這座鐘從中世紀一路走到今天。上面的大圓盤可以看太陽與月亮的位置，下面則是日曆。報時前先找找上方兩扇小窗，十二使徒會輪流經過；旁邊那尊骷髏也有自己的動作。想拍到整座鐘，可以在廣場往後退幾步，讓兩個圓盤和小窗一起入鏡。二戰末期，市政廳遭重創，鐘也受到損傷。今天看到的表演，是修復後重新回到廣場日常的一幕。",
+   "dates": [
+    "2027-05-13"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "charles-bridge",
+   "title": "查理大橋",
+   "source": "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
+   "story": "查理大橋把舊城和小城連在一起。修橋以前，這一帶有座叫朱迪絲橋的石橋，後來被洪水沖毀，才有今天由查理四世推動的新橋。過橋時慢慢看兩邊的雕像，有些原作因風雨與洪水移到了室內，現在留在橋上的是複製品。想拍橋的氣勢，可以從舊城橋塔下沿著橋面取景，把雕像排成一列。若走到河岸回頭看，則能順著橋拱把伏爾塔瓦河拍進去。",
+   "dates": [
+    "2027-05-14"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "prague-castle",
+   "title": "布拉格城堡與聖維特大教堂",
+   "source": "https://prague.eu/en/objevujte/prague-castle-prazsky-hrad",
+   "story": "布拉格城堡是一整片由庭院、宮殿和教堂組成的區域。走進來先認尖塔，最高的那組屬於聖維特大教堂。這裡曾舉行王室加冕，也安葬了幾位波希米亞的統治者。在第三庭院拍照，可以稍微走到斜角，把高塔、門面和前方的人群一起拍出比例。如果進到教堂裡，可以停下來看看透進來的彩光。從河對岸看到的城堡天際線，就是這些不同時代的建築一起組成的。",
+   "dates": [
+    "2027-05-14"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "lennon-wall",
+   "title": "列儂牆",
+   "source": "https://prague.eu/en/objevujte/john-lennon-wall-zed-johna-lennona/",
+   "story": "這道牆原本只是花園外牆。約翰・列儂過世後，有人在牆上畫了他的臉，後來又有人留下歌詞、和平標誌和自己的話。當時人們透過這些留言表達心聲，有些筆跡被蓋掉後，又有新的出現。現在來看，畫面常常跟舊照片不一樣。可以站在對面人行處，先拍整面牆，再挑一小塊顏色或文字當近照。走去康帕島前，不妨互相找找看，各自最先看到的是哪一筆。",
+   "dates": [
+    "2027-05-14"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "dancing-house",
+   "title": "跳舞的房子",
+   "source": "https://prague.eu/en/objevujte/dancing-house-tancici-dum",
+   "story": "伏爾塔瓦河邊這棟樓像有兩個人在跳舞。玻璃塔在腰部向內彎，旁邊那座比較穩重的塔則往它靠過去。設計借了電影舞伴的形象，兩位舞者是金吉・羅傑斯與佛雷德・亞斯坦。到河岸側的人行道找角度，最好能同時看見兩座塔和路口的弧線。也可以把旁邊整齊的老屋拉進畫面，對照大樓的窗戶怎麼上下移動。看久一點，你可能會覺得連屋頂都在跟著轉身。",
+   "dates": [
+    "2027-05-15"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "vysehrad",
+   "title": "高堡",
+   "source": "https://prague.eu/en/objevujte/vysehrad/",
+   "story": "高堡在河彎上方，走上城牆旁的步道，伏爾塔瓦河往兩邊展開。這片高地很早就有聚落，後來又成了防禦工事。園裡可以找圓圓的聖馬丁小教堂，再看聖彼得與聖保羅教堂的雙塔。城牆觀景處適合拍河面和遠方屋頂，記得站在步道內。還有個和昨天行程相連的小故事：查理大橋上有些老雕像原作移進了高堡的地下空間，橋和堡因此有了另一層關係。",
+   "dates": [
+    "2027-05-15"
+   ],
+   "city": "布拉格"
+  },
+  {
+   "id": "mill-colonnade",
+   "title": "磨坊迴廊",
+   "source": "https://www.karlovyvary.cz/en/mlynska-kolonada",
+   "story": "順著特普拉河走，這一長排石柱就是磨坊迴廊。十九世紀興建的廊道把好幾處泉口遮在屋簷下，人們可以一邊散步，一邊停在泉口看水。往上找找屋頂沿線的石像，一共十二座，分別代表一年中的十二個月。站在走廊一端順著柱子拍，重複的線條會把視線帶到另一頭。拍完再靠近看看泉名，這裡五處泉口各有名字，沿著走一小段就像在讀小鎮自己的地圖。",
+   "dates": [
+    "2027-05-16"
+   ],
+   "city": "卡羅維瓦利"
+  },
+  {
+   "id": "diana-tower",
+   "title": "戴安娜觀景塔",
+   "source": "https://www.dpkv.cz/en/diana/diana-observation-tower/",
+   "story": "在普普大飯店附近轉進纜車站，上坡一段就到了戴安娜觀景塔。從鎮中心看，旅館和迴廊貼著河排開；上到高處，才看出整座溫泉城是被森林和山坡抱在中間。這座石塔有一圈觀景平台，視線好的時候還能望見更遠的山。取景時可以讓近處樹梢留在畫面下緣，讓河谷深度更明顯。也可以回頭找找剛才上車的位置，那條從飯店旁鑽進林子的短路，從高處看就很好認。",
+   "dates": [
+    "2027-05-16"
+   ],
+   "city": "卡羅維瓦利"
+  },
+  {
+   "id": "cloak-bridge",
+   "title": "庫倫洛夫斗篷橋",
+   "source": "https://www.visitceskykrumlov.cz/en/description-of-castle-complex-cesky-krumlov/30/",
+   "story": "從庫倫洛夫城堡一路往花園走，眼前這座跨過落差的橋，一層一層疊得像小樓房。它把城堡幾段分開的建築和花園路線連起來，上層還有廊道。走到橋上別急，先靠觀景處看看下方的河彎和紅瓦。想拍橋本身，可以到下方公開步道往上仰拍，石拱一層疊一層最清楚。橋上的雕像也值得看一眼，部分原作為了保存，已移到城堡地窖的石雕收藏空間。",
+   "dates": [
+    "2027-05-17"
+   ],
+   "city": "庫倫洛夫"
+  },
+  {
+   "id": "krumlov-tower",
+   "title": "庫倫洛夫城堡彩繪塔",
+   "source": "https://www.ckrumlov.info/en/sights-and-culture-40-castle-museum-and-castle-tower/",
+   "story": "庫倫洛夫在遠處最好認的，就是這座有彩繪的圓塔。抬頭看塔身，窗邊和牆面的花紋會讓直直的塔像穿了一件有圖案的衣服。捷克作家恰佩克稱它是最有塔樣的一座塔，來到這裡，倒不難懂這句話。登上塔頂，伏爾塔瓦河繞過老城的形狀最清楚，拍照可以讓河彎和屋頂一起入鏡。想留力氣，也能在城堡庭院裡找個斜角，讓彩繪塔從老牆後面探出來。",
+   "dates": [
+    "2027-05-18"
+   ],
+   "city": "庫倫洛夫"
+  },
+  {
+   "id": "chain-bridge",
+   "title": "塞切尼鏈橋",
+   "source": "https://www.budapestinfo.hu/en/chain-bridge",
+   "story": "這是把布達和佩斯接在一起的第一座固定橋。塞切尼伯爵有一次得趕路，河上卻有浮冰，把他困在佩斯好幾天。這段經驗讓他更想促成一座全年都能使用的橋。現在看吊在石塔之間的長鏈，就知道橋名從哪裡來。夜晚可以站在佩斯河岸，把亮著燈的橋和後方的城堡山一起拍進去。若走上橋面，別忘了回頭看橋頭的石獅，從橋上和從河岸看到的輪廓很不一樣。",
+   "dates": [
+    "2027-05-19"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "stephen-basilica",
+   "title": "聖伊什特萬聖殿",
+   "source": "https://www.budapestinfo.hu/en/st-stephens-basilica-en",
+   "story": "從廣場正面看，兩側鐘塔把視線帶到中間的大圓頂。這座聖殿以匈牙利第一位國王伊什特萬為名，裡面保存著被視為國家重要聖物的「聖右手」。去看圓頂前，可以先從廣場較遠的一端拍下整座立面，再走近看門上石雕。登高後，可用屋頂在下、圓頂外緣在旁的角度拍市中心。把照片拿回來和國會大廈比較，會發現兩棟代表不同公共生活的地標，在天際線上各有自己的輪廓。",
+   "dates": [
+    "2027-05-20"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "hungarian-opera",
+   "title": "匈牙利國家歌劇院",
+   "source": "https://www.opera.hu/en/about-us/building/opera/the-construction-of-the-opera-house/",
+   "story": "安德拉什大街這座歌劇院，看起來像一棟宮殿。當年原有的劇院得同時演戲和歌劇，舞台安排越來越吃力，才有人提出建一座專用的劇院。後來由米克洛什・伊布爾設計，為這條街留下現在的門廊和雕飾。想拍外觀，可從對面人行道把拱門和樓上的雕像一起收進畫面。再往旁邊走幾步，看看大街兩側的建築高度，就能想像歌劇院為什麼像是大街上特別留出來的一個舞台。",
+   "dates": [
+    "2027-05-20"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "buda-palace",
+   "title": "布達皇宮",
+   "source": "https://visitbudavar.com/en/",
+   "story": "布達皇宮在城堡山上，遠遠就看得到圓頂。王室居住的時代已經過去，宮殿空間後來成了博物館與公共文化設施，匈牙利國家美術館也在這裡。從庭院轉到面向多瑙河的露台，可以把河岸、橋和佩斯那一側的市景排進同一張照片。若先順著山坡看一眼，再走到庭院中央回頭看，會發現外頭看見的一整座大宮殿，其實是由好幾個院子和翼樓連起來的。",
+   "dates": [
+    "2027-05-21"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "matthias-church",
+   "title": "馬加什教堂",
+   "source": "https://www.mnb.hu/letoltes/budapest-guide-2024.pdf#page=8",
+   "story": "在城堡山一抬頭，最先抓住目光的常是馬加什教堂那片彩色屋頂。退到聖三一廣場的一角，屋瓦的花紋比貼近牆邊更容易看完整，尖塔也能一併入鏡。這座教堂歷經改建，還曾在鄂圖曼統治時期被當作清真寺使用，後來又恢復教堂身分，成為王室舉行加冕的地方。拍完屋頂，再往漁人堡方向走一小段回頭看，會發現同一面屋瓦在不同角度會露出不一樣的色塊。",
+   "dates": [
+    "2027-05-21"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "fishermans-bastion",
+   "title": "漁人堡",
+   "source": "https://www.gotobuda.com/attractions/fishermans-bastion",
+   "story": "白色尖塔和一排排拱窗，讓漁人堡看起來像故事書裡的城堡。眼前這組建築是為了紀念與觀景而設計，和旁邊馬加什教堂的修復計畫有關。名稱可能跟山下的漁人區有關。找一扇面河的拱窗，讓拱門當相框，對岸的國會大廈正好能成為主角。白天先看清楚河兩岸的屋頂，晚上回來再看燈光，同一個地方能留下一張很清楚的城市照片，也能留下一張只認光線的夜景。",
+   "dates": [
+    "2027-05-21"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "szechenyi-baths",
+   "title": "塞切尼溫泉浴場",
+   "source": "https://www.budapestinfo.hu/en/top-sights",
+   "story": "塞切尼浴場在城市公園裡。先看看包住戶外池的黃色建築，再想想熱水是從哪裡來的。這裡的泉水來自地下深井，升到地面後供應浴場，是布達佩斯把地下資源變成市民生活的一個例子。想拍建築可以在入口外的公共區域找角度，讓門面和樹影一起入鏡。到了池邊，把手機收好也不妨礙觀察：在庭院中回看一圈，會發現這些窗戶和迴廊把泡湯的人和外面的公園隔成了兩個世界。",
+   "dates": [
+    "2027-05-22"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "heroes-square",
+   "title": "英雄廣場",
+   "source": "https://www.budapestinfo.hu/en/hosok-tere",
+   "story": "從安德拉什大街走到盡頭，遠遠就能看見高柱上的天使。英雄廣場的紀念群像和匈牙利建國千年紀念有關，柱腳一帶是七位部族首領，後方半圓列柱又排著不同年代的人物。先站在廣場中線拍一張，兩邊石柱的弧形才會對稱。再往側面看，廣場左右各有一座展館，從中央紀念碑走到城市公園的短短一段，其實也把紀念歷史、看展覽和週末散步這幾件事接在一起。",
+   "dates": [
+    "2027-05-22"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "hungarian-parliament",
+   "title": "匈牙利國會大廈",
+   "source": "https://www.budapestinfo.hu/en/parliament",
+   "story": "多瑙河邊這座長長的建築，中央是大圓頂，兩翼排滿尖塔。它至今仍是匈牙利國會使用的地方，裡面也保存著匈牙利聖冠。進去後留意樓梯和圓頂大廳，房間越亮，越能看清裝飾的層次。想拍外觀，近看適合找窗戶和雕刻，完整倒影與長長的兩翼則更適合在布達那一岸取景。把兩邊照片放在一起，一張記得它的細節，另一張就會記得為什麼遠遠過河也能一眼認出它。",
+   "dates": [
+    "2027-05-24"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "danube-shoes",
+   "title": "多瑙河畔之鞋",
+   "source": "https://www.budapestinfo.hu/en/shoes-on-the-danube-bank",
+   "story": "河堤上的鞋有大有小，鞋尖有的朝水，也有的斜著放。它們是鑄鐵做的，紀念二戰末期遭箭十字黨殺害的猶太人。遇害的人被迫在河邊脫鞋，兩位創作者便把留下來的鞋做成這座紀念碑。常有人放一顆石子或點一支蠟燭，走過時可以停一會兒。想留下一張記錄，從步道側面拍鞋和河水就好，讓憑弔的人有空間。比較小的鞋，也提醒我們這些家庭裡有孩子。",
+   "dates": [
+    "2027-05-24"
+   ],
+   "city": "布達佩斯"
+  },
+  {
+   "id": "stephens-cathedral",
+   "title": "維也納聖斯德望主教座堂",
+   "source": "https://www.wien.info/en/see-do/sights-from-a-to-z/st-stephens-cathedral-359690",
+   "story": "一到斯德望廣場，先順著高高的尖塔往上看，再看看教堂另一側的彩色屋瓦。屋瓦不只排出花紋，也拼出了老帝國的雙頭鷹和維也納的徽章。北塔有一口著名大鐘叫普梅林，它和高高的南塔分別在兩側。拍照時可以沿廣場外圍走半圈，找到同時能看見塔尖與斜屋頂的位置。街口的現代店面也能當前景，照出維也納人每天買東西、上班時都會經過這座老教堂的樣子。",
+   "dates": [
+    "2027-05-25"
+   ],
+   "city": "維也納"
+  },
+  {
+   "id": "hofburg",
+   "title": "霍夫堡皇宮",
+   "source": "https://www.wien.info/en/art-culture/imperial-sights/imperial-palace-348842",
+   "story": "霍夫堡是哈布斯堡家族住過的宮殿群。不同時期的人把居所一段段擴大，才有今天一個院子連著另一個院子的格局。走進去看看紅黑色的瑞士門，它通往歷史較早的那一翼，和英雄廣場開闊的弧形建築很不一樣。拍照可以在英雄廣場往後退一點，把宮殿長長的外牆和廣場留在一起。經過老禮拜堂時也可以抬頭找找，維也納少年合唱團至今和這座小教堂的彌撒傳統相連。",
+   "dates": [
+    "2027-05-25"
+   ],
+   "city": "維也納"
+  },
+  {
+   "id": "hallstatt-viewpoint",
+   "title": "哈修塔特明信片觀景點",
+   "source": "https://whc.unesco.org/en/list/806/",
+   "story": "哈修塔特的房子擠在山腳和湖面之間，站在村北的觀景步道，就能把教堂尖塔、湖和山拍在一起。這一帶的鹽礦在史前就已開採，也讓這片看似偏僻的湖岸很早就有人生活。試試把水面留多一點，風小時，屋子會在湖上多出一排倒影。往廣場走時再看看靠山的屋子，會發現街道有自己的高度和坡度。明信片上整整齊齊的一排房子，近看其實是順著不平的地形一棟一棟找到位置。",
+   "dates": [
+    "2027-05-26"
+   ],
+   "city": "哈修塔特"
+  },
+  {
+   "id": "schoenbrunn",
+   "title": "美泉宮花園與凱旋門",
+   "source": "https://www.schoenbrunn.at/en/about-schoenbrunn/gardens/tour-through-the-park/gloriette",
+   "story": "從美泉宮走到花園中央，對著山坡抬頭，就能看見一排拱門。大家常叫它凱旋門，園方叫它格洛麗埃特。十八世紀整修花園時，有些柱子與拱門的材料其實是從另一座老宮殿搬來的。想拍宮殿和花園的對稱，可以站在中央步道回頭拍；想拍山上的拱門，則可以在坡腳稍微拉遠，把草地留在前景。一路慢慢走，欄杆和花圃會把視線帶向山頂，這正是這座花園很耐看的地方。",
+   "dates": [
+    "2027-05-27"
+   ],
+   "city": "維也納"
+  },
+  {
+   "id": "upper-belvedere",
+   "title": "上美景宮與《吻》",
+   "source": "https://www.belvedere.at/en/visit/upper-belvedere",
+   "story": "上美景宮原是巴洛克式宮殿，現在收藏奧地利重要的藝術作品。走到克林姆的《吻》前，可以先看兩個人的衣服：一邊是較硬朗的方塊，另一邊是圓形與花樣，兩種圖案貼在一起才看出相擁姿勢。金色背景和衣服幾乎連成一片，反而讓露出的臉和手特別醒目。想留照片，可以在館外從花園中軸對準宮殿，室內則依館方當天指示。看完再走向花園，回想金色畫面和石砌宮殿各是怎麼使用光線的。",
+   "dates": [
+    "2027-05-27"
+   ],
+   "city": "維也納"
+  },
+  {
+   "id": "vienna-opera",
+   "title": "維也納國家歌劇院",
+   "source": "https://upstream.wiener-staatsoper.at/en/history/",
+   "story": "維也納國家歌劇院開幕那天，演的是莫札特的《唐喬望尼》，唱的卻是德語。為了決定首演曲目，當時討論了好一陣子，最後才選到這部戲。今天看演出前，可以先在環城大道對面的人行區，把一整排拱門和門口來往的人拍進去。進場後若走過樓梯或長廊，不妨聽聽四周的聲音：開演前大家還在交談，燈暗下來只剩樂聲。這個變化也很值得記住，像為同一棟房子拍了兩張不同的照片。",
+   "dates": [
+    "2027-05-27"
+   ],
+   "city": "維也納"
   }
  ]
 }
@@ -11908,7 +12250,7 @@ function note(name, value) {
 const slotIcons = { flight: '✈️', transit: '🚆', transport: '🚆', sight: '✦', meal: '🍽️', hotel: '🛏️', shop: '🛍️', note: '✎' }
 const travelDays = Number(trip.travelDays) || days.filter(day => day.day > 0 && day.country !== 'TW').length || days.length || 17
 
-function cityBanner(day, summary) {
+function cityArtwork(day) {
   const location = locationFor(day)
   const key = (location.trip || location.stop || 'taiwan').replace(/^prague-\d+$/, 'prague')
   const theme = ['prague', 'ck', 'budapest', 'vienna', 'hallstatt', 'kv', 'szentendre', 'taiwan'].includes(key) ? key : 'taiwan'
@@ -11921,7 +12263,12 @@ function cityBanner(day, summary) {
   const silhouette = document.createElementNS(ns, 'use')
   silhouette.setAttribute('href', '#sky-' + theme)
   drawing.append(silhouette)
+  banner.append(drawing)
+  return banner
+}
 
+function cityBanner(day, summary) {
+  const banner = cityArtwork(day)
   const info = element('div', '', 'city-info')
   const meta = element('p', '', 'city-meta')
   const emoji = element('span', summary?.emoji || '📍', 'day-emoji')
@@ -11939,7 +12286,7 @@ function cityBanner(day, summary) {
   bar.setAttribute('aria-label', '旅程進度')
   bar.setAttribute('aria-valuetext', caption)
   progress.append(element('span', caption), bar)
-  banner.append(drawing, info, progress)
+  banner.append(info, progress)
   return banner
 }
 
@@ -11968,6 +12315,12 @@ function slotItem(slot) {
   const actions = element('div', '', 'slot-actions')
   const map = mapAnchor(slot)
   if (map) actions.append(map)
+  if (slot.guideId) {
+    const guide = element('a', '🎧 導覽', 'app-button slot-guide')
+    guide.href = '#guides/' + slot.guideId
+    guide.setAttribute('aria-label', '景點導覽：' + guideById.get(slot.guideId).title)
+    actions.append(guide)
+  }
   const anchor = link(slot.linkLabel || '查看詳細資訊', slot.url)
   if (anchor) {
     anchor.classList.add('hotel-link')
@@ -13055,7 +13408,7 @@ function renderExtras() {
     if (id === 'apps' && !array(overview.apps?.groups).length) continue
     if (id === 'staychoice' && !array(overview.lodgingChoice?.segments).length) continue
     const card = element('details', '', 'extra')
-    card.id = id
+    card.id = id === 'guides' ? 'extra-guides' : id
     const toggle = element('summary')
     const controls = element('span', '', 'extra-control')
     const progress = element('span', '', 'booking-progress')
@@ -17125,6 +17478,7 @@ const APP_PAGES = {
   stay: { title: '住宿選擇', en: 'STAYS', hint: '比較這趟住哪裡', icon: 'bed' },
   info: { title: '航班與旅途資訊', en: 'TRIP INFO', hint: '航班、預算與入境', icon: 'info' },
   nearby: { title: '附近急尋', en: 'NEARBY', hint: '廁所、藥局與超市', icon: 'pin', tool: true },
+  guides: { title: '景點導覽', hint: '聽景點故事，找拍照位置', icon: 'sound' },
   phrase: { title: '大字卡', en: 'SHOW & SAY', hint: '放大給對方看', icon: 'phrase', tool: true },
   menu: { title: '點菜單', en: 'ORDER', hint: '查菜色與小費', icon: 'menu', tool: true },
   rate: { title: '匯率', en: 'EXCHANGE', hint: '換算成新台幣', icon: 'rate', tool: true },
@@ -17149,7 +17503,7 @@ const APP_PAGES = {
 const APP_GROUPS = [
   { id: 'now', title: '今天', note: '今天去哪、要帶什麼', pages: ['today', 'checks'] },
   { id: 'trip', title: '行程與住宿', note: '全程 19 天（歐洲 17 天 16 夜）與住宿', pages: ['days', 'route', 'stay', 'info'] },
-  { id: 'local', title: '當地好幫手', note: '看不懂、找不到的時候', pages: ['nearby', 'phrase', 'menu', 'rate', 'weather'] },
+  { id: 'local', title: '當地好幫手', note: '看不懂、找不到的時候', pages: ['nearby', 'phrase', 'menu', 'rate', 'weather', 'guides'] },
   { id: 'safety', title: '安心與緊急', note: '遇到狀況先看這裡', pages: ['emergency', 'lost', 'medicine', 'clock'] },
   { id: 'prep', title: '行前準備', note: '出發前一項一項準備好', pages: ['todo', 'packing', 'customs', 'tax'] },
   { id: 'keep', title: '花費與回憶', note: '票券、花費和照片都在這', pages: ['expense', 'tickets', 'memory'] },
@@ -17162,6 +17516,7 @@ const APP_GROUP_ORDER = {
 }
 const MOBILE_TILE_LIMIT = 4 // 手機每組先顯示 4 個方塊，其餘收在「更多」
 const phaseWords = { pre: '行前', trip: '旅途中', post: '旅後' }
+const guideById = new Map(array(data.attractionGuides).map(guide => [guide.id, guide]))
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const appMotion = () => reducedMotion() ? 0 : 200
@@ -17192,12 +17547,15 @@ function setFontSize(value) {
 function appHeading(id) {
   const page = APP_PAGES[id]
   const head = element('div', '', 'app-heading')
-  const caption = element('p', page.en, 'app-caption')
-  caption.lang = 'en'
+  if (page.en) {
+    const caption = element('p', page.en, 'app-caption')
+    caption.lang = 'en'
+    head.append(caption)
+  }
   const title = element('h1', page.title)
   title.id = 'page-title-' + id
   title.tabIndex = -1
-  head.append(caption, title, element('p', page.hint, 'app-muted app-heading-hint'))
+  head.append(title, element('p', page.hint, 'app-muted app-heading-hint'))
   return head
 }
 
@@ -17223,6 +17581,16 @@ function appBuildPages() {
       section.hidden = true
       const body = element('div', '', 'tool-body tk-stack')
       body.id = 'tool-body-' + id
+      section.append(body)
+      main.append(section)
+    }
+    if (id === 'guides') {
+      section = element('section', '', 'app-page app-tool-page')
+      section.id = 'page-guides'
+      section.dataset.page = id
+      section.hidden = true
+      const body = element('div', '', 'app-stack guides-body')
+      body.id = 'guides-body'
       section.append(body)
       main.append(section)
     }
@@ -17252,10 +17620,11 @@ function appParse(hash) {
   }
   if (!APP_PAGES[page]) page = 'home'
   const date = APP_PAGES[page].dated && byDate.has(sub) ? sub : ''
-  return { page, date, settings, hash: '#' + page + (date ? '/' + date : '') + (settings ? '?settings=1' : '') }
+  const guide = page === 'guides' && guideById.has(sub) ? sub : ''
+  return { page, date, guide, settings, hash: '#' + page + (date || guide ? '/' + (date || guide) : '') + (settings ? '?settings=1' : '') }
 }
 
-const appKey = state => state.page + (state.date ? '/' + state.date : '')
+const appKey = state => state.page + (state.date || state.guide ? '/' + (state.date || state.guide) : '')
 const appUrl = hash => location.pathname + location.search + hash
 function appReplace(hash, state = history.state) {
   history.replaceState(state, '', appUrl(hash))
@@ -17270,13 +17639,13 @@ function appRoute() {
   const prev = appState
   if (prev && prev.hash === next.hash) return
   appState = next
-  if (!prev || prev.page !== next.page || prev.date !== next.date) appShowPage(next, prev)
+  if (!prev || appKey(prev) !== appKey(next)) appShowPage(next, prev)
   appSyncSettings(next.settings, !!prev?.settings)
 }
 
 function appShowPage(next, prev) {
   if (prev) appScroll[appKey(prev)] = scrollY
-  if (prev && (prev.page !== next.page || prev.date !== next.date)) {
+  if (prev && appKey(prev) !== appKey(next)) {
     if (typeof stopSpeech === 'function') stopSpeech()
   }
   if (prev && prev.page !== next.page) {
@@ -17294,6 +17663,15 @@ function appShowPage(next, prev) {
   if (next.page === 'today') { appPlaceChecks('today'); renderTodayPlan(next.date) }
   if (next.page === 'checks') appPlaceChecks('checks')
   if (next.page === 'days') appShowDays(next.date)
+  if (next.page === 'guides') {
+    appRenderGuides()
+    const card = next.guide && get('guide-' + next.guide)
+    if (card) {
+      card.focus({ preventScroll: true })
+      if (appState === next) card.scrollIntoView({ block: 'start' })
+      return
+    }
+  }
   if (info.tool) showTool(next.page, true)
   if (info.group) cuteRenderGroupPage(next.page)
   // 回到看過的頁面停在原位（例如 19 天總覽）；第一次開的頁面從標題開始
@@ -17301,6 +17679,51 @@ function appShowPage(next, prev) {
   scrollTo(0, target)
   requestAnimationFrame(() => { if (appState === next && Math.abs(scrollY - target) > 2) scrollTo(0, target) })
   appFocus(next, prev)
+}
+
+function appRenderGuides() {
+  const lens = link('📷 拍照查看', 'https://lens.google.com/')
+  lens.className = 'app-button app-button--primary guide-lens-link'
+  lens.setAttribute('aria-label', '拍照查看，開啟 Google 智慧鏡頭')
+  const photo = element('div', '', 'app-panel guide-photo')
+  photo.append(lens, paragraph('需要網路。開啟 Google App，點搜尋欄的相機圖示，再拍照或選一張照片。', 'app-muted'))
+
+  const today = tkContext().day?.date
+  const groups = new Map()
+  for (const guide of [...guideById.values()].sort((a, b) => a.city.localeCompare(b.city, 'zh-Hant'))) {
+    const heading = guide.dates.includes(today) ? '今天' : guide.city
+    if (!groups.has(heading)) groups.set(heading, [])
+    groups.get(heading).push(guide)
+  }
+  const sections = []
+  for (const heading of ['今天', ...[...groups.keys()].filter(city => city !== '今天')]) {
+    const guides = groups.get(heading)
+    if (!guides?.length) continue
+    const cards = element('div', '', 'guide-grid')
+    for (const guide of guides) {
+      const card = element('article', '', 'app-panel guide-card')
+      card.id = 'guide-' + guide.id
+      card.tabIndex = -1
+      const title = element('h3', guide.title)
+      title.id = card.id + '-title'
+      card.setAttribute('aria-labelledby', title.id)
+      const frame = element('div', '', 'guide-frame')
+      frame.append(cityArtwork(byDate.get(guide.dates[0])))
+      const actions = element('div', '', 'app-inline')
+      const listen = speechButton(guide.title + '。' + guide.story)
+      if (listen) actions.append(listen)
+      const source = link('資料來源', guide.source)
+      source.className = 'app-button guide-source'
+      source.setAttribute('aria-label', guide.title + '的資料來源')
+      actions.append(source)
+      card.append(frame, title, paragraph(guide.city, 'app-muted'), paragraph(guide.story, 'guide-story'), actions)
+      cards.append(card)
+    }
+    const section = element('section', '', 'app-stack guide-group')
+    section.append(element('h2', heading), cards)
+    sections.push(section)
+  }
+  get('guides-body').replaceChildren(photo, ...sections)
 }
 
 function appFocus(next, prev) {
@@ -17776,6 +18199,7 @@ function appAfterNow() {
   const ctxKey = ctxNow.country + '|' + ctxNow.phase + '|' + (base || '')
   if (ctxKey !== appLastCtxKey) {
     appLastCtxKey = ctxKey
+    if (appState.page === 'guides' && !appState.guide) appRenderGuides()
     if (currentTool && typeof showTool === 'function' && ['rate', 'phrase', 'nearby', 'emergency', 'lost', 'medicine', 'tax'].includes(currentTool)) {
       showTool(currentTool, true)
     }
@@ -18088,6 +18512,13 @@ function initCute() {
   visualViewport?.addEventListener('resize', cuteSyncKeyboard)
   visualViewport?.addEventListener('scroll', cuteSyncKeyboard)
   cuteSyncKeyboard()
+  document.addEventListener('touchstart', () => {}, { passive: true })
+  document.addEventListener('click', event => {
+    const control = event.target.closest?.('button, a[class*="button"], .app-tile, .cute-nav-link, .app-side-link, .tk-tool, summary, .slot-actions a')
+    if (!control || control.matches(':disabled, [aria-disabled="true"]') || cuteReduced()) return
+    if (event.detail > 0 && matchMedia('(pointer: coarse)').matches) navigator.vibrate?.(10)
+    if (control.matches('.slot-guide, .guide-lens-link')) playTramSfx('tip')
+  }, { capture: true })
   // 勾選：在各功能自己的儲存分支之後（冒泡到 document）蓋章
   document.addEventListener('change', event => {
     const box = event.target
