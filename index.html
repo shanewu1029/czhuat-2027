@@ -2113,7 +2113,6 @@ select.tk-field { min-height: 52px; }
 .app-group-note { font-size: 1.125rem; }
 .app-tile { position: relative; color: var(--app-ink); text-decoration: none; }
 .app-tile-icon .tk-icon { width: 26px; height: 26px; }
-.app-tile .app-tile-badge { position: static; inset: auto; padding: 4px 8px; font-weight: 800; }
 .app-tile-hint { font-size: 1.125rem; line-height: 1.35; }
 .app-more { width: 100%; }
 @media (max-width: 599.98px) {
@@ -2634,7 +2633,6 @@ html.cute-theme.app-root {
 .cute-theme .app-tile[data-tone="gold"] .app-tile-icon { color: var(--cute-gold); background: var(--cute-gold-soft); }
 .cute-theme .app-tile-icon .cute-icon { width: 26px; height: 26px; }
 .cute-theme .app-side-link .cute-icon { width: 22px; height: 22px; }
-.cute-theme .app-tile .app-tile-badge { color: var(--cute-rust); background: var(--cute-rust-soft); border: 1px solid var(--cute-rust); }
 
 /* 郵戳回饋（勾選列） */
 .cute-theme .cute-stamp { font-size: 18px; white-space: nowrap; }
@@ -15227,7 +15225,7 @@ function setIconText(node, value) {
 
 // ════════════════════════════════════════════════════════════════════
 // 旅途工具（T-002 第 3 輪）：今日旅伴卡、附近急尋、匯率計算機、大字卡、
-// 點菜單、離線票夾、念給我聽、天氣穿衣、每日回憶、新功能小星星、加入主畫面。
+// 點菜單、離線票夾、念給我聽、天氣穿衣、每日回憶、加入主畫面。
 // build.py 會把這個檔案放進 template-v6.html 主程式的 init() 之前，
 // 所以可以直接使用模板裡的 element、get、days、slotTimeline 等函式與資料。
 // 全部資料只存在這支手機（localStorage／IndexedDB），沒有付費或帳號功能。
@@ -15957,18 +15955,9 @@ const toolList = [
   { id: 'weather', name: '天氣穿衣', render: renderWeatherTool },
   { id: 'memory', name: '回憶牆', render: renderMemories },
 ]
-const seenTools = new Set(array(readJSON(TK.seen, [])))
-
-function markSeen(id) {
-  if (seenTools.has(id)) return
-  seenTools.add(id)
-  storeJSON(TK.seen, [...seenTools])
-  updateBadges()
-}
-
-// 「✦ 新」只留在還沒打開過的工具方塊上
+// R15：移除「✦ 新」標記（保留相容函式供舊呼叫無痛略過，舊 itinerary.seenTools.v1 不影響）
 function updateBadges() {
-  for (const badge of document.querySelectorAll('[data-tool-badge]')) badge.hidden = seenTools.has(badge.dataset.toolBadge)
+  for (const badge of document.querySelectorAll('[data-tool-badge], .app-tile-badge')) badge.hidden = true
 }
 
 // 把工具畫進自己的功能頁（#tool-body-<id>）；force＝重新畫（換國家、存檔後）
@@ -15978,7 +15967,6 @@ function showTool(id, force = false) {
   const body = get('tool-body-' + id)
   if (!tool || !body) return
   currentTool = id
-  markSeen(id)
   if (!force && body.childElementCount) return
   body.replaceChildren()
   tool.render(body, tkContext())
@@ -20039,11 +20027,6 @@ function appTile(id) {
   const icon = element('span', '', 'app-tile-icon')
   icon.append(cutePageIcon(id))
   head.append(icon)
-  if (page.tool) {
-    const badge = element('span', ':icon(spark): 新', 'tk-badge app-tile-badge')
-    badge.dataset.toolBadge = id
-    head.append(badge)
-  }
   tile.append(head, element('strong', page.title, 'app-tile-title'), element('span', page.hint, 'app-tile-hint'))
   return tile
 }
@@ -20093,7 +20076,6 @@ function appRenderHome(force = false) {
     return section
   })
   box.replaceChildren(...sections)
-  updateBadges()
   appRenderRail(phase)
   appRenderHomeRoute(true)
 }
@@ -20728,7 +20710,6 @@ function cuteRenderGroupPage(id) {
     parts.push(btn)
   }
   box.replaceChildren(...parts)
-  if (typeof updateBadges === 'function') updateBadges()
 }
 
 // ── 點綴：票券收好的郵戳、回憶牆拍立得、空白狀態吉祥物（由渲染後的畫面補上，不動資料） ──
