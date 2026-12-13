@@ -177,7 +177,6 @@
     list-style: none; padding: 0; margin-block: 9px 7px;
   }
   .highlights li { font-size: .82rem; color: var(--text); }
-  .highlights li::before { content: "✦"; margin-right: 4px; color: var(--day-accent); font-size: .78em; }
   .day-hotel { font-size: .8rem; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
   .day-content { padding: 12px 14px 13px; }
   .comment { font-size: .86rem; color: var(--muted); white-space: pre-line; }
@@ -532,9 +531,6 @@
   .route-plate .route-tip { z-index: 3; }
 
   /* v6b：趣味設計 */
-  #days-title::before { content: "🗺️ "; }
-  #todo-title::before { content: "🧳 "; }
-  #info-title::before { content: "💡 "; }
   .flight-strip { display: flex; align-items: center; gap: 12px; margin-top: 8px; max-width: 420px; }
   .flight-end { font-size: 18px; font-weight: 760; color: var(--muted); }
   .flight-track {
@@ -701,7 +697,7 @@
   .choice-card:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
   .choice-card.is-checked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
   .choice-card.is-checked::after {
-    content: "✔ 已選"; position: absolute; top: -13px; right: 12px; padding: 0 9px; border-radius: 6px;
+    content: "已選"; position: absolute; top: -13px; right: 12px; padding: 0 9px; border-radius: 6px;
     font-size: 16px; font-weight: 850; line-height: 1.6; background: var(--accent); color: var(--bg);
   }
   .choice-card.is-unavailable { opacity: .62; cursor: not-allowed; }
@@ -771,7 +767,7 @@
   .choice-card.is-out, .choice-card.is-locked { cursor: not-allowed; }
   .choice-card.is-locked { opacity: .55; }
   .choice-card.is-checked::after { z-index: 3; }
-  .choice-card.is-chosen::after { content: "✔ 已選方案"; background: var(--tk-teal-bg); color: var(--tk-teal); border: 1px solid var(--tk-teal); }
+  .choice-card.is-chosen::after { content: "已選方案"; background: var(--tk-teal-bg); color: var(--tk-teal); border: 1px solid var(--tk-teal); }
   .choice-card.is-out::after { content: none; }
   .choice-summary-list li.is-done .choice-summary-seg { color: #7ee2a8; font-weight: 750; }
   [data-theme="light"] .choice-summary-list li.is-done .choice-summary-seg { color: #1d6b3f; }
@@ -802,15 +798,7 @@
   .day-preview-note { color: var(--muted); }
   .day-preview-action { color: var(--accent); margin-top: 2px; font-weight: 680; }
   .nation { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 2px 7px; border: 1px solid var(--line); border-radius: 7px; font-size: 16px; font-weight: 720; color: var(--text); }
-  .nation-icon { display: inline-block; width: 23px; height: 15px; overflow: hidden; border-radius: 2px; }
-  .nation-icon > span { opacity: 0; }
-  .nation-cz .nation-icon { background: linear-gradient(0deg, #d9202c 50%, #fff 50%); position: relative; }
-  .nation-cz .nation-icon::before { position: absolute; content: ""; border: solid transparent; border-width: 7.5px 0 7.5px 9px; border-left-color: #1a4c89; }
-  .nation-hu .nation-icon { background: linear-gradient(#cc3547 33.33%, #fff 33.33% 66.66%, #44734b 66.66%); }
-  .nation-at .nation-icon { background: linear-gradient(#ed2939 33.33%, #fff 33.33% 66.66%, #ed2939 66.66%); }
-  .nation-tw .nation-icon { background: radial-gradient(circle at 25% 23%, #fff 0 2px, transparent 2.4px), linear-gradient(#16386f, #16386f) no-repeat 0 0 / 55% 55%, #e72c38; }
-  .nation-air .nation-icon { width: auto; height: auto; }
-  .nation-air .nation-icon > span { opacity: 1; }
+  .nation-icon { display: inline-flex; align-items: center; }
   .city-meta { flex-wrap: wrap; }
   .city-meta .nation { color: #fff; background: #101d35e8; border-color: #ffffff69; }
   .todo-overview { margin-bottom: 12px; padding: 12px 14px; }
@@ -2767,6 +2755,40 @@ html.cute-theme.app-root {
 .translate-result .translate-result-text { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .translate-history .tk-button { justify-content: flex-start; text-align: start; overflow-wrap: anywhere; }
 
+.travel-icon {
+  --travel-coral: color-mix(in srgb, #e57057 34%, transparent);
+  --travel-mint: color-mix(in srgb, #5eb699 36%, transparent);
+  --travel-gold: color-mix(in srgb, #eab254 38%, transparent);
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 32px;
+  max-height: 32px;
+  flex: none;
+  vertical-align: -.18em;
+  overflow: visible;
+}
+.day-emoji .travel-icon, .stamp-emoji .travel-icon, .app-icon .travel-icon {
+  width: 28px;
+  height: 28px;
+}
+.tr .travel-icon, .flight-plane .travel-icon, .route-traveler .travel-icon {
+  width: 24px;
+  height: 24px;
+}
+.highlights .travel-icon { margin-inline-end: .25em; }
+.speech-inline .travel-icon { margin-inline-end: .2em; }
+.app-tile-icon .travel-icon { width: 26px; height: 26px; }
+.app-side-link .travel-icon { width: 22px; height: 22px; }
+.route-traveler .travel-icon { color: #803d2c; }
+.stamp .stamp-emoji { opacity: 1; }
+.flight-plane { background: #fff2d4; border-radius: 50%; padding: 2px; }
+.flight-plane .travel-icon { display: block; }
+.flight-plane .travel-icon, .app-icon .travel-icon { color: #592d20; }
+.nation-icon .travel-icon { width: 26px; height: 26px; }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#211915">
@@ -2889,6 +2911,545 @@ html.cute-theme.app-root {
   <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
   <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
 </g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M75 87q4 5 8 0m19 0q4 5 8 0m-19 7h4"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><path d="M57 133q33-25 68-4l16 16q-43 13-84-2Z" fill="#79917d" stroke="#422820" stroke-width="3"/><path d="M67 139q27-16 56-5" fill="none" stroke="#dce4cb" stroke-width="3" stroke-dasharray="4 5"/><path d="M159 47h10l-10 10h10m7-23h12l-12 11h12" fill="none" stroke="#744f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="travel-tram" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M8 6l4-3 4 3M4 10q0-4 4-4h8q4 0 4 4v5q0 4-4 4H8q-4 0-4-4Z"/>
+      <path fill="#fff1ce" stroke="#532f22" stroke-width="1.3" d="M6 10q0-2 2-2h8q2 0 2 2v3H6Z"/>
+      <path stroke="#532f22" stroke-width="1.5" d="M9 10h.1m5.8 0h.1m-4.3.7q1.3 1.6 2.6 0"/>
+      <path d="M8 16h.1m8 0h.1M8 19l-2 3m10-3 2 3M7 21h10"/>
+    </g>
+  </symbol>
+<symbol id="travel-camera" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M8 18H5q-3 0-3-3V9q0-3 3-3h2l1.5-2h5L15 6h2q3 0 3 3v2"/>
+      <circle cx="14" cy="14" r="5" fill="var(--travel-mint)"/>
+      <path d="m18 18 3.5 3.5M5.5 10h1M12 14q0-2 2-2"/>
+    </g>
+  </symbol>
+<symbol id="travel-headphones" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13v-2a8 8 0 0 1 16 0v2m0 4v2q0 2-3 2h-3"/>
+      <path d="M10 11v1m4-1v1m-3.5 3q1.5 2 3 0"/>
+      <path fill="var(--travel-coral)" d="M3 13a2.5 2.5 0 0 1 5 0v3a2.5 2.5 0 0 1-5 0Zm13 0a2.5 2.5 0 0 1 5 0v3a2.5 2.5 0 0 1-5 0Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-coffee" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 9h2a2.5 2.5 0 1 1 0 5h-2M4 21h15M9 6c-2-2 2-2 0-4m5 4c-2-2 2-2 0-4"/>
+      <path fill="var(--travel-coral)" d="M5 9h11v5a5.5 5.5 0 0 1-11 0Z"/>
+      <path d="M9 13h.1m3 0h.1m-3 2q1.5 1 3 0"/>
+    </g>
+  </symbol>
+<symbol id="travel-turtle" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 16v3m9-3v3M3 13H1m16 1h3a2 2 0 1 0-2-2v1m2-1h.1"/>
+      <path fill="var(--travel-mint)" d="M3 15a7 7 0 0 1 14 0Z"/>
+      <path d="M8 10v5m4-5v5"/>
+    </g>
+  </symbol>
+<symbol id="travel-sound" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 9h4l6-4v14l-6-4H3Z"/>
+      <path d="M16 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/>
+    </g>
+  </symbol>
+<symbol id="travel-pin" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 1 1 14 0Z"/>
+      <path d="M14.4 10a2.4 2.4 0 1 0-4.8 0 2.4 2.4 0 1 0 4.8 0Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-calendar" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 9q0-4 4-4h10q4 0 4 4v8q0 4-4 4H7q-4 0-4-4Z"/>
+      <path d="M7 3v5m10-5v5M4 10h16m-12 4h2m4 0h2m-8 3h2"/>
+    </g>
+  </symbol>
+<symbol id="travel-case" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M3 10q0-3 3-3h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3Z"/>
+      <path d="M9 7V5q0-1 1-1h4q1 0 1 1v2M8 8v11m8-11v11M7 20v1m10-1v1"/>
+    </g>
+  </symbol>
+<symbol id="travel-check" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M20.5 12a8.5 8.5 0 1 0-17 0 8.5 8.5 0 1 0 17 0Z"/>
+      <path d="m8 12 2.7 2.8 5-5.4"/>
+    </g>
+  </symbol>
+<symbol id="travel-cross" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M20.5 12a8.5 8.5 0 1 0-17 0 8.5 8.5 0 1 0 17 0Z"/>
+      <path d="m9 9 6 6m0-6-6 6"/>
+    </g>
+  </symbol>
+<symbol id="travel-meal" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M19 12a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z"/>
+      <path d="M13 9a3 3 0 0 1 3 3M2 4v6a2 2 0 0 0 4 0V4M4 4v16m18 0V4c-1.5 0-2 4-2 8h2"/>
+    </g>
+  </symbol>
+<symbol id="travel-coin" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M20.5 12a8.5 8.5 0 1 0-17 0 8.5 8.5 0 1 0 17 0Z"/>
+      <path d="M16 8c-6-4-9 8-3 8 1 0 2-.3 3-1m-8-4h6m-6 2h5"/>
+    </g>
+  </symbol>
+<symbol id="travel-weather" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M12 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0Z"/>
+      <path d="M8 2V1M2 8H1m2-5L2 2m11 1 1-1"/>
+      <path fill="var(--travel-mint)" d="M8 20a3.5 3.5 0 0 1 0-7 5 5 0 0 1 9 0h1a3.5 3.5 0 1 1 0 7Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-spark" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M10 3c1 4 3 6 7 7-4 1-6 3-7 7-1-4-3-6-7-7 4-1 6-3 7-7Z"/>
+      <path d="M18 15v6m-3-3h6"/>
+    </g>
+  </symbol>
+<symbol id="travel-map" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M3 5l6-2 6 2 6-2v15l-6 2-6-2-6 2Z"/>
+      <path d="M9 3v15m6-13v15m2-11 2-1"/>
+    </g>
+  </symbol>
+<symbol id="travel-bulb" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M8 16c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7Z"/>
+      <path d="M9 19h6m-5 3h4m-2-6v-5"/>
+    </g>
+  </symbol>
+<symbol id="travel-plane" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M21 4c1 1 0 3-1 4l-4 4 2 7-2 2-4-6-4 3v3l-2 1-1-4-4-1 1-2h3l4-4-7-4 2-2 8 2 4-4c1-1 4-1 5 1Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-clock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M20 12a8 8 0 1 0-16 0 8 8 0 1 0 16 0Z"/>
+      <path d="M12 7v5l3 2M5 4 3 6m16-2 2 2"/>
+    </g>
+  </symbol>
+<symbol id="travel-castle" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 7h3v3h3V7h3v3h3V7h3v3h3v10H3Z"/>
+      <path d="M10 20v-4a2 2 0 0 1 4 0v4M6 4h3m6 0h3"/>
+    </g>
+  </symbol>
+<symbol id="travel-basket" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M8 10c0-5 2-7 4-7s4 2 4 7M3 10h18l-2 10H5Z"/>
+      <path d="M9 13v4m6-4v4"/>
+    </g>
+  </symbol>
+<symbol id="travel-steam" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 14h18a9 6 0 0 1-18 0Z"/>
+      <path d="M7 11c-3-2 3-4 0-7m5 7c-3-2 3-4 0-7m5 7c-3-2 3-4 0-7"/>
+    </g>
+  </symbol>
+<symbol id="travel-town" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M2 10l6-5 6 5v10H3V10m9 0 5-5 5 5v10H12"/>
+      <path d="M6 13h3m7 0h3m-2 7v-3M7 20v-3"/>
+    </g>
+  </symbol>
+<symbol id="travel-fire" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M12 3c3 4 1 6 5 8l1-3c3 4 3 11-2 13-5 2-12-1-12-6 0-4 4-6 4-9 2 2 1 5 2 5 2-2 2-5 2-8Z"/>
+      <path d="M10 19c-1-2 1-3 2-5 2 2 3 4 1 6"/>
+    </g>
+  </symbol>
+<symbol id="travel-bus" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 8q0-4 4-4h10q4 0 4 4v7q0 4-4 4H7q-4 0-4-4Z"/>
+      <path d="M4 12h16M12 7v5m-5 3h.1m10 0h.1M6 19v2m12-2v2"/>
+    </g>
+  </symbol>
+<symbol id="travel-pretzel" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M17 19H7c-5 0-6-6-3-9 3-4 7-1 9 3l4 6Zm-10 0 4-6c2-4 6-7 9-3 3 3 2 9-3 9"/>
+      <path d="M6 13h.1m12 0h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-bath" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 13V6a3 3 0 0 1 6 0m-2 1h4"/>
+      <path fill="var(--travel-mint)" d="M5 13H3a7 6 0 0 0 7 6h4a7 6 0 0 0 7-6Z"/>
+      <path d="M7 19v2m10-2v2m-5-11h.1m4-1h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-umbrella" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 12a9 8 0 0 1 18 0H3Z"/>
+      <path d="M12 3V2m0 10v7a2 2 0 1 0 4 0M7 12a9 8 0 0 1 5-8 9 8 0 0 1 5 8"/>
+    </g>
+  </symbol>
+<symbol id="travel-ship" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M6 13V8h12v5M10 8V4h4v4M3 13l9-3 9 3-3 6H6Z"/>
+      <path d="M3 21q3 2 6 0 3 2 6 0 3 2 6 0m-9-10v5"/>
+    </g>
+  </symbol>
+<symbol id="travel-mountain" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M2 20l7-13 3 5 4-8 6 16Z"/>
+      <path d="m6 13 3 1 2-2m2-2 3 2 2-3"/>
+    </g>
+  </symbol>
+<symbol id="travel-theatre" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M2 5q4 3 10 1v6a5 5 0 0 1-10 0Z"/>
+      <path fill="var(--travel-coral)" d="M11 10q6 0 10-4l1 8a5 5 0 0 1-10 2Z"/>
+      <path d="M5 10h.1m3 0h.1m-3 4 2-1m8 0h.1m3-1h.1m-2 5 2-1"/>
+    </g>
+  </symbol>
+<symbol id="travel-shop" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M5 8h14l2 12H3Z"/>
+      <path d="M8 9V7a4 4 0 0 1 8 0v2m-7 5h.1m6 0h.1m-5 3q2 1 4 0"/>
+    </g>
+  </symbol>
+<symbol id="travel-home" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 11l9-7 9 7v8q0 2-2 2H5q-2 0-2-2Z"/>
+      <path d="M10 20v-6h4v6m-7-8h1m8 0h1"/>
+    </g>
+  </symbol>
+<symbol id="travel-card" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M3 8q0-3 3-3h12q3 0 3 3v8q0 3-3 3H6q-3 0-3-3Z"/>
+      <path d="M4 10h16M7 15h4m4 0h2"/>
+    </g>
+  </symbol>
+<symbol id="travel-paper" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M5 6q0-3 3-3h8q3 0 3 3v12q0 3-3 3H8q-3 0-3-3Z"/>
+      <path d="M9 8h6m-6 4h6m-6 4h4"/>
+    </g>
+  </symbol>
+<symbol id="travel-receipt" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M5 3l3 2 2-2 2 2 2-2 2 2 3-2v18l-3-2-2 2-2-2-2 2-2-2-3 2Z"/>
+      <path d="M9 9h6m-6 4h6m-6 4h3"/>
+    </g>
+  </symbol>
+<symbol id="travel-ticket" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4Z"/>
+      <path d="M15 7v2m0 3h.1m-.1 3v2M7 12h4"/>
+    </g>
+  </symbol>
+<symbol id="travel-bed" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19V6m0 11h18v3"/>
+      <path fill="var(--travel-mint)" d="M21 17v-4a3 3 0 0 0-3-3h-7v7M3 14h8"/>
+      <path d="M9 10a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-building" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M4 21V8l8-5 8 5v13Z"/>
+      <path d="M10 21v-5h4v5M8 10h.1m4 0h.1m4 0h.1M8 13h.1m8 0h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-passport" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M5 6q0-3 3-3h8q3 0 3 3v12q0 3-3 3H8q-3 0-3-3Z"/>
+      <path d="M15.5 10a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0ZM9 10h6m-3-3v6m-3 4h6"/>
+    </g>
+  </symbol>
+<symbol id="travel-compass" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0Z"/>
+      <path fill="var(--travel-coral)" d="M16 7l-2 7-6 3 2-7Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-play" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M7 4q1-1 2 0l12 7q1 1 0 2L9 20q-2 1-2-1Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-pause" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M5 4h5v16H5ZM14 4h5v16h-5Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-stop" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M5 9q0-4 4-4h6q4 0 4 4v6q0 4-4 4H9q-4 0-4-4Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-back" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 5-6 6 6 6m-6-6h11a6 6 0 0 1 6 6v2"/>
+    </g>
+  </symbol>
+<symbol id="travel-walk" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M15 5a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z"/>
+      <path d="m5 14 3-4 4-1 3 4 4 1m-7-5-2 7-4 5m4-5 5 1 2 4"/>
+    </g>
+  </symbol>
+<symbol id="travel-party" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 21l4-13 9 9Z"/>
+      <path d="m12 9 3-3m1 6 5-2m-3-5 2-2m-7 0h.1m8 12h.1M6 14l3 3"/>
+    </g>
+  </symbol>
+<symbol id="travel-warning" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M10 4a2.3 2.3 0 0 1 4 0l7 13a2 2 0 0 1-2 3H5a2 2 0 0 1-2-3Z"/>
+      <path d="M12 9v4m0 3h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-sos" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M12 22S4 18 4 12V6l8-4 8 4v6c0 6-8 10-8 10Z"/>
+      <path d="M12 8v8m-4-4h8"/>
+    </g>
+  </symbol>
+<symbol id="travel-phone" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M4 4c2-2 4-1 5 1l2 3-3 2a13 13 0 0 0 6 6l2-3 3 2c2 1 3 3 1 5-2 2-7 0-11-4S2 6 4 4Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-mobile" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M6 5q0-3 3-3h6q3 0 3 3v14q0 3-3 3H9q-3 0-3-3Z"/>
+      <path d="M7 17h10m-6 2h2m-2-14h2"/>
+    </g>
+  </symbol>
+<symbol id="travel-mail" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 8q0-3 3-3h12q3 0 3 3v8q0 3-3 3H6q-3 0-3-3Z"/>
+      <path d="m4 7 8 6 8-6"/>
+    </g>
+  </symbol>
+<symbol id="travel-pill" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M5 19a5 5 0 0 1 0-7l7-7a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0Z"/>
+      <path d="m9 9 6 6m0-8 2 1"/>
+    </g>
+  </symbol>
+<symbol id="travel-chat" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M3 6q0-2 2-2h14q2 0 2 2v9q0 2-2 2h-7l-6 4v-4H5q-2 0-2-2Z"/>
+      <path d="M8 9v1m8-1v1m-6 2q2 2 4 0"/>
+    </g>
+  </symbol>
+<symbol id="travel-language" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M9 18a8 8 0 1 1 9-9M3 10h8M10 2q-6 7-1 15M10 2q3 3 3 6"/>
+      <path fill="var(--travel-gold)" d="M10 13q0-3 3-3h6q3 0 3 3v4q0 2-2 2v3l-4-3h-3q-3 0-3-3Z"/>
+      <path d="M14 14h.1m3.9 0h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-add" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M20.5 12a8.5 8.5 0 1 0-17 0 8.5 8.5 0 1 0 17 0Z"/>
+      <path d="M12 8v8m-4-4h8"/>
+    </g>
+  </symbol>
+<symbol id="travel-moon" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/>
+      <path d="M17 4v6m-3-3h6"/>
+    </g>
+  </symbol>
+<symbol id="travel-sun" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M16.5 12a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0Z"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+    </g>
+  </symbol>
+<symbol id="travel-copy" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M8 10q0-3 3-3h6q3 0 3 3v8q0 3-3 3h-6q-3 0-3-3Z"/>
+      <path d="M5 17H4V3h12v1m-4 8h4m-4 4h4"/>
+    </g>
+  </symbol>
+<symbol id="travel-save" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M4 4h13l3 3v13H4Z"/>
+      <path d="M8 4v6h8V4M8 20v-6h8v6"/>
+    </g>
+  </symbol>
+<symbol id="travel-loading" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M6 3h12v3c0 3-3 4-6 6 3 2 6 3 6 6v3H6v-3c0-3 3-4 6-6-3-2-6-3-6-6Z"/>
+      <path d="M8 18h8"/>
+    </g>
+  </symbol>
+<symbol id="travel-upload" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13v7h16v-7M12 15V4m-4 4 4-4 4 4"/>
+    </g>
+  </symbol>
+<symbol id="travel-download" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 14v6h16v-6M12 3v12m-4-4 4 4 4-4"/>
+    </g>
+  </symbol>
+<symbol id="travel-reset" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11a8 8 0 1 1 1 6m-1-12v6h6"/>
+    </g>
+  </symbol>
+<symbol id="travel-balance" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M12 3v17m-5 0h10M5 7h14m-14 0-3 7h6Zm14 0-3 7h6Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-link" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m10 7 3-3a4 4 0 0 1 6 6l-3 3m-2 4-3 3a4 4 0 0 1-6-6l3-3m0 5 8-8"/>
+    </g>
+  </symbol>
+<symbol id="travel-calc" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M5 6q0-3 3-3h8q3 0 3 3v12q0 3-3 3H8q-3 0-3-3Z"/>
+      <path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/>
+    </g>
+  </symbol>
+<symbol id="travel-screen" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-mint)" d="M3 7q0-3 3-3h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3Z"/>
+      <path d="M12 17v4m-4 0h8"/>
+    </g>
+  </symbol>
+<symbol id="travel-offline" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8a13 13 0 0 1 16 0M7 12a8 8 0 0 1 10 0m-7 4a3 3 0 0 1 4 0m-2 4h.1M3 3l18 18"/>
+    </g>
+  </symbol>
+<symbol id="travel-mic" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0Z"/>
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>
+    </g>
+  </symbol>
+<symbol id="travel-award" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M17 9a5 5 0 1 0-10 0 5 5 0 1 0 10 0Z"/>
+      <path d="m8 13-2 8 6-3 6 3-2-8m-6-4 1.3 1.5L14 8"/>
+    </g>
+  </symbol>
+<symbol id="travel-shirt" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 7l5-4a4 4 0 0 0 8 0l5 4-2 5-3-2v10H8V10l-3 2Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-key" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M12.5 8a4.5 4.5 0 1 0-9 0 4.5 4.5 0 1 0 9 0Z"/>
+      <path d="m11 11 9 9m-4-4 2-2m0 4 2-2M8 8h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-book" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M12 5c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Z"/>
+      <path d="M12 5v14M6 8l3 1m6 0 3-1"/>
+    </g>
+  </symbol>
+<symbol id="travel-bin" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M9 6V3h6v3"/>
+      <path fill="var(--travel-coral)" d="M6 6l1 15h10l1-15Z"/>
+      <path d="M10 10v7m4-7v7"/>
+    </g>
+  </symbol>
+<symbol id="travel-person" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M16 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0Z"/>
+      <path fill="var(--travel-mint)" d="M4 21v-3a8 6 0 0 1 16 0v3Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-cart" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M2 4h3l3 12h11l2-9H6"/>
+      <path d="M9 20h.1m9 0h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-pencil" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-gold)" d="M4 16l12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z"/>
+      <path d="m14 6 4 4M4 16l4 4"/>
+    </g>
+  </symbol>
+<symbol id="travel-wallet" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 9q0-4 4-4h9q4 0 4 4v7q0 4-4 4H7q-4 0-4-4Z"/>
+      <path d="M21 10h-6a2.5 2.5 0 0 0 0 5h6Zm-5 2.5h.1"/>
+    </g>
+  </symbol>
+<symbol id="travel-switch" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/>
+    </g>
+  </symbol>
+<symbol id="travel-hands" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M3 12l5-6 4 2 3-1 6 6-6 6-3-1-2 1-6-5Z"/>
+      <path d="m8 8 3 3 2-1 5 5m-3 2-3-3"/>
+    </g>
+  </symbol>
+<symbol id="travel-external" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5H5v14h14v-6M12 12l8-8m-6 0h6v6"/>
+    </g>
+  </symbol>
+<symbol id="travel-down" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 9 7 6 7-6"/>
+    </g>
+  </symbol>
+<symbol id="travel-up" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 15 7-6 7 6"/>
+    </g>
+  </symbol>
+<symbol id="travel-right" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </g>
+  </symbol>
+<symbol id="travel-hand" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--travel-coral)" d="M8 21l-5-7q-1-3 2-2l3 2V5q0-2 2-2t2 2v6l2-2 2 2 2-1 3 3-3 8Z"/>
+    </g>
+  </symbol>
+<symbol id="travel-flag-cz" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="#fff5e1"/>
+      <g stroke="none"><path fill="#dd6556" d="M4 12h16v6H4Z"/><path fill="#496a91" d="m4 6 8 6-8 6Z"/></g>
+    </g>
+  </symbol>
+<symbol id="travel-flag-at" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="#fff5e1"/>
+      <g stroke="none"><path fill="#dd6556" d="M4 6h16v4H4Zm0 8h16v4H4Z"/></g>
+    </g>
+  </symbol>
+<symbol id="travel-flag-hu" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="#fff5e1"/>
+      <g stroke="none"><path fill="#dd6556" d="M4 6h16v4H4Z"/><path fill="#678765" d="M4 14h16v4H4Z"/></g>
+    </g>
+  </symbol>
+<symbol id="travel-flag-tw" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="#fff5e1"/>
+      <g stroke="none"><path fill="#dd6556" d="M4 6h16v12H4Z"/><path fill="#496a91" d="M4 6h8v7H4Z"/><circle cx="8" cy="9.5" r="1.8" fill="#fff5e1"/></g>
+    </g>
+  </symbol>
+<symbol id="travel-flag-eu" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="#fff5e1"/>
+      <g stroke="none"><path fill="#496a91" d="M4 6h16v12H4Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffdd94" stroke-width="1.8" stroke-dasharray=".1 3"/></g>
+    </g>
+  </symbol>
 </defs>
 </svg>
 <svg width="0" height="0" aria-hidden="true" class="illustration-library" xmlns="http://www.w3.org/2000/svg">
@@ -3015,7 +3576,7 @@ html.cute-theme.app-root {
         <section class="app-page" id="page-days" data-page="days" hidden>
           <div class="flight-strip" id="flight-strip" aria-hidden="true">
             <span class="flight-end">台北</span>
-            <span class="flight-track"><span class="flight-plane">✈️</span></span>
+            <span class="flight-track"><span class="flight-plane"><svg class="travel-icon" aria-hidden="true" focusable="false"><use href="#travel-plane"/></svg></span></span>
             <span class="flight-end">布拉格</span>
           </div>
           <div class="day-mode" aria-label="行程顯示方式">
@@ -3126,7 +3687,8 @@ html.cute-theme.app-root {
     "url": "https://www.starlux-airlines.com/",
     "backup": "",
     "backupUrl": "",
-    "nightLabel": "✈️ 夜宿機上"
+    "nightIcon": "plane",
+    "nightLabel": "夜宿機上"
    },
    "slots": [
     {
@@ -3206,7 +3768,7 @@ html.cute-theme.app-root {
     }
    ],
    "tips": [
-    "⏰ 早起原因：本晚為深夜直飛航班 JX101（5/13 00:10 起飛），須於 21:30 到桃園機場二航廈報到。",
+    "早起原因：本晚為深夜直飛航班 JX101（5/13 00:10 起飛），須於 21:30 到桃園機場二航廈報到。",
     "5/11 00:10（起飛前 48 小時）設鬧鐘搶去程免費選位 33J/K。",
     "2027/4 月中旬務必完成歐盟 ETIAS 線上申請（€20/人）。"
    ]
@@ -3407,7 +3969,7 @@ html.cute-theme.app-root {
    ],
    "rainPlan": "若下午下雨，改參觀舊市政廳室內導覽、市民會館咖啡廳，或至 Palladium 商場躲雨。",
    "tips": [
-    "⏰ 早起原因：星宇 JX101 班機 08:25 準時降落布拉格機場，無法晚起；下午可早點回房補眠。",
+    "早起原因：星宇 JX101 班機 08:25 準時降落布拉格機場，無法晚起；下午可早點回房補眠。",
     "天文鐘整點人潮密集，隨身包包務必背在胸前防扒手。",
     "全捷克刷卡普及，刷卡機問幣別時一律選 CZK（當地貨幣）。"
    ]
@@ -4550,7 +5112,8 @@ html.cute-theme.app-root {
     {
      "time": "2015",
      "type": "sight",
-     "text": "★ 漁人堡看國會大廈魔幻夜景",
+     "featured": true,
+     "text": "漁人堡看國會大廈魔幻夜景",
      "detail": "5 月約 20:20 日落、20:45 全面點燈，全歐最震撼金色夜景！",
      "points": [
       "從白拱門框拍國會大廈與河面倒影",
@@ -4623,7 +5186,8 @@ html.cute-theme.app-root {
     {
      "time": "1200",
      "type": "sight",
-     "text": "★ 塞切尼溫泉浴場泡湯療癒",
+     "featured": true,
+     "text": "塞切尼溫泉浴場泡湯療癒",
      "detail": "鵝黃新巴洛克宮殿 3 戶外＋15 室內池，泡 3 小時最舒服。",
      "points": [
       "營業約至 20:00（時間出發前確認）",
@@ -4705,7 +5269,8 @@ html.cute-theme.app-root {
     {
      "time": "2045",
      "type": "sight",
-     "text": "★ Szimpla Kert 廢墟酒吧朝聖",
+     "featured": true,
+     "text": "Szimpla Kert 廢墟酒吧朝聖",
      "detail": "廢棄老宅塞滿霓虹燈、浴缸沙發與奇幻裝置，免費入場！",
      "points": [
       "布達佩斯最具代表性的廢墟酒吧",
@@ -4920,7 +5485,8 @@ html.cute-theme.app-root {
     {
      "time": "1330",
      "type": "sight",
-     "text": "★ 匈牙利國會大廈中文語音導覽",
+     "featured": true,
+     "text": "匈牙利國會大廈中文語音導覽",
      "detail": "參觀黃金階梯、神聖王冠圓頂與議院廳，導覽約 45 分鐘。",
      "points": [
       "5 月開 08:00–18:00，下午皆有場次",
@@ -4963,7 +5529,8 @@ html.cute-theme.app-root {
     {
      "time": "1600",
      "type": "meal",
-     "text": "★ 下午茶：New York Café 紐約咖啡",
+     "featured": true,
+     "text": "下午茶：New York Café 紐約咖啡",
      "detail": "鍍金雕花宮殿配現場弦樂演奏！務必提前訂 16:00 免久排。",
      "points": [
       "沒訂位現場排隊常超過 1 小時",
@@ -5003,7 +5570,8 @@ html.cute-theme.app-root {
     {
      "time": "2015",
      "type": "sight",
-     "text": "★ Legenda 多瑙河夜景遊船（1h）",
+     "featured": true,
+     "text": "Legenda 多瑙河夜景遊船（1h）",
      "detail": "20:15 或 21:00 開船正值全岸點燈，從河面看金色國會超絕美！",
      "points": [
       "票價約 €25 含 1 杯飲品＋中文耳機",
@@ -5283,7 +5851,8 @@ html.cute-theme.app-root {
     {
      "time": "1040",
      "type": "sight",
-     "text": "★ 哈修塔特明信片觀景點＆廣場",
+     "featured": true,
+     "text": "哈修塔特明信片觀景點＆廣場",
      "detail": "趁中午團客塞爆前先衝北端明信片視角，順逛馬克廣場。",
      "points": [
       "從碼頭往北走 8 分鐘即達視角",
@@ -5311,7 +5880,8 @@ html.cute-theme.app-root {
     {
      "time": "1345",
      "type": "sight",
-     "text": "★ 哈修塔特天空步道＆鹽礦纜車",
+     "featured": true,
+     "text": "哈修塔特天空步道＆鹽礦纜車",
      "detail": "搭全新翻修纜車登懸空 360 公尺三角觀景台俯瞰大湖！",
      "points": [
       "2026/8 已重啟，5 月約開 09–18 時",
@@ -5377,7 +5947,7 @@ html.cute-theme.app-root {
    ],
    "rainPlan": "若起霧看不到湖景，改參加全室內的「哈修塔特千年鹽礦導覽」（有礦工溜滑梯超好玩）或世界遺產博物館。",
    "tips": [
-    "⏰ 早起原因：哈修塔特單程火車接渡輪約 3 小時 40 分，若 10 點起床 14:35 才登岸、離纜車 18:00 休園只剩 3.5 小時太趕；住車站旁走 4 分上車可在火車上補眠 3 小時。",
+    "早起原因：哈修塔特單程火車接渡輪約 3 小時 40 分，若 10 點起床 14:35 才登岸、離纜車 18:00 休園只剩 3.5 小時太趕；住車站旁走 4 分上車可在火車上補眠 3 小時。",
     "渡輪只收現金 €4 單程 / €8 來回，務必備好歐元零錢。"
    ]
   },
@@ -5484,7 +6054,8 @@ html.cute-theme.app-root {
     {
      "time": "1545",
      "type": "sight",
-     "text": "★ 上美景宮朝聖克林姆名畫《吻》",
+     "featured": true,
+     "text": "上美景宮朝聖克林姆名畫《吻》",
      "detail": "近距離看金箔名畫《吻》與宮殿水池花園，開至 18:00！",
      "points": [
       "國定假日人多，務必先訂 15:45 票",
@@ -5525,7 +6096,8 @@ html.cute-theme.app-root {
     {
      "time": "1900",
      "type": "sight",
-     "text": "★ 維也納國家歌劇院站票體驗",
+     "featured": true,
+     "text": "維也納國家歌劇院站票體驗",
      "detail": "花銅板價走進世界三大歌劇院，每個站位都有英文字幕螢幕！",
      "points": [
       "中場休息可逛金碧輝煌大理石廳",
@@ -5654,7 +6226,8 @@ html.cute-theme.app-root {
     {
      "time": "1700",
      "type": "shop",
-     "text": "★ 菠丹妮泰恩中庭總店＆草本皂",
+     "featured": true,
+     "text": "菠丹妮泰恩中庭總店＆草本皂",
      "detail": "死海泥皂與玫瑰眼霜價差超大！營業約至 18:30–19:00 優先逛。",
      "points": [
       "總店常駐中文店員溝通無障礙",
@@ -5723,7 +6296,8 @@ html.cute-theme.app-root {
     "url": "https://www.starlux-airlines.com/",
     "backup": "",
     "backupUrl": "",
-    "nightLabel": "✈️ 夜宿機上"
+    "nightIcon": "plane",
+    "nightLabel": "夜宿機上"
    },
    "slots": [
     {
@@ -5793,7 +6367,8 @@ html.cute-theme.app-root {
     {
      "time": "1045",
      "type": "flight",
-     "text": "★ 星宇 JX102 起飛返台（12h 25m）",
+     "featured": true,
+     "text": "星宇 JX102 起飛返台（12h 25m）",
      "detail": "直飛桃園機場二航廈，預計台灣時間 5/30 清晨 05:10 抵達！",
      "points": [
       "機上補眠看電影，慢慢調回台灣時差",
@@ -5806,7 +6381,7 @@ html.cute-theme.app-root {
     }
    ],
    "tips": [
-    "⏰ 早起原因：星宇 JX102 回程班機 10:45 起飛，加上機場海關退稅與安檢須提早 3 小時抵達一航廈。",
+    "早起原因：星宇 JX102 回程班機 10:45 起飛，加上機場海關退稅與安檢須提早 3 小時抵達一航廈。",
     "行李滿載戰利品時，2 人合叫 Bolt 直達機場最省力又划算。"
    ]
   },
@@ -5822,7 +6397,8 @@ html.cute-theme.app-root {
     "url": "",
     "backup": "",
     "backupUrl": "",
-    "nightLabel": "🏠 溫暖的家"
+    "nightIcon": "home",
+    "nightLabel": "溫暖的家"
    },
    "slots": [
     {
@@ -5893,7 +6469,7 @@ html.cute-theme.app-root {
     }
    ],
    "tips": [
-    "⏰ 早起原因：星宇 JX102 清晨 05:10 降落桃園機場二航廈，返家後整個星期日都可以盡情補眠！",
+    "早起原因：星宇 JX102 清晨 05:10 降落桃園機場二航廈，返家後整個星期日都可以盡情補眠！",
     "歐洲肉製品切勿帶回台灣，以免觸犯非洲豬瘟防疫重罰。"
    ]
   }
@@ -8719,37 +9295,37 @@ html.cute-theme.app-root {
   {
    "id": "food",
    "zh": "餐飲",
-   "icon": "🍽️"
+   "icon": "meal"
   },
   {
    "id": "transport",
    "zh": "交通",
-   "icon": "🚆"
+   "icon": "tram"
   },
   {
    "id": "tickets",
    "zh": "門票",
-   "icon": "🎟️"
+   "icon": "ticket"
   },
   {
    "id": "lodging",
    "zh": "住宿",
-   "icon": "🏨"
+   "icon": "building"
   },
   {
    "id": "shopping",
    "zh": "購物",
-   "icon": "🛍️"
+   "icon": "shop"
   },
   {
    "id": "tips",
    "zh": "小費",
-   "icon": "🪙"
+   "icon": "coin"
   },
   {
    "id": "other",
    "zh": "其他",
-   "icon": "🧾"
+   "icon": "receipt"
   }
  ],
  "sources": [
@@ -8775,7 +9351,7 @@ html.cute-theme.app-root {
  "days": [
   {
    "date": "2027-05-12",
-   "emoji": "✈️",
+   "icon": "plane",
    "headline": "下班去機場，搭夜班機去歐洲",
    "highlights": [
     "白天照常上班，不浪費特休假",
@@ -8796,7 +9372,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-13",
-   "emoji": "🕰️",
+   "icon": "clock",
    "headline": "抵達布拉格！逛舊城看大時鐘",
    "highlights": [
     "早上八點半落地，先去飯店寄行李",
@@ -8817,7 +9393,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-14",
-   "emoji": "🏰",
+   "icon": "castle",
    "headline": "睡飽逛石橋、吃烤豬腳上城堡",
    "highlights": [
     "睡到十點再出門，輕鬆散步查理大橋",
@@ -8838,7 +9414,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-15",
-   "emoji": "🧺",
+   "icon": "basket",
    "headline": "週六河邊市集、高堡公園野餐",
    "highlights": [
     "九點四十五起床，逛河邊農夫市集",
@@ -8859,7 +9435,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-16",
-   "emoji": "♨️",
+   "icon": "steam",
    "headline": "睡飽玩溫泉鎮：喝溫泉吃脆餅",
    "highlights": [
     "睡到十點再走，搭十一點巴士去溫泉鎮",
@@ -8880,7 +9456,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-17",
-   "emoji": "🏘️",
+   "icon": "town",
    "headline": "午間奔童話小鎮，拍點燈紅屋頂",
    "highlights": [
     "睡到十點退房，搭中午十二點巴士出發",
@@ -8901,7 +9477,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-18",
-   "emoji": "🔥",
+   "icon": "fire",
    "headline": "睡飽登彩繪塔，吃地窖炭火烤肉",
    "highlights": [
     "睡到十點起床，輕鬆登彩繪塔看河彎",
@@ -8922,7 +9498,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-19",
-   "emoji": "🚐",
+   "icon": "bus",
    "headline": "專車直達匈牙利，住公寓洗衣服",
    "highlights": [
     "睡到十點退房，搭十一點半專車直達",
@@ -8943,7 +9519,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-20",
-   "emoji": "🥨",
+   "icon": "pretzel",
    "headline": "逛百年大市場，吃炸麵餅逛大街",
    "highlights": [
     "睡到十點一刻，先去中央市場吃炸麵餅",
@@ -8964,7 +9540,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-21",
-   "emoji": "✨",
+   "icon": "spark",
    "headline": "睡到十點半！上城堡山看金夜景",
    "highlights": [
     "睡到十點半，搭 16 號公車省力上城堡",
@@ -8985,7 +9561,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-22",
-   "emoji": "🛁",
+   "icon": "bath",
    "headline": "睡飽泡宮殿溫泉，逛特色廢墟酒吧",
    "highlights": [
     "睡到十點一刻，中午進塞切尼宮殿泡湯",
@@ -9006,7 +9582,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-23",
-   "emoji": "☂️",
+   "icon": "umbrella",
    "headline": "彩虹藝術小鎮半日遊、小島看噴泉",
    "highlights": [
     "睡到十點一刻，搭郊區火車去彩虹小鎮",
@@ -9027,7 +9603,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-24",
-   "emoji": "🚢",
+   "icon": "ship",
    "headline": "下午逛國會、宮殿午茶、遊船賞夜",
    "highlights": [
     "睡到十點一刻，下午聽國會中文導覽",
@@ -9048,7 +9624,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-25",
-   "emoji": "🍖",
+   "icon": "meal",
    "headline": "睡飽搭高鐵去維也納吃大炸豬排",
    "highlights": [
     "睡到十點退房，搭十一點四十高鐵出發",
@@ -9069,7 +9645,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-26",
-   "emoji": "🏔️",
+   "icon": "mountain",
    "headline": "絕美湖畔小鎮！坐渡輪看雪山湖景",
    "highlights": [
     "唯一早起日！火車上補眠三小時接渡輪",
@@ -9090,7 +9666,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-27",
-   "emoji": "🎭",
+   "icon": "theatre",
    "headline": "躺床搶歌劇！逛花園與名畫《吻》",
    "highlights": [
     "九點五十醒來躺床搶歌劇站票與機位",
@@ -9111,7 +9687,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-28",
-   "emoji": "🛍️",
+   "icon": "shop",
    "headline": "睡飽搭車回布拉格，掃貨手工皂",
    "highlights": [
     "睡到十點退房，搭中午十二點火車北上",
@@ -9132,7 +9708,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-29",
-   "emoji": "🛫",
+   "icon": "plane",
    "headline": "機場辦退稅，搭直飛班機回家！",
    "highlights": [
     "早上六點五十分出發往布拉格一航廈",
@@ -9153,7 +9729,7 @@ html.cute-theme.app-root {
   },
   {
    "date": "2027-05-30",
-   "emoji": "🏠",
+   "icon": "home",
    "headline": "清晨平安到家！週日睡飽調時差",
    "highlights": [
     "清晨五點十分降落桃園機場順利返家",
@@ -9330,7 +9906,7 @@ html.cute-theme.app-root {
     "enName": "Prague",
     "country": "CZ",
     "countryName": "捷克",
-    "emoji": "🏰",
+    "icon": "castle",
     "dateRange": "5/13 – 5/17",
     "nights": 4,
     "summary": "紅屋頂童話首都，逛舊城天文鐘、清晨拍查理大橋與城堡吃烤豬腳。",
@@ -9348,7 +9924,7 @@ html.cute-theme.app-root {
     "enName": "Český Krumlov",
     "country": "CZ",
     "countryName": "捷克",
-    "emoji": "🏘️",
+    "icon": "town",
     "dateRange": "5/17 – 5/19",
     "nights": 2,
     "summary": "被河流環抱的中世紀紅瓦小鎮，登彩繪高塔看風景、吃地窖炭火烤肉。",
@@ -9366,7 +9942,7 @@ html.cute-theme.app-root {
     "enName": "Budapest",
     "country": "HU",
     "countryName": "匈牙利",
-    "emoji": "🚢",
+    "icon": "ship",
     "dateRange": "5/19 – 5/25",
     "nights": 6,
     "summary": "多瑙河金色夜景、百年宮殿泡溫泉，住附洗衣機和廚房的公寓好好放鬆。",
@@ -9384,7 +9960,7 @@ html.cute-theme.app-root {
     "enName": "Vienna",
     "country": "AT",
     "countryName": "奧地利",
-    "emoji": "🎭",
+    "icon": "theatre",
     "dateRange": "5/25 – 5/28",
     "nights": 3,
     "summary": "逛免費皇家大花園、近看金色名畫《吻》、聽國家歌劇院和大吃炸豬排。",
@@ -9402,7 +9978,7 @@ html.cute-theme.app-root {
     "enName": "Prague Finale",
     "country": "CZ",
     "countryName": "捷克",
-    "emoji": "🛍️",
+    "icon": "shop",
     "dateRange": "5/28 – 5/29",
     "nights": 1,
     "summary": "輕鬆掃貨菠丹妮手工皂與超市伴手禮，隔天早上去機場退稅直飛回台灣。",
@@ -9456,7 +10032,7 @@ html.cute-theme.app-root {
     "name": "卡羅維瓦利溫泉小鎮",
     "enName": "Karlovy Vary",
     "country": "CZ",
-    "emoji": "♨️",
+    "icon": "steam",
     "date": "2027-05-16",
     "dateLabel": "5/16 (日) 當日來回",
     "transit": "來回長途巴士各約 2 小時 15 分",
@@ -9473,7 +10049,7 @@ html.cute-theme.app-root {
     "name": "聖安德烈彩虹小鎮",
     "enName": "Szentendre",
     "country": "HU",
-    "emoji": "☂️",
+    "icon": "umbrella",
     "date": "2027-05-23",
     "dateLabel": "5/23 (日) 當日來回",
     "transit": "來回郊區小火車各約 1 小時",
@@ -9490,7 +10066,7 @@ html.cute-theme.app-root {
     "name": "哈修塔特湖畔仙境",
     "enName": "Hallstatt",
     "country": "AT",
-    "emoji": "🏔️",
+    "icon": "mountain",
     "date": "2027-05-26",
     "dateLabel": "5/26 (三) 當日來回",
     "transit": "來回火車接渡輪各約 3 小時 40 分",
@@ -9512,25 +10088,25 @@ html.cute-theme.app-root {
    "label": "出發與返台",
    "value": "5/12 – 5/30",
    "sub": "2027 年・歐洲實玩 16 晚（17 天）",
-   "icon": "🗓️"
+   "icon": "calendar"
   },
   {
    "label": "請假效率",
    "value": "請 12 休 18",
    "sub": "5/12 正常上班・5/30 完整週日調時差",
-   "icon": "💼"
+   "icon": "case"
   },
   {
    "label": "星宇直飛雙人機票",
    "value": "NT$ 61,312",
    "sub": "單人 NT$ 30,656（A350 經濟艙含稅）",
-   "icon": "✈️"
+   "icon": "plane"
   },
   {
    "label": "17 天雙人總預算",
    "value": "NT$ 15.1–15.7 萬",
    "sub": "單人約 NT$ 7.6–7.8 萬（高 CP 小資）",
-   "icon": "💰"
+   "icon": "coin"
   }
  ],
  "flights": [
@@ -9676,7 +10252,7 @@ html.cute-theme.app-root {
     "title": "全程必備",
     "items": [
      {
-      "icon": "✈️",
+      "icon": "plane",
       "name": "星宇航空 STARLUX",
       "use": "線上報到、電子登機證、加購行李與選位",
       "when": "5/12 去程、5/29 回程",
@@ -9685,7 +10261,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🏨",
+      "icon": "building",
       "name": "Booking.com",
       "use": "5 間住宿訂單、入住時間與飯店聯絡",
       "when": "全程",
@@ -9694,7 +10270,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🗺️",
+      "icon": "map",
       "name": "Google 地圖",
       "use": "走路與大眾運輸導航，出發前先下載離線地圖",
       "when": "全程",
@@ -9703,7 +10279,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🔤",
+      "icon": "paper",
       "name": "Google 翻譯",
       "use": "相機直接翻菜單、看板，也能對話翻譯",
       "when": "全程",
@@ -9712,7 +10288,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🚕",
+      "icon": "bus",
       "name": "Bolt 叫車",
       "use": "行李多或趕時間時叫車，先看到車資再上車",
       "when": "機場來回、搬行李日",
@@ -9726,7 +10302,7 @@ html.cute-theme.app-root {
     "title": "捷克當地交通",
     "items": [
      {
-      "icon": "🚌",
+      "icon": "bus",
       "name": "RegioJet",
       "use": "長途巴士車票（電子票直接出示手機）",
       "when": "5/16 卡羅維瓦利來回、5/17 往庫倫洛夫",
@@ -9735,7 +10311,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🚇",
+      "icon": "tram",
       "name": "PID Lítačka",
       "use": "布拉格地鐵、電車、公車票（30 分鐘票、72 小時券）",
       "when": "5/13–5/17、5/28",
@@ -9750,7 +10326,7 @@ html.cute-theme.app-root {
     "title": "匈牙利當地交通",
     "items": [
      {
-      "icon": "🚋",
+      "icon": "tram",
       "name": "BudapestGO",
       "use": "布達佩斯地鐵、電車票與即時路線，也查得到往聖安德烈的 HÉV 郊區火車",
       "when": "5/19–5/25",
@@ -9765,7 +10341,7 @@ html.cute-theme.app-root {
     "title": "奧地利當地交通",
     "items": [
      {
-      "icon": "🚆",
+      "icon": "tram",
       "name": "ÖBB 奧地利國鐵",
       "use": "跨國火車票與座位，實際車班以 App 為準",
       "when": "5/25 往維也納、5/26 哈修塔特、5/28 回布拉格",
@@ -9774,7 +10350,7 @@ html.cute-theme.app-root {
       "must": true
      },
      {
-      "icon": "🚊",
+      "icon": "tram",
       "name": "WienMobil",
       "use": "維也納地鐵、電車票與即時班次（刷卡失敗就改用車站售票機）",
       "when": "5/25–5/28",
@@ -9794,7 +10370,7 @@ html.cute-theme.app-root {
   ]
  },
  "lodgingChoice": {
-  "intro": "先選平台，再替每一段住宿選一間。選擇會記在這支手機裡，下面會自動算出總價。確認後按「📋 複製我的選擇」傳給規劃的人，行程會再依你的選擇更新。",
+  "intro": "先選平台，再替每一段住宿選一間。選擇會記在這支手機裡，下面會自動算出總價。確認後按「複製我的選擇」傳給規劃的人，行程會再依你的選擇更新。",
   "checked": "2026/12/5 用同樣日期、2 位大人查詢；Booking 為會員價（需登入），Airbnb 為含清潔費與服務費的總價（標「影片中的住宿」者為 2026/12/12 同日期查價）。房價每天會變。",
   "platforms": [
    {
@@ -11041,7 +11617,10 @@ const labels = { flight: '航班', transit: '交通', transport: '交通', sight
 function element(tag, text, className) {
   const node = document.createElement(tag)
   if (className) node.className = className
-  if (text != null) node.textContent = text
+  if (text != null) {
+    if (tag === 'option' || tag === 'textarea') node.textContent = plainIconText(text)
+    else setIconText(node, text)
+  }
   return node
 }
 
@@ -11158,7 +11737,7 @@ function mapKind(url) {
 function mapAnchor(place) {
   const url = place?.mapUrl
   const kind = mapKind(url)
-  const anchor = link(kind === 'route' ? '🧭 開啟路線' : '📍 查看地點', url)
+  const anchor = link(kind === 'route' ? ':icon(compass): 開啟路線' : ':icon(pin): 查看地點', url)
   if (!anchor) return null
   anchor.classList.add('map-link', 'needs-net')
   anchor.dataset.mapKind = kind
@@ -11172,10 +11751,10 @@ function stopPlace(slot) {
 }
 
 async function copyText(text, button, done) {
-  const label = button.textContent
+  const label = [...button.childNodes]
   try {
     await navigator.clipboard.writeText(text)
-    button.textContent = done
+    setIconText(button, done)
   } catch {
     let box = button.nextElementSibling
     if (!box?.classList.contains('copy-fallback')) {
@@ -11189,7 +11768,7 @@ async function copyText(text, button, done) {
     box.select()
     button.textContent = '請長按下方文字複製'
   }
-  setTimeout(() => { button.textContent = label }, 2500)
+  setTimeout(() => { button.replaceChildren(...label) }, 2500)
 }
 
 function locationFor(day) {
@@ -11221,12 +11800,12 @@ function renderRoute(id) {
   }
   card.append(status)
   const player = element('div', '', 'route-player')
-  const playButton = element('button', '▶ 播放全程', 'route-play')
+  const playButton = element('button', ':icon(play): 播放全程', 'route-play')
   playButton.type = 'button'
-  const stopButton = element('button', '↩ 回到今天', 'route-stop')
+  const stopButton = element('button', ':icon(back): 回到今天', 'route-stop')
   stopButton.type = 'button'
   stopButton.hidden = true
-  const jump = element('a', '📅 看這天行程', 'route-jump')
+  const jump = element('a', ':icon(calendar): 看這天行程', 'route-jump')
   jump.href = '#days'
   jump.hidden = true
   const slider = element('input', '', 'route-slider')
@@ -11334,7 +11913,7 @@ function renderRoute(id) {
   const tip = element('span', '', 'route-tip')
   tip.hidden = true
   plate.append(tip)
-  const traveler = element('span', '🚶', 'route-traveler')
+  const traveler = element('span', ':icon(walk):', 'route-traveler')
   traveler.setAttribute('aria-hidden', 'true')
   plate.append(traveler)
   board.append(plate)
@@ -11382,15 +11961,15 @@ function renderRoute(id) {
 const routeShort = point => String(point?.name || '').replace(/（.*?）/g, '').replace(/(童話|溫泉|彩虹)?小鎮$|湖畔仙境$/, '').trim()
 
 function travelIcon(day, location) {
-  if (location.stop === 'taiwan' || location.from === 'taiwan' || day?.country === 'AIR') return '✈️'
+  if (location.stop === 'taiwan' || location.from === 'taiwan' || day?.country === 'AIR') return ':icon(plane):'
   const mode = location.trip
     ? array(route.dayTrips).find(item => item.id === location.trip)?.transit
     : location.from ? array(route.legs).find(leg => leg.from === location.from && leg.to === location.stop)?.mode : ''
-  if (!mode) return '🚶'
-  if (/火車|高鐵|鐵路/.test(mode)) return '🚆'
-  if (/專車|接駁/.test(mode)) return '🚐'
-  if (/巴士|客運/.test(mode)) return '🚌'
-  return '🚆'
+  if (!mode) return ':icon(walk):'
+  if (/火車|高鐵|鐵路/.test(mode)) return ':icon(tram):'
+  if (/專車|接駁/.test(mode)) return ':icon(bus):'
+  if (/巴士|客運/.test(mode)) return ':icon(bus):'
+  return ':icon(tram):'
 }
 
 function travelStory(view, day, location) {
@@ -11414,13 +11993,13 @@ function routeFrame(id, index) {
 function startPause(view) {
   view.paused = true
   view.card.classList.add('is-paused')
-  view.playButton.textContent = '▶ 繼續播放'
+  setIconText(view.playButton, ':icon(play): 繼續播放')
   view.stopButton.hidden = false
 }
 
 function showJump(view) {
   view.jump.hidden = !view.activeDate
-  view.jump.textContent = '📅 看 ' + dateLabel(view.activeDate) + ' 行程'
+  setIconText(view.jump, ':icon(calendar): 看 ' + dateLabel(view.activeDate) + ' 行程')
 }
 
 function playRoute(id) {
@@ -11431,7 +12010,7 @@ function playRoute(id) {
   view.paused = false
   view.card.classList.remove('is-paused')
   view.card.classList.add('is-playing')
-  view.playButton.textContent = '⏸ 暫停'
+  setIconText(view.playButton, ':icon(pause): 暫停')
   view.stopButton.hidden = false
   view.jump.hidden = true
   const step = () => {
@@ -11440,7 +12019,7 @@ function playRoute(id) {
       view.timer = setTimeout(() => {
         const box = view.plate.getBoundingClientRect()
         burst(box.left + box.width / 2, box.top + box.height / 3, 22)
-        view.status.textContent = '🎉 全程 19 天（歐洲 17 天 16 夜）大環線完成！平安回家'
+        setIconText(view.status, ':icon(party): 全程 19 天（歐洲 17 天 16 夜）大環線完成！平安回家')
         view.timer = setTimeout(() => stopRoute(id), 2600)
       }, 1500)
       return
@@ -11469,7 +12048,7 @@ function resetRoute(id) {
   view.playing = false
   view.paused = false
   view.card.classList.remove('is-playing', 'is-paused')
-  view.playButton.textContent = '▶ 播放全程'
+  setIconText(view.playButton, ':icon(play): 播放全程')
   view.stopButton.hidden = true
   view.jump.hidden = true
 }
@@ -11494,7 +12073,7 @@ function burst(x, y, count = 14) {
   layer.setAttribute('aria-hidden', 'true')
   layer.style.left = x + 'px'
   layer.style.top = y + 'px'
-  const pieces = ['🎉', '✨', '⭐', '🎊', '💫', '🌸']
+  const pieces = [':icon(party):', ':icon(spark):', ':icon(spark):', ':icon(party):', ':icon(spark):', ':icon(spark):']
   for (let i = 0; i < count; i++) {
     const angle = i / count * Math.PI * 2
     const distance = 50 + Math.random() * 60
@@ -11539,18 +12118,18 @@ function updateRoute(date = '', id = 'today-route', fromPlayer = false) {
     // 在台灣時標籤放右上角空白處，避免蓋住圖釘
     view.tip.style.setProperty('--x', current ? view.x(current) + '%' : '86%')
     view.tip.style.setProperty('--y', current ? view.y(current) + '%' : '0%')
-    view.tip.textContent = taiwan ? '✈️ 台灣' : '📍 今天在這'
+    setIconText(view.tip, taiwan ? ':icon(plane): 台灣' : ':icon(pin): 今天在這')
   }
-  view.status.textContent = name ? (flying ? '✈️ ' : '📍 ') + '今天在這　' + name : ''
+  setIconText(view.status, name ? (flying ? ':icon(plane): ' : ':icon(pin): ') + '今天在這　' + name : '')
   const icon = travelIcon(day, location)
-  view.traveler.textContent = icon
+  setIconText(view.traveler, icon)
   view.traveler.style.setProperty('--x', current && !(location.stop === 'taiwan') ? view.x(current) + '%' : '92%')
   view.traveler.style.setProperty('--y', current && !(location.stop === 'taiwan') ? view.y(current) + '%' : '14%')
   if (fromPlayer && day) {
     const label = day.day > 0 && day.day <= travelDays ? '第 ' + day.day + ' 天' : day.day > travelDays ? '回到台灣' : '出發日'
-    view.status.textContent = dateLabel(day.date, day.weekday) + '　' + label + '　' + icon + ' ' + travelStory(view, day, location)
+    setIconText(view.status, dateLabel(day.date, day.weekday) + '　' + label + '　' + icon + ' ' + travelStory(view, day, location))
   } else if (!date) {
-    view.status.textContent = id === 'today-route' ? '按「▶ 播放全程」，先看一次全程 19 天（歐洲 17 天 16 夜）要怎麼走 👇' : ''
+    setIconText(view.status, id === 'today-route' ? '按「:icon(play): 播放全程」，先看一次全程 19 天（歐洲 17 天 16 夜）要怎麼走 :icon(down):' : '')
   }
   const index = days.findIndex(item => item.date === date)
   if (index >= 0) {
@@ -11567,7 +12146,7 @@ function renderPassport() {
   ].filter(place => place.date).sort((a, b) => a.date.localeCompare(b.date))
   if (!places.length) return
   panel.hidden = false
-  panel.append(element('h2', '🛂 旅行護照集章'))
+  panel.append(element('h2', ':icon(passport): 旅行護照集章'))
   panel.firstElementChild.id = 'passport-title'
   const count = paragraph('', 'passport-count')
   count.setAttribute('aria-live', 'polite')
@@ -11577,7 +12156,7 @@ function renderPassport() {
     button.type = 'button'
     if (validColor(place.color)) button.style.setProperty('--stamp-color', place.color)
     button.style.setProperty('--tilt', [-9, 6, -4, 8, -7, 4, -10][index % 7] + 'deg')
-    const emoji = element('span', place.emoji || '📍', 'stamp-emoji')
+    const emoji = element('span', iconTag(place.icon || 'pin'), 'stamp-emoji')
     emoji.setAttribute('aria-hidden', 'true')
     const date = element('span', '', 'stamp-date')
     button.append(emoji, element('span', routeShort(place), 'stamp-name'), date)
@@ -11601,12 +12180,12 @@ function updatePassport(date) {
     if (stamped) done += 1
     button.classList.toggle('is-stamped', stamped)
     const md = place.date.slice(5).split('-').map(Number).join('/')
-    label.textContent = stamped ? '✔ ' + md : md
+    setIconText(label, stamped ? ':icon(check): ' + md : md)
     button.setAttribute('aria-label', routeShort(place) + '，' + dateLabel(place.date) + (stamped ? '，已蓋章' : '，還沒到') + '，按一下看那天行程')
   }
-  passportView.count.textContent = done
-    ? '已蓋 ' + done + '／' + passportView.stamps.length + ' 個章' + (done === passportView.stamps.length ? '　🎉 全部集滿！' : '')
-    : '每到一站自動蓋章（共 ' + passportView.stamps.length + ' 站）。按「▶ 播放全程」可以預覽蓋章'
+  setIconText(passportView.count, done
+    ? '已蓋 ' + done + '／' + passportView.stamps.length + ' 個章' + (done === passportView.stamps.length ? '　:icon(party): 全部集滿！' : '')
+    : '每到一站自動蓋章（共 ' + passportView.stamps.length + ' 站）。按「:icon(play): 播放全程」可以預覽蓋章')
 }
 
 function updateFlightStrip() {
@@ -11680,7 +12259,7 @@ function initDayNavigation() {
   }
 }
 
-const flags = { CZ: '🇨🇿', HU: '🇭🇺', AT: '🇦🇹', TW: '🇹🇼', AIR: '✈️' }
+const flags = { CZ: 'flag-cz', HU: 'flag-hu', AT: 'flag-at', TW: 'flag-tw', AIR: 'plane' }
 
 function nationBadge(country) {
   const name = countries[country]
@@ -11688,7 +12267,7 @@ function nationBadge(country) {
   const badge = element('span', '', 'nation nation-' + country.toLowerCase())
   const icon = element('span', '', 'nation-icon')
   icon.setAttribute('aria-hidden', 'true')
-  icon.append(element('span', flags[country]))
+  icon.append(travelSymbol(flags[country]))
   badge.append(icon, name)
   return badge
 }
@@ -11701,7 +12280,7 @@ function renderMetrics() {
   for (const metric of array(overview.metrics)) {
     if (!metric?.label || metric.value == null || metric.value === '') continue
     const card = element('article', '', 'metric overview-surface')
-    card.append(paragraph([metric.icon, clarify(metric.label)].filter(Boolean).join(' '), 'metric-label'), paragraph(metric.value, 'metric-value'))
+    card.append(paragraph([iconTag(metric.icon), clarify(metric.label)].filter(Boolean).join(' '), 'metric-label'), paragraph(metric.value, 'metric-value'))
     if (metric.sub) card.append(paragraph(clarify(metric.sub)))
     metrics.append(card)
   }
@@ -11729,7 +12308,7 @@ function renderDayOverview() {
     meta.append(element('span', dateLabel(day.date, day.weekday)), element('span', dayPosition(day)))
     const badge = nationBadge(day.country)
     if (badge) meta.append(badge)
-    const headline = (summary?.emoji ? summary.emoji + ' ' : '') + (summary?.headline || day.title || day.city || '')
+    const headline = (summary?.icon ? iconTag(summary.icon) + ' ' : '') + (summary?.headline || day.title || day.city || '')
     button.append(meta, element('span', headline, 'day-preview-title'))
     const ride = array(day.slots).find(slot => ['flight', 'transit', 'transport'].includes(slot.type))
     const main = array(summary?.highlights)[0]
@@ -11908,7 +12487,7 @@ function manualNext(day) {
   return slotTimeline.find(event => event.key === nextChoice.key) || null
 }
 
-const slotText = slot => String(slot?.text || '').replace(/^\s*★\s*/, '')
+const slotText = slot => String(slot?.text || '')
 
 function nextPicker() {
   let dialog = get('next-picker')
@@ -11963,12 +12542,12 @@ function nextCard(day, timestamp, localZone) {
   const event = manual || auto
   const card = bubble('下一站')
   card.classList.add('next-stop')
-  card.append(element('p', manual ? '✋ 手動選定' : '🕒 依行程表', 'next-mode' + (manual ? ' is-manual' : '')))
+  card.append(element('p', manual ? ':icon(hand): 手動選定' : ':icon(clock): 依行程表', 'next-mode' + (manual ? ' is-manual' : '')))
   if (event) {
     card.append(paragraph(slotText(event.slot), 'entry-title next-text'))
     card.append(paragraph(nextWhen(event, day, timestamp, localZone), 'now-meta next-when'))
     const place = stopPlace(event.slot)
-    if (place) card.append(paragraph('📍 ' + place, 'next-place'))
+    if (place) card.append(paragraph(':icon(pin): ' + place, 'next-place'))
   } else {
     card.append(paragraph('行程已到最後一站。', 'now-meta'))
   }
@@ -11976,12 +12555,12 @@ function nextCard(day, timestamp, localZone) {
   if (event) {
     const anchor = mapAnchor(event.slot)
     if (anchor) actions.append(anchor)
-    const copy = element('button', stopPlace(event.slot) ? '📋 複製站名／地址' : '📋 複製這一站', 'next-btn next-copy')
+    const copy = element('button', stopPlace(event.slot) ? ':icon(copy): 複製站名／地址' : ':icon(copy): 複製這一站', 'next-btn next-copy')
     copy.type = 'button'
-    copy.addEventListener('click', () => copyText(stopPlace(event.slot) || slotText(event.slot), copy, '✅ 已複製'))
+    copy.addEventListener('click', () => copyText(stopPlace(event.slot) || slotText(event.slot), copy, ':icon(check): 已複製'))
     actions.append(copy)
   }
-  const pick = element('button', '🔀 選下一站', 'next-btn next-pick')
+  const pick = element('button', ':icon(switch): 選下一站', 'next-btn next-pick')
   pick.type = 'button'
   pick.addEventListener('click', () => nextPicker()._open(day, event?.key, auto?.key))
   actions.append(pick)
@@ -11990,13 +12569,13 @@ function nextCard(day, timestamp, localZone) {
     : null
   if (listen) actions.append(listen)
   if (manual) {
-    const back = element('button', '↩ 回到依行程表', 'next-btn next-reset')
+    const back = element('button', ':icon(back): 回到依行程表', 'next-btn next-reset')
     back.type = 'button'
     back.addEventListener('click', () => setNextChoice(null))
     actions.append(back)
   }
   card.append(actions)
-  if (nextSaveFailed) card.append(paragraph('⚠️ 這個瀏覽器無法儲存手動選擇，重新開啟後會回到依行程表。', 'save-warn'))
+  if (nextSaveFailed) card.append(paragraph(':icon(warning): 這個瀏覽器無法儲存手動選擇，重新開啟後會回到依行程表。', 'save-warn'))
   return { card, event }
 }
 
@@ -12032,20 +12611,20 @@ function renderJourney(day, timestamp, simulated) {
   const label = (simulated ? '模擬' : '現在') + '　' + shortCity(day)
   left.append(element('p', label, 'now-city'), nowBig(local.time, localZone !== homeZone ? '台灣 ' + taipei.time : ''))
   left.append(element('p', dateLabel(day.date, day.weekday) + (localZone === homeZone ? ' · 台灣時間' : ' · 當地時間'), 'now-meta'))
-  const headline = [summary?.emoji, summary?.headline || day.title].filter(Boolean).join(' ')
+  const headline = [iconTag(summary?.icon), summary?.headline || day.title].filter(Boolean).join(' ')
   if (headline) left.append(element('h3', headline, 'now-headline'))
   const details = element('div', '', 'now-details')
   const stay = tonightStay(day)
   if (stay) {
     const lodging = element('div', '', 'now-lodging')
     const line = paragraph('今晚住哪　', 'now-meta now-stay')
-    line.append(element('strong', stay.name), ' ', stayBadge(stay))
+    line.append(element('strong', (stay.source === 'chosen' ? '' : iconTag(day.hotel?.nightIcon) + ' ') + stay.name), ' ', stayBadge(stay))
     lodging.append(line)
     if (stay.source === 'chosen') lodging.append(paragraph('你在「住宿選擇」選定的方案（' + stay.platform + '）；是否已訂好請以訂房確認信為準。', 'now-stay-note'))
     const anchor = mapAnchor(stay)
     if (anchor) lodging.append(anchor)
     else if (stay.source === 'chosen') {
-      const page = link('看訂房頁 ↗', stay.url)
+      const page = link('看訂房頁 :icon(external):', stay.url)
       if (page) {
         page.classList.add('map-link', 'needs-net')
         page.append(element('span', '需要網路', 'net-badge'))
@@ -12054,11 +12633,11 @@ function renderJourney(day, timestamp, simulated) {
     }
     details.append(lodging)
   }
-  const checks = element('button', '✅ 今日待辦清單', 'now-cta now-checks')
+  const checks = element('button', ':icon(check): 今日待辦清單', 'now-cta now-checks')
   checks.type = 'button'
   checks.addEventListener('click', () => get('today-checks')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   // 時間表就在同一頁下方（#today-plan）
-  const plan = element('button', '🕘 查看今天的時間表', 'now-cta now-checks now-plan')
+  const plan = element('button', ':icon(clock): 查看今天的時間表', 'now-cta now-checks now-plan')
   plan.type = 'button'
   plan.addEventListener('click', () => get('today-plan')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   details.append(checks, plan)
@@ -12097,6 +12676,11 @@ function renderReview() {
 // ── 今日待辦：當天 mustBring、交通提醒與 tips，可勾選，依日期存在這支手機 ──
 const CHECK_KEY = 'itinerary.todayChecks.v1'
 const todayChecks = readJSON(CHECK_KEY, {}) || {}
+for (const date of Object.keys(todayChecks)) {
+  if (Array.isArray(todayChecks[date])) {
+    todayChecks[date] = todayChecks[date].map(key => String(key).replace(/[\u23f0\u2605]\s*/gu, ''))
+  }
+}
 let checksDate = ''
 
 function checkItems(day) {
@@ -12159,11 +12743,12 @@ function renderTodayChecks(day, force = false) {
         label.classList.toggle('is-done', input.checked)
         todayChecks[day.date] = [...done]
         const saved = storeJSON(CHECK_KEY, todayChecks)
-        status.textContent = saved ? '💾 已存在這支手機' : '⚠️ 無法儲存勾選（可能是無痕模式或空間已滿），關掉頁面後會消失。'
+        setIconText(status, saved ? ':icon(save): 已存在這支手機' : ':icon(warning): 無法儲存勾選（可能是無痕模式或空間已滿），關掉頁面後會消失。')
         status.classList.toggle('is-warn', !saved)
         update()
       })
-      label.append(input, element('span', item.text, 'check-text'))
+      const icon = item.text.startsWith('早起原因') ? ':icon(clock): ' : ''
+      label.append(input, element('span', icon + item.text, 'check-text'))
       row.append(label)
       list.append(row)
     }
@@ -12229,20 +12814,20 @@ function renderOfflineStatus() {
   const offline = navigator.onLine === false
   if (!offlineState.known) {
     node.hidden = !offline
-    node.textContent = offline ? '📴 目前沒有網路：頁內行程可看，外部地圖與訂房頁需要網路' : ''
+    setIconText(node, offline ? ':icon(offline): 目前沒有網路：頁內行程可看，外部地圖與訂房頁需要網路' : '')
     node.className = 'shell offline-status' + (offline ? ' is-warn' : '')
     return
   }
   node.hidden = false
   const parts = []
   if (offlineState.core) {
-    parts.push('✅ 行程已可離線使用')
+    parts.push(':icon(check): 行程已可離線使用')
     if (offlineState.total && offlineState.photos < offlineState.total) parts.push('照片 ' + offlineState.photos + '/' + offlineState.total + ' 已存')
   } else {
-    parts.push('⏳ 正在準備離線使用，請保持連線開著這一頁')
+    parts.push(':icon(loading): 正在準備離線使用，請保持連線開著這一頁')
   }
   if (offline) parts.push('目前沒有網路')
-  node.textContent = parts.join('・')
+  setIconText(node, parts.join('・'))
   node.className = 'shell offline-status' + (offlineState.core ? ' is-ready' : ' is-warn')
 }
 
@@ -12268,11 +12853,16 @@ function initNetworkState() {
 
 function note(name, value) {
   const node = paragraph('')
-  node.append(element('strong', name + '　'), Array.isArray(value) ? value.join('\n') : value)
+  node.append(element('strong', name + '　'))
+  for (const [i, line] of [value].flat().entries()) {
+    if (i) node.append('\n')
+    if (line.startsWith('早起原因')) node.append(travelSymbol('clock'), ' ')
+    node.append(line)
+  }
   return node
 }
 
-const slotIcons = { flight: '✈️', transit: '🚆', transport: '🚆', sight: '✦', meal: '🍽️', hotel: '🛏️', shop: '🛍️', note: '✎' }
+const slotIcons = { flight: ':icon(plane):', transit: ':icon(tram):', transport: ':icon(tram):', sight: ':icon(spark):', meal: ':icon(meal):', hotel: ':icon(bed):', shop: ':icon(shop):', note: ':icon(pencil):' }
 const travelDays = Number(trip.travelDays) || days.filter(day => day.day > 0 && day.country !== 'TW').length || days.length || 17
 
 function cityArtwork(day) {
@@ -12296,7 +12886,7 @@ function cityBanner(day, summary) {
   const banner = cityArtwork(day)
   const info = element('div', '', 'city-info')
   const meta = element('p', '', 'city-meta')
-  const emoji = element('span', summary?.emoji || '📍', 'day-emoji')
+  const emoji = element('span', iconTag(summary?.icon || 'pin'), 'day-emoji')
   emoji.setAttribute('aria-hidden', 'true')
   meta.append(emoji, dateLabel(day.date, day.weekday))
   const flag = nationBadge(day.country)
@@ -12324,11 +12914,12 @@ function slotItem(slot) {
   const line = element('div', '', 'slot-line')
   line.append(time)
   if (labels[type]) {
-    const featured = type === 'sight' && /^\s*[★✦]/.test(slot.text || '')
-    const text = (slotIcons[type] || '•') + ' ' + (featured ? '重點景點' : labels[type])
+    const featured = slot.featured === true
+    const glyph = /咖啡|下午茶/.test(slot.text) && ['meal', 'sight'].includes(type) ? ':icon(coffee):' : slotIcons[type]
+    const text = glyph + ' ' + (featured ? '重點' : '') + labels[type]
     line.append(element('span', text, 'slot-type' + (featured ? ' featured' : '')))
   }
-  item.append(line, paragraph(String(slot.text || '').replace(/^\s*★\s*/, ''), 'slot-title'))
+  item.append(line, paragraph(slotText(slot), 'slot-title'))
   if (slot.detail) item.append(paragraph(slot.detail))
   const points = array(slot.points).filter(point => typeof point === 'string' && point.trim())
   if (points.length) {
@@ -12341,7 +12932,7 @@ function slotItem(slot) {
   const map = mapAnchor(slot)
   if (map) actions.append(map)
   if (slot.guideId) {
-    const guide = element('a', '🎧 導覽', 'app-button slot-guide')
+    const guide = element('a', ':icon(headphones): 導覽', 'app-button slot-guide')
     guide.href = '#guides/' + slot.guideId
     guide.setAttribute('aria-label', '景點導覽：' + guideById.get(slot.guideId).title)
     actions.append(guide)
@@ -12367,7 +12958,7 @@ function lineText(day) {
 
 function lineCopy(day) {
   const box = element('div', '', 'line-copy')
-  const button = element('button', '📋 複製到 LINE 記事本', 'map-link line-copy-button')
+  const button = element('button', ':icon(copy): 複製到 LINE 記事本', 'map-link line-copy-button')
   button.type = 'button'
   const fallback = element('textarea', '', 'line-copy-text')
   fallback.readOnly = true
@@ -12378,8 +12969,8 @@ function lineCopy(day) {
     const text = lineText(day)
     try {
       await navigator.clipboard.writeText(text)
-      button.textContent = '✅ 已複製，可以貼到 LINE'
-      setTimeout(() => { button.textContent = '📋 複製到 LINE 記事本' }, 2500)
+      setIconText(button, ':icon(check): 已複製，可以貼到 LINE')
+      setTimeout(() => { setIconText(button, ':icon(copy): 複製到 LINE 記事本') }, 2500)
     } catch {
       fallback.value = text
       fallback.hidden = false
@@ -12406,12 +12997,12 @@ function renderDay(day) {
   copy.append(element('h3', summary?.headline || day.title, 'day-headline'))
   if (array(summary?.highlights).length) {
     const highlights = element('ul', '', 'highlights')
-    for (const highlight of summary.highlights) highlights.append(element('li', highlight))
+    for (const highlight of summary.highlights) highlights.append(element('li', ':icon(spark): ' + highlight))
     copy.append(highlights)
   }
   const name = hotelName(day.hotel)
   if (name) {
-    const hotelLine = paragraph('今晚住宿　' + name, 'day-hotel')
+    const hotelLine = paragraph('今晚住宿　' + iconTag(day.hotel?.nightIcon) + ' ' + name, 'day-hotel')
     hotelLine.dataset.date = day.date
     copy.append(hotelLine)
   }
@@ -12548,7 +13139,7 @@ function googleCalendar(event) {
     action: 'TEMPLATE', text: event.title, dates: stamp(event.start) + '/' + stamp(event.end),
     ctz: homeZone, details: event.note
   })
-  const anchor = link('📅 加入 Google 日曆', 'https://calendar.google.com/calendar/render?' + query)
+  const anchor = link(':icon(calendar): 加入 Google 日曆', 'https://calendar.google.com/calendar/render?' + query)
   anchor.classList.add('calendar-button')
   return anchor
 }
@@ -12643,7 +13234,7 @@ function initTodoProgress() {
   function update() {
     const boxes = Array.from(get('page-todo').querySelectorAll('input[type="checkbox"]'))
     const done = boxes.filter(box => box.checked).length
-    cheer.textContent = boxes.length && done === boxes.length ? '🎉 全部準備好了，安心出發吧！' : done ? '👍 加油，還差 ' + (boxes.length - done) + ' 項' : ''
+    setIconText(cheer, boxes.length && done === boxes.length ? ':icon(party): 全部準備好了，安心出發吧！' : done ? ':icon(check): 加油，還差 ' + (boxes.length - done) + ' 項' : '')
     panel.hidden = !boxes.length
     percent.textContent = (boxes.length ? Math.round(done / boxes.length * 100) : 0) + '%'
     bar.max = Math.max(1, boxes.length)
@@ -12673,7 +13264,7 @@ function renderReminders() {
   }))
   const events = sets.flatMap(set => set.items.map(entry => entry.event).filter(Boolean))
   if (events.length && canDownloadFiles) {
-    panel.append(calendarButton('📅 全部加入行事曆（.ics）', events, 'shane-travel-reminders.ics'))
+    panel.append(calendarButton(':icon(calendar): 全部加入行事曆（.ics）', events, 'shane-travel-reminders.ics'))
   } else if (events.length) {
     panel.append(paragraph('線上版請按每一項的「加入 Google 日曆」。iPhone／Outlook 要一次匯入全部提醒，請用電腦打開本機的 HTML 檔下載 .ics。'))
   }
@@ -12707,7 +13298,7 @@ function renderReminders() {
         row.append(paragraph(dateLabel(event.date) + ' ' + event.time + '（台灣時間）'))
         if (event.note) row.append(paragraph(event.note))
         const actions = element('div', '', 'reminder-actions')
-        actions.append(googleCalendar(event), calendarButton('⬇️ 下載提醒（iPhone／Outlook）', [event], 'shane-travel-' + event.date + '.ics'))
+        actions.append(googleCalendar(event), calendarButton(':icon(download): 下載提醒（iPhone／Outlook）', [event], 'shane-travel-' + event.date + '.ics'))
         row.append(actions)
       }
       list.append(row)
@@ -12747,7 +13338,7 @@ function boardingCard(flight) {
   const header = element('div', '', 'boarding-head')
   header.append(element('strong', flight.code), element('span', flight.dir))
   const route = element('div', '', 'boarding-route')
-  route.append(airportBlock(flight.from), paragraph(['✈️', flight.duration].filter(Boolean).join(' '), 'boarding-line'), airportBlock(flight.to))
+  route.append(airportBlock(flight.from), paragraph([':icon(plane):', flight.duration].filter(Boolean).join(' '), 'boarding-line'), airportBlock(flight.to))
   card.append(header, route)
   const notes = element('div', '', 'seat-stub')
   if (flight.aircraft) notes.append(paragraph(flight.aircraft))
@@ -12774,7 +13365,7 @@ function renderFlights() {
     const avoid = overviewPoints(tips.avoid)
     if (avoid.childElementCount) {
       const warning = element('div', '', 'seat-warning')
-      warning.append(element('strong', '⚠️ 必避座位'), avoid)
+      warning.append(element('strong', ':icon(warning): 必避座位'), avoid)
       section.append(warning)
     }
     cards.append(section)
@@ -12914,19 +13505,19 @@ function renderApps() {
     const list = element('ul', '', 'app-list')
     for (const item of items) {
       const row = element('li', '', 'app-card')
-      const icon = element('span', item.icon || '📱', 'app-icon')
+      const icon = element('span', iconTag(item.icon || 'mobile'), 'app-icon')
       icon.setAttribute('aria-hidden', 'true')
       const copy = element('div', '', 'app-copy')
       copy.append(paragraph(item.name, 'entry-title app-name'))
       if (item.use) copy.append(paragraph(item.use, 'app-use'))
-      if (item.when) copy.append(paragraph('🗓️ ' + item.when, 'app-when'))
+      if (item.when) copy.append(paragraph(':icon(calendar): ' + item.when, 'app-when'))
       const stores = element('div', '', 'app-stores')
       const ios = /^\d+$/.test(String(item.ios || '')) ? link('App Store', 'https://apps.apple.com/tw/app/id' + item.ios) : null
       const android = /^[\w.]+$/.test(String(item.android || '')) ? link('Google Play', 'https://play.google.com/store/apps/details?id=' + item.android + '&hl=zh_TW') : null
       for (const [anchor, kind] of [[ios, 'ios'], [android, 'android']]) {
         if (!anchor) continue
         anchor.classList.add('store-link', 'store-' + kind)
-        anchor.replaceChildren(element('span', kind === 'ios' ? '🍎 App Store' : '▶ Google Play', 'store-name'),
+        anchor.replaceChildren(element('span', kind === 'ios' ? ':icon(mobile): App Store' : ':icon(play): Google Play', 'store-name'),
           element('span', kind === 'ios' ? 'iPhone 用' : '安卓手機用', 'store-sub'))
         anchor.setAttribute('aria-label', item.name + '：' + (kind === 'ios' ? '到 App Store 下載（iPhone）' : '到 Google Play 下載（Android）'))
         stores.append(anchor)
@@ -13007,13 +13598,13 @@ function photoViewer() {
     stayIndex = (i + list.length) % list.length
     const stay = list[stayIndex]
     const photos = photosOf(stay)
-    where.textContent = '📍 ' + placeFull(ctx.where || '')
+    setIconText(where, ':icon(pin): ' + placeFull(ctx.where || ''))
     position.textContent = '第 ' + (stayIndex + 1) + ' 間，共 ' + list.length + ' 間'
     stayName = stay.name
     title.replaceChildren(element('span', stay.name, 'pv-name'))
     if (stay.tag) title.append(element('span', stay.tag, 'choice-tag' + (/推薦/.test(stay.tag) ? ' is-reco' : '')))
     const mark = ctx.markOf ? ctx.markOf(stay) : ''
-    const status = mark === 'chosen' ? '✔ 已選方案' : mark === 'out' ? '✖ 已淘汰' : ctx.isPicked && ctx.isPicked(stay) ? '● 目前選這間' : ''
+    const status = mark === 'chosen' ? ':icon(check): 已選方案' : mark === 'out' ? ':icon(cross): 已淘汰' : ctx.isPicked && ctx.isPicked(stay) ? '● 目前選這間' : ''
     if (status) title.append(element('span', status, 'pv-status' + (mark === 'out' ? ' is-out' : '')))
     const price = stay.unavailable || !stay.price ? '尚未開放預訂' : money(stay.price) + (ctx.nights ? '（每晚 ' + money(Math.round(stay.price / ctx.nights)) + '）' : '')
     meta.textContent = [stay.distance, stay.room, price].filter(Boolean).join('・')
@@ -13149,9 +13740,9 @@ function renderStayChoice() {
     try {
       localStorage.setItem(STAY_KEY, JSON.stringify(state))
       document.dispatchEvent(new CustomEvent('staychoice'))
-      status.textContent = '💾 已儲存在這支手機（' + now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) + '）'
+      setIconText(status, ':icon(save): 已儲存在這支手機（' + now.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) + '）')
     } catch {
-      status.textContent = '⚠️ 這個瀏覽器不允許儲存，請改用手機瀏覽器或安裝版開啟'
+      setIconText(status, ':icon(warning): 這個瀏覽器不允許儲存，請改用手機瀏覽器或安裝版開啟')
     }
   }
   const segments = array(info.segments)
@@ -13183,7 +13774,7 @@ function renderStayChoice() {
   const content = element('div', '', 'info-content stay-choice')
   if (info.intro) content.append(paragraph(info.intro, 'plans-intro'))
   if (info.checked) content.append(paragraph(info.checked, 'plans-photo-note'))
-  content.append(paragraph('每個選項下方有「✔ 選定此方案」和「✖ 淘汰」。選定只是記在這支手機、方便比較和同步到「今晚住哪」，不會幫你訂房；淘汰的方案預設收起，可按「顯示已淘汰」再按「↩ 復原」改回來。', 'choice-howto'))
+  content.append(paragraph('每個選項下方有「:icon(check): 選定此方案」和「:icon(cross): 淘汰」。選定只是記在這支手機、方便比較和同步到「今晚住哪」，不會幫你訂房；淘汰的方案預設收起，可按「顯示已淘汰」再按「:icon(back): 復原」改回來。', 'choice-howto'))
 
   const platformSet = element('fieldset', '', 'choice-step platform-choice')
   platformSet.append(element('legend', '① 先選平台（只用一個平台訂，比較好管理）'))
@@ -13204,7 +13795,7 @@ function renderStayChoice() {
   platformSet.append(platformGrid)
   content.append(platformSet, status)
 
-  const hint = paragraph('👆 請先選一個平台，下面才會列出每段住宿的選項。', 'choice-hint')
+  const hint = paragraph(':icon(up): 請先選一個平台，下面才會列出每段住宿的選項。', 'choice-hint')
   content.append(hint)
 
   const panels = new Map()
@@ -13267,9 +13858,9 @@ function renderStayChoice() {
           where: placeFull(seg.city) + '｜' + seg.when + '・' + seg.nights + ' 晚（' + plat.name + '）',
           isPicked: o => state.picks[plat.id][seg.id] === o.id, markOf: o => state.marks[plat.id][seg.id][o.id] || '' })
         if (photos) body.append(photos)
-        body.append(element('span', (opt.scale === 5 ? 'Airbnb ' + opt.rating + '★' : 'Booking ' + opt.rating + ' 分') + '（' + opt.reviews + ' 則評價）' + (opt.superhost ? '・超讚房東' : ''), 'choice-meta'))
-        body.append(element('span', '📍 ' + opt.distance, 'choice-meta'))
-        body.append(element('span', '🛏️ ' + opt.room, 'choice-meta'))
+        body.append(element('span', (opt.scale === 5 ? 'Airbnb ' + opt.rating + ' 星' : 'Booking ' + opt.rating + ' 分') + '（' + opt.reviews + ' 則評價）' + (opt.superhost ? '・超讚房東' : ''), 'choice-meta'))
+        body.append(element('span', ':icon(pin): ' + opt.distance, 'choice-meta'))
+        body.append(element('span', ':icon(bed): ' + opt.room, 'choice-meta'))
         const price = element('span', '', 'choice-price')
         if (opt.unavailable || !opt.price) price.textContent = '尚未開放預訂'
         else {
@@ -13279,19 +13870,19 @@ function renderStayChoice() {
         }
         body.append(price)
         const chips = element('span', '', 'choice-chips')
-        for (const [icon, text, warn] of [['🍳', opt.breakfast, false], ['✅', opt.cancel, /不可退款/.test(opt.cancel || '')],
-          ['🏢', opt.elevator, /樓梯/.test(opt.elevator || '')], ['🔑', opt.checkin, false]]) {
+        for (const [icon, text, warn] of [[':icon(meal):', opt.breakfast, false], [':icon(check):', opt.cancel, /不可退款/.test(opt.cancel || '')],
+          [':icon(building):', opt.elevator, /樓梯/.test(opt.elevator || '')], [':icon(key):', opt.checkin, false]]) {
           if (text) chips.append(element('span', icon + ' ' + text, 'choice-chip' + (warn ? ' is-warn' : '')))
         }
         body.append(chips)
-        if (opt.note) body.append(element('span', '💬 ' + opt.note, 'choice-note'))
-        const go = link('看訂房頁 ↗', opt.url)
+        if (opt.note) body.append(element('span', ':icon(chat): ' + opt.note, 'choice-note'))
+        const go = link('看訂房頁 :icon(external):', opt.url)
         if (go) { go.classList.add('choice-link'); body.append(go) }
         let decide = null
         if (!opt.unavailable) {
           decide = element('span', '', 'choice-decide')
-          const pick = element('button', '✔ 選定此方案', 'choice-pick')
-          const drop = element('button', '✖ 淘汰', 'choice-drop')
+          const pick = element('button', ':icon(check): 選定此方案', 'choice-pick')
+          const drop = element('button', ':icon(cross): 淘汰', 'choice-drop')
           for (const b of [pick, drop]) b.type = 'button'
           pick.setAttribute('aria-label', '選定此方案（尚未訂房）：' + opt.name)
           drop.setAttribute('aria-label', '淘汰 ' + opt.name)
@@ -13304,7 +13895,7 @@ function renderStayChoice() {
         const mask = element('span', '', 'choice-mask')
         mask.hidden = true
         const maskText = element('span', '', 'choice-mask-text')
-        const undo = element('button', '↩ 復原', 'choice-undo')
+        const undo = element('button', ':icon(back): 復原', 'choice-undo')
         undo.type = 'button'
         undo.setAttribute('aria-label', '復原 ' + opt.name + ' 的決定')
         undo.addEventListener('click', event => { event.preventDefault(); setMark(plat.id, seg.id, opt.id, '') })
@@ -13349,7 +13940,7 @@ function renderStayChoice() {
       label.classList.toggle('is-out', mark === 'out')
       label.classList.toggle('is-locked', !!locked && locked !== opt.id && mark !== 'out')
       mask.hidden = !mark
-      maskText.textContent = mark === 'chosen' ? '✔ 已選方案（尚未訂房）' : mark === 'out' ? '✖ 已淘汰' : ''
+      setIconText(maskText, mark === 'chosen' ? ':icon(check): 已選方案（尚未訂房）' : mark === 'out' ? ':icon(cross): 已淘汰' : '')
       if (decide) decide.hidden = !!mark
       label.hidden = mark === 'out' && !showOut.has(plat + '/' + seg)
     }
@@ -13357,7 +13948,7 @@ function renderStayChoice() {
       const outs = Object.values(state.marks[plat][seg]).filter(m => m === 'out').length
       const shown = showOut.has(plat + '/' + seg)
       button.hidden = !outs
-      button.textContent = shown ? '▲ 收起已淘汰（' + outs + ' 間）' : '▼ 顯示已淘汰（' + outs + ' 間）'
+      setIconText(button, shown ? ':icon(up): 收起已淘汰（' + outs + ' 間）' : ':icon(down): 顯示已淘汰（' + outs + ' 間）')
       button.setAttribute('aria-expanded', String(shown))
     }
     // 分組標題底下都收起時，標題也一起收起
@@ -13373,7 +13964,7 @@ function renderStayChoice() {
     for (const [plat, seg, node] of legends) {
       const sure = chosenIn(plat, seg)
       const outs = Object.values(state.marks[plat][seg]).filter(m => m === 'out').length
-      node.textContent = sure ? '　✔ 已選方案' : outs ? '　（已淘汰 ' + outs + ' 間）' : '　暫定'
+      setIconText(node, sure ? '　:icon(check): 已選方案' : outs ? '　（已淘汰 ' + outs + ' 間）' : '　暫定')
       node.className = 'choice-seg-state' + (sure ? ' is-done' : '')
     }
     for (const [id, panel] of panels) panel.hidden = state.platform !== id
@@ -13391,13 +13982,13 @@ function renderStayChoice() {
       const opt = optionOf(plat.id, seg.id)
       const sure = opt && chosenIn(plat.id, seg.id) === opt.id
       const item = element('li', '', sure ? 'is-done' : '')
-      item.append(element('span', placeFull(seg.city) + ' ' + seg.when + '（' + seg.nights + ' 晚）' + (sure ? '　✔ 已選方案' : '　暫定'), 'choice-summary-seg'),
+      item.append(element('span', placeFull(seg.city) + ' ' + seg.when + '（' + seg.nights + ' 晚）' + (sure ? '　:icon(check): 已選方案' : '　暫定'), 'choice-summary-seg'),
         element('strong', opt ? opt.name : '未選（這段全部淘汰了）'), element('span', opt ? money(opt.price) : '', 'choice-summary-price'))
       list.append(item)
     }
     summary.append(list)
     summary.append(paragraph('合計 ' + money(totalOf(plat.id)) + '・平均每晚 ' + money(Math.round(totalOf(plat.id) / nights)), 'choice-summary-total'))
-    const copy = element('button', '📋 複製我的選擇', 'choice-copy')
+    const copy = element('button', ':icon(copy): 複製我的選擇', 'choice-copy')
     copy.type = 'button'
     const fallback = element('textarea', '', 'line-copy-text')
     fallback.readOnly = true; fallback.hidden = true; fallback.rows = 8
@@ -13406,8 +13997,8 @@ function renderStayChoice() {
       const text = stayChoiceText(info, state)
       try {
         await navigator.clipboard.writeText(text)
-        copy.textContent = '✅ 已複製，可以貼到 LINE 傳給規劃的人'
-        setTimeout(() => { copy.textContent = '📋 複製我的選擇' }, 2500)
+        setIconText(copy, ':icon(check): 已複製，可以貼到 LINE 傳給規劃的人')
+        setTimeout(() => { setIconText(copy, ':icon(copy): 複製我的選擇') }, 2500)
       } catch {
         fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select()
         copy.textContent = '請長按下方文字全選後複製'
@@ -13417,7 +14008,7 @@ function renderStayChoice() {
   }
   if (state.savedAt) {
     const at = new Date(state.savedAt)
-    status.textContent = Number.isNaN(at.getTime()) ? '' : '💾 上次儲存：' + at.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    setIconText(status, Number.isNaN(at.getTime()) ? '' : ':icon(save): 上次儲存：' + at.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }))
   }
   refresh()
   return content
@@ -13425,8 +14016,8 @@ function renderStayChoice() {
 
 function renderExtras() {
   const sections = [
-    ['flights', '✈️ 航班'], ['apps', '📱 必裝 APP'], ['lodging', '🛏️ 住宿'], ['staychoice', '🏨 住宿選擇（待確認）'], ['bookings', '🎟️ 訂票待辦'],
-    ['budget', '💳 預算'], ['cashflow', '🪙 資金時間軸'], ['entry', '🛂 入境'], ['guides', '🧭 攻略連結'], ['sources', '📚 資料來源']
+    ['flights', ':icon(plane): 航班'], ['apps', ':icon(mobile): 必裝 APP'], ['lodging', ':icon(bed): 住宿'], ['staychoice', ':icon(building): 住宿選擇（待確認）'], ['bookings', ':icon(ticket): 訂票待辦'],
+    ['budget', ':icon(card): 預算'], ['cashflow', ':icon(coin): 資金時間軸'], ['entry', ':icon(passport): 入境'], ['guides', ':icon(compass): 攻略連結'], ['sources', ':icon(book): 資料來源']
   ]
   for (const [id, title] of sections) {
     if (id === 'cashflow' && !array(overview.cashflow).length && !array(overview.cardTips).length) continue
@@ -13514,6 +14105,44 @@ function init() {
   })
 }
 
+const travelIconToken = /:icon\(([a-z][a-z0-9-]*)\):/g
+const travelEmoji = /[#*0-9]\uFE0F?\u20E3|(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\uFE0E\uFE0F\p{Emoji_Modifier}]*(?:\u200D\p{Extended_Pictographic}[\uFE0E\uFE0F\p{Emoji_Modifier}]*)*/gu
+const iconTag = name => name ? ':icon(' + name + '):' : ''
+const plainIconText = text => String(text ?? '').replace(travelIconToken, '').replace(travelEmoji, '').replace(/[★✦✔✖■▲▼]/g, '').trim()
+
+function travelSymbol(name, label = '') {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('class', 'travel-icon')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('focusable', 'false')
+  if (label) {
+    svg.setAttribute('role', 'img')
+    svg.setAttribute('aria-label', label)
+  } else {
+    svg.setAttribute('aria-hidden', 'true')
+  }
+  const use = document.createElementNS(svg.namespaceURI, 'use')
+  use.setAttribute('href', '#travel-' + name)
+  svg.append(use)
+  return svg
+}
+
+function setIconText(node, value) {
+  const text = String(value ?? '')
+  if (!text.includes(':icon(')) {
+    node.textContent = text
+    return
+  }
+  node.replaceChildren()
+  let start = 0
+  for (const match of text.matchAll(travelIconToken)) {
+    if (!document.getElementById('travel-' + match[1])) continue
+    node.append(text.slice(start, match.index), travelSymbol(match[1]))
+    start = match.index + match[0].length
+  }
+  node.append(text.slice(start))
+}
+
 // ════════════════════════════════════════════════════════════════════
 // 旅途工具（T-002 第 3 輪）：今日旅伴卡、附近急尋、匯率計算機、大字卡、
 // 點菜單、離線票夾、念給我聽、天氣穿衣、每日回憶、新功能小星星、加入主畫面。
@@ -13567,7 +14196,7 @@ function tkStatus(className = 'tk-status') {
 }
 
 function setStatus(node, text, warn = false) {
-  node.textContent = text
+  setIconText(node, text)
   node.classList.toggle('is-warn', warn)
 }
 
@@ -13720,7 +14349,7 @@ function dayClimateLine(day) {
   const place = climateFor(day)
   if (!place) return null
   const node = paragraph('', 'day-climate')
-  node.append(element('strong', '🌤️ ' + place.city + ' 5 月 ' + place.may.lowC + '–' + place.may.highC + '°C　'), place.wear)
+  node.append(element('strong', ':icon(weather): ' + place.city + ' 5 月 ' + place.may.lowC + '–' + place.may.highC + '°C　'), place.wear)
   return node
 }
 
@@ -13739,7 +14368,7 @@ const speechLangLabel = { zh: '中文', cs: '捷克語', de: '德語', hu: '匈�
 
 // 統一把中文朗讀中的日期、貨幣、箭頭、範圍與符號轉為自然口語
 function speakableZh(raw) {
-  let s = String(raw || '')
+  let s = plainIconText(raw)
   if (!s) return ''
   // 年/月（如 2027/4 月、2027/04）
   s = s.replace(/(\d{4})\/(\d{1,2})\s*月?/g, '$1年$2月')
@@ -13889,7 +14518,7 @@ function showSpeechNotice(button, message, showSettingsLink = false) {
     notice.setAttribute('aria-live', 'polite')
     host.append(notice)
   }
-  notice.replaceChildren(document.createTextNode(message))
+  setIconText(notice, message)
   if (showSettingsLink && typeof appOpenSettings === 'function') {
     const btn = element('button', '查看語音下載說明 →', 'speech-notice-link')
     btn.type = 'button'
@@ -13912,7 +14541,7 @@ function setSpeaking(button, on) {
   if (!button) return
   button.dataset.speaking = String(on)
   const label = button.querySelector('span:last-child')
-  if (label) label.textContent = on ? '■ 停止' : button.dataset.label
+  if (label) setIconText(label, on ? ':icon(stop): 停止' : button.dataset.label)
 }
 
 function stopSpeech() {
@@ -13924,7 +14553,7 @@ function stopSpeech() {
 }
 
 function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') {
-  const raw = String(text ?? '').trim()
+  const raw = plainIconText(text)
   if (!raw) return
   if (button && speakingButton === button) {
     stopSpeech()
@@ -14013,7 +14642,8 @@ function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact =
   const button = element('button', '', compact ? 'speech-inline tk-speech' : 'tk-button tk-button--secondary tk-speech')
   button.type = 'button'
   button.dataset.label = label
-  button.append(tkIcon('sound'), element('span', label))
+  if (rate !== SLOW_RATE) button.append(travelSymbol('sound'))
+  button.append(element('span', label))
   button.addEventListener('click', event => {
     event.preventDefault()
     speak(typeof getText === 'function' ? getText() : getText, lang, button, rate)
@@ -14022,7 +14652,7 @@ function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact =
 }
 
 function slowButton(getText, lang, compact = false) {
-  const button = speechButton(getText, lang, '🐢 慢慢念', compact, SLOW_RATE)
+  const button = speechButton(getText, lang, ':icon(turtle): 慢慢念', compact, SLOW_RATE)
   button?.classList.add('tk-speech-slow')
   return button
 }
@@ -14126,12 +14756,12 @@ function renderCompanion() {
       element('strong', (nextShortTime ? nextShortTime + ' ' : '') + nextTitle))
     const wShort = weather ? (weather.kind === 'forecast' ? weather.text.split('・明天')[0] : weather.place.may.lowC + '–' + weather.place.may.highC + '°C') : ''
     const homeMeta = phase === 'post'
-      ? ['旅程回顧 ' + dateLabel(tripStart) + '–' + dateLabel(tripEnd), '💱 ' + rateLine(currency)].join('　·　')
-      : [wShort ? '🌤️ ' + (phase === 'pre' ? '旅程參考 ' : '') + wShort : '', '💱 ' + rateLine(currency)].filter(Boolean).join('　·　')
+      ? ['旅程回顧 ' + dateLabel(tripStart) + '–' + dateLabel(tripEnd), ':icon(coin): ' + rateLine(currency)].join('　·　')
+      : [wShort ? ':icon(weather): ' + (phase === 'pre' ? '旅程參考 ' : '') + wShort : '', ':icon(coin): ' + rateLine(currency)].filter(Boolean).join('　·　')
     const metaLine = element('p', homeMeta, 'companion-home-meta')
     const parts = [title, greetEl, nextLine, metaLine]
     if (medDue.length) {
-      const medLink = element('a', '💊 吃藥時間到：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + ' →', 'companion-med-alert')
+      const medLink = element('a', ':icon(pill): 吃藥時間到：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + ' →', 'companion-med-alert')
       medLink.href = '#medicine'
       parts.push(medLink)
     }
@@ -14166,7 +14796,7 @@ function renderCompanion() {
   const next = element('div', '', 'companion-next')
   next.append(element('p', '下一站', 'companion-label tk-muted'), element('p', nextTitle, 'tk-next-title'), element('p', nextTime, 'tk-next-time'))
   const nextPlace = nextEvent ? stopPlace(nextEvent.slot) : ''
-  if (nextPlace) next.append(element('p', '📍 ' + nextPlace, 'companion-place tk-muted'))
+  if (nextPlace) next.append(element('p', ':icon(pin): ' + nextPlace, 'companion-place tk-muted'))
 
   const facts = element('dl', '', 'companion-facts')
   const fact = (term, value, note) => {
@@ -14176,14 +14806,14 @@ function renderCompanion() {
     facts.append(row)
     return row
   }
-  const weatherTerm = phase === 'post' ? '🌤️ 旅程天氣資料' : phase === 'pre' ? '🌤️ 旅程參考天氣' : '🌤️ 天氣'
+  const weatherTerm = phase === 'post' ? ':icon(weather): 旅程天氣資料' : phase === 'pre' ? ':icon(weather): 旅程參考天氣' : ':icon(weather): 天氣'
   const weatherSource = weather ? (phase === 'post' ? '旅程回顧資料・' : phase === 'pre' ? '出發前參考・' : '') + weather.source : ''
   companionWeatherNode = fact(weatherTerm, weather?.text, weatherSource)
   companionWeatherNode.dataset.kind = weather?.kind || ''
-  fact('👕 穿衣', weather?.wear)
-  fact('💱 匯率', currencyName[currency] + '　' + rateLine(currency),
+  fact(':icon(shirt): 穿衣', weather?.wear)
+  fact(':icon(coin): 匯率', currencyName[currency] + '　' + rateLine(currency),
     edited.includes(currency) && savedAt ? '你手動設定於 ' + timeText(savedAt) : '參考匯率 ' + (toolkit.rates?.asOf || '') + '・出發前請更新')
-  fact('💡 提醒', reminder)
+  fact(':icon(bulb): 提醒', reminder)
 
   const actions = element('div', '', 'companion-actions')
   const map = nextEvent ? mapAnchor(nextEvent.slot) : null
@@ -14203,7 +14833,7 @@ function renderCompanion() {
 
   const fullParts = [head, next]
   if (medDue.length) {
-    const medLink = element('a', '💊 吃藥提醒：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + '，點此打勾 →', 'companion-med-alert')
+    const medLink = element('a', ':icon(pill): 吃藥提醒：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + '，點此打勾 →', 'companion-med-alert')
     medLink.href = '#medicine'
     fullParts.push(medLink)
   }
@@ -14266,7 +14896,7 @@ function countryChips(selected, onPick) {
 }
 
 // ── A1 附近急尋 ──
-const nearbyEmoji = { toilet: '🚻', pharmacy: '💊', supermarket: '🛒', atm: '🏧', hospital: '🏥', police: '👮' }
+const nearbyEmoji = { toilet: ':icon(person):', pharmacy: ':icon(pill):', supermarket: ':icon(cart):', atm: ':icon(card):', hospital: ':icon(sos):', police: ':icon(person):' }
 let nearbyCountry = ''
 function renderNearby(body, ctx) {
   const code = nearbyCountry || ctx.country
@@ -14276,7 +14906,7 @@ function renderNearby(body, ctx) {
   card.append(element('h3', '找附近的'), paragraph('點一下會打開 Google 地圖，用手機定位找最近的地點（需要網路）。', 'tk-muted'))
   const grid = element('div', '', 'nearby-grid')
   for (const item of array(toolkit.nearby)) {
-    const anchor = link((nearbyEmoji[item.id] || '📍') + ' ' + item.zh, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.query + ' near me'))
+    const anchor = link((nearbyEmoji[item.id] || ':icon(pin):') + ' ' + item.zh, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.query + ' near me'))
     if (!anchor) continue
     anchor.className = 'tk-button tk-button--secondary nearby-button needs-net'
     anchor.dataset.nearby = item.id
@@ -14284,10 +14914,10 @@ function renderNearby(body, ctx) {
     grid.append(anchor)
   }
   card.append(grid)
-  if (info.toiletNote) card.append(paragraph('🪙 ' + info.zh + '上廁所：' + info.toiletNote, 'tk-note'))
+  if (info.toiletNote) card.append(paragraph(':icon(coin): ' + info.zh + '上廁所：' + info.toiletNote, 'tk-note'))
   const sos = element('section', '', 'tk-card tk-stack sos-card')
-  sos.append(element('h3', '🆘 急難電話（' + (info.zh || '') + '）'))
-  const calls = [['🆘 歐盟緊急電話', info.emergency, 'primary'], ['👮 警察', info.police, 'secondary'], ['🚑 救護車', info.ambulance, 'secondary']]
+  sos.append(element('h3', ':icon(sos): 急難電話（' + (info.zh || '') + '）'))
+  const calls = [[':icon(sos): 歐盟緊急電話', info.emergency, 'primary'], [':icon(person): 警察', info.police, 'secondary'], [':icon(sos): 救護車', info.ambulance, 'secondary']]
   for (const [label, number, kind] of calls) {
     if (!number) continue
     const call = element('a', label + '　' + number, 'tk-button tk-button--' + kind + ' sos-call')
@@ -14415,15 +15045,15 @@ function renderRate(body, ctx) {
   save.classList.add('rate-save')
   save.addEventListener('click', () => {
     const value = Number(input.value) / unit
-    if (!(value > 0)) { setStatus(status, '⚠️ 請輸入大於 0 的數字', true); return }
+    if (!(value > 0)) { setStatus(status, ':icon(warning): 請輸入大於 0 的數字', true); return }
     const saved = readJSON(TK.rates, {}) || {}
     saved.toTWD = { ...(saved.toTWD || {}), [calc.currency]: value }
     saved.savedAt = new Date().toISOString()
     if (storeJSON(TK.rates, saved)) {
-      setStatus(status, '💾 已存在這支手機')
+      setStatus(status, ':icon(save): 已存在這支手機')
       update()
       renderCompanion()
-    } else setStatus(status, '⚠️ 無法儲存（可能是無痕模式或空間已滿）', true)
+    } else setStatus(status, ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）', true)
   })
   const reset = tkButton('恢復預設匯率', 'secondary')
   reset.addEventListener('click', () => {
@@ -14436,9 +15066,9 @@ function renderRate(body, ctx) {
   const source = toolkit.rates?.source
   const meta = paragraph('預設匯率日期：' + (toolkit.rates?.asOf || '未知') + '（參考歐洲央行等公開資料）。' +
     (edited.includes(calc.currency) && savedAt ? '你在 ' + timeText(savedAt) + ' 手動改過。' : ''), 'tk-muted rate-meta')
-  const warn = paragraph('⚠️ 匯率每天會變，出發前請上網查一次並改成最新的數字。實際刷卡匯率以銀行為準。', 'tk-note')
+  const warn = paragraph(':icon(warning): 匯率每天會變，出發前請上網查一次並改成最新的數字。實際刷卡匯率以銀行為準。', 'tk-note')
   setting.append(label, save, reset, status, warn, meta)
-  const sourceLink = link('看匯率來源 ↗', source)
+  const sourceLink = link('看匯率來源 :icon(external):', source)
   if (sourceLink) {
     sourceLink.classList.add('needs-net')
     sourceLink.append(element('span', '需要網路', 'net-badge'))
@@ -14559,7 +15189,7 @@ function renderTranslation(body, ctx) {
   const status = tkStatus()
   const fallback = element('div', '', 'tk-stack translate-fallback')
   fallback.hidden = true
-  const google = element('a', '開 Google 翻譯 ↗', 'tk-button tk-button--secondary')
+  const google = element('a', '開 Google 翻譯 :icon(external):', 'tk-button tk-button--secondary')
   google.target = '_blank'
   google.rel = 'noopener noreferrer'
   const phrases = element('a', '使用離線大字卡', 'tk-button tk-button--secondary')
@@ -14640,7 +15270,7 @@ function renderTranslation(body, ctx) {
   language.addEventListener('change', () => { reset(); playSfx('tip') })
   input.addEventListener('input', reset)
   if (/Android/i.test(navigator.userAgent) && typeof window.webkitSpeechRecognition === 'function') {
-    const microphone = tkButton('🎙 語音輸入', 'secondary')
+    const microphone = tkButton(':icon(mic): 語音輸入', 'secondary')
     actions.prepend(microphone)
     microphone.addEventListener('click', () => {
       if (recognizer) { recognizer.stop(); return }
@@ -14928,7 +15558,7 @@ function renderMenus(body, ctx) {
   itemsCard.append(element('h3', menu?.restaurant || ''))
   if (menu?.tip) {
     const tip = element('div', '', 'menu-tip')
-    tip.append(element('p', '💡 ' + menu.tip, 'menu-tip-text'))
+    tip.append(element('p', ':icon(bulb): ' + menu.tip, 'menu-tip-text'))
     const listen = speechButton(menu.tip, 'zh-TW', '念給我聽', true)
     if (listen) tip.append(listen)
     itemsCard.append(tip)
@@ -14960,7 +15590,7 @@ function renderMenus(body, ctx) {
     row.dataset.item = String(index)
     const text = element('div', '', 'menu-item-text')
     const name = element('strong', item.zh)
-    if (item.signature) name.append(' ', element('span', '👍 招牌', 'menu-signature'))
+    if (item.signature) name.append(' ', element('span', ':icon(check): 招牌', 'menu-signature'))
     text.append(name, element('span', item.local, 'menu-local'))
     if (item.note) text.append(element('span', item.note, 'tk-muted menu-note'))
     text.append(element('span', Number.isFinite(item.price)
@@ -14975,7 +15605,7 @@ function renderMenus(body, ctx) {
     // 份數 1 時左鍵變垃圾桶（移除），大於 1 時是減號，0 份時停用
     const syncMinus = () => {
       const count = order.qty[key] || 0
-      minus.textContent = count === 1 ? '🗑️' : '−'
+      setIconText(minus, count === 1 ? ':icon(bin):' : '−')
       minus.setAttribute('aria-label', count === 1 ? '移除 ' + item.zh : '少點一份 ' + item.zh)
       minus.classList.toggle('is-trash', count === 1)
       minus.disabled = count === 0
@@ -14996,8 +15626,8 @@ function renderMenus(body, ctx) {
     row.append(text, stepper)
     itemsCard.append(row)
   })
-  if (country.tipping) itemsCard.append(paragraph('💡 小費習慣：' + country.tipping, 'tk-muted'))
-  const source = link('看餐廳官網 ↗', menu?.source)
+  if (country.tipping) itemsCard.append(paragraph(':icon(bulb): 小費習慣：' + country.tipping, 'tk-muted'))
+  const source = link('看餐廳官網 :icon(external):', menu?.source)
   if (source) {
     source.classList.add('needs-net')
     source.append(element('span', '需要網路', 'net-badge'))
@@ -15144,7 +15774,7 @@ async function showMedia(img, key) {
 }
 
 // ── C 離線票夾 ──
-const ticketTypes = { flight: '✈️ 航班', train: '🚆 火車', bus: '🚌 巴士', boat: '⛴️ 遊船', hotel: '🛏️ 住宿', museum: '🏛️ 門票', restaurant: '🍽️ 訂位', other: '📄 其他' }
+const ticketTypes = { flight: ':icon(plane): 航班', train: ':icon(tram): 火車', bus: ':icon(bus): 巴士', boat: ':icon(ship): 遊船', hotel: ':icon(bed): 住宿', museum: ':icon(building): 門票', restaurant: ':icon(meal): 訂位', other: ':icon(paper): 其他' }
 
 // 讀手機裡存的資料：分清楚「沒有資料」和「讀取失敗」（例如瀏覽器封鎖儲存空間、資料損壞）
 function readStored(key, fallback) {
@@ -15219,7 +15849,7 @@ function renderTickets(body, ctx) {
 
 function saveTickets(state, status) {
   const ok = storeJSON(TK.tickets, { fields: state.fields, custom: state.custom })
-  setStatus(status, ok ? '💾 已存在這支手機' : '⚠️ 無法儲存（可能是無痕模式或空間已滿），請再試一次', !ok)
+  setStatus(status, ok ? ':icon(save): 已存在這支手機' : ':icon(warning): 無法儲存（可能是無痕模式或空間已滿），請再試一次', !ok)
   return ok
 }
 
@@ -15233,8 +15863,8 @@ function ticketCard(ticket, state, isToday) {
   const saved = state.fields[ticket.id] || {}
   if (typeof cuteStamp === 'function' && (saved.code || saved.photo)) cuteStamp(head, '已收好', true)
   const meta = element('div', '', 'tk-ticket-meta')
-  if (ticket.date) meta.append(element('span', '📅 ' + dateLabel(ticket.date) + (ticket.time ? ' ' + ticket.time : '')))
-  if (ticket.from || ticket.to) meta.append(element('span', '📍 ' + [ticket.from, ticket.to].filter(Boolean).join(' → ')))
+  if (ticket.date) meta.append(element('span', ':icon(calendar): ' + dateLabel(ticket.date) + (ticket.time ? ' ' + ticket.time : '')))
+  if (ticket.from || ticket.to) meta.append(element('span', ':icon(pin): ' + [ticket.from, ticket.to].filter(Boolean).join(' → ')))
   card.append(meta)
   if (ticket.note) card.append(paragraph(ticket.note, 'tk-muted ticket-note'))
   const values = state.fields[ticket.id] || {}
@@ -15266,7 +15896,7 @@ function ticketCard(ticket, state, isToday) {
   file.addEventListener('change', async () => {
     const picked = file.files?.[0]
     if (!picked) return
-    setStatus(status, '⏳ 正在壓縮並儲存照片…')
+    setStatus(status, ':icon(loading): 正在壓縮並儲存照片…')
     try {
       const blob = await compressImage(picked, 1280)
       await mediaPut('ticket:' + ticket.id, blob)
@@ -15276,7 +15906,7 @@ function ticketCard(ticket, state, isToday) {
       photo.hidden = false
       removePhoto.hidden = false
     } catch {
-      setStatus(status, '⚠️ 照片存不進去，請換一張或稍後再試', true)
+      setStatus(status, ':icon(warning): 照片存不進去，請換一張或稍後再試', true)
     }
     file.value = ''
   })
@@ -15315,7 +15945,7 @@ function ticketCard(ticket, state, isToday) {
       showMedia(img, 'ticket:' + ticket.id)
       extra.append(img)
     }
-    extra.append(paragraph('💡 請把螢幕調亮，讓對方比較好掃描。', 'ticket-bright'))
+    extra.append(paragraph(':icon(bulb): 請把螢幕調亮，讓對方比較好掃描。', 'ticket-bright'))
     const lines = [{ text: current.code ? '訂位代號 ' + current.code : ticket.title, zh: current.code ? ticket.title : '（還沒填訂位代號）' }]
     openBig(lines, { eyebrow: ticketTypes[ticket.type] || '票券', paper: true, extra, after: () => keepAwake() })
   })
@@ -15384,9 +16014,9 @@ function renderWeatherTool(body, ctx) {
   const weather = weatherFor(ctx.day)
   const card = element('section', '', 'tk-card tk-stack')
   card.append(element('h3', '今天：' + (weather?.place?.city || shortCity(ctx.day))))
-  if (weather) card.append(element('p', weather.text, 'tk-amount weather-now'), paragraph(weather.source, 'tk-muted'), paragraph('👕 ' + weather.wear, 'weather-wear'))
+  if (weather) card.append(element('p', weather.text, 'tk-amount weather-now'), paragraph(weather.source, 'tk-muted'), paragraph(':icon(shirt): ' + weather.wear, 'weather-wear'))
   else card.append(paragraph('今天在台灣，沒有歐洲天氣資料。', 'tk-muted'))
-  card.append(paragraph(navigator.onLine === false ? '📴 目前沒有網路：顯示 5 月氣候平均或最近一次的預報。' : '有網路、而且日期在 2 週內時，會自動抓即時預報（Open-Meteo，免費）。', 'tk-note'))
+  card.append(paragraph(navigator.onLine === false ? ':icon(offline): 目前沒有網路：顯示 5 月氣候平均或最近一次的預報。' : '有網路、而且日期在 2 週內時，會自動抓即時預報（Open-Meteo，免費）。', 'tk-note'))
   body.append(card)
   const all = element('section', '', 'tk-card tk-stack')
   all.append(element('h3', '各城市 5 月平均'))
@@ -15443,7 +16073,7 @@ function renderMemories(body, ctx) {
   file.addEventListener('change', async () => {
     const picked = file.files?.[0]
     if (!picked) return
-    setStatus(status, '⏳ 正在壓縮照片…')
+    setStatus(status, ':icon(loading): 正在壓縮照片…')
     try {
       pendingPhoto = await compressImage(picked, 1280)
       if (preview.dataset.url) URL.revokeObjectURL(preview.dataset.url)
@@ -15452,7 +16082,7 @@ function renderMemories(body, ctx) {
       preview.hidden = false
       setStatus(status, '照片準備好了，按「儲存回憶」就會存起來')
     } catch {
-      setStatus(status, '⚠️ 這張照片讀不出來，請換一張', true)
+      setStatus(status, ':icon(warning): 這張照片讀不出來，請換一張', true)
     }
     file.value = ''
   })
@@ -15462,7 +16092,7 @@ function renderMemories(body, ctx) {
   save.classList.add('memory-save')
   save.addEventListener('click', async () => {
     const stored = readStored(TK.memories, {})
-    if (stored.state === 'error') { setStatus(status, '⚠️ 讀不到原本的回憶資料，為了不蓋掉它們，這次先不儲存', true); return }
+    if (stored.state === 'error') { setStatus(status, ':icon(warning): 讀不到原本的回憶資料，為了不蓋掉它們，這次先不儲存', true); return }
     const all = stored.value
     const current = { ...(all[date] || {}), text: text.value.trim(), savedAt: new Date().toISOString() }
     try {
@@ -15472,15 +16102,15 @@ function renderMemories(body, ctx) {
         pendingPhoto = null
       }
     } catch {
-      setStatus(status, '⚠️ 照片存不進去，文字仍會儲存', true)
+      setStatus(status, ':icon(warning): 照片存不進去，文字仍會儲存', true)
     }
     if (!current.text && !current.photo) delete all[date]
     else all[date] = current
     if (storeJSON(TK.memories, all)) {
       playSfx(current.text || current.photo ? 'tip' : 'cancel')
-      setStatus(status, '💾 已存在這支手機')
+      setStatus(status, ':icon(save): 已存在這支手機')
       renderWall(wall)
-    } else setStatus(status, '⚠️ 無法儲存（可能是無痕模式或空間已滿）', true)
+    } else setStatus(status, ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）', true)
   })
   editor.append(pickLabel, textLabel, preview, file, attach, save, status)
   const wall = element('section', '', 'tk-card tk-stack memory-wall')
@@ -15500,7 +16130,7 @@ function renderWall(wall) {
   const dates = Object.keys(memories).filter(date => byDate.has(date)).sort()
   wall.replaceChildren(element('h3', '回憶牆（已記錄 ' + dates.length + '／' + days.length + ' 天）'))
   const stamps = passportView?.count?.textContent
-  if (stamps) wall.append(paragraph('🏅 城市集章：' + stamps, 'tk-muted'))
+  if (stamps) wall.append(paragraph(':icon(award): 城市集章：' + stamps, 'tk-muted'))
   if (stored.state === 'error') {
     const fail = emptyState('memory', '讀不到回憶資料', '不是沒有回憶，而是這次讀取失敗了（可能是瀏覽器封鎖了儲存空間，或資料已經損壞）。請先不要儲存新的回憶，以免蓋掉舊資料。', 'memory-error')
     const retry = tkButton('重新讀取', 'secondary')
@@ -15536,7 +16166,7 @@ function renderWall(wall) {
       showMedia(img, 'memory:' + date).then(ok => {
         if (ok) return
         img.hidden = true
-        item.append(paragraph('⚠️ 這張照片讀不出來（可能被瀏覽器清掉了），文字還在。', 'tk-muted memory-photo-missing'))
+        item.append(paragraph(':icon(warning): 這張照片讀不出來（可能被瀏覽器清掉了），文字還在。', 'tk-muted memory-photo-missing'))
       })
       item.append(img)
     }
@@ -15554,7 +16184,7 @@ function themeMode() {
   }
 }
 
-const themeNames = { dark: '🌙 深色', light: '☀️ 淺色', system: '🖥️ 跟隨系統' }
+const themeNames = { dark: ':icon(moon): 深色', light: ':icon(sun): 淺色', system: ':icon(screen): 跟隨系統' }
 function applyTheme(mode) {
   const system = matchMedia('(prefers-color-scheme: light)').matches
   document.documentElement.dataset.theme = mode === 'light' || (mode === 'system' && system) ? 'light' : 'dark'
@@ -15615,7 +16245,7 @@ function renderSettings(body) {
   sizeStatus.setAttribute('role', 'status')
   size.append(optionButtons('字的大小', FONT_SIZES.map(([value, text]) => [value, text + ' ' + value]), 'fontSize', value => {
     const saved = setFontSize(value)
-    sizeStatus.textContent = saved ? '' : '⚠️ 無法記住這個設定（可能是無痕模式），關掉頁面後會恢復標準字級。'
+    setIconText(sizeStatus, saved ? '' : ':icon(warning): 無法記住這個設定（可能是無痕模式），關掉頁面後會恢復標準字級。')
   }), paragraph('每一頁和設定都會一起放大，文字會自動換行。', 'app-muted'), sizeStatus)
   display.append(look, size)
 
@@ -15666,7 +16296,7 @@ function renderSettings(body) {
         const li = element('li', '', 'speech-voice-item' + (hit ? ' is-ready' : ' is-missing'))
         li.dataset.lang = code
         li.dataset.available = String(!!hit)
-        li.textContent = title + '：' + (hit ? '✅ 有可用語音（' + hit.lang + '）' : '⚠️ 未偵測到語音（可直接秀大字卡）')
+        setIconText(li, title + '：' + (hit ? ':icon(check): 有可用語音（' + hit.lang + '）' : ':icon(warning): 未偵測到語音（可直接秀大字卡）'))
         return li
       }))
     }
@@ -15716,12 +16346,12 @@ function renderSettings(body) {
     const next = { ...(saved.toTWD || {}) }
     for (const [code, unit, input] of inputs) {
       const value = Number(input.value) / unit
-      if (!(value > 0)) { rateStatus.textContent = '⚠️ ' + currencyName[code] + '請輸入大於 0 的數字'; input.focus(); return }
+      if (!(value > 0)) { setIconText(rateStatus, ':icon(warning): ' + currencyName[code] + '請輸入大於 0 的數字'); input.focus(); return }
       if (Math.abs(value - base[code]) < 1e-9) delete next[code]
       else next[code] = value
     }
     const ok = storeJSON(TK.rates, { ...saved, toTWD: next, savedAt: new Date().toISOString() })
-    rateStatus.textContent = ok ? '💾 已存在這支手機，旅伴卡和匯率計算機都會用新的匯率' : '⚠️ 無法儲存（可能是無痕模式或空間已滿）'
+    setIconText(rateStatus, ok ? ':icon(save): 已存在這支手機，旅伴卡和匯率計算機都會用新的匯率' : ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）')
     afterRates()
   })
   const resetRates = element('button', '全部恢復預設', 'app-button settings-rate-reset')
@@ -15735,7 +16365,7 @@ function renderSettings(body) {
   })
   const rateButtons = element('div', '', 'app-inline settings-rate-actions')
   rateButtons.append(saveRates, resetRates)
-  rates.append(rateButtons, rateStatus, rateMeta, paragraph('⚠️ 匯率每天會變，出發前請上網查一次並改成最新的數字。實際刷卡匯率以銀行為準。', 'app-muted'))
+  rates.append(rateButtons, rateStatus, rateMeta, paragraph(':icon(warning): 匯率每天會變，出發前請上網查一次並改成最新的數字。實際刷卡匯率以銀行為準。', 'app-muted'))
   refreshers.push(fillRates)
   fillRates()
   tripGroup.append(rates)
@@ -15784,14 +16414,14 @@ function clearDataPanel() {
   yes.addEventListener('click', async () => {
     playSfx('tip')
     yes.disabled = true
-    status.textContent = '⏳ 正在清除…'
+    setIconText(status, ':icon(loading): 正在清除…')
     const left = await clearLocalData()
     if (left.length) {
       yes.disabled = false
-      status.textContent = '⚠️ 還有沒清掉的項目：' + left.join('、') + '。請關掉其他開著這個行程的分頁後再按一次。'
+      setIconText(status, ':icon(warning): 還有沒清掉的項目：' + left.join('、') + '。請關掉其他開著這個行程的分頁後再按一次。')
       return
     }
-    status.textContent = '✅ 已清除，正在重新整理畫面…'
+    setIconText(status, ':icon(check): 已清除，正在重新整理畫面…')
     setTimeout(() => {
       history.replaceState(null, '', location.pathname + location.search + '#home')
       location.reload()
@@ -15850,10 +16480,10 @@ function updateInstall() {
   button.dataset.mode = installPrompt ? 'prompt' : 'help'
   const status = get('install-status')
   if (status) {
-    status.textContent = isStandalone() ? '✅ 已經加入主畫面，可以從手機桌面直接打開，沒網路也能看行程。'
+    setIconText(status, isStandalone() ? ':icon(check): 已經加入主畫面，可以從手機桌面直接打開，沒網路也能看行程。'
       : installPrompt ? '這個瀏覽器可以直接安裝，按下面的按鈕就好。'
       : isIOS() ? 'iPhone／iPad 請用 Safari 打開，再從「分享」選「加入主畫面」。按下面的按鈕看步驟。'
-      : '加到手機桌面後，沒網路也能打開行程。按下面的按鈕看步驟。'
+      : '加到手機桌面後，沒網路也能打開行程。按下面的按鈕看步驟。')
   }
 }
 
@@ -16037,7 +16667,7 @@ function vpCaptureHashKey() {
   if (!cleaned || cleaned === '#') cleaned = '#home'
   try { history.replaceState(history.state, '', location.pathname + location.search + cleaned) } catch {}
   if (ok) {
-    vpUnlockBanner = '✅ 已啟用專屬導遊語音（甘雨／楓原萬葉），可到「設定 → 朗讀」切換角色。'
+    vpUnlockBanner = ':icon(check): 已啟用專屬導遊語音（甘雨／楓原萬葉），可到「設定 → 朗讀」切換角色。'
     if (typeof renderVoicePackUI === 'function') renderVoicePackUI()
   }
   return ok
@@ -16367,7 +16997,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
     vpSavePrefs({ sfx: sfxCheck.checked })
     if (sfxCheck.checked) playSfx('bell')
   })
-  sfxLabel.append(sfxCheck, element('span', '🚃 小紅電車可愛音效（電車鈴、蓋章、提示音）'))
+  sfxLabel.append(sfxCheck, element('span', ':icon(tram): 小紅電車可愛音效（電車鈴、蓋章、提示音）'))
   const sfxTest = element('button', '試聽電車鈴', 'app-button vp-sfx-test')
   sfxTest.type = 'button'
   sfxTest.addEventListener('click', () => playSfx('bell'))
@@ -16429,16 +17059,16 @@ function mountVoicePackSettings(voicePanel, refreshers) {
 
       // 單角色預載與移除金鑰
       const actRow = element('div', '', 'app-inline vp-actions')
-      const preloadBtn = element('button', '📥 預載目前角色離線語音', 'app-button app-button--primary vp-preload')
+      const preloadBtn = element('button', ':icon(download): 預載目前角色離線語音', 'app-button app-button--primary vp-preload')
       preloadBtn.type = 'button'
       preloadBtn.addEventListener('click', async () => {
         preloadBtn.disabled = true
-        statusEl.textContent = '⏳ 正在下載並解密目前所選角色的離線語音…'
+        setIconText(statusEl, ':icon(loading): 正在下載並解密目前所選角色的離線語音…')
         const res = await vpPreloadSelected((done, total, cid) => {
-          statusEl.textContent = '⏳ 預載 ' + (cid === 'kazuha' ? '楓原萬葉' : '甘雨') + ' 離線語音：' + done + '／' + total
+          setIconText(statusEl, ':icon(loading): 預載 ' + (cid === 'kazuha' ? '楓原萬葉' : '甘雨') + ' 離線語音：' + done + '／' + total)
         })
         preloadBtn.disabled = false
-        statusEl.textContent = res.error ? '⚠️ ' + res.error : '✅ 已離線快取 ' + res.ok + '／' + res.total + ' 段，飛航模式也能秒播！'
+        setIconText(statusEl, res.error ? ':icon(warning): ' + res.error : ':icon(check): 已離線快取 ' + res.ok + '／' + res.total + ' 段，飛航模式也能秒播！')
       })
       const removeBtn = element('button', '移除金鑰與快取', 'app-button vp-remove-key')
       removeBtn.type = 'button'
@@ -16467,18 +17097,18 @@ function mountVoicePackSettings(voicePanel, refreshers) {
     applyBtn.addEventListener('click', () => {
       const extracted = vpExtractKeyFromString(input.value)
       if (!extracted || !vpStoreKey(extracted)) {
-        statusEl.textContent = '⚠️ 連結格式不正確，請確認已完整複製含 #vk= 的專屬連結。'
+        setIconText(statusEl, ':icon(warning): 連結格式不正確，請確認已完整複製含 #vk= 的專屬連結。')
         return
       }
       input.value = ''
       playSfx('bell')
-      statusEl.textContent = '✅ 已啟用專屬導遊語音！可以選擇甘雨或楓原萬葉。'
+      setIconText(statusEl, ':icon(check): 已啟用專屬導遊語音！可以選擇甘雨或楓原萬葉。')
       draw()
     })
     pasteBox.append(field, applyBtn)
     packBox.append(pasteBox, statusEl)
     if (vpUnlockBanner) {
-      statusEl.textContent = vpUnlockBanner
+      setIconText(statusEl, vpUnlockBanner)
       vpUnlockBanner = ''
     }
   }
@@ -16574,27 +17204,27 @@ function renderEmergency(body, ctx) {
 
   // 最上方：歐盟 112 與外交部 24 小時專線大按鈕
   const sos = element('section', '', 'tk-card tk-stack sf-sos')
-  sos.append(element('h3', '🆘 緊急撥號（隨時可用）'))
-  const euBtn = element('a', '🆘 歐盟緊急電話（警察／救護／消防）　' + (em.euEmergency || '112'), 'tk-button tk-button--primary sf-big-call')
+  sos.append(element('h3', ':icon(sos): 緊急撥號（隨時可用）'))
+  const euBtn = element('a', ':icon(sos): 歐盟緊急電話（警察／救護／消防）　' + (em.euEmergency || '112'), 'tk-button tk-button--primary sf-big-call')
   euBtn.href = 'tel:' + (em.euEmergency || '112')
   sos.append(euBtn)
   if (mofa.phone) {
     const intl = dialNumber(mofa.phoneIntl) || '+886800085095'
-    const mofaIntlBtn = element('a', '📞 ' + (mofa.zh || '外交部緊急聯絡中心') + '（海外撥回）　' + intl, 'tk-button tk-button--secondary sf-call')
+    const mofaIntlBtn = element('a', ':icon(phone): ' + (mofa.zh || '外交部緊急聯絡中心') + '（海外撥回）　' + intl, 'tk-button tk-button--secondary sf-call')
     mofaIntlBtn.href = 'tel:' + intl
-    const mofaTwBtn = element('a', '📞 台灣境內免付費　' + mofa.phone, 'tk-button tk-button--secondary sf-call')
+    const mofaTwBtn = element('a', ':icon(phone): 台灣境內免付費　' + mofa.phone, 'tk-button tk-button--secondary sf-call')
     mofaTwBtn.href = 'tel:' + dialNumber(mofa.phone)
     sos.append(mofaIntlBtn, mofaTwBtn)
   }
   if (mofa.note) sos.append(paragraph(mofa.note, 'tk-note'))
-  const mofaSrc = extLink('看外交部官方說明 ↗', mofa.source)
+  const mofaSrc = extLink('看外交部官方說明 :icon(external):', mofa.source)
   if (mofaSrc) sos.append(mofaSrc)
   body.append(sos)
 
   // 三國駐外代表處：當天所在國置頂
   const offices = [...array(em.offices)].sort((a, b) => (b.country === ctx.country) - (a.country === ctx.country))
   const officeWrap = element('section', '', 'tk-stack sf-offices')
-  officeWrap.append(element('h3', '🏛️ 我國駐外代表處（今天所在國置頂）', 'sf-section-title'))
+  officeWrap.append(element('h3', ':icon(building): 我國駐外代表處（今天所在國置頂）', 'sf-section-title'))
   for (const office of offices) {
     const isToday = office.country === ctx.country
     const card = element('article', '', 'tk-card tk-stack sf-office' + (isToday ? ' is-today' : ''))
@@ -16604,30 +17234,30 @@ function renderEmergency(body, ctx) {
     if (isToday) head.append(element('span', '今天所在國', 'sf-pill sf-pill--primary'))
     card.append(head)
     if (office.nameLocal) card.append(paragraph(office.nameLocal, 'tk-muted'))
-    card.append(paragraph('🕒 ' + office.hours, 'sf-meta'))
-    card.append(paragraph('📍 ' + office.address, 'sf-meta'))
+    card.append(paragraph(':icon(clock): ' + office.hours, 'sf-meta'))
+    card.append(paragraph(':icon(pin): ' + office.address, 'sf-meta'))
     const actions = element('div', '', 'sf-actions')
     const emDial = dialNumber(office.emergencyPhone)
     if (emDial) {
-      const btn = element('a', '🆘 急難手機　' + emDial, 'tk-button tk-button--primary sf-call')
+      const btn = element('a', ':icon(sos): 急難手機　' + emDial, 'tk-button tk-button--primary sf-call')
       btn.href = 'tel:' + emDial
       actions.append(btn)
     }
     const phDial = dialNumber(office.phone)
     if (phDial) {
-      const btn = element('a', '📞 一般電話　' + phDial, 'tk-button tk-button--secondary sf-call')
+      const btn = element('a', ':icon(phone): 一般電話　' + phDial, 'tk-button tk-button--secondary sf-call')
       btn.href = 'tel:' + phDial
       actions.append(btn)
     }
-    const mapBtn = extLink('📍 在地圖打開地址 ↗', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(office.mapQuery || office.address))
+    const mapBtn = extLink(':icon(pin): 在地圖打開地址 :icon(external):', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(office.mapQuery || office.address))
     if (mapBtn) actions.append(mapBtn)
     if (office.email) {
-      const mail = element('a', '✉️ ' + office.email, 'tk-button tk-button--secondary')
+      const mail = element('a', ':icon(mail): ' + office.email, 'tk-button tk-button--secondary')
       mail.href = 'mailto:' + office.email
       actions.append(mail)
     }
     card.append(actions)
-    const src = extLink('代表處官網來源 ↗', office.source, 'sf-source-link needs-net')
+    const src = extLink('代表處官網來源 :icon(external):', office.source, 'sf-source-link needs-net')
     if (src) card.append(src)
     officeWrap.append(card)
   }
@@ -16637,12 +17267,12 @@ function renderEmergency(body, ctx) {
   const stored = readStored(SK.personal, {})
   const values = stored.value || {}
   const personal = element('section', '', 'tk-card tk-stack sf-personal')
-  personal.append(element('h3', '🪪 個人安心資料（只存在這支手機）'),
+  personal.append(element('h3', ':icon(card): 個人安心資料（只存在這支手機）'),
     paragraph('出發前先填好護照、保單、過敏與緊急聯絡人；萬一就醫可直接按「全螢幕出示」給醫護人員看。', 'tk-muted'))
   if (stored.state === 'error') {
-    personal.append(paragraph('⚠️ 讀不到之前存的個人資料，請先別覆蓋或檢查瀏覽器儲存設定。', 'tk-status is-warn'))
+    personal.append(paragraph(':icon(warning): 讀不到之前存的個人資料，請先別覆蓋或檢查瀏覽器儲存設定。', 'tk-status is-warn'))
   }
-  const showMed = tkButton('🏥 全螢幕出示（給醫護人員看）', 'primary')
+  const showMed = tkButton(':icon(sos): 全螢幕出示（給醫護人員看）', 'primary')
   showMed.classList.add('sf-show-medical')
   const inputs = new Map()
   const form = element('div', '', 'sf-form-grid')
@@ -16670,7 +17300,7 @@ function renderEmergency(body, ctx) {
   saveBtn.classList.add('sf-personal-save')
   saveBtn.addEventListener('click', () => {
     const ok = storeJSON(SK.personal, collect())
-    setStatus(status, ok ? '💾 已存在這支手機（離線也能隨時出示）' : '⚠️ 無法儲存（可能是無痕模式或空間已滿）', !ok)
+    setStatus(status, ok ? ':icon(save): 已存在這支手機（離線也能隨時出示）' : ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）', !ok)
   })
   showMed.addEventListener('click', () => {
     const cur = collect()
@@ -16701,7 +17331,7 @@ function renderEmergency(body, ctx) {
 }
 
 // ── 2. 遺失被偷（#lost） ──
-const lostIcons = { passport: '🛂', wallet: '👛', phone: '📱', card: '💳', luggage: '🧳' }
+const lostIcons = { passport: ':icon(passport):', wallet: ':icon(wallet):', phone: ':icon(mobile):', card: ':icon(card):', luggage: ':icon(case):' }
 let activeLostId = ''
 let lostLang = ''
 
@@ -16723,7 +17353,7 @@ function renderLost(body, ctx) {
     btn.dataset.lost = sc.id
     btn.setAttribute('aria-pressed', String(sc.id === activeLostId))
     btn.append(
-      element('span', (lostIcons[sc.id] || '⚠️') + ' ' + sc.zh, 'sf-lost-title'),
+      element('span', (lostIcons[sc.id] || ':icon(warning):') + ' ' + sc.zh, 'sf-lost-title'),
       element('span', '已完成 ' + done.size + '／' + array(sc.steps).length + ' 步', 'tk-muted sf-lost-progress')
     )
     btn.addEventListener('click', () => { activeLostId = sc.id; showTool('lost', true) })
@@ -16737,7 +17367,7 @@ function renderLost(body, ctx) {
   // 可勾選的處理步驟
   const stepCard = element('section', '', 'tk-card tk-stack sf-lost-detail')
   stepCard.dataset.scenario = current.id
-  stepCard.append(element('h3', (lostIcons[current.id] || '⚠️') + ' ' + current.zh + '：處理步驟'))
+  stepCard.append(element('h3', (lostIcons[current.id] || ':icon(warning):') + ' ' + current.zh + '：處理步驟'))
   const doneSet = new Set(array(checks[current.id]))
   const list = element('div', '', 'tk-stack')
   array(current.steps).forEach((stepText, idx) => {
@@ -16753,7 +17383,7 @@ function renderLost(body, ctx) {
       else set.delete(idx)
       latest[current.id] = [...set].sort((a, b) => a - b)
       const ok = storeJSON(SK.lost, latest)
-      setStatus(status, ok ? '💾 步驟進度已存' : '⚠️ 無法儲存進度', !ok)
+      setStatus(status, ok ? ':icon(save): 步驟進度已存' : ':icon(warning): 無法儲存進度', !ok)
       const prog = body.querySelector('.sf-lost-btn[data-lost="' + current.id + '"] .sf-lost-progress')
       if (prog) prog.textContent = '已完成 ' + set.size + '／' + array(current.steps).length + ' 步'
     })
@@ -16764,10 +17394,10 @@ function renderLost(body, ctx) {
   stepCard.append(list)
 
   // 步驟提到代表處／外交部時，直接連到急難安心卡
-  const goEm = element('a', '🆘 查看代表處、急難手機與外交部電話 →', 'tk-button tk-button--primary sf-goto-emergency')
+  const goEm = element('a', ':icon(sos): 查看代表處、急難手機與外交部電話 →', 'tk-button tk-button--primary sf-goto-emergency')
   goEm.href = '#emergency'
   stepCard.append(goEm, status)
-  const src = extLink('看官方處理說明 ↗', current.source, 'sf-source-link needs-net')
+  const src = extLink('看官方處理說明 :icon(external):', current.source, 'sf-source-link needs-net')
   if (src) stepCard.append(src)
   body.append(stepCard)
 
@@ -16775,7 +17405,7 @@ function renderLost(body, ctx) {
   const auto = langOf[ctx.country] || 'cs'
   const lang = lostLang || auto
   const phraseCard = element('section', '', 'tk-card tk-stack')
-  phraseCard.append(element('h3', '🗣️ 現場求助大字卡（點一下全螢幕給對方看）'))
+  phraseCard.append(element('h3', ':icon(chat): 現場求助大字卡（點一下全螢幕給對方看）'))
   const chips = element('div', '', 'tk-chips')
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '選求助語言')
@@ -16808,11 +17438,11 @@ function renderMedicine(body, ctx) {
   const doneSet = new Set(array(state.taken[today]))
   const diffHours = Number(safety.timezone?.diffHoursMay) || 6
 
-  body.append(paragraph('⚠️ 以下提醒與時差建議僅供旅途輔助，實際用藥時間與劑量一律「以主治醫師指示為準」。', 'tk-note sf-med-disclaimer'))
+  body.append(paragraph(':icon(warning): 以下提醒與時差建議僅供旅途輔助，實際用藥時間與劑量一律「以主治醫師指示為準」。', 'tk-note sf-med-disclaimer'))
 
   // 今日吃藥清單
   const todayCard = element('section', '', 'tk-card tk-stack sf-med-today')
-  todayCard.append(element('h3', '💊 今天吃藥勾選（' + dateLabel(today, ctx.day.weekday) + '）'))
+  todayCard.append(element('h3', ':icon(pill): 今天吃藥勾選（' + dateLabel(today, ctx.day.weekday) + '）'))
   const listStatus = tkStatus()
 
   if (!state.list.length) {
@@ -16837,7 +17467,7 @@ function renderMedicine(body, ctx) {
         else set.delete(med.id)
         cur.taken[today] = [...set]
         const ok = storeJSON(SK.meds, { list: cur.list, taken: cur.taken })
-        setStatus(listStatus, ok ? (box.checked ? '✅ 已記錄今天吃過了' : '已取消勾選') : '⚠️ 無法儲存吃藥紀錄', !ok)
+        setStatus(listStatus, ok ? (box.checked ? ':icon(check): 已記錄今天吃過了' : '已取消勾選') : ':icon(warning): 無法儲存吃藥紀錄', !ok)
         row.classList.toggle('is-done', box.checked)
         renderCompanion()
       })
@@ -16864,7 +17494,7 @@ function renderMedicine(body, ctx) {
       row.append(label, del)
       todayCard.append(row)
     }
-    const showDoc = tkButton('👨‍⚕️ 給醫師／藥師看（全螢幕英文藥單）', 'primary')
+    const showDoc = tkButton(':icon(person): 給醫師／藥師看（全螢幕英文藥單）', 'primary')
     showDoc.classList.add('sf-med-show')
     showDoc.addEventListener('click', () => {
       const pInfo = readStored(SK.personal, {}).value || {}
@@ -16883,7 +17513,7 @@ function renderMedicine(body, ctx) {
 
   // 新增藥品表單
   const form = element('form', '', 'tk-card tk-stack sf-med-form')
-  form.append(element('h3', '➕ 新增藥品提醒'))
+  form.append(element('h3', ':icon(add): 新增藥品提醒'))
   const mkField = (labelText, name, placeholder, type = 'text', cls = '') => {
     const wrap = element('label', '', 'ticket-field')
     const input = element('input', '', 'tk-field ' + cls)
@@ -16915,7 +17545,7 @@ function renderMedicine(body, ctx) {
   form.append(addBtn, formStatus)
   form.addEventListener('submit', event => {
     event.preventDefault()
-    if (!fName.value.trim()) { setStatus(formStatus, '⚠️ 請輸入藥品名稱', true); fName.focus(); return }
+    if (!fName.value.trim()) { setStatus(formStatus, ':icon(warning): 請輸入藥品名稱', true); fName.focus(); return }
     const cur = loadMedsState()
     cur.list.push({
       id: 'med-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -16929,7 +17559,7 @@ function renderMedicine(body, ctx) {
       playSfx('tip')
       renderCompanion()
       showTool('medicine', true)
-    } else setStatus(formStatus, '⚠️ 無法儲存（可能是無痕模式或空間已滿）', true)
+    } else setStatus(formStatus, ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）', true)
   })
   body.append(form)
 
@@ -16937,7 +17567,7 @@ function renderMedicine(body, ctx) {
   const auto = langOf[ctx.country] || 'cs'
   const lang = medLang || auto
   const phraseCard = element('section', '', 'tk-card tk-stack sf-med-phrases')
-  phraseCard.append(element('h3', '🗣️ 藥局與看診大字卡（點一下全螢幕出示）'))
+  phraseCard.append(element('h3', ':icon(chat): 藥局與看診大字卡（點一下全螢幕出示）'))
   const chips = element('div', '', 'tk-chips')
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '選看診語言')
@@ -16962,7 +17592,7 @@ function renderMedicine(body, ctx) {
 
   // 時差調整與備藥白話建議
   const tipsCard = element('section', '', 'tk-card tk-stack')
-  tipsCard.append(element('h3', '💡 時差吃藥與備藥小提醒（以醫師指示為準）'))
+  tipsCard.append(element('h3', ':icon(bulb): 時差吃藥與備藥小提醒（以醫師指示為準）'))
   const ul = element('ul', '', 'tk-list')
   for (const tip of array(safety.medicine?.tips)) ul.append(element('li', tip))
   tipsCard.append(ul)
@@ -17000,16 +17630,16 @@ function renderClock(body, ctx) {
   const euBox = element('div', '', 'sf-clock-box')
   const euTime = element('p', '', 'sf-clock-time sf-clock-eu')
   const euDate = element('p', '', 'tk-muted sf-clock-date')
-  euBox.append(element('p', '🇪🇺 歐洲當地（捷・奧・匈）', 'sf-clock-label'), euTime, euDate)
+  euBox.append(element('p', ':icon(flag-eu): 歐洲當地（捷・奧・匈）', 'sf-clock-label'), euTime, euDate)
 
   const twBox = element('div', '', 'sf-clock-box')
   const twTime = element('p', '', 'sf-clock-time sf-clock-tw')
   const twDate = element('p', '', 'tk-muted sf-clock-date')
-  twBox.append(element('p', '🇹🇼 台灣時間', 'sf-clock-label'), twTime, twDate)
+  twBox.append(element('p', ':icon(flag-tw): 台灣時間', 'sf-clock-label'), twTime, twDate)
   grid.append(euBox, twBox)
 
   const callBadge = element('p', '', 'tk-note sf-call-now')
-  clocksCard.append(grid, paragraph('🕒 5 月歐洲夏令時間：台灣比捷克、奧地利、匈牙利快 ' + (tz.diffHoursMay || 6) + ' 小時。', 'tk-muted'), callBadge)
+  clocksCard.append(grid, paragraph(':icon(clock): 5 月歐洲夏令時間：台灣比捷克、奧地利、匈牙利快 ' + (tz.diffHoursMay || 6) + ' 小時。', 'tk-muted'), callBadge)
 
   const winList = element('div', '', 'tk-stack sf-windows')
   const winNodes = array(tz.callWindows).map(w => {
@@ -17038,13 +17668,13 @@ function renderClock(body, ctx) {
     for (const { w, item, tag } of winNodes) {
       const on = inWindow(eu.time, w.europe)
       item.classList.toggle('is-active', on)
-      tag.textContent = on ? '📍 就是現在' : ''
+      setIconText(tag, on ? ':icon(pin): 就是現在' : '')
       if (on) matched = w
     }
     if (twHour >= 8 && twHour < 22) {
-      callBadge.textContent = '✅ 現在台灣是 ' + tw.time + '，適合打電話或視訊報平安' + (matched ? '（' + matched.zh + '）' : '')
+      setIconText(callBadge, ':icon(check): 現在台灣是 ' + tw.time + '，適合打電話或視訊報平安' + (matched ? '（' + matched.zh + '）' : ''))
     } else {
-      callBadge.textContent = '🌙 現在台灣是 ' + tw.time + '（深夜／清晨），建議改傳 LINE 文字報平安就好'
+      setIconText(callBadge, ':icon(moon): 現在台灣是 ' + tw.time + '（深夜／清晨），建議改傳 LINE 文字報平安就好')
     }
   }
   body.append(clocksCard)
@@ -17053,13 +17683,13 @@ function renderClock(body, ctx) {
 
   // 一鍵報平安訊息
   const msgCard = element('section', '', 'tk-card tk-stack sf-safe-msg')
-  msgCard.append(element('h3', '💌 一鍵報平安'), paragraph('已自動帶入今天日期、城市、今晚住宿與下一站，送出前可以自己修改內容。', 'tk-muted'))
+  msgCard.append(element('h3', ':icon(mail): 一鍵報平安'), paragraph('已自動帶入今天日期、城市、今晚住宿與下一站，送出前可以自己修改內容。', 'tk-muted'))
   const textarea = element('textarea', '', 'tk-field sf-safe-text')
   textarea.rows = 4
   textarea.setAttribute('aria-label', '報平安訊息內容')
   textarea.value = buildSafeMessage(ctx)
   const msgStatus = tkStatus()
-  const lineAnchor = element('a', '💬 用 LINE 傳送報平安 ↗', 'tk-button tk-button--secondary sf-line-share needs-net')
+  const lineAnchor = element('a', ':icon(chat): 用 LINE 傳送報平安 :icon(external):', 'tk-button tk-button--secondary sf-line-share needs-net')
   lineAnchor.target = '_blank'
   lineAnchor.rel = 'noopener noreferrer'
   lineAnchor.append(element('span', '需要網路', 'net-badge'))
@@ -17072,14 +17702,14 @@ function renderClock(body, ctx) {
   const copyText = async text => {
     try {
       await navigator.clipboard.writeText(text)
-      setStatus(msgStatus, '✅ 已複製報平安文字，直接貼到 LINE 群組就好！')
+      setStatus(msgStatus, ':icon(check): 已複製報平安文字，直接貼到 LINE 群組就好！')
     } catch {
       textarea.focus()
       textarea.select()
       setStatus(msgStatus, '請長按上方文字全選後複製')
     }
   }
-  const shareBtn = tkButton(typeof navigator.share === 'function' ? '📤 分享報平安' : '📋 複製報平安文字', 'primary', 'share')
+  const shareBtn = tkButton(typeof navigator.share === 'function' ? ':icon(upload): 分享報平安' : ':icon(copy): 複製報平安文字', 'primary', 'share')
   shareBtn.classList.add('sf-safe-share')
   shareBtn.addEventListener('click', async () => {
     const text = textarea.value.trim()
@@ -17087,7 +17717,7 @@ function renderClock(body, ctx) {
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: '旅途報平安', text })
-        setStatus(msgStatus, '✅ 已開啟系統分享')
+        setStatus(msgStatus, ':icon(check): 已開啟系統分享')
         return
       } catch (err) {
         if (err?.name === 'AbortError') return
@@ -17095,7 +17725,7 @@ function renderClock(body, ctx) {
     }
     await copyText(text)
   })
-  const copyBtn = tkButton('📋 複製文字', 'secondary')
+  const copyBtn = tkButton(':icon(copy): 複製文字', 'secondary')
   copyBtn.classList.add('sf-safe-copy')
   copyBtn.addEventListener('click', () => copyText(textarea.value.trim()))
   const resetBtn = tkButton('重設為今天範本', 'secondary')
@@ -17114,9 +17744,9 @@ function loadPackingState() {
   return { checked: new Set(array(value.checked)), custom: array(value.custom), error: state === 'error' }
 }
 
-function savePackingState(state, statusNode, okMsg = '💾 已存在這支手機') {
+function savePackingState(state, statusNode, okMsg = ':icon(save): 已存在這支手機') {
   const ok = storeJSON(SK.packing, { checked: [...state.checked], custom: state.custom })
-  if (statusNode) setStatus(statusNode, ok ? okMsg : '⚠️ 無法儲存（可能是無痕模式或空間已滿）', !ok)
+  if (statusNode) setStatus(statusNode, ok ? okMsg : ':icon(warning): 無法儲存（可能是無痕模式或空間已滿）', !ok)
   return ok
 }
 
@@ -17151,7 +17781,7 @@ function renderPacking(body) {
   }
   updateProgress()
 
-  const resetBtn = tkButton('🔄 重設全部勾選（回程打包用）', 'secondary')
+  const resetBtn = tkButton(':icon(reset): 重設全部勾選（回程打包用）', 'secondary')
   resetBtn.classList.add('sf-pack-reset')
   const confirmBox = element('div', '', 'tk-stack sf-confirm-box')
   confirmBox.hidden = true
@@ -17165,7 +17795,7 @@ function renderPacking(body) {
   cancelReset.addEventListener('click', () => { playSfx('cancel'); confirmBox.hidden = true; resetBtn.hidden = false; resetBtn.focus() })
   yesReset.addEventListener('click', () => {
     state.checked.clear()
-    if (savePackingState(state, status, '✅ 已重設全部勾選，可以開始回程打包')) {
+    if (savePackingState(state, status, ':icon(check): 已重設全部勾選，可以開始回程打包')) {
       playSfx('tip')
       showTool('packing', true)
     }
@@ -17238,7 +17868,7 @@ function renderPacking(body) {
 
   // 新增自訂項目
   const addForm = element('form', '', 'tk-card tk-stack sf-pack-form')
-  addForm.append(element('h3', '➕ 新增自訂打包項目'))
+  addForm.append(element('h3', ':icon(add): 新增自訂打包項目'))
   const catWrap = element('label', '', 'ticket-field')
   const catSel = element('select', '', 'tk-field sf-pack-new-cat')
   for (const grp of cats) {
@@ -17267,7 +17897,7 @@ function renderPacking(body) {
   addForm.append(catWrap, nameWrap, noteWrap, mustWrap, addSubmit, addStatus)
   addForm.addEventListener('submit', event => {
     event.preventDefault()
-    if (!nameIn.value.trim()) { setStatus(addStatus, '⚠️ 請輸入項目名稱', true); return }
+    if (!nameIn.value.trim()) { setStatus(addStatus, ':icon(warning): 請輸入項目名稱', true); return }
     state.custom.push({
       id: 'custom-pack-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
       cat: catSel.value,
@@ -17283,10 +17913,10 @@ function renderPacking(body) {
 // ── 6. 海關檢查卡（#customs） ──
 let customsTab = 'taiwanIn' // 預設回程台灣（或去程申根可一鍵切換）
 const customsLevels = {
-  ban: { label: '🚫 禁止', cls: 'sf-level--ban' },
-  limit: { label: '⚖️ 限量', cls: 'sf-level--limit' },
-  declare: { label: '📝 要申報', cls: 'sf-level--declare' },
-  ok: { label: '✅ 可以帶', cls: 'sf-level--ok' },
+  ban: { label: ':icon(cross): 禁止', cls: 'sf-level--ban' },
+  limit: { label: ':icon(balance): 限量', cls: 'sf-level--limit' },
+  declare: { label: ':icon(pencil): 要申報', cls: 'sf-level--declare' },
+  ok: { label: ':icon(check): 可以帶', cls: 'sf-level--ok' },
 }
 
 function renderCustoms(body, ctx) {
@@ -17294,7 +17924,7 @@ function renderCustoms(body, ctx) {
   const tabs = element('div', '', 'tk-chips sf-customs-tabs')
   tabs.setAttribute('role', 'tablist')
   tabs.setAttribute('aria-label', '選擇去程或回程海關規定')
-  for (const [key, title] of [['schengenIn', '✈️ 去程：入境申根（歐洲）'], ['taiwanIn', '🏠 回程：入境台灣']]) {
+  for (const [key, title] of [['schengenIn', ':icon(plane): 去程：入境申根（歐洲）'], ['taiwanIn', ':icon(home): 回程：入境台灣']]) {
     const btn = element('button', title, 'tk-chip')
     btn.type = 'button'
     btn.role = 'tab'
@@ -17321,14 +17951,14 @@ function renderCustoms(body, ctx) {
 
   const foot = element('section', '', 'tk-card tk-stack sf-customs-foot')
   foot.append(
-    paragraph('⚠️ 海關、免稅額與檢疫罰則可能調整，出發前請務必再確認最新官方規定。', 'tk-note'),
+    paragraph(':icon(warning): 海關、免稅額與檢疫罰則可能調整，出發前請務必再確認最新官方規定。', 'tk-note'),
     paragraph('資料查證日期：' + (safety.updated || '未知'), 'tk-muted')
   )
   const srcList = element('div', '', 'sf-actions')
   array(data.sources).forEach((url, i) => {
     let host = '官方來源 ' + (i + 1)
     try { host = new URL(url).hostname.replace(/^www\./, '') } catch {}
-    const a = extLink('🔗 ' + host + ' ↗', url)
+    const a = extLink(':icon(link): ' + host + ' :icon(external):', url)
     if (a) srcList.append(a)
   })
   foot.append(srcList)
@@ -17365,11 +17995,11 @@ function renderTax(body, ctx) {
   if (!taxCalcManual) taxCalcCountry = ctx.country || 'CZ'
   taxCalcCountry = taxCalcCountry || ctx.country || 'CZ'
 
-  body.append(paragraph('✈️ 重要提醒：我們 5/29 從「布拉格機場（PRG）第一航廈」離境申根區，捷克、奧地利、匈牙利三國的退稅單請全部保留，統一在 5/29 布拉格機場辦理海關查驗與退稅！', 'tk-note sf-tax-exit'))
+  body.append(paragraph(':icon(plane): 重要提醒：我們 5/29 從「布拉格機場（PRG）第一航廈」離境申根區，捷克、奧地利、匈牙利三國的退稅單請全部保留，統一在 5/29 布拉格機場辦理海關查驗與退稅！', 'tk-note sf-tax-exit'))
 
   // 退稅門檻試算
   const calcCard = element('section', '', 'tk-card tk-stack sf-tax-calc')
-  calcCard.append(element('h3', '🧮 購物退稅試算'))
+  calcCard.append(element('h3', ':icon(calc): 購物退稅試算'))
   calcCard.append(countryChips(taxCalcCountry, pick => { taxCalcCountry = pick; taxCalcManual = true; showTool('tax', true) }))
   const activeRule = rules.find(r => r.country === taxCalcCountry) || rules[0]
   const label = element('label', '', 'ticket-field')
@@ -17396,13 +18026,13 @@ function renderTax(body, ctx) {
     }
     if (res.eligible) {
       resultBox.replaceChildren(
-        element('p', '✅ 已達退稅門檻！結帳時記得拿護照請店員開 Tax Free 退稅單', 'sf-tax-ok'),
+        element('p', ':icon(check): 已達退稅門檻！結帳時記得拿護照請店員開 Tax Free 退稅單', 'sf-tax-ok'),
         element('p', '預估實退約 ' + moneyText(res.estLow, activeRule.currency) + ' – ' + moneyText(res.estHigh, activeRule.currency)
           + '（約 NT$' + fmtMoney(res.estLow * rate, 'TWD') + ' – NT$' + fmtMoney(res.estHigh * rate, 'TWD') + '）', 'tk-amount sf-tax-est')
       )
     } else {
       resultBox.replaceChildren(
-        element('p', '❌ 尚未達退稅門檻（還差 ' + moneyText(res.shortBy, activeRule.currency) + '，約 NT$' + fmtMoney(res.shortBy * rate, 'TWD') + '）', 'sf-tax-no'),
+        element('p', ':icon(cross): 尚未達退稅門檻（還差 ' + moneyText(res.shortBy, activeRule.currency) + '，約 NT$' + fmtMoney(res.shortBy * rate, 'TWD') + '）', 'sf-tax-no'),
         paragraph('此國單張發票需滿 ' + moneyText(activeRule.minSpend, activeRule.currency) + ' 才能辦理退稅。', 'tk-muted')
       )
     }
@@ -17416,7 +18046,7 @@ function renderTax(body, ctx) {
   const expState = loadExpenseState()
   const taxItems = expState.items.filter(item => item.taxFree)
   const linked = element('section', '', 'tk-card tk-stack sf-tax-linked')
-  linked.append(element('h3', '🧾 記帳中已勾「可退稅」的消費（' + taxItems.length + ' 筆）'))
+  linked.append(element('h3', ':icon(receipt): 記帳中已勾「可退稅」的消費（' + taxItems.length + ' 筆）'))
   if (!taxItems.length) {
     linked.append(paragraph('在「記帳分帳」新增購物時勾選「可退稅」，就會自動出現在這裡方便機場核對。', 'tk-muted'))
   } else {
@@ -17424,12 +18054,12 @@ function renderTax(body, ctx) {
     for (const item of taxItems) {
       const cCode = taxCountryByCurrency[item.currency]
       const check = cCode ? evaluateTaxRefund(cCode, item.amount) : null
-      const tag = check ? (check.eligible ? ' ✅ 達標' : ' ⚠️ 未達門檻') : ''
+      const tag = check ? (check.eligible ? ' :icon(check): 達標' : ' :icon(warning): 未達門檻') : ''
       ul.append(element('li', dateLabel(item.date) + '　' + moneyText(item.amount, item.currency) + (item.note ? '（' + item.note + '）' : '') + tag))
     }
     linked.append(ul)
   }
-  const goExp = element('a', '💰 前往記帳分帳 →', 'tk-button tk-button--secondary')
+  const goExp = element('a', ':icon(coin): 前往記帳分帳 →', 'tk-button tk-button--secondary')
   goExp.href = '#expense'
   linked.append(goExp)
   body.append(linked)
@@ -17445,12 +18075,12 @@ function renderTax(body, ctx) {
       element('h3', (flags[rule.country] || '') + ' ' + cName + '退稅規定'),
       element('p', '最低門檻：' + moneyText(rule.minSpend, rule.currency) + '（約 NT$' + fmtMoney(rule.minSpend * rate, 'TWD') + '）', 'tk-amount'),
       paragraph(rule.rateNote, 'sf-meta'),
-      paragraph('📍 辦理地點：' + rule.where, 'tk-note')
+      paragraph(':icon(pin): 辦理地點：' + rule.where, 'tk-note')
     )
     const ol = element('ol', '', 'sf-steps-ol')
     for (const s of array(rule.steps)) ol.append(element('li', s))
     card.append(ol)
-    const src = extLink('看官方退稅規定 ↗', rule.source, 'sf-source-link needs-net')
+    const src = extLink('看官方退稅規定 :icon(external):', rule.source, 'sf-source-link needs-net')
     if (src) card.append(src)
     body.append(card)
   }
@@ -17511,12 +18141,12 @@ function renderExpense(body, ctx) {
   const editing = editingExpenseId ? state.items.find(i => i.id === editingExpenseId) : null
 
   if (state.error) {
-    body.append(paragraph('⚠️ 讀不到原本的記帳資料，請先別覆蓋或檢查瀏覽器儲存設定。', 'tk-status is-warn'))
+    body.append(paragraph(':icon(warning): 讀不到原本的記帳資料，請先別覆蓋或檢查瀏覽器儲存設定。', 'tk-status is-warn'))
   }
 
   // 快速新增／編輯記帳表單
   const form = element('form', '', 'tk-card tk-stack sf-exp-form')
-  form.append(element('h3', editing ? '✏️ 編輯這筆花費' : '➕ 快速記一筆'))
+  form.append(element('h3', editing ? ':icon(pencil): 編輯這筆花費' : ':icon(add): 快速記一筆'))
   const row1 = element('div', '', 'sf-exp-grid')
   const amtWrap = element('label', '', 'ticket-field')
   const fAmt = element('input', '', 'tk-field sf-exp-amount')
@@ -17544,12 +18174,16 @@ function renderExpense(body, ctx) {
   const catWrap = element('label', '', 'ticket-field')
   const fCat = element('select', '', 'tk-field sf-exp-cat')
   for (const c of cats) {
-    const opt = element('option', c.icon + ' ' + c.zh)
+    const opt = element('option', c.zh)
     opt.value = c.id
     fCat.append(opt)
   }
   fCat.value = editing ? editing.category : (cats[0]?.id || 'food')
-  catWrap.append(element('span', '分類'), fCat)
+  const categoryLabel = element('span')
+  const updateCategoryIcon = () => setIconText(categoryLabel, iconTag(catMap.get(fCat.value)?.icon) + ' 分類')
+  fCat.addEventListener('change', updateCategoryIcon)
+  updateCategoryIcon()
+  catWrap.append(categoryLabel, fCat)
 
   const payerWrap = element('label', '', 'ticket-field')
   const fPayer = element('select', '', 'tk-field sf-exp-payer')
@@ -17592,9 +18226,9 @@ function renderExpense(body, ctx) {
     let extra = ''
     if (fTax.checked && taxCountryByCurrency[fCur.value]) {
       const check = evaluateTaxRefund(taxCountryByCurrency[fCur.value], v)
-      extra = check?.eligible ? '・✅ 已達該國退稅門檻' : '・⚠️ 尚未達該國退稅門檻'
+      extra = check?.eligible ? '・:icon(check): 已達該國退稅門檻' : '・:icon(warning): 尚未達該國退稅門檻'
     }
-    preview.textContent = '約合 NT$' + fmtMoney(twd, 'TWD') + extra
+    setIconText(preview, '約合 NT$' + fmtMoney(twd, 'TWD') + extra)
   }
   fAmt.addEventListener('input', updatePreview)
   fCur.addEventListener('change', updatePreview)
@@ -17615,9 +18249,9 @@ function renderExpense(body, ctx) {
   form.addEventListener('submit', event => {
     event.preventDefault()
     const amount = Number(fAmt.value)
-    if (!(amount > 0)) { setStatus(formStatus, '⚠️ 請輸入大於 0 的金額', true); fAmt.focus(); return }
+    if (!(amount > 0)) { setStatus(formStatus, ':icon(warning): 請輸入大於 0 的金額', true); fAmt.focus(); return }
     const cur = loadExpenseState()
-    if (cur.error) { setStatus(formStatus, '⚠️ 原本資料讀取失敗，為免覆蓋暫停儲存', true); return }
+    if (cur.error) { setStatus(formStatus, ':icon(warning): 原本資料讀取失敗，為免覆蓋暫停儲存', true); return }
     const record = {
       id: editing ? editing.id : ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
       date: fDate.value,
@@ -17635,7 +18269,7 @@ function renderExpense(body, ctx) {
       editingExpenseId = ''
       showTool('expense', true)
     } else {
-      setStatus(formStatus, '⚠️ 無法儲存（可能是無痕模式或空間已滿），請再試一次', true)
+      setStatus(formStatus, ':icon(warning): 無法儲存（可能是無痕模式或空間已滿），請再試一次', true)
     }
   })
   body.append(form)
@@ -17646,10 +18280,10 @@ function renderExpense(body, ctx) {
   summaryCard.dataset.totalTwd = String(settle.totalTwd)
   summaryCard.dataset.owe = String(settle.owe)
   summaryCard.append(
-    element('h3', '⚖️ 總花費與分帳結算'),
+    element('h3', ':icon(balance): 總花費與分帳結算'),
     element('p', '總花費：NT$' + fmtMoney(settle.totalTwd, 'TWD'), 'tk-amount sf-exp-total'),
     paragraph(state.payers[0] + ' 先付 NT$' + fmtMoney(settle.paid[0], 'TWD') + '　｜　' + state.payers[1] + ' 先付 NT$' + fmtMoney(settle.paid[1], 'TWD') + '（每人分攤 NT$' + fmtMoney(settle.each, 'TWD') + '）', 'tk-muted'),
-    element('p', '🤝 ' + settle.text, 'tk-note sf-exp-settle')
+    element('p', ':icon(hands): ' + settle.text, 'tk-note sf-exp-settle')
   )
 
   // 匯出 CSV（複製文字，不下載檔案）
@@ -17659,7 +18293,7 @@ function renderExpense(body, ctx) {
   csvBox.rows = 6
   csvBox.setAttribute('aria-label', '記帳 CSV 文字')
   const csvStatus = tkStatus()
-  const csvBtn = tkButton('📋 複製 CSV 文字', 'secondary')
+  const csvBtn = tkButton(':icon(copy): 複製 CSV 文字', 'secondary')
   csvBtn.classList.add('sf-exp-csv')
   csvBtn.addEventListener('click', async () => {
     const esc = v => '"' + String(v ?? '').replaceAll('"', '""') + '"'
@@ -17673,7 +18307,7 @@ function renderExpense(body, ctx) {
     csvBox.value = csv
     try {
       await navigator.clipboard.writeText(csv)
-      setStatus(csvStatus, '✅ 已複製 CSV 文字（共 ' + state.items.length + ' 筆），可貼到 Excel 或記事本')
+      setStatus(csvStatus, ':icon(check): 已複製 CSV 文字（共 ' + state.items.length + ' 筆），可貼到 Excel 或記事本')
     } catch {
       csvBox.hidden = false
       csvBox.focus()
@@ -17681,7 +18315,7 @@ function renderExpense(body, ctx) {
       setStatus(csvStatus, '請長按下方文字全選後複製')
     }
   })
-  const openSettingsNames = element('button', '✏️ 到設定修改兩人名字', 'tk-button tk-button--secondary')
+  const openSettingsNames = element('button', ':icon(pencil): 到設定修改兩人名字', 'tk-button tk-button--secondary')
   openSettingsNames.type = 'button'
   openSettingsNames.addEventListener('click', () => { if (typeof appOpenSettings === 'function') appOpenSettings() })
   const sumActions = element('div', '', 'sf-actions')
@@ -17698,11 +18332,11 @@ function renderExpense(body, ctx) {
       byCat.set(item.category, { twd: prev.twd + twd, count: prev.count + 1 })
     }
     const catCard = element('section', '', 'tk-card tk-stack sf-exp-bycat')
-    catCard.append(element('h3', '📊 依分類統計'))
+    catCard.append(element('h3', ':icon(paper): 依分類統計'))
     const ul = element('ul', '', 'tk-list')
     for (const [id, stat] of [...byCat.entries()].sort((a, b) => b[1].twd - a[1].twd)) {
-      const info = catMap.get(id) || { icon: '🧾', zh: id }
-      ul.append(element('li', info.icon + ' ' + info.zh + '（' + stat.count + ' 筆）：NT$' + fmtMoney(stat.twd, 'TWD')))
+      const info = catMap.get(id) || { icon: 'receipt', zh: id }
+      ul.append(element('li', iconTag(info.icon) + ' ' + info.zh + '（' + stat.count + ' 筆）：NT$' + fmtMoney(stat.twd, 'TWD')))
     }
     catCard.append(ul)
     body.append(catCard)
@@ -17714,18 +18348,18 @@ function renderExpense(body, ctx) {
       byDay.get(item.date).push(item)
     }
     const detailCard = element('section', '', 'tk-card tk-stack sf-exp-list')
-    detailCard.append(element('h3', '📅 依日期明細（共 ' + state.items.length + ' 筆）'))
+    detailCard.append(element('h3', ':icon(calendar): 依日期明細（共 ' + state.items.length + ' 筆）'))
     for (const [date, list] of [...byDay.entries()].sort((a, b) => b[0].localeCompare(a[0]))) {
       const dayTwd = list.reduce((acc, i) => acc + toTwdAmount(i.amount, i.currency, rates), 0)
       detailCard.append(element('h4', dateLabel(date) + '　小計 NT$' + fmtMoney(dayTwd, 'TWD'), 'sf-exp-day-head'))
       for (const item of list) {
-        const info = catMap.get(item.category) || { icon: '🧾', zh: item.category }
+        const info = catMap.get(item.category) || { icon: 'receipt', zh: item.category }
         const twd = toTwdAmount(item.amount, item.currency, rates)
         const row = element('div', '', 'sf-exp-item')
         row.dataset.expId = item.id
         const left = element('div', '', 'sf-exp-item-main')
-        const line1 = element('strong', info.icon + ' ' + info.zh + '　' + moneyText(item.amount, item.currency) + '（≈ NT$' + fmtMoney(twd, 'TWD') + '）')
-        const line2 = element('span', state.payers[item.payer === 1 ? 1 : 0] + ' 付' + (item.note ? '・' + item.note : '') + (item.taxFree ? '・🧾 可退稅' : ''), 'tk-muted')
+        const line1 = element('strong', iconTag(info.icon) + ' ' + info.zh + '　' + moneyText(item.amount, item.currency) + '（≈ NT$' + fmtMoney(twd, 'TWD') + '）')
+        const line2 = element('span', state.payers[item.payer === 1 ? 1 : 0] + ' 付' + (item.note ? '・' + item.note : '') + (item.taxFree ? '・:icon(receipt): 可退稅' : ''), 'tk-muted')
         left.append(line1, line2)
         const btns = element('div', '', 'sf-exp-item-btns')
         const editBtn = tkButton('編輯', 'secondary')
@@ -17772,7 +18406,7 @@ function renderPayerSettingsPanel(refreshers) {
     const cur = loadExpenseState()
     cur.payers = [f1.value.trim() || '我', f2.value.trim() || '旅伴']
     const ok = storeJSON(SK.expenses, { payers: cur.payers, items: cur.items })
-    status.textContent = ok ? '💾 已儲存分帳名稱' : '⚠️ 無法儲存'
+    setIconText(status, ok ? ':icon(save): 已儲存分帳名稱' : ':icon(warning): 無法儲存')
     if (ok && currentTool === 'expense') showTool('expense', true)
   })
   refreshers.push(fill)
@@ -18019,7 +18653,7 @@ function appShowPage(next, prev) {
 }
 
 function appRenderGuides() {
-  const lens = link('📷 拍照查看', 'https://lens.google.com/')
+  const lens = link(':icon(camera): 拍照查看', 'https://lens.google.com/')
   lens.className = 'app-button app-button--primary guide-lens-link'
   lens.setAttribute('aria-label', '拍照查看，開啟 Google 智慧鏡頭')
   const photo = element('div', '', 'app-panel guide-photo')
@@ -18128,7 +18762,7 @@ function appTile(id) {
   icon.append(cutePageIcon(id))
   head.append(icon)
   if (page.tool) {
-    const badge = element('span', '✦ 新', 'tk-badge app-tile-badge')
+    const badge = element('span', ':icon(spark): 新', 'tk-badge app-tile-badge')
     badge.dataset.toolBadge = id
     head.append(badge)
   }
@@ -18435,7 +19069,7 @@ function appMarkOverview(container) {
     card.classList.toggle('is-today', on)
     if (on) {
       card.setAttribute('aria-current', 'date')
-      card.querySelector('.day-preview-meta')?.append(element('span', '📍 ' + tag, 'day-preview-today'))
+      card.querySelector('.day-preview-meta')?.append(element('span', ':icon(pin): ' + tag, 'day-preview-today'))
     }
   }
 }
@@ -18595,7 +19229,13 @@ function cuteSvg(symbol, className, viewBox) {
 const cuteHas = symbol => !!document.getElementById(symbol)
 function cuteIcon(name) { return cuteSvg('cute-' + name, 'cute-icon', '0 0 24 24') }
 // 頁面圖示：有可愛版就用可愛版（22 枚＋首頁），沒有就退回原本的線條圖示
+const travelTiles = {
+  today: 'clock', days: 'tram', route: 'map', nearby: 'pin', phrase: 'chat',
+  translate: 'language', menu: 'meal', rate: 'calc', weather: 'weather',
+  guides: 'headphones', expense: 'wallet', memory: 'camera'
+}
 function cutePageIcon(id) {
+  if (travelTiles[id]) return travelSymbol(travelTiles[id])
   const name = id === 'home' ? 'nav-home' : APP_PAGES[id]?.group ? (id === 'local' ? 'nav-tools' : 'nav-safe') : id
   return cuteHas('cute-' + name) ? cuteIcon(name) : tkIcon(APP_PAGES[id]?.icon || 'info')
 }
