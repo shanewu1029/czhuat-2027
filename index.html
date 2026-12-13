@@ -2172,6 +2172,27 @@ select.tk-field { min-height: 52px; }
 .settings-panel h4 { margin: 0; font-size: 1.25rem; }
 .settings-panel .speech-rate { grid-template-columns: auto minmax(0, 1fr); }
 .settings-panel .speech-rate output { grid-column: 1 / -1; }
+.home-cards-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.home-cards-groups { display: grid; gap: 14px; }
+.home-cards-group { display: grid; gap: 8px; }
+.home-cards-group-title { margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--app-ink); }
+.home-cards-list { display: grid; gap: 8px; }
+.home-card-toggle {
+  flex-wrap: wrap;
+  min-block-size: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--app-line);
+  border-radius: 14px;
+  background: var(--app-panel);
+  color: var(--app-ink);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.home-card-toggle input { width: 24px; height: 24px; }
+.home-card-toggle-text { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.home-card-toggle-state { margin-inline-start: auto; font-size: 1.125rem; font-weight: 700; color: var(--app-muted); }
+.home-card-toggle.is-hidden { border-style: dashed; }
 .app-sheet .app-theme-options .app-button { min-width: 0; white-space: normal; line-height: 1.2; }
 .app-sheet .app-inline .app-button { flex: 1 1 150px; }
 .settings-rate-actions .app-button--primary { width: auto; margin-bottom: 4px; }
@@ -2899,6 +2920,49 @@ html.cute-theme.app-root {
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" class="cute-art-library" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
 <defs>
+<symbol id="cute-acg-express" viewBox="0 0 520 236"><g stroke="#56426a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="399" cy="80" r="57" fill="#ffe58c" stroke="#fff7bf" stroke-width="6"/>
+<path d="M51 90h130q0-17-25-15c-7-35-58-40-66-4Q52 63 51 90ZM365 63h135q-2-23-30-19c0-35-54-40-60 2q-34-8-45 17Z" fill="#fffbeb" stroke="none"/>
+<path d="M0 184Q85 97 190 146T365 142Q449 85 520 105V210H0Z" fill="#94cecb" stroke="none"/>
+<g transform="translate(108 104) scale(0.8)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(155 91) scale(1)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(448 89) scale(0.95)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(487 108) scale(0.71)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g>
+<g transform="translate(4 156)"><path fill="#ffafa3" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(56 137)"><path fill="#ffe5a6" d="M0 0h46v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h28L50 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(103 149)"><path fill="#ffc0da" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(156 124)"><path fill="#ffdfac" d="M0 0h56v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h38L60 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(210 146)"><path fill="#ff9d88" d="M0 0h48v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h30L52 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(366 126)"><path fill="#ffb58d" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(422 144)"><path fill="#ffdc8a" d="M0 0h45v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h27L49 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(468 138)"><path fill="#ffa09a" d="M0 0h52v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h34L56 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g>
+<path d="M0 163h520v64H0" fill="#95dcef"/><path d="M15 189h27m-5-8h48m74 8h18m262-6h22m14-9h40" stroke="#fff"/>
+<path fill="#ffe1b5" d="M0 154h235v41h-15q-29-63-58 0h-14q-29-63-58 0h-14q-29-63-58 0h-14H0Z"/>
+<path d="M0 197h520v39H0" fill="#87c989" stroke="none"/>
+<path d="M0 207h520M0 216h520" stroke-width="5"/>
+<path d="M0 212h520" stroke="#ffe5b7" stroke-width="4" stroke-dasharray="13 9"/>
+<path d="M4 236v-16q6-31 31-13 11-45 52-15 26-12 34 19 29-11 46 25M395 236q5-27 34-18 1-29 32-21 18-47 59-17v56" fill="#69c591"/>
+<path d="M21 225h9m28-13h8m18 14h9m381-14h8m14-15h9" stroke="#fff4ab" stroke-width="7"/>
+</g>
+<g transform="translate(210 4) rotate(-5 110 112) scale(.86)">
+<path d="m38 120-34-23m210 29 35-31" stroke="#41263d" stroke-width="10" stroke-linecap="round"/>
+<g stroke="#41263d" stroke-width="6" fill="#fff7e2"><circle cy="96" cx="2" r="14"/><circle cy="94" cx="248" r="14"/></g>
+<g stroke="#41263d" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+ <path d="M88 67l40-43 40 43M92 23h72" fill="none"/>
+ <rect x="57" y="199" width="34" height="35" rx="12" fill="#69465b"/>
+ <rect x="165" y="199" width="34" height="35" rx="12" fill="#69465b"/>
+ <rect x="28" y="53" width="200" height="164" rx="49" fill="#f64a53"/>
+ <path d="M48 83Q57 65 82 65h77" fill="none" stroke="#ffaba0" stroke-width="7"/>
+ <path d="M33 168h190q0 44-44 44H77q-44 0-44-44Z" fill="#d62d50" stroke="none"/>
+ <rect x="46" y="80" width="164" height="88" rx="31" fill="#fff2d6" stroke-width="7"/>
+ <path d="M66 101q4-8 17-8h8" stroke="#fff" stroke-width="7" fill="none"/>
+ <g fill="#ff9692" stroke="none"><ellipse cx="73" cy="141" rx="13" ry="7"/><ellipse cx="183" cy="141" rx="13" ry="7"/></g>
+ <g fill="#41263d" stroke="none"><rect x="81" y="109" width="18" height="27" rx="9"/><rect x="157" y="109" width="18" height="27" rx="9"/></g>
+ <g fill="white" stroke="none"><circle cx="88" cy="115" r="3.5"/><circle cx="164" cy="115" r="3.5"/></g>
+ <path d="M115 135q13 20 26 0" fill="none" stroke-width="7"/>
+ <g stroke-width="6" fill="#ffdf70"><circle cx="67" cy="191" r="13"/><circle cx="189" cy="191" r="13"/></g>
+ <path d="M111 191h34" stroke="#ffefcd" stroke-width="8"/>
+ <path d="m128 39 8 13 16 3-11 12 1 15-14-6-14 6 1-15-11-12 16-3Z" stroke-width="6" fill="#ffdc58"/>
+</g></g>
+<g transform="translate(144 153) rotate(-10)" stroke="#41263d" stroke-width="4"><path d="M24 7v-12h18V7" fill="none"/><rect width="66" height="55" rx="9" fill="#ffd465"/><path d="M13 1v52M53 1v52"/><path d="M24 25l17-4 2 11-17 4Z" fill="#fff2da"/></g>
+<g transform="translate(189 40)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(414 84)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(76 110)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(388 25)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g></symbol>
+<symbol id="cute-acg-medal" viewBox="0 0 112 112"><g stroke="#41263d" stroke-width="4" stroke-linejoin="round">
+<path d="m33 58-13 46 19-8 11 12 6-42 9 42 11-12 17 8-12-49Z" fill="#f26989"/>
+<path d="M56 89L66 82L78 83L82 72L93 68L92 56L99 46L92 36L93 25L82 20L78 9L66 10L56 3L46 10L35 9L30 20L19 24L20 36L13 46L20 56L19 68L30 72L34 83L46 82Z" fill="#ffb037"/>
+<circle cx="56" cy="46" r="31" fill="#ffde66"/>
+<path d="m56 20 8 16 18 3-13 13 3 17-16-8-16 8 3-17-13-13 18-3Z" fill="#fffae0" stroke-width="3"/>
+<path d="M50 43v3m12-3v3" stroke-linecap="round"/>
+</g></symbol>
 <symbol id="cute-decor-tape" viewBox="0 0 96 30"><path d="m2 2 92 1-4 4 3 4-3 4 3 5-3 4 3 4-91-1 4-4-3-4 3-4-3-4 3-4Z" fill="currentColor"/><path d="M10 8h76m-76 5h76m-76 5h76m-76 5h76" fill="none" stroke="#fff4dc" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7"/></symbol>
 <symbol id="cute-decor-stamp" viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="36" stroke-dasharray="2 2"/><circle cx="40" cy="40" r="29"/><path d="m27 40 9 9 17-19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
 <symbol id="cute-decor-polaroid" viewBox="0 0 106 126"><path d="M3 3h100v120H3Z" fill="#fff7e7" stroke="currentColor" stroke-width="2"/><path d="M12 12h82v80H12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M34 108h38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -17355,6 +17419,7 @@ function renderSettings(body) {
     setIconText(sizeStatus, saved ? '' : ':icon(warning): 無法記住這個設定（可能是無痕模式），關掉頁面後會恢復標準字級。')
   }), paragraph('每一頁和設定都會一起放大，文字會自動換行。', 'app-muted'), sizeStatus)
   display.append(look, size)
+  if (typeof renderHomeCardsSettingsPanel === 'function') display.append(renderHomeCardsSettingsPanel(refreshers))
 
   // 朗讀：語速、自動念
   const voiceGroup = settingsGroup('voice', '朗讀', '「念給我聽」的速度與自動念')
@@ -17502,7 +17567,7 @@ function clearDataPanel() {
   const panel = settingsPanel('清除本機資料')
   panel.classList.add('clear-data')
   const list = element('ul', '', 'clear-list')
-  for (const text of ['外觀、字級與朗讀設定', '自訂匯率與天氣暫存', '最近翻譯', '待辦、訂票與今日待辦的勾選', '下一站的手動選擇', '住宿的選定與淘汰', '票夾填的代號、自訂票券與照片', '回憶的文字與照片', '安心卡資料、遺失步驟、吃藥紀錄、打包與記帳']) list.append(element('li', text))
+  for (const text of ['外觀、字級、首頁小卡與朗讀設定', '自訂匯率與天氣暫存', '最近翻譯', '待辦、訂票與今日待辦的勾選', '下一站的手動選擇', '住宿的選定與淘汰', '票夾填的代號、自訂票券與照片', '回憶的文字與照片', '安心卡資料、遺失步驟、吃藥紀錄、打包與記帳']) list.append(element('li', text))
   const start = element('button', '清除本機資料…', 'app-button app-button--danger clear-start')
   start.type = 'button'
   const confirm = element('div', '', 'app-stack clear-confirm')
@@ -19630,6 +19695,133 @@ const appMotion = () => reducedMotion() ? 0 : 200
 // ── 字級 A+：18／22／26px，存在這支手機 ──
 const FONT_KEY = 'itinerary.fontSize.v1'
 const FONT_SIZES = [['18', '標準'], ['22', '大'], ['26', '特大']]
+const HOME_CARDS_KEY = 'itinerary.homeCards.v1'
+
+function homeCardsHiddenSet() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HOME_CARDS_KEY) || 'null')
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw?.hidden) ? raw.hidden : []
+    return new Set(list.filter(item => typeof item === 'string' && item))
+  } catch {
+    return new Set()
+  }
+}
+
+function saveHomeCardsHidden(set) {
+  const list = [...set]
+  try {
+    if (list.length) localStorage.setItem(HOME_CARDS_KEY, JSON.stringify({ hidden: list }))
+    else localStorage.removeItem(HOME_CARDS_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function isHomeCardHidden(id) {
+  return homeCardsHiddenSet().has(id)
+}
+
+function appSyncCompanionCard() {
+  const comp = get('companion-home')
+  if (comp) comp.hidden = isHomeCardHidden('companion')
+}
+
+function setHomeCardHidden(id, hide) {
+  const set = homeCardsHiddenSet()
+  if (hide) set.add(id)
+  else set.delete(id)
+  const ok = saveHomeCardsHidden(set)
+  appSyncCompanionCard()
+  appRenderHome(true)
+  return ok
+}
+
+function resetHomeCards() {
+  const ok = saveHomeCardsHidden(new Set())
+  appSyncCompanionCard()
+  appRenderHome(true)
+  return ok
+}
+
+function renderHomeCardsSettingsPanel(refreshers = []) {
+  const panel = element('section', '', 'app-panel app-stack settings-panel')
+  panel.id = 'settings-home-cards'
+  const heading = element('h4', '首頁小卡')
+  heading.id = 'settings-home-cards-title'
+  panel.setAttribute('aria-labelledby', heading.id)
+  const note = paragraph('選擇首頁和側欄要顯示哪些小卡。隱藏後仍可從底部導覽或網址進入該頁。', 'app-muted')
+  const status = element('p', '', 'app-status home-cards-status')
+  status.setAttribute('role', 'status')
+  const reset = element('button', '全部恢復顯示', 'app-button home-cards-reset')
+  reset.id = 'home-cards-reset'
+  reset.type = 'button'
+  const actions = element('div', '', 'home-cards-actions')
+  actions.append(reset, status)
+
+  const groupsWrap = element('div', '', 'home-cards-groups')
+  const toggles = []
+  const sections = [
+    { id: 'hero', title: '今日焦點', items: [{ id: 'companion', title: '今日旅伴卡' }] },
+    ...APP_GROUPS.map(group => ({
+      id: group.id,
+      title: group.title,
+      items: group.pages.filter(id => APP_PAGES[id]).map(id => ({ id, title: APP_PAGES[id].title })),
+    })),
+  ]
+  const totalCount = sections.reduce((sum, s) => sum + s.items.length, 0)
+
+  const sync = () => {
+    const hidden = homeCardsHiddenSet()
+    for (const item of toggles) {
+      const visible = !hidden.has(item.id)
+      item.input.checked = visible
+      item.label.classList.toggle('is-hidden', !visible)
+      item.state.textContent = visible ? '顯示' : '已隱藏'
+    }
+    const hiddenCount = toggles.filter(item => hidden.has(item.id)).length
+    status.textContent = hiddenCount ? '已隱藏 ' + hiddenCount + '／' + totalCount + ' 張小卡' : '目前全部顯示（共 ' + totalCount + ' 張）'
+    reset.disabled = hiddenCount === 0
+  }
+
+  for (const sec of sections) {
+    const groupBox = element('div', '', 'home-cards-group')
+    groupBox.dataset.cardGroup = sec.id
+    groupBox.append(element('p', sec.title, 'home-cards-group-title'))
+    const list = element('div', '', 'home-cards-list')
+    for (const card of sec.items) {
+      const label = element('label', '', 'app-choice home-card-toggle')
+      const input = element('input')
+      input.type = 'checkbox'
+      input.dataset.homeCardToggle = card.id
+      const text = element('span', card.title, 'home-card-toggle-text')
+      const state = element('span', '顯示', 'home-card-toggle-state')
+      state.setAttribute('aria-hidden', 'true')
+      input.addEventListener('change', () => {
+        if (typeof playSfx === 'function') playSfx('check')
+        const ok = setHomeCardHidden(card.id, !input.checked)
+        sync()
+        if (!ok) setIconText(status, ':icon(warning): 無法記住這個設定（可能是無痕模式）')
+      })
+      label.append(input, text, state)
+      list.append(label)
+      toggles.push({ id: card.id, label, input, state })
+    }
+    groupBox.append(list)
+    groupsWrap.append(groupBox)
+  }
+
+  reset.addEventListener('click', () => {
+    if (typeof playSfx === 'function') playSfx('confirm')
+    resetHomeCards()
+    sync()
+  })
+
+  refreshers.push(sync)
+  sync()
+  panel.append(heading, note, actions, groupsWrap)
+  return panel
+}
 function fontSizeSetting() {
   try {
     const value = localStorage.getItem(FONT_KEY)
@@ -20032,12 +20224,16 @@ function appTile(id) {
 }
 
 function appRenderHome(force = false) {
+  appSyncCompanionCard()
   const phase = tkContext().phase
   if (!force && phase === homePhase) return
   homePhase = phase
   const box = get('home-groups')
   box.dataset.phase = phase
+  const hidden = homeCardsHiddenSet()
   const sections = appGroupsFor(phase).map(group => {
+    const ids = group.pages.filter(id => APP_PAGES[id] && !hidden.has(id))
+    if (!ids.length) return null
     const section = element('section', '', 'app-section app-group')
     section.dataset.group = group.id
     const title = element('h2', group.title)
@@ -20046,7 +20242,6 @@ function appRenderHome(force = false) {
     const head = element('div', '', 'app-group-head')
     head.append(title, element('p', group.note, 'app-muted app-group-note'))
     const grid = element('div', '', 'app-grid')
-    const ids = group.pages.filter(id => APP_PAGES[id])
     ids.forEach((id, index) => {
       const tile = appTile(id)
       if (index >= MOBILE_TILE_LIMIT) tile.classList.add('app-tile--more')
@@ -20074,7 +20269,7 @@ function appRenderHome(force = false) {
       section.append(more)
     }
     return section
-  })
+  }).filter(Boolean)
   box.replaceChildren(...sections)
   appRenderRail(phase)
   appRenderHomeRoute(true)
@@ -20084,6 +20279,7 @@ function appRenderHome(force = false) {
 function appRenderRail(phase) {
   const nav = get('app-side')
   if (!nav) return
+  const hidden = homeCardsHiddenSet()
   const link = id => {
     const anchor = element('a', '', 'app-side-link')
     anchor.href = '#' + id
@@ -20095,8 +20291,10 @@ function appRenderRail(phase) {
   }
   const items = [link('home')]
   for (const group of appGroupsFor(phase)) {
+    const ids = group.pages.filter(id => APP_PAGES[id] && !hidden.has(id))
+    if (!ids.length) continue
     items.push(element('p', group.title, 'app-side-group'))
-    for (const id of group.pages) if (APP_PAGES[id]) items.push(link(id))
+    for (const id of ids) items.push(link(id))
   }
   nav.replaceChildren(...items)
   appMarkCurrent()
