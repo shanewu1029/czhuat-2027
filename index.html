@@ -2737,6 +2737,97 @@ html.cute-theme.app-root {
   .cute-theme #companion-home { gap: 6px; }
   .cute-theme #page-home .offline-status { padding-block: 6px; }
 }
+
+/* 景點導覽實景照（R14）：拍立得框、左右滑／點開放大、署名與 404 吉祥物替代圖 */
+.cute-theme .guide-polaroid {
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 8px 8px 10px;
+  transform: none;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cute-theme .guide-photo-track {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 6px;
+  background: var(--cute-paper-alt);
+}
+.cute-theme .guide-photo-track::-webkit-scrollbar { display: none; }
+.cute-theme .guide-photo-btn {
+  flex: 0 0 100%;
+  width: 100%;
+  min-block-size: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  scroll-snap-align: start;
+  display: block;
+}
+.cute-theme .guide-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.cute-theme .guide-photo-fallback {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  aspect-ratio: 3 / 2;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--cute-paper-alt);
+  color: var(--cute-muted);
+  text-align: center;
+}
+.cute-theme .guide-fallback-art { width: min(140px, 46%); height: auto; aspect-ratio: 5 / 4; }
+.cute-theme .guide-fallback-text { font-size: 1.125rem; font-weight: 700; color: var(--cute-muted); }
+.cute-theme .guide-photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cute-theme .guide-photo-step { min-block-size: 48px; padding: 6px 14px; font-size: 1.125rem; }
+.cute-theme .guide-photo-count { font-size: 1.125rem; font-weight: 800; color: var(--cute-ink); font-variant-numeric: tabular-nums; }
+.cute-theme .guide-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--cute-muted);
+  overflow-wrap: anywhere;
+}
+.cute-theme .guide-credit-author, .cute-theme .guide-credit-sep { color: var(--cute-muted); font-weight: 700; }
+.cute-theme .guide-credit-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+  padding: 4px 6px;
+  color: var(--cute-leaf);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cute-theme .photo-credits-body { display: grid; gap: 12px; }
+.cute-theme .photo-credits-list { display: grid; gap: 10px; margin: 0; padding-left: 1.4em; }
+.cute-theme .photo-credit-row { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.cute-theme .photo-credit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; font-size: 1.125rem; color: var(--cute-muted); }
 :is(input, select, textarea, [contenteditable]:not([contenteditable="false" i])) {
   font-size: max(18px, 1em) !important;
 }
@@ -4566,15 +4657,17 @@ html.cute-theme.app-root {
     {
      "time": "1830",
      "type": "meal",
-     "text": "晚餐：Papa's Living 河畔餐廳",
-     "detail": "團客散去後在伏爾塔瓦河畔享用義大利麵或烤肋排。",
+     "text": "晚餐：Papa's Living 河畔餐廳（YT 五顆星推薦）",
+     "detail": "YT 影片五顆星推薦！在伏爾塔瓦河畔享手工義大利麵與招牌烤肋排。",
      "points": [
-      "推薦烤豬肋排、烤鱒魚配黑啤酒",
-      "旺季建議先預約河岸戶外座",
-      "價格與營業時間需出發前確認"
+      "必點手工義大利麵，麥香濃郁麵體彈牙",
+      "招牌香料豬肋排、瑪格麗特披薩也很推",
+      "旺季建議先從官網或電話預約河畔座位",
+      "每日約 11:00–22:00，出發前確認營業時間"
      ],
-     "cost": "約 NT$490–770 / 人（350–550 CZK）",
+     "cost": "約 NT$510–800 / 人（350–550 CZK）",
      "mapQuery": "Papa's Living Restaurant Český Krumlov",
+     "url": "https://www.papas.cz/en/",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Papa%27s+Living+Restaurant+%C4%8Cesk%C3%BD+Krumlov"
     },
     {
@@ -6840,6 +6933,28 @@ html.cute-theme.app-root {
    "title": "火藥塔",
    "source": "https://prague.eu/en/objevujte/powder-gate-tower-prasna-brana",
    "story": "站在共和國廣場，先看這座深色的尖塔，再看看旁邊明亮的市民會館。同一個路口就能看見兩種很不一樣的布拉格。火藥塔曾是舊城的門，也是國王前往城堡加冕的路線起點。後來塔裡拿來放火藥，大家就這樣叫它。拍照時站在廣場人行區，把塔拱和相鄰會館一起收進畫面。靠近會館那一側時，不妨抬頭找找石雕，有些細節在塔下比遠看更有意思。",
+   "photos": [
+    {
+     "src": "images/guides/powder-gate-1.webp",
+     "alt": "布拉格火藥塔深色哥德尖塔與一旁明亮的市民會館同框",
+     "author": "Kvetinka48",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Pra%C5%A1n%C3%A1_br%C3%A1na_a_Obecn%C3%AD_d%C5%AFm_(1).jpg",
+     "w": 960,
+     "h": 720
+    },
+    {
+     "src": "images/guides/powder-gate-2.webp",
+     "alt": "從共和國廣場望向火藥塔拱門與市民會館街景",
+     "author": "Fred Romero from Paris, France",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Praha_-_Obecn%C3%AD_d%C5%AFm_%26_Pra%C5%A1n%C3%A1_br%C3%A1na.jpg",
+     "w": 960,
+     "h": 720
+    }
+   ],
    "dates": [
     "2027-05-13"
    ],
@@ -6850,6 +6965,28 @@ html.cute-theme.app-root {
    "title": "布拉格天文鐘",
    "source": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem",
    "story": "舊城廣場這座鐘從中世紀一路走到今天。上面的大圓盤可以看太陽與月亮的位置，下面則是日曆。報時前先找找上方兩扇小窗，十二使徒會輪流經過；旁邊那尊骷髏也有自己的動作。想拍到整座鐘，可以在廣場往後退幾步，讓兩個圓盤和小窗一起入鏡。二戰末期，市政廳遭重創，鐘也受到損傷。今天看到的表演，是修復後重新回到廣場日常的一幕。",
+   "photos": [
+    {
+     "src": "images/guides/astronomical-clock-1.webp",
+     "alt": "布拉格天文鐘上方天文錶盤與黃金指針雕飾近景",
+     "author": "Godot13",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg",
+     "w": 640,
+     "h": 481
+    },
+    {
+     "src": "images/guides/astronomical-clock-2.webp",
+     "alt": "布拉格天文鐘下方十二月份彩繪日曆圓盤近景",
+     "author": "Scotch Mist",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Prague_Town_Hall_Clock_2021_16.jpg",
+     "w": 720,
+     "h": 479
+    }
+   ],
    "dates": [
     "2027-05-13"
    ],
@@ -6860,6 +6997,28 @@ html.cute-theme.app-root {
    "title": "查理大橋",
    "source": "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
    "story": "查理大橋把舊城和小城連在一起。修橋以前，這一帶有座叫朱迪絲橋的石橋，後來被洪水沖毀，才有今天由查理四世推動的新橋。過橋時慢慢看兩邊的雕像，有些原作因風雨與洪水移到了室內，現在留在橋上的是複製品。想拍橋的氣勢，可以從舊城橋塔下沿著橋面取景，把雕像排成一列。若走到河岸回頭看，則能順著橋拱把伏爾塔瓦河拍進去。",
+   "photos": [
+    {
+     "src": "images/guides/charles-bridge-1.webp",
+     "alt": "從伏爾塔瓦河岸眺望查理大橋石拱與布拉格天際線",
+     "author": "Peter K Burian",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Charles_Bridge_(Karl%C5%AFv_most),_Vltava_River,_Prague,_2015.jpg",
+     "w": 720,
+     "h": 448
+    },
+    {
+     "src": "images/guides/charles-bridge-2.webp",
+     "alt": "沿查理大橋橋面排列的巴洛克雕像與遠方城堡",
+     "author": "Alireza Javaheri",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Czech_Republic_-_Prague_-_Karluv_Most_-_panoramio.jpg",
+     "w": 960,
+     "h": 640
+    }
+   ],
    "dates": [
     "2027-05-14"
    ],
@@ -6870,6 +7029,28 @@ html.cute-theme.app-root {
    "title": "布拉格城堡與聖維特大教堂",
    "source": "https://prague.eu/en/objevujte/prague-castle-prazsky-hrad",
    "story": "布拉格城堡是一整片由庭院、宮殿和教堂組成的區域。走進來先認尖塔，最高的那組屬於聖維特大教堂。這裡曾舉行王室加冕，也安葬了幾位波希米亞的統治者。在第三庭院拍照，可以稍微走到斜角，把高塔、門面和前方的人群一起拍出比例。如果進到教堂裡，可以停下來看看透進來的彩光。從河對岸看到的城堡天際線，就是這些不同時代的建築一起組成的。",
+   "photos": [
+    {
+     "src": "images/guides/prague-castle-1.webp",
+     "alt": "在布拉格城堡庭院仰望聖維特大教堂哥德式雙塔與門面",
+     "author": "MathKnight and Zachi Evenor",
+     "license": "CC BY 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:PragueCathedral03.jpg",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "images/guides/prague-castle-2.webp",
+     "alt": "從伏爾塔瓦河對岸遠眺布拉格城堡與聖維特大教堂天際線",
+     "author": "Stefan Bauer, http://www.ferras.at",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:Hradschin_Prag.jpg",
+     "w": 960,
+     "h": 626
+    }
+   ],
    "dates": [
     "2027-05-14"
    ],
@@ -6880,6 +7061,28 @@ html.cute-theme.app-root {
    "title": "列儂牆",
    "source": "https://prague.eu/en/objevujte/john-lennon-wall-zed-johna-lennona/",
    "story": "這道牆原本只是花園外牆。約翰・列儂過世後，有人在牆上畫了他的臉，後來又有人留下歌詞、和平標誌和自己的話。當時人們透過這些留言表達心聲，有些筆跡被蓋掉後，又有新的出現。現在來看，畫面常常跟舊照片不一樣。可以站在對面人行處，先拍整面牆，再挑一小塊顏色或文字當近照。走去康帕島前，不妨互相找找看，各自最先看到的是哪一筆。",
+   "photos": [
+    {
+     "src": "images/guides/lennon-wall-1.webp",
+     "alt": "布拉格小城區列儂牆整面繽紛彩繪與和平標語街景",
+     "author": "Spaul57",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lennon_Wall,_August_2014.jpg",
+     "w": 880,
+     "h": 660
+    },
+    {
+     "src": "images/guides/lennon-wall-2.webp",
+     "alt": "布拉格列儂牆上的塗鴉色塊與手寫留言近景",
+     "author": "Yamen",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:John_Lennon_Wall_Prague_033.jpg",
+     "w": 800,
+     "h": 600
+    }
+   ],
    "dates": [
     "2027-05-14"
    ],
@@ -6890,6 +7093,28 @@ html.cute-theme.app-root {
    "title": "跳舞的房子",
    "source": "https://prague.eu/en/objevujte/dancing-house-tancici-dum",
    "story": "伏爾塔瓦河邊這棟樓像有兩個人在跳舞。玻璃塔在腰部向內彎，旁邊那座比較穩重的塔則往它靠過去。設計借了電影舞伴的形象，兩位舞者是金吉・羅傑斯與佛雷德・亞斯坦。到河岸側的人行道找角度，最好能同時看見兩座塔和路口的弧線。也可以把旁邊整齊的老屋拉進畫面，對照大樓的窗戶怎麼上下移動。看久一點，你可能會覺得連屋頂都在跟著轉身。",
+   "photos": [
+    {
+     "src": "images/guides/dancing-house-1.webp",
+     "alt": "從伏爾塔瓦河岸路口仰望跳舞的房子與鄰近歷史老屋",
+     "author": "John Samuel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm,_Prague_01.jpg",
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "images/guides/dancing-house-2.webp",
+     "alt": "夜色點燈下的跳舞的房子玻璃彎腰塔與路口弧線",
+     "author": "Diego Delso",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Casa_Danzante,_Praga,_Rep%C3%BAblica_Checa,_2022-07-01,_DD_01.jpg",
+     "w": 880,
+     "h": 622
+    }
+   ],
    "dates": [
     "2027-05-15"
    ],
@@ -6900,6 +7125,28 @@ html.cute-theme.app-root {
    "title": "高堡",
    "source": "https://prague.eu/en/objevujte/vysehrad/",
    "story": "高堡在河彎上方，走上城牆旁的步道，伏爾塔瓦河往兩邊展開。這片高地很早就有聚落，後來又成了防禦工事。園裡可以找圓圓的聖馬丁小教堂，再看聖彼得與聖保羅教堂的雙塔。城牆觀景處適合拍河面和遠方屋頂，記得站在步道內。還有個和昨天行程相連的小故事：查理大橋上有些老雕像原作移進了高堡的地下空間，橋和堡因此有了另一層關係。",
+   "photos": [
+    {
+     "src": "images/guides/vysehrad-1.webp",
+     "alt": "高堡峭壁上的防禦城牆遺跡與伏爾塔瓦河岸景色",
+     "author": "Miaow Miaow",
+     "license": "Public domain",
+     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "source": "https://commons.wikimedia.org/wiki/File:Vysehrad_Rock_Prague_CZ.jpg",
+     "w": 880,
+     "h": 660
+    },
+    {
+     "src": "images/guides/vysehrad-2.webp",
+     "alt": "從高堡城牆步道俯瞰伏爾塔瓦河彎與布拉格市區屋頂",
+     "author": "Mudr.abdulghani1",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Vltava_river_view_from_Vysehrad.jpg",
+     "w": 880,
+     "h": 484
+    }
+   ],
    "dates": [
     "2027-05-15"
    ],
@@ -6910,6 +7157,28 @@ html.cute-theme.app-root {
    "title": "磨坊迴廊",
    "source": "https://www.karlovyvary.cz/en/mlynska-kolonada",
    "story": "順著特普拉河走，這一長排石柱就是磨坊迴廊。十九世紀興建的廊道把好幾處泉口遮在屋簷下，人們可以一邊散步，一邊停在泉口看水。往上找找屋頂沿線的石像，一共十二座，分別代表一年中的十二個月。站在走廊一端順著柱子拍，重複的線條會把視線帶到另一頭。拍完再靠近看看泉名，這裡五處泉口各有名字，沿著走一小段就像在讀小鎮自己的地圖。",
+   "photos": [
+    {
+     "src": "images/guides/mill-colonnade-1.webp",
+     "alt": "卡羅維瓦利磨坊迴廊長排石柱與屋頂雕像外觀",
+     "author": "Txllxt TxllxT",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Karlovy_Vary_Mlynsk%C3%A1_Kolonada_Neoclassicism_II.jpg",
+     "w": 880,
+     "h": 598
+    },
+    {
+     "src": "images/guides/mill-colonnade-2.webp",
+     "alt": "磨坊迴廊廊道石柱與溫泉飲水泉口",
+     "author": "Mattsjc",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Spring_water_fountain_within_Mill_Colonnade_in_Karlovy_Vary.jpg",
+     "w": 960,
+     "h": 720
+    }
+   ],
    "dates": [
     "2027-05-16"
    ],
@@ -6920,6 +7189,28 @@ html.cute-theme.app-root {
    "title": "戴安娜觀景塔",
    "source": "https://www.dpkv.cz/en/diana/diana-observation-tower/",
    "story": "在普普大飯店附近轉進纜車站，上坡一段就到了戴安娜觀景塔。從鎮中心看，旅館和迴廊貼著河排開；上到高處，才看出整座溫泉城是被森林和山坡抱在中間。這座石塔有一圈觀景平台，視線好的時候還能望見更遠的山。取景時可以讓近處樹梢留在畫面下緣，讓河谷深度更明顯。也可以回頭找找剛才上車的位置，那條從飯店旁鑽進林子的短路，從高處看就很好認。",
+   "photos": [
+    {
+     "src": "images/guides/diana-tower-1.webp",
+     "alt": "坐落森林山坡上的戴安娜觀景塔石塔建築",
+     "author": "Lubor Ferenc",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Karlovy_Vary_rozhledna_Diana_(2).jpg",
+     "w": 800,
+     "h": 533
+    },
+    {
+     "src": "images/guides/diana-tower-2.webp",
+     "alt": "從戴安娜觀景塔俯瞰森林環抱的卡羅維瓦利河谷景色",
+     "author": "Sharon Hahn Darlin",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Karlovy_Vary,_Czech_Republic_-_View_from_Diana_Observation_Tower,_27_June_2022_-_01.jpg",
+     "w": 640,
+     "h": 480
+    }
+   ],
    "dates": [
     "2027-05-16"
    ],
@@ -6930,6 +7221,28 @@ html.cute-theme.app-root {
    "title": "庫倫洛夫斗篷橋",
    "source": "https://www.visitceskykrumlov.cz/en/description-of-castle-complex-cesky-krumlov/30/",
    "story": "從庫倫洛夫城堡一路往花園走，眼前這座跨過落差的橋，一層一層疊得像小樓房。它把城堡幾段分開的建築和花園路線連起來，上層還有廊道。走到橋上別急，先靠觀景處看看下方的河彎和紅瓦。想拍橋本身，可以到下方公開步道往上仰拍，石拱一層疊一層最清楚。橋上的雕像也值得看一眼，部分原作為了保存，已移到城堡地窖的石雕收藏空間。",
+   "photos": [
+    {
+     "src": "images/guides/cloak-bridge-1.webp",
+     "alt": "從下方步道仰望庫倫洛夫斗篷橋層層疊起的多層石拱",
+     "author": "Txllxt TxllxT",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_-_Hradn%C3%AD_-_View_Up_on_Pl%C3%A1%C5%A1%C5%A5ov%C3%BD_most_-_Cloak_Bridge_-_Mantelbr%C3%BCcke_1777_I.jpg",
+     "w": 800,
+     "h": 533
+    },
+    {
+     "src": "images/guides/cloak-bridge-2.webp",
+     "alt": "從斗篷橋觀景處俯瞰伏爾塔瓦河彎與庫倫洛夫紅瓦屋頂",
+     "author": "Perituss",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Cesky_Krumlov_from_Cloak_Bridge_4.jpg",
+     "w": 960,
+     "h": 540
+    }
+   ],
    "dates": [
     "2027-05-17"
    ],
@@ -6940,6 +7253,28 @@ html.cute-theme.app-root {
    "title": "庫倫洛夫城堡彩繪塔",
    "source": "https://www.ckrumlov.info/en/sights-and-culture-40-castle-museum-and-castle-tower/",
    "story": "庫倫洛夫在遠處最好認的，就是這座有彩繪的圓塔。抬頭看塔身，窗邊和牆面的花紋會讓直直的塔像穿了一件有圖案的衣服。捷克作家恰佩克稱它是最有塔樣的一座塔，來到這裡，倒不難懂這句話。登上塔頂，伏爾塔瓦河繞過老城的形狀最清楚，拍照可以讓河彎和屋頂一起入鏡。想留力氣，也能在城堡庭院裡找個斜角，讓彩繪塔從老牆後面探出來。",
+   "photos": [
+    {
+     "src": "images/guides/krumlov-tower-1.webp",
+     "alt": "庫倫洛夫城堡最醒目的彩繪圓塔與舊城紅瓦屋頂",
+     "author": "VitVit",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov,_z%C3%A1mek_cel%C3%BD_z_vyhl%C3%ADdky.jpg",
+     "w": 960,
+     "h": 594
+    },
+    {
+     "src": "images/guides/krumlov-tower-2.webp",
+     "alt": "伏爾塔瓦河岸木橋望向庫倫洛夫城堡建築群",
+     "author": "Jakub Hałun",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_Castle,_Czechia,_20250504_1248_8849.jpg",
+     "w": 960,
+     "h": 635
+    }
+   ],
    "dates": [
     "2027-05-18"
    ],
@@ -6950,6 +7285,28 @@ html.cute-theme.app-root {
    "title": "塞切尼鏈橋",
    "source": "https://www.budapestinfo.hu/en/chain-bridge",
    "story": "這是把布達和佩斯接在一起的第一座固定橋。塞切尼伯爵有一次得趕路，河上卻有浮冰，把他困在佩斯好幾天。這段經驗讓他更想促成一座全年都能使用的橋。現在看吊在石塔之間的長鏈，就知道橋名從哪裡來。夜晚可以站在佩斯河岸，把亮著燈的橋和後方的城堡山一起拍進去。若走上橋面，別忘了回頭看橋頭的石獅，從橋上和從河岸看到的輪廓很不一樣。",
+   "photos": [
+    {
+     "src": "images/guides/chain-bridge-1.webp",
+     "alt": "夜晚多瑙河畔點亮燈火的塞切尼鏈橋與城堡山",
+     "author": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_Chain_Bridge_in_Budapest_at_night.jpg",
+     "w": 880,
+     "h": 491
+    },
+    {
+     "src": "images/guides/chain-bridge-2.webp",
+     "alt": "夜晚點燈的塞切尼鏈橋橋頭石獅雕像",
+     "author": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Lion_of_the_Sz%C3%A9chenyi_Chain_Bridge_at_night,_Budapest.jpg",
+     "w": 960,
+     "h": 638
+    }
+   ],
    "dates": [
     "2027-05-19"
    ],
@@ -6960,6 +7317,28 @@ html.cute-theme.app-root {
    "title": "聖伊什特萬聖殿",
    "source": "https://www.budapestinfo.hu/en/st-stephens-basilica-en",
    "story": "從廣場正面看，兩側鐘塔把視線帶到中間的大圓頂。這座聖殿以匈牙利第一位國王伊什特萬為名，裡面保存著被視為國家重要聖物的「聖右手」。去看圓頂前，可以先從廣場較遠的一端拍下整座立面，再走近看門上石雕。登高後，可用屋頂在下、圓頂外緣在旁的角度拍市中心。把照片拿回來和國會大廈比較，會發現兩棟代表不同公共生活的地標，在天際線上各有自己的輪廓。",
+   "photos": [
+    {
+     "src": "images/guides/stephen-basilica-1.webp",
+     "alt": "從廣場正面仰望布達佩斯聖伊什特萬聖殿雙鐘塔與中央圓頂",
+     "author": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:West_fa%C3%A7ade_of_St._Stephen%27s_Basilica,_Budapest.jpg",
+     "w": 800,
+     "h": 516
+    },
+    {
+     "src": "images/guides/stephen-basilica-2.webp",
+     "alt": "聖伊什特萬聖殿廣場立面與入口門廊雕飾",
+     "author": "P. Hughes",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budapest_-_St._Stephen%27s_Basiica.jpg",
+     "w": 800,
+     "h": 529
+    }
+   ],
    "dates": [
     "2027-05-20"
    ],
@@ -6970,6 +7349,28 @@ html.cute-theme.app-root {
    "title": "匈牙利國家歌劇院",
    "source": "https://www.opera.hu/en/about-us/building/opera/the-construction-of-the-opera-house/",
    "story": "安德拉什大街這座歌劇院，看起來像一棟宮殿。當年原有的劇院得同時演戲和歌劇，舞台安排越來越吃力，才有人提出建一座專用的劇院。後來由米克洛什・伊布爾設計，為這條街留下現在的門廊和雕飾。想拍外觀，可從對面人行道把拱門和樓上的雕像一起收進畫面。再往旁邊走幾步，看看大街兩側的建築高度，就能想像歌劇院為什麼像是大街上特別留出來的一個舞台。",
+   "photos": [
+    {
+     "src": "images/guides/hungarian-opera-1.webp",
+     "alt": "安德拉什大街上的匈牙利國家歌劇院正面拱門與雕像",
+     "author": "Mike is Michi",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hungarian_State_Opera_House_Budapest_2026.JPG",
+     "w": 880,
+     "h": 659
+    },
+    {
+     "src": "images/guides/hungarian-opera-2.webp",
+     "alt": "夜色點燈下的匈牙利國家歌劇院華麗正面立面",
+     "author": "Snóbli Iván",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Opera_blue.jpg",
+     "w": 960,
+     "h": 640
+    }
+   ],
    "dates": [
     "2027-05-20"
    ],
@@ -6980,6 +7381,28 @@ html.cute-theme.app-root {
    "title": "布達皇宮",
    "source": "https://visitbudavar.com/en/",
    "story": "布達皇宮在城堡山上，遠遠就看得到圓頂。王室居住的時代已經過去，宮殿空間後來成了博物館與公共文化設施，匈牙利國家美術館也在這裡。從庭院轉到面向多瑙河的露台，可以把河岸、橋和佩斯那一側的市景排進同一張照片。若先順著山坡看一眼，再走到庭院中央回頭看，會發現外頭看見的一整座大宮殿，其實是由好幾個院子和翼樓連起來的。",
+   "photos": [
+    {
+     "src": "images/guides/buda-palace-1.webp",
+     "alt": "城堡山上的布達皇宮中央綠圓頂與宮殿翼樓外觀",
+     "author": "iryna - https://iryna.photo/ - 2026",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Buda_Castle_-_2026_-_2.jpg",
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "images/guides/buda-palace-2.webp",
+     "alt": "從布達皇宮露台跨越多瑙河眺望鏈橋與佩斯市景",
+     "author": "Dguendel",
+     "license": "CC BY 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budapest,_view_from_Buda_castle_across_the_Danube_to_Pest.jpg",
+     "w": 720,
+     "h": 518
+    }
+   ],
    "dates": [
     "2027-05-21"
    ],
@@ -6990,6 +7413,28 @@ html.cute-theme.app-root {
    "title": "馬加什教堂",
    "source": "https://www.mnb.hu/letoltes/budapest-guide-2024.pdf#page=8",
    "story": "在城堡山一抬頭，最先抓住目光的常是馬加什教堂那片彩色屋頂。退到聖三一廣場的一角，屋瓦的花紋比貼近牆邊更容易看完整，尖塔也能一併入鏡。這座教堂歷經改建，還曾在鄂圖曼統治時期被當作清真寺使用，後來又恢復教堂身分，成為王室舉行加冕的地方。拍完屋頂，再往漁人堡方向走一小段回頭看，會發現同一面屋瓦在不同角度會露出不一樣的色塊。",
+   "photos": [
+    {
+     "src": "images/guides/matthias-church-1.webp",
+     "alt": "從聖三一廣場望向馬加什教堂高聳尖塔與彩色屋頂",
+     "author": "Thaler Tamas",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:MatyasTemplomFotoThalerTamas20162.JPG",
+     "w": 960,
+     "h": 785
+    },
+    {
+     "src": "images/guides/matthias-church-2.webp",
+     "alt": "馬加什教堂著名的彩色馬賽克釉面屋瓦花紋近景",
+     "author": "John Samuel",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Roof_of_Matthias_Church,_Budapest_01.jpg",
+     "w": 960,
+     "h": 640
+    }
+   ],
    "dates": [
     "2027-05-21"
    ],
@@ -7000,6 +7445,28 @@ html.cute-theme.app-root {
    "title": "漁人堡",
    "source": "https://www.gotobuda.com/attractions/fishermans-bastion",
    "story": "白色尖塔和一排排拱窗，讓漁人堡看起來像故事書裡的城堡。眼前這組建築是為了紀念與觀景而設計，和旁邊馬加什教堂的修復計畫有關。名稱可能跟山下的漁人區有關。找一扇面河的拱窗，讓拱門當相框，對岸的國會大廈正好能成為主角。白天先看清楚河兩岸的屋頂，晚上回來再看燈光，同一個地方能留下一張很清楚的城市照片，也能留下一張只認光線的夜景。",
+   "photos": [
+    {
+     "src": "images/guides/fishermans-bastion-1.webp",
+     "alt": "白天童話般的漁人堡白色尖塔與石造拱廊",
+     "author": "Dezidor",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budapest,_Fisherman%27s_Bastion,_Northwestern_tower.jpg",
+     "w": 960,
+     "h": 720
+    },
+    {
+     "src": "images/guides/fishermans-bastion-2.webp",
+     "alt": "夜晚點燈的漁人堡與拱窗望向多瑙河岸的夜景",
+     "author": "Nikolai Karaneschev",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Fisherman%27s_Bastion,_Budapest_by_night_-_panoramio_(7).jpg",
+     "w": 880,
+     "h": 587
+    }
+   ],
    "dates": [
     "2027-05-21"
    ],
@@ -7010,6 +7477,28 @@ html.cute-theme.app-root {
    "title": "塞切尼溫泉浴場",
    "source": "https://www.budapestinfo.hu/en/top-sights",
    "story": "塞切尼浴場在城市公園裡。先看看包住戶外池的黃色建築，再想想熱水是從哪裡來的。這裡的泉水來自地下深井，升到地面後供應浴場，是布達佩斯把地下資源變成市民生活的一個例子。想拍建築可以在入口外的公共區域找角度，讓門面和樹影一起入鏡。到了池邊，把手機收好也不妨礙觀察：在庭院中回看一圈，會發現這些窗戶和迴廊把泡湯的人和外面的公園隔成了兩個世界。",
+   "photos": [
+    {
+     "src": "images/guides/szechenyi-baths-1.webp",
+     "alt": "城市公園內鵝黃色新巴洛克風格的塞切尼溫泉浴場主建築",
+     "author": "Marc Ryckaert (MJJR)",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Budapest_Sz%C3%A9chenyi_Baths_R02.jpg",
+     "w": 960,
+     "h": 638
+    },
+    {
+     "src": "images/guides/szechenyi-baths-2.webp",
+     "alt": "黃色迴廊建築環繞的塞切尼溫泉浴場戶外池",
+     "author": "Robot8A",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Sz%C3%A9chenyi_thermal_bath,_pool,_Budapest_12_55_44_917000.jpg",
+     "w": 880,
+     "h": 660
+    }
+   ],
    "dates": [
     "2027-05-22"
    ],
@@ -7020,6 +7509,28 @@ html.cute-theme.app-root {
    "title": "英雄廣場",
    "source": "https://www.budapestinfo.hu/en/hosok-tere",
    "story": "從安德拉什大街走到盡頭，遠遠就能看見高柱上的天使。英雄廣場的紀念群像和匈牙利建國千年紀念有關，柱腳一帶是七位部族首領，後方半圓列柱又排著不同年代的人物。先站在廣場中線拍一張，兩邊石柱的弧形才會對稱。再往側面看，廣場左右各有一座展館，從中央紀念碑走到城市公園的短短一段，其實也把紀念歷史、看展覽和週末散步這幾件事接在一起。",
+   "photos": [
+    {
+     "src": "images/guides/heroes-square-1.webp",
+     "alt": "布達佩斯英雄廣場中線對稱的千禧紀念碑與半圓列柱",
+     "author": "Slyronit",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Heroes%E2%80%99_Square,_Budapest.jpg",
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "images/guides/heroes-square-2.webp",
+     "alt": "英雄廣場中央天使高柱與兩側新古典展館全景",
+     "author": "Omar Ansari from The Bay Area, USA",
+     "license": "CC BY-SA 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hosok_tere,_Budapest.jpg",
+     "w": 960,
+     "h": 638
+    }
+   ],
    "dates": [
     "2027-05-22"
    ],
@@ -7030,6 +7541,28 @@ html.cute-theme.app-root {
    "title": "匈牙利國會大廈",
    "source": "https://www.budapestinfo.hu/en/parliament",
    "story": "多瑙河邊這座長長的建築，中央是大圓頂，兩翼排滿尖塔。它至今仍是匈牙利國會使用的地方，裡面也保存著匈牙利聖冠。進去後留意樓梯和圓頂大廳，房間越亮，越能看清裝飾的層次。想拍外觀，近看適合找窗戶和雕刻，完整倒影與長長的兩翼則更適合在布達那一岸取景。把兩邊照片放在一起，一張記得它的細節，另一張就會記得為什麼遠遠過河也能一眼認出它。",
+   "photos": [
+    {
+     "src": "images/guides/hungarian-parliament-1.webp",
+     "alt": "藍調時刻從布達河岸全景眺望多瑙河畔的匈牙利國會大廈與圓頂兩翼",
+     "author": "Pierre Blaché",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "images/guides/hungarian-parliament-2.webp",
+     "alt": "夜晚燈光映照多瑙河面的匈牙利國會大廈對稱倒影",
+     "author": "Godot13",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg",
+     "w": 960,
+     "h": 540
+    }
+   ],
    "dates": [
     "2027-05-24"
    ],
@@ -7040,6 +7573,28 @@ html.cute-theme.app-root {
    "title": "多瑙河畔之鞋",
    "source": "https://www.budapestinfo.hu/en/shoes-on-the-danube-bank",
    "story": "河堤上的鞋有大有小，鞋尖有的朝水，也有的斜著放。它們是鑄鐵做的，紀念二戰末期遭箭十字黨殺害的猶太人。遇害的人被迫在河邊脫鞋，兩位創作者便把留下來的鞋做成這座紀念碑。常有人放一顆石子或點一支蠟燭，走過時可以停一會兒。想留下一張記錄，從步道側面拍鞋和河水就好，讓憑弔的人有空間。比較小的鞋，也提醒我們這些家庭裡有孩子。",
+   "photos": [
+    {
+     "src": "images/guides/danube-shoes-1.webp",
+     "alt": "排在多瑙河堤邊面向河水的鑄鐵鞋紀念碑",
+     "author": "Marek Mróz",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Shoes_on_the_Danube_Bank_(2).jpg",
+     "w": 800,
+     "h": 536
+    },
+    {
+     "src": "images/guides/danube-shoes-2.webp",
+     "alt": "從河堤步道側面凝望多瑙河畔之鞋與對岸城堡山",
+     "author": "Jules Verne Times Two",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Girl_contemplates_Shoes_on_the_Danube_Bank_(Budapest,_Hungary).jpg",
+     "w": 960,
+     "h": 645
+    }
+   ],
    "dates": [
     "2027-05-24"
    ],
@@ -7050,6 +7605,28 @@ html.cute-theme.app-root {
    "title": "維也納聖斯德望主教座堂",
    "source": "https://www.wien.info/en/see-do/sights-from-a-to-z/st-stephens-cathedral-359690",
    "story": "一到斯德望廣場，先順著高高的尖塔往上看，再看看教堂另一側的彩色屋瓦。屋瓦不只排出花紋，也拼出了老帝國的雙頭鷹和維也納的徽章。北塔有一口著名大鐘叫普梅林，它和高高的南塔分別在兩側。拍照時可以沿廣場外圍走半圈，找到同時能看見塔尖與斜屋頂的位置。街口的現代店面也能當前景，照出維也納人每天買東西、上班時都會經過這座老教堂的樣子。",
+   "photos": [
+    {
+     "src": "images/guides/stephens-cathedral-1.webp",
+     "alt": "從斯德望廣場仰望維也納聖斯德望主教座堂尖塔與屋頂",
+     "author": "Andrew Bossi",
+     "license": "CC BY-SA 2.5",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+     "source": "https://commons.wikimedia.org/wiki/File:0181-0183a_-_Wien_-_Stephansdom.jpg",
+     "w": 640,
+     "h": 555
+    },
+    {
+     "src": "images/guides/stephens-cathedral-2.webp",
+     "alt": "聖斯德望主教座堂彩色釉面瓦屋頂幾何花紋",
+     "author": "BdelosArcos",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Stephansdom_Tiled_Roof.jpg",
+     "w": 800,
+     "h": 450
+    }
+   ],
    "dates": [
     "2027-05-25"
    ],
@@ -7060,6 +7637,28 @@ html.cute-theme.app-root {
    "title": "霍夫堡皇宮",
    "source": "https://www.wien.info/en/art-culture/imperial-sights/imperial-palace-348842",
    "story": "霍夫堡是哈布斯堡家族住過的宮殿群。不同時期的人把居所一段段擴大，才有今天一個院子連著另一個院子的格局。走進去看看紅黑色的瑞士門，它通往歷史較早的那一翼，和英雄廣場開闊的弧形建築很不一樣。拍照可以在英雄廣場往後退一點，把宮殿長長的外牆和廣場留在一起。經過老禮拜堂時也可以抬頭找找，維也納少年合唱團至今和這座小教堂的彌撒傳統相連。",
+   "photos": [
+    {
+     "src": "images/guides/hofburg-1.webp",
+     "alt": "從英雄廣場望向霍夫堡皇宮弧形外牆與廣場雕像",
+     "author": "Rosser1954",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Hofburg_Neue_Burg_section,_Heldenplatz._Statue_of_Archduke_Charles.jpg",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "images/guides/hofburg-2.webp",
+     "alt": "霍夫堡皇宮紅黑色文藝復興風格瑞士門入口",
+     "author": "Tilman2007",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien,_Hofburg,_Schweizertor-20160621-002.jpg",
+     "w": 960,
+     "h": 641
+    }
+   ],
    "dates": [
     "2027-05-25"
    ],
@@ -7070,6 +7669,28 @@ html.cute-theme.app-root {
    "title": "哈修塔特明信片觀景點",
    "source": "https://whc.unesco.org/en/list/806/",
    "story": "哈修塔特的房子擠在山腳和湖面之間，站在村北的觀景步道，就能把教堂尖塔、湖和山拍在一起。這一帶的鹽礦在史前就已開採，也讓這片看似偏僻的湖岸很早就有人生活。試試把水面留多一點，風小時，屋子會在湖上多出一排倒影。往廣場走時再看看靠山的屋子，會發現街道有自己的高度和坡度。明信片上整整齊齊的一排房子，近看其實是順著不平的地形一棟一棟找到位置。",
+   "photos": [
+    {
+     "src": "images/guides/hallstatt-viewpoint-1.webp",
+     "alt": "哈修塔特村北明信片觀景點：教堂尖塔、湖畔屋舍與群山倒影",
+     "author": "chensiyuan",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:1_hallstatt_austria.jpg",
+     "w": 960,
+     "h": 641
+    },
+    {
+     "src": "images/guides/hallstatt-viewpoint-2.webp",
+     "alt": "清晨藍調時刻的哈修塔特湖岸與山城倒影",
+     "author": "Ioan Sendroiu",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Blue_Hallstatt_(204466021).jpeg",
+     "w": 960,
+     "h": 636
+    }
+   ],
    "dates": [
     "2027-05-26"
    ],
@@ -7080,6 +7701,28 @@ html.cute-theme.app-root {
    "title": "美泉宮花園與凱旋門",
    "source": "https://www.schoenbrunn.at/en/about-schoenbrunn/gardens/tour-through-the-park/gloriette",
    "story": "從美泉宮走到花園中央，對著山坡抬頭，就能看見一排拱門。大家常叫它凱旋門，園方叫它格洛麗埃特。十八世紀整修花園時，有些柱子與拱門的材料其實是從另一座老宮殿搬來的。想拍宮殿和花園的對稱，可以站在中央步道回頭拍；想拍山上的拱門，則可以在坡腳稍微拉遠，把草地留在前景。一路慢慢走，欄杆和花圃會把視線帶向山頂，這正是這座花園很耐看的地方。",
+   "photos": [
+    {
+     "src": "images/guides/schoenbrunn-1.webp",
+     "alt": "維也納美泉宮巴洛克鵝黃色宮殿與對稱花園中軸",
+     "author": "C.Stadler/Bwag",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+     "w": 720,
+     "h": 492
+    },
+    {
+     "src": "images/guides/schoenbrunn-2.webp",
+     "alt": "美泉宮花園山坡上的格洛麗埃特凱旋門拱廊",
+     "author": "Thomas Wolf, www.foto-tw.de",
+     "license": "CC BY-SA 3.0 de",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Gloriette_Sch%C3%B6nbrunn_Wien.jpg",
+     "w": 960,
+     "h": 374
+    }
+   ],
    "dates": [
     "2027-05-27"
    ],
@@ -7090,6 +7733,28 @@ html.cute-theme.app-root {
    "title": "上美景宮與《吻》",
    "source": "https://www.belvedere.at/en/visit/upper-belvedere",
    "story": "上美景宮原是巴洛克式宮殿，現在收藏奧地利重要的藝術作品。走到克林姆的《吻》前，可以先看兩個人的衣服：一邊是較硬朗的方塊，另一邊是圓形與花樣，兩種圖案貼在一起才看出相擁姿勢。金色背景和衣服幾乎連成一片，反而讓露出的臉和手特別醒目。想留照片，可以在館外從花園中軸對準宮殿，室內則依館方當天指示。看完再走向花園，回想金色畫面和石砌宮殿各是怎麼使用光線的。",
+   "photos": [
+    {
+     "src": "images/guides/upper-belvedere-1.webp",
+     "alt": "上美景宮巴洛克宮殿與花園水池對稱倒影",
+     "author": "Aneza Palaiou",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Upper_Belvedere_Palace_reflection_in_pond_Vienna.jpg",
+     "w": 880,
+     "h": 587
+    },
+    {
+     "src": "images/guides/upper-belvedere-2.webp",
+     "alt": "上美景宮鎮館藏品：古斯塔夫・克林姆名作《吻》（公有領域）",
+     "author": "Gustav Klimt",
+     "license": "Public domain",
+     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "source": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+     "w": 640,
+     "h": 642
+    }
+   ],
    "dates": [
     "2027-05-27"
    ],
@@ -7100,6 +7765,28 @@ html.cute-theme.app-root {
    "title": "維也納國家歌劇院",
    "source": "https://upstream.wiener-staatsoper.at/en/history/",
    "story": "維也納國家歌劇院開幕那天，演的是莫札特的《唐喬望尼》，唱的卻是德語。為了決定首演曲目，當時討論了好一陣子，最後才選到這部戲。今天看演出前，可以先在環城大道對面的人行區，把一整排拱門和門口來往的人拍進去。進場後若走過樓梯或長廊，不妨聽聽四周的聲音：開演前大家還在交談，燈暗下來只剩樂聲。這個變化也很值得記住，像為同一棟房子拍了兩張不同的照片。",
+   "photos": [
+    {
+     "src": "images/guides/vienna-opera-1.webp",
+     "alt": "環城大道上的維也納國家歌劇院正面拱門與屋頂雕像",
+     "author": "P e z i",
+     "license": "CC BY-SA 3.0 at",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+     "source": "https://commons.wikimedia.org/wiki/File:Staatsoper_Wien_DSC_5273w.jpg",
+     "w": 960,
+     "h": 551
+    },
+    {
+     "src": "images/guides/vienna-opera-2.webp",
+     "alt": "晨曦點燈時刻的維也納國家歌劇院正面街景",
+     "author": "Moahim",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:2019_-_Wiener_Staatsoper_im_Morgengrauen.jpg",
+     "w": 960,
+     "h": 573
+    }
+   ],
    "dates": [
     "2027-05-27"
    ],
@@ -8060,7 +8747,7 @@ html.cute-theme.app-root {
      "local": "Papas Ribs",
      "price": 399,
      "currency": "CZK",
-     "note": "香料醃漬慢烤附手工麵包與高麗菜沙拉；含豬肉、麩質。",
+     "note": "香料蒜香醃漬慢烤，附手工麵包與高麗菜沙拉；含豬肉、麩質。",
      "signature": true
     },
     {
@@ -8075,7 +8762,7 @@ html.cute-theme.app-root {
      "local": "Spaghetti con gamberi e pomodorini",
      "price": 359,
      "currency": "CZK",
-     "note": "不吃紅肉好選擇，清爽蒜香鮮蝦；含甲殼類、蛋、麩質。"
+     "note": "不吃紅肉好選擇，清爽蒜香鮮蝦配小番茄；含甲殼類、蛋、麩質。"
     },
     {
      "zh": "每日現烤肉醬千層麵",
@@ -8083,10 +8770,25 @@ html.cute-theme.app-root {
      "price": 359,
      "currency": "CZK",
      "note": "經典番茄肉醬起司焗烤；含牛肉／豬肉、奶、蛋、麩質。"
+    },
+    {
+     "zh": "番茄乾芝麻葉起司手工義大利麵",
+     "local": "Spaghetti con pomodoro secco e rucola",
+     "price": 329,
+     "currency": "CZK",
+     "note": "YT 影片五顆星大推！自製手工麵條麥香濃郁不軟爛，配番茄乾、芝麻葉與起司；含麩質、奶、蛋。",
+     "signature": true
+    },
+    {
+     "zh": "瑪格麗特薄皮披薩",
+     "local": "Pizza Margherita",
+     "price": 289,
+     "currency": "CZK",
+     "note": "影片同桌實拍，番茄紅醬、起司與羅勒葉，蛋奶素可吃；含奶、麩質。"
     }
    ],
    "source": "https://www.papas.cz/en/",
-   "tip": "就在伏爾塔瓦河畔，傍晚坐露台吃豬肋排或義大利麵配河景很放鬆。"
+   "tip": "就在伏爾塔瓦河畔，影片五顆星推薦手工義大利麵，麥香很濃；愛吃肉也必點招牌豬肋排。"
   },
   {
    "restaurant": "Paprika Vendéglő",
@@ -10513,6 +11215,75 @@ html.cute-theme.app-root {
        "images/stays/bk-gregory-2.webp",
        "images/stays/bk-gregory-3.webp"
       ]
+     },
+     {
+      "id": "karlzeit",
+      "name": "Karl BY ZEITRAUM",
+      "url": "https://www.booking.com/hotel/cz/karl-by-zeitraum.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "2,157",
+      "scale": 10,
+      "distance": "瓦茨拉夫廣場南側（距 Muzeum 地鐵 450 公尺、主車站 1.1 公里）",
+      "room": "單房公寓 26㎡（完整廚房、空調）",
+      "price": 23652,
+      "orig": 31962,
+      "breakfast": "不含早餐（有完整廚房）",
+      "cancel": "5/8 前免費取消（5/6 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "私人入住（附免費行李寄存）",
+      "photos": [
+       "images/stays/bk-karlzeit-1.webp",
+       "images/stays/bk-karlzeit-2.webp",
+       "images/stays/bk-karlzeit-3.webp"
+      ],
+      "note": "類 Habyt：捷克 9.3 高分連鎖精品公寓，深木極簡新裝潢、26㎡ 空間附完整廚房與空調電梯，質感最接近 Habyt；不可退約 NT$21,291。2026/12/13 查價（含稅免費取消價，為未登入頁顯示之 Genius 預覽價，預訂時需免費登入會員）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "numapoise",
+      "name": "Numa Prague Poise",
+      "url": "https://www.booking.com/hotel/cz/numa-prague-poise.zh-tw.html",
+      "rating": "8.9",
+      "reviews": "2,755",
+      "scale": 10,
+      "distance": "樓下即百年羅浮咖啡（距地鐵 350 公尺、天文鐘 650 公尺）",
+      "room": "大型客房 27㎡（空調、咖啡機與迷你吧）",
+      "price": 23086,
+      "orig": 28220,
+      "breakfast": "不含早餐（可加購）",
+      "cancel": "5/11 前免費取消（5/9 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "全數位密碼自助入住（24 小時線上客服＋免費寄行李）",
+      "photos": [
+       "images/stays/bk-numapoise-1.webp",
+       "images/stays/bk-numapoise-2.webp",
+       "images/stays/bk-numapoise-3.webp"
+      ],
+      "note": "類 Habyt：歐洲指標數位旅宿品牌 NUMA，全面翻新溫潤木質 27㎡ 大房＋電梯冷氣，散步 8 分到舊城廣場；同館附廚房一室公寓免費取消約 NT$26,424。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價，預訂需免費登入會員）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "goldenangel",
+      "name": "Golden Angel Suites by Adrez",
+      "url": "https://www.booking.com/hotel/cz/golden-angel-prague.zh-tw.html",
+      "rating": "8.8",
+      "reviews": "4,719",
+      "scale": 10,
+      "distance": "火藥塔旁 100 公尺（舊城廣場 350 公尺、主車站 1 公里）",
+      "room": "開放式格局公寓 30㎡（小廚房、空調）",
+      "price": 21872,
+      "orig": 24302,
+      "breakfast": "不含早餐（有小廚房）",
+      "cancel": "不可退款（5/8 前免費取消方案 NT$24,302）",
+      "elevator": "有電梯",
+      "checkin": "全線上密碼自助入住（1 樓保全可寄行李）",
+      "photos": [
+       "images/stays/bk-goldenangel-1.webp",
+       "images/stays/bk-goldenangel-2.webp",
+       "images/stays/bk-goldenangel-3.webp"
+      ],
+      "note": "類 Habyt：人字拼木地板新潮設計公寓，30㎡ 大空間＋小廚房電梯冷氣，地點評分高達 9.8、下樓即是皇家大道；入住前需 €150 可退還信用卡押金。2026/12/13 查價（為 Genius 預覽價，預訂需免費登入會員）。",
+      "tag": "類 Habyt"
      }
     ],
     "ck": [
@@ -10647,6 +11418,75 @@ html.cute-theme.app-root {
       ],
       "note": "鹿人影片 06:46–07:08 同棟門牌（T. G. Masaryka 197）公寓；主打多人空間與停車（另有 3 樓三臥室含稅 NT$13,332），2 人入住單價較高。2026/12/12 查價（含稅免費取消價）。",
       "tag": "影片中的住宿"
+     },
+     {
+      "id": "uzamku",
+      "name": "Apartmány U zámku",
+      "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+      "rating": "9.0",
+      "reviews": "1,214",
+      "scale": 10,
+      "distance": "距 Špičák 巴士站 300 公尺（城堡與斗篷橋約 650 公尺）",
+      "room": "一室豪華公寓 25㎡（完整廚房、空調、城堡景陽台）",
+      "price": 6967,
+      "orig": 7655,
+      "breakfast": "含早餐（房內冰箱備妥豐盛食材）",
+      "cancel": "5/12 前免費取消（5/10 前無需付款）",
+      "elevator": "只有樓梯（歐洲 1 樓／台灣 2 樓，無電梯）",
+      "checkin": "全密碼自助入住",
+      "photos": [
+       "images/stays/bk-uzamku-1.webp",
+       "images/stays/bk-uzamku-2.webp",
+       "images/stays/bk-uzamku-3.webp"
+      ],
+      "note": "類 Habyt（CK 放寬為新翻修精品公寓）：古鎮無現代電梯公寓酒店，此間具純白木質新裝潢、25㎡ 完整廚房＋冷氣＋城堡景陽台＋密碼自助入住，距 Špičák 站近免走石板路；2026/12/13 查價（含稅免費取消非會員公開價）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "mono",
+      "name": "Pension MONO - Adults Only",
+      "url": "https://www.booking.com/hotel/cz/pension-mono.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "1,127",
+      "scale": 10,
+      "distance": "城堡山腳下 50 公尺（距 Špičák 站步行 8 分鐘）",
+      "room": "北歐極簡雙人房 25㎡（空調、市景）",
+      "price": 6352,
+      "orig": 7703,
+      "breakfast": "不含早餐（可加購 €10）",
+      "cancel": "5/3 前免費取消（5/1 前無需付款）",
+      "elevator": "只有樓梯（老屋低樓層，無電梯）",
+      "checkin": "櫃台入住（13:00–18:00，可免費寄行李）",
+      "photos": [
+       "images/stays/bk-mono-1.webp",
+       "images/stays/bk-mono-2.webp",
+       "images/stays/bk-mono-3.webp"
+      ],
+      "note": "類 Habyt（CK 放寬為新翻修設計旅店）：小鎮少見純白北歐極簡風成人限定旅宿，25㎡ 空間明亮有獨立冷氣，出門 50 公尺就是彩繪塔；無廚房與電梯。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價；同館 30㎡ 公開價 NT$8,616）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "kovarna",
+      "name": "Penzion KOVÁRNA",
+      "url": "https://www.booking.com/hotel/cz/penzion-kovarna-cesky-krumlov.zh-tw.html",
+      "rating": "9.6",
+      "reviews": "616",
+      "scale": 10,
+      "distance": "距 AN 主巴士總站 350 公尺（主廣場 300 公尺、地點 9.9 分）",
+      "room": "設計雙人房 22㎡（空調、冰箱、預訂請選 22㎡ 款）",
+      "price": 10860,
+      "orig": null,
+      "breakfast": "含超棒現做早餐",
+      "cancel": "5/3 前免費取消（5/1 前無需付款）",
+      "elevator": "只有樓梯（低樓層翻新建築，無電梯）",
+      "checkin": "支援自助入住＋親切人員協助",
+      "photos": [
+       "images/stays/bk-kovarna-1.webp",
+       "images/stays/bk-kovarna-2.webp",
+       "images/stays/bk-kovarna-3.webp"
+      ],
+      "note": "類 Habyt（CK 放寬為高分翻新設計旅宿）：9.6 分極高評價，畫家屋主全面翻新為北歐設計風＋冷氣強＋頂級早餐，離巴士站 350 公尺拉行李最輕鬆；無廚房與電梯。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價）。",
+      "tag": "類 Habyt"
      }
     ],
     "budapest": [
@@ -10931,6 +11771,78 @@ html.cute-theme.app-root {
       "note": "在城堡山上很有氣氛，但上下山與到佩斯都要搭車",
       "tag": "四星飯店",
       "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+     },
+     {
+      "id": "marone",
+      "name": "布達佩斯馬羅內套房公寓酒店 Marone Suites",
+      "url": "https://www.booking.com/hotel/hu/marone-suites-budapest.zh-tw.html",
+      "rating": "9.4",
+      "reviews": "878",
+      "scale": 10,
+      "distance": "距 M4 地鐵 550 公尺、24 小時 4/6 電車 5 分鐘（距東站 1.7 公里）",
+      "room": "豪華單房公寓 30㎡（全套廚房、空調、房內洗脫烘機）",
+      "price": 29589,
+      "orig": 35896,
+      "breakfast": "不含早餐（有完整廚房）",
+      "cancel": "5/14 前免費取消（5/12 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "全自助入住＋24 小時保全協助",
+      "photos": [
+       "images/stays/bk-marone-1.webp",
+       "images/stays/bk-marone-2.webp",
+       "images/stays/bk-marone-3.webp"
+      ],
+      "note": "類 Habyt：近年全新開幕 9.4 高分精品公寓酒店（設施 9.6），木格柵＋墨綠廚櫃雜誌美學最像 Habyt！30㎡ 附洗碗機與房內洗脫烘衣機、電梯冷氣，連住 6 晚不到 3 萬；不可退約 NT$26,706。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt",
+      "group": "公寓（有廚房，多為自助入住）"
+     },
+     {
+      "id": "k46",
+      "name": "K46 公寓酒店 K46 Residence",
+      "url": "https://www.booking.com/hotel/hu/k46-residence.zh-tw.html",
+      "rating": "8.8",
+      "reviews": "6,277",
+      "scale": 10,
+      "distance": "距 M1 歌劇院站 300 公尺（步行 5 分至三線樞紐 Deák tér）",
+      "room": "開放式格局公寓 34㎡（全套廚房、空調、房內洗衣機與陽台）",
+      "price": 30141,
+      "orig": 36924,
+      "breakfast": "不含早餐（含早免費取消 NT$34,848）",
+      "cancel": "5/14 前免費取消（5/12 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "全天候櫃台＋深夜自助入住（可免費寄行李）",
+      "photos": [
+       "images/stays/bk-k46-1.webp",
+       "images/stays/bk-k46-2.webp",
+       "images/stays/bk-k46-3.webp"
+      ],
+      "note": "類 Habyt：現代 4 星設計感公寓酒店，極簡白廚房配跳色沙發、34㎡ 大空間（選正常雙人床款避開沙發床房型）、附洗碗機與房內洗衣機，雙中庭鬧中取靜；入住需 €100 現金押金。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt",
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+     },
+     {
+      "id": "7seasons",
+      "name": "布達佩斯七季公寓酒店 7Seasons Apartments",
+      "url": "https://www.booking.com/hotel/hu/7seasons-apartments-budapest.zh-tw.html",
+      "rating": "8.9",
+      "reviews": "9,758",
+      "scale": 10,
+      "distance": "距三線地鐵樞紐 Deák tér 步行 2 分鐘（歌劇院 550 公尺）",
+      "room": "開放式格局公寓 37㎡（全套廚房、房內洗衣機、陽台）",
+      "price": 34446,
+      "orig": 38133,
+      "breakfast": "不含早餐（有全套廚房）",
+      "cancel": "5/12 前免費取消（入住時付款）",
+      "elevator": "有電梯",
+      "checkin": "24 小時接待櫃台",
+      "photos": [
+       "images/stays/bk-7seasons-1.webp",
+       "images/stays/bk-7seasons-2.webp",
+       "images/stays/bk-7seasons-3.webp"
+      ],
+      "note": "類 Habyt：近萬則好評 24 小時櫃台公寓酒店，37㎡ 暖木北歐大空間含洗碗機烤箱洗衣機，地點評分 9.7 緊鄰三線地鐵樞紐；空調依大樓季節（約 6–10 月）啟用，入住刷 €150 可退押金。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt",
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
      }
     ],
     "vienna": [
@@ -11042,6 +11954,75 @@ html.cute-theme.app-root {
       ],
       "note": "鹿人影片 22:53–23:16 盛讚「又新又潮」的現代公寓飯店（Bruno-Marek-Allee 26），有冷氣、健身房、三溫暖與自助洗衣（每 3 天打掃一次）；不可退款含稅價約 NT$12,946。2026/12/12 查價（含稅免費取消價）。",
       "tag": "影片中的住宿"
+     },
+     {
+      "id": "gabriels",
+      "name": "加布里埃爾公寓 Gabriel's Apartments",
+      "url": "https://www.booking.com/hotel/at/gabriels-apartments.zh-tw.html",
+      "rating": "9.4",
+      "reviews": "594",
+      "scale": 10,
+      "distance": "距 U4 Pilgramgasse 地鐵 350 公尺（直達美泉宮 7 分、13A 往中央車站 15 分）",
+      "room": "單房公寓 31㎡（全套廚房、冷暖空調、獨立洗烘機）",
+      "price": 15903,
+      "orig": 20100,
+      "breakfast": "不含早餐（贈迎賓點心與膠囊咖啡）",
+      "cancel": "5/20 前免費取消（5/18 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "自助入住（退房可聯繫寄放行李）",
+      "photos": [
+       "images/stays/bk-gabriels-1.webp",
+       "images/stays/bk-gabriels-2.webp",
+       "images/stays/bk-gabriels-3.webp"
+      ],
+      "note": "類 Habyt：9.4 高分（設施 9.7）現代黑白極簡公寓，31㎡ 大空間兼具冷氣、電梯、洗碗機廚房與房內獨立洗衣烘衣機，搭 U4 去美泉宮與往 Wien Hbf 都順暢。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "rioca2",
+      "name": "維也納里奧卡波斯托 2 號公寓式飯店 Rioca Vienna Posto 2",
+      "url": "https://www.booking.com/hotel/at/rioca-vienna-posto-2.zh-tw.html",
+      "rating": "8.9",
+      "reviews": "15,915",
+      "scale": 10,
+      "distance": "距 S-Bahn St. Marx 500 公尺（電車／S-Bahn 15 分直達中央車站與美景宮）",
+      "room": "單房公寓附陽台 24㎡（小廚房含洗碗機、私人陽台）",
+      "price": 16952,
+      "orig": 24217,
+      "breakfast": "不含早餐（大廳晨間有免費咖啡）",
+      "cancel": "5/24 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "櫃台入住（23:00 後可自助入住＋免費寄行李）",
+      "photos": [
+       "images/stays/bk-rioca2-1.webp",
+       "images/stays/bk-rioca2-2.webp",
+       "images/stays/bk-rioca2-3.webp"
+      ],
+      "note": "類 Habyt：1.5 萬則 8.9 分維也納人氣設計公寓品牌，巴西里約潮牌美學配吊椅陽台與黑色極簡廚房（附洗碗機與館內洗衣房）；注意未設冷氣空調（有陽台通風）。2026/12/13 查價（含稅免費取消非會員公開價）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "resinn",
+      "name": "維也納東城萬豪原住客棧 Residence Inn Vienna City East",
+      "url": "https://www.booking.com/hotel/at/residence-inn-by-marriott-vienna-city-east.zh-tw.html",
+      "rating": "9.1",
+      "reviews": "1,084",
+      "scale": 10,
+      "distance": "距 U3 Erdberg 地鐵 150 公尺（10 分直達老城、18 分到中央車站）",
+      "room": "舒適單房公寓 25㎡（小廚房含洗碗機、空調）",
+      "price": 17663,
+      "orig": null,
+      "breakfast": "免費含自助式早餐",
+      "cancel": "不可退款（5/25 前免費取消含早方案 NT$20,799）",
+      "elevator": "有電梯",
+      "checkin": "24 小時接待櫃台",
+      "photos": [
+       "images/stays/bk-resinn-1.webp",
+       "images/stays/bk-resinn-2.webp",
+       "images/stays/bk-resinn-3.webp"
+      ],
+      "note": "類 Habyt：2023/8 全新開幕萬豪長住公寓酒店（清潔 9.6、舒適 9.5），溫潤橡木新裝潢＋冷氣＋洗碗機小廚房＋24 小時櫃台健身房，還免費附自助早餐；入住刷 €250 可退押金。2026/12/13 查價（非會員公開價）。",
+      "tag": "類 Habyt"
      }
     ],
     "prague-last": [
@@ -11129,6 +12110,75 @@ html.cute-theme.app-root {
        "images/stays/bk-aaron-2.webp",
        "images/stays/bk-aaron-3.webp"
       ]
+     },
+     {
+      "id": "urban48",
+      "name": "Prague Urban Apartments 48",
+      "url": "https://www.booking.com/hotel/cz/prague-urban-apartments-48.zh-tw.html",
+      "rating": "9.1",
+      "reviews": "519",
+      "scale": 10,
+      "distance": "距紅線 Vyšehrad 地鐵 550 公尺（搭 3 站 6 分直達主車站轉 AE 機場快線）",
+      "room": "一室公寓套房 33㎡（小廚房、空調、房內獨立洗衣機）",
+      "price": 4285,
+      "orig": 5247,
+      "breakfast": "不含早餐（有小廚房）",
+      "cancel": "5/26 前免費取消（5/24 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "支援自助入住（09:00–15:00 櫃台可免費寄行李）",
+      "photos": [
+       "images/stays/bk-urban48-1.webp",
+       "images/stays/bk-urban48-2.webp",
+       "images/stays/bk-urban48-3.webp"
+      ],
+      "note": "類 Habyt：9.1 高分新翻修精品公寓酒店，實測 1 晚可訂！33㎡ 寬敞空間好整理大行李，房內還有獨立洗衣機、冷氣與電梯，免費取消含稅只要 NT$4,285 性價比極高。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "citypop",
+      "name": "City Pop Prague Aparthotel",
+      "url": "https://www.booking.com/hotel/cz/city-pop-prague.zh-tw.html",
+      "rating": "8.9",
+      "reviews": "2,410",
+      "scale": 10,
+      "distance": "距布拉格主車站 AE 機場快線 800 公尺（I.P. Pavlova 地鐵 300 公尺）",
+      "room": "單臥室公寓 22㎡（全套現代廚房含洗碗機烤箱、空調）",
+      "price": 6010,
+      "orig": null,
+      "breakfast": "不含早餐（有完整廚房）",
+      "cancel": "不可退款可改期（5/26 前免費取消 NT$6,543）",
+      "elevator": "有電梯",
+      "checkin": "全數位密碼自助入住",
+      "photos": [
+       "images/stays/bk-citypop-1.webp",
+       "images/stays/bk-citypop-2.webp",
+       "images/stays/bk-citypop-3.webp"
+      ],
+      "note": "類 Habyt：瑞士智慧公寓酒店品牌布拉格新據點，定位最接近 Habyt！實測 1 晚可訂，暖木霧黑廚房配洗碗機烤箱＋電梯冷氣，離 AE 機場巴士 800 公尺超順路；同館 18㎡ 經典公寓免費取消 NT$5,803。2026/12/13 查價（非會員公開價）。",
+      "tag": "類 Habyt"
+     },
+     {
+      "id": "goldenangel1br",
+      "name": "Golden Angel Suites by Adrez",
+      "url": "https://www.booking.com/hotel/cz/golden-angel-prague.zh-tw.html",
+      "rating": "8.8",
+      "reviews": "4,719",
+      "scale": 10,
+      "distance": "火藥塔旁 100 公尺（距主車站 1 公里、採買伴手禮超方便）",
+      "room": "單臥室公寓一房一廳 36㎡（小廚房、空調）",
+      "price": 5931,
+      "orig": 6590,
+      "breakfast": "不含早餐（有小廚房）",
+      "cancel": "不可退款（5/23 前免費取消方案 NT$7,249）",
+      "elevator": "有電梯",
+      "checkin": "全線上密碼自助入住（1 樓保全可寄行李）",
+      "photos": [
+       "images/stays/bk-goldenangel1br-1.webp",
+       "images/stays/bk-goldenangel1br-2.webp",
+       "images/stays/bk-goldenangel1br-3.webp"
+      ],
+      "note": "類 Habyt：實測 1 晚可訂且 36㎡ 一房一廳與開放式房型同價，整理回程行李空間超大；下樓即是老城採買伴手禮，隔早去主車站搭 AE 巴士約 5 分車程；需 €150 可退押金。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt"
      }
     ]
    },
@@ -13586,8 +14636,9 @@ function photoViewer() {
   for (const b of [prev, next, prevStay, nextStay, close]) b.type = 'button'
   dialog.append(head, stage, dots, count, photoRow, stayRow, close)
 
-  let ctx = null, stayIndex = 0, photoIndex = 0, stayName = ''
-  const photosOf = stay => array(stay?.photos).filter(src => typeof src === 'string' && /^images\//.test(src))
+  let ctx = null, stayIndex = 0, photoIndex = 0, stayName = '', curPhotos = []
+  const photoUrlOf = item => typeof item === 'string' ? item : (item && typeof item.src === 'string' ? item.src : '')
+  const photosOf = stay => array(stay?.photos).filter(item => /^images\//.test(photoUrlOf(item)))
   // 延遲載入：只替目前這張和左右各一張設定 src
   const loadAround = i => {
     for (const [n, img] of [...track.children].entries()) {
@@ -13599,6 +14650,12 @@ function photoViewer() {
     loadAround(photoIndex)
     caption.textContent = stayName + '・' + (photoIndex + 1) + '/' + total
     count.textContent = '第 ' + (photoIndex + 1) + ' 張，共 ' + total + ' 張' + (total > 1 ? '（可左右滑動）' : '')
+    if (ctx?.kind === 'guide') {
+      const p = curPhotos[photoIndex]
+      meta.textContent = p && typeof p === 'object'
+        ? [p.alt, '照片：' + p.author + '／' + p.license + '／Wikimedia Commons'].filter(Boolean).join('　')
+        : ''
+    }
     ;[...dots.children].forEach((d, i) => d.classList.toggle('is-on', i === photoIndex))
     prev.disabled = photoIndex === 0
     next.disabled = photoIndex >= total - 1
@@ -13613,22 +14670,32 @@ function photoViewer() {
     stayIndex = (i + list.length) % list.length
     const stay = list[stayIndex]
     const photos = photosOf(stay)
-    setIconText(where, ':icon(pin): ' + placeFull(ctx.where || ''))
-    position.textContent = '第 ' + (stayIndex + 1) + ' 間，共 ' + list.length + ' 間'
+    curPhotos = photos
+    const isGuide = ctx.kind === 'guide'
+    dialog.setAttribute('aria-label', isGuide ? '景點實景照片' : '房間照片')
+    setIconText(where, ':icon(pin): ' + placeFull(stay.where || ctx.where || ''))
+    position.textContent = isGuide
+      ? '第 ' + (stayIndex + 1) + ' 個景點，共 ' + list.length + ' 個'
+      : '第 ' + (stayIndex + 1) + ' 間，共 ' + list.length + ' 間'
+    prevStay.textContent = isGuide ? '⟨ 上一個景點' : '⟨ 上一間'
+    nextStay.textContent = isGuide ? '下一個景點 ⟩' : '下一間 ⟩'
     stayName = stay.name
     title.replaceChildren(element('span', stay.name, 'pv-name'))
     if (stay.tag) title.append(element('span', stay.tag, 'choice-tag' + (/推薦/.test(stay.tag) ? ' is-reco' : '')))
     const mark = ctx.markOf ? ctx.markOf(stay) : ''
     const status = mark === 'chosen' ? ':icon(check): 已選方案' : mark === 'out' ? ':icon(cross): 已淘汰' : ctx.isPicked && ctx.isPicked(stay) ? '● 目前選這間' : ''
     if (status) title.append(element('span', status, 'pv-status' + (mark === 'out' ? ' is-out' : '')))
-    const price = stay.unavailable || !stay.price ? '尚未開放預訂' : money(stay.price) + (ctx.nights ? '（每晚 ' + money(Math.round(stay.price / ctx.nights)) + '）' : '')
-    meta.textContent = [stay.distance, stay.room, price].filter(Boolean).join('・')
-    track.replaceChildren(...photos.map((src, n) => {
+    if (!isGuide) {
+      const price = stay.unavailable || !stay.price ? '尚未開放預訂' : money(stay.price) + (ctx.nights ? '（每晚 ' + money(Math.round(stay.price / ctx.nights)) + '）' : '')
+      meta.textContent = [stay.distance, stay.room, price].filter(Boolean).join('・')
+    }
+    track.replaceChildren(...photos.map((item, n) => {
+      const src = photoUrlOf(item)
       const img = element('img')
       img.dataset.src = src
-      img.width = 640
-      img.height = 480
-      img.alt = stay.name + (stay.room ? '｜' + stay.room : '') + ' 第 ' + (n + 1) + ' 張'
+      img.width = (typeof item === 'object' && item.w) || 640
+      img.height = (typeof item === 'object' && item.h) || 480
+      img.alt = (typeof item === 'object' && item.alt) || (stay.name + (stay.room ? '｜' + stay.room : '') + ' 第 ' + (n + 1) + ' 張')
       img.decoding = 'async'
       return img
     }))
@@ -14638,10 +15705,10 @@ function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '', 
     }
   }
 
-  // 有金鑰時優先嘗試加密動漫語音包（無金鑰時不發任何網路請求，同步走原生語音）
+  // 有金鑰時優先嘗試加密動漫語音包（無金鑰或清單已知無此段時，同步走原生語音以保留手勢）
   const keys = Array.isArray(voiceKey) ? voiceKey : voiceKey ? [voiceKey] : []
   const charId = preview?.voice || vpVoice(base)
-  if (keys.length && charId !== 'system') {
+  if (keys.length && charId !== 'system' && (preview?.sample || !vpKnowsMissing(keys, base, charId))) {
     const failed = () => {
       if (mySession !== speechSession) return
       finish()
@@ -14663,7 +15730,11 @@ function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '', 
 
 function refreshSpeechSource(button) {
   const source = button.querySelector('.speech-source')
-  if (source) source.hidden = !!button.dataset.voiceKey && vpVoice(button.dataset.lang) !== 'system'
+  if (!source) return
+  const keys = String(button.dataset.voiceKey || '').split(/\s+/).filter(Boolean)
+  const base = button.dataset.lang || ''
+  const charId = vpVoice(base)
+  source.hidden = !!keys.length && charId !== 'system' && !vpKnowsMissing(keys, base, charId)
 }
 
 function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact = false, rate = null, voiceKey = '') {
@@ -16620,6 +17691,7 @@ const VP = {
 const VP_DEFAULT_PREFS = { zhVoice: 'ganyu', foreignMode: 'system', sfx: true }
 let vpCryptoKeyPromise = null
 let vpManifestPromise = null
+let vpManifestCache = null
 let vpDbPromise = null
 let vpActiveAudio = null
 let vpActiveUrl = ''
@@ -16695,6 +17767,7 @@ function vpStoreKey(rawKeyStr) {
     localStorage.setItem(VP.key, rawKeyStr.replace(/=+$/, ''))
     vpCryptoKeyPromise = null
     vpManifestPromise = null
+    vpManifestCache = null
     return true
   } catch {
     return false
@@ -16779,6 +17852,7 @@ async function vpClearAll() {
   try { localStorage.removeItem(VP.prefs) } catch {}
   vpCryptoKeyPromise = null
   vpManifestPromise = null
+  vpManifestCache = null
   await vpCacheClear()
   if (typeof renderVoicePackUI === 'function') renderVoicePackUI()
 }
@@ -16792,15 +17866,22 @@ async function vpLoadManifest() {
       .catch(() => null)
       .then(async data => {
         if (data?.entries) {
+          vpManifestCache = data
           await vpCachePut('manifest', data)
           return data
         }
         const cached = await vpCacheGet('manifest')
+        if (cached?.entries) vpManifestCache = cached
         vpManifestPromise = null
         return cached
       })
   }
   return vpManifestPromise
+}
+
+function vpKnowsMissing(keys, base, charId) {
+  if (!vpManifestCache?.entries) return false
+  return keys.some(id => vpManifestCache.entries[id]?.lang !== base || !vpManifestCache.entries[id].files?.[charId])
 }
 
 async function vpDecryptFile(relPath, mime = 'audio/mp4') {
@@ -18719,6 +19800,103 @@ function appShowPage(next, prev) {
   appFocus(next, prev)
 }
 
+function guideCreditNodes(photo) {
+  const frag = document.createDocumentFragment()
+  const licLink = link(photo.license, photo.licenseUrl)
+  licLink.className = 'guide-credit-link'
+  licLink.setAttribute('aria-label', '授權條款：' + photo.license)
+  const srcLink = link('Wikimedia Commons', photo.source)
+  srcLink.className = 'guide-credit-link'
+  srcLink.setAttribute('aria-label', '照片來源頁：Wikimedia Commons')
+  frag.append(
+    element('span', '照片：' + photo.author + '／', 'guide-credit-author'),
+    licLink,
+    element('span', '／', 'guide-credit-sep'),
+    srcLink
+  )
+  return frag
+}
+
+function guidePhotoFrame(guide, viewerOptions, viewerIndex) {
+  const photos = array(guide.photos).filter(p => p && typeof p.src === 'string' && /^images\//.test(p.src))
+  if (!photos.length) {
+    const frame = element('div', '', 'guide-frame')
+    frame.append(cityArtwork(byDate.get(guide.dates[0])))
+    return frame
+  }
+  const figure = element('figure', '', 'cute-polaroid cute-taped guide-polaroid')
+  if (typeof cuteTape === 'function') figure.append(cuteTape())
+  const track = element('div', '', 'guide-photo-track')
+  track.setAttribute('aria-label', guide.title + '實景照片，可左右滑動或點擊放大')
+  let activeIndex = 0
+  const credit = element('figcaption', '', 'guide-credit')
+  const counter = photos.length > 1 ? element('span', '1 / ' + photos.length, 'guide-photo-count') : null
+  let prevBtn = null, nextBtn = null
+  const syncPhoto = index => {
+    activeIndex = Math.max(0, Math.min(index, photos.length - 1))
+    credit.replaceChildren(guideCreditNodes(photos[activeIndex]))
+    if (counter) counter.textContent = (activeIndex + 1) + ' / ' + photos.length
+    if (prevBtn) prevBtn.disabled = activeIndex === 0
+    if (nextBtn) nextBtn.disabled = activeIndex >= photos.length - 1
+  }
+  photos.forEach((p, idx) => {
+    const btn = element('button', '', 'guide-photo-btn')
+    btn.type = 'button'
+    btn.setAttribute('aria-label', '放大看 ' + guide.title + ' 第 ' + (idx + 1) + ' 張照片：' + p.alt)
+    const img = element('img', '', 'guide-photo-img')
+    img.src = p.src
+    img.alt = p.alt
+    img.loading = 'lazy'
+    img.decoding = 'async'
+    img.width = p.w || 960
+    img.height = p.h || 640
+    const fallback = element('div', '', 'guide-photo-fallback')
+    fallback.hidden = true
+    if (typeof cuteArt === 'function') fallback.append(cuteArt('tram-map', 'guide-fallback-art'))
+    fallback.append(element('span', '實景照片尚未離線存好，連網後會自動補齊', 'guide-fallback-text'))
+    img.addEventListener('error', () => {
+      img.hidden = true
+      fallback.hidden = false
+    })
+    btn.append(img, fallback)
+    btn.addEventListener('click', () => {
+      if (typeof photoViewer === 'function') {
+        photoViewer()._open({ kind: 'guide', where: guide.city, options: viewerOptions }, viewerIndex, idx)
+      }
+    })
+    track.append(btn)
+  })
+  figure.append(track)
+  if (photos.length > 1) {
+    const nav = element('div', '', 'guide-photo-nav')
+    prevBtn = element('button', '上一張', 'app-button guide-photo-step')
+    nextBtn = element('button', '下一張', 'app-button guide-photo-step')
+    prevBtn.type = nextBtn.type = 'button'
+    prevBtn.setAttribute('aria-label', guide.title + ' 上一張照片')
+    nextBtn.setAttribute('aria-label', guide.title + ' 下一張照片')
+    const go = idx => {
+      const target = Math.max(0, Math.min(idx, photos.length - 1))
+      track.scrollTo({ left: target * track.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' })
+      syncPhoto(target)
+    }
+    prevBtn.addEventListener('click', () => go(activeIndex - 1))
+    nextBtn.addEventListener('click', () => go(activeIndex + 1))
+    let scrollTimer = 0
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer)
+      scrollTimer = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth))
+        if (i !== activeIndex) syncPhoto(i)
+      }, 60)
+    }, { passive: true })
+    nav.append(prevBtn, counter, nextBtn)
+    figure.append(nav)
+  }
+  syncPhoto(0)
+  figure.append(credit)
+  return figure
+}
+
 function appRenderGuides() {
   const lens = link(':icon(camera): 拍照查看', 'https://lens.google.com/')
   lens.className = 'app-button app-button--primary guide-lens-link'
@@ -18733,8 +19911,13 @@ function appRenderGuides() {
     if (!groups.has(heading)) groups.set(heading, [])
     groups.get(heading).push(guide)
   }
+  const orderedHeadings = ['今天', ...[...groups.keys()].filter(city => city !== '今天')]
+  const orderedGuides = orderedHeadings.flatMap(heading => groups.get(heading) || [])
+  const viewerOptions = orderedGuides.map(g => ({ name: g.title, where: g.city, photos: array(g.photos) }))
+  const viewerIndexOf = new Map(orderedGuides.map((g, i) => [g.id, i]))
+
   const sections = []
-  for (const heading of ['今天', ...[...groups.keys()].filter(city => city !== '今天')]) {
+  for (const heading of orderedHeadings) {
     const guides = groups.get(heading)
     if (!guides?.length) continue
     const cards = element('div', '', 'guide-grid')
@@ -18745,8 +19928,7 @@ function appRenderGuides() {
       const title = element('h3', guide.title)
       title.id = card.id + '-title'
       card.setAttribute('aria-labelledby', title.id)
-      const frame = element('div', '', 'guide-frame')
-      frame.append(cityArtwork(byDate.get(guide.dates[0])))
+      const frame = guidePhotoFrame(guide, viewerOptions, viewerIndexOf.get(guide.id) || 0)
       const actions = element('div', '', 'app-inline')
       const listen = speechButton(guide.title + '。' + guide.story)
       if (listen) actions.append(listen)
@@ -18762,6 +19944,35 @@ function appRenderGuides() {
     sections.push(section)
   }
   get('guides-body').replaceChildren(photo, ...sections)
+}
+
+function appInitPhotoCredits() {
+  const host = get('extra-list')
+  if (!host || get('photo-credits-section')) return
+  const entries = []
+  for (const guide of guideById.values()) {
+    for (const p of array(guide.photos)) {
+      if (p?.src && p?.author && p?.license && p?.source) entries.push({ title: guide.title, city: guide.city, photo: p })
+    }
+  }
+  if (!entries.length) return
+  const details = element('details', '', 'extra')
+  details.id = 'photo-credits-section'
+  details.append(element('summary', '照片來源與授權（景點導覽 ' + entries.length + ' 張，Wikimedia Commons）'))
+  const body = element('div', '', 'extra-body photo-credits-body')
+  body.append(paragraph('以下景點實景照片皆取自 Wikimedia Commons 自由授權（CC0、Public Domain、CC BY、CC BY-SA），轉存本機供離線瀏覽。', 'app-muted'))
+  const list = element('ol', '', 'photo-credits-list')
+  for (const { title, city, photo } of entries) {
+    const li = element('li', '', 'photo-credit-row')
+    const head = element('strong', title + '（' + city + '）')
+    const meta = element('div', '', 'photo-credit-meta')
+    meta.append(guideCreditNodes(photo))
+    li.append(head, meta)
+    list.append(li)
+  }
+  body.append(list)
+  details.append(body)
+  host.append(details)
 }
 
 function appFocus(next, prev) {
@@ -19250,6 +20461,7 @@ function initApp() {
   appBuildPages()
   appInitDaysTools()
   appInitStay()
+  appInitPhotoCredits()
   appInitSettings()
   initCute()
   // 回首頁：如果是從首頁點進來的，用「返回」回去，歷史紀錄不會越疊越長
