@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW" data-theme="dark" class="app-root cute-theme cute-has-nav">
+<html lang="zh-Hant-TW" data-theme="dark" class="app-root cute-theme acg-theme cute-has-nav">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -2684,10 +2684,75 @@ html.cute-theme.app-root {
 .cute-theme .app-empty-state > .cute-empty-art { aspect-ratio: auto; }
 .cute-theme .ticket-empty > .cute-empty-art { width: min(240px, 74%); aspect-ratio: 260 / 184; }
 
-/* 打包全部完成 */
-.cute-theme .cute-pack-cheer { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; }
-.cute-theme .cute-pack-cheer .cute-mascot { width: 96px; height: 77px; }
-.cute-theme .cute-pack-cheer-text { margin: 0; font-size: 18px; font-weight: 800; color: var(--cute-leaf); }
+/* 打包全部完成／分類完成（R16 ACG 勳章） */
+.cute-theme.acg-theme .cute-pack-cheer { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.cute-theme.acg-theme .cute-pack-cheer .cute-mascot { width: 72px; height: 58px; flex: none; }
+.cute-theme.acg-theme .cute-pack-cheer-copy { display: grid; gap: 4px; min-width: 0; }
+.cute-theme.acg-theme .cute-pack-cheer-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--acg-ink); }
+
+/* R16 ACG 整合微調（不蓋掉既有無障礙、按壓手感與 320px/26px 版面） */
+.cute-theme.acg-theme .acg-home-scene { min-height: 120px; padding: 10px 12px 84px; margin: 2px 0; }
+.cute-theme.acg-theme #companion-home .acg-home-scene .companion-home-greet {
+  margin: 0;
+  color: var(--acg-ink);
+  background: var(--acg-panel);
+  font-size: 18px;
+  padding-inline-end: 16px;
+}
+@media (max-width: 599.98px) {
+  .cute-theme.acg-theme .acg-home-scene {
+    min-height: 0;
+    padding: 4px 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    align-items: center;
+    gap: 8px;
+  }
+  .cute-theme.acg-theme #companion-home .acg-home-scene .companion-home-greet {
+    padding: 4px 8px;
+    line-height: 1.3;
+  }
+  .cute-theme.acg-theme .acg-home-scene .acg-bubble::after {
+    left: auto;
+    right: -7px;
+    top: calc(50% - 6px);
+    bottom: auto;
+    width: 12px;
+    height: 12px;
+    border-width: 2px 2px 0 0;
+  }
+  .cute-theme.acg-theme .acg-home-scene .acg-landscape {
+    position: static;
+    width: 72px;
+    height: auto;
+    justify-self: end;
+  }
+  .cute-theme.acg-theme #page-home .app-home-heading { padding-block: 0 4px; }
+  .cute-theme.acg-theme #companion-home { padding-block: 10px 12px; gap: 4px; }
+  .cute-theme.acg-theme #page-home .app-group:first-child { margin-block-start: 2px; }
+  .cute-theme.acg-theme #page-home .app-tile.acg-card { padding: 8px 12px; gap: 4px; }
+  .cute-theme.acg-theme #page-home #offline-status { padding-block: 4px; margin-block: 4px; }
+}
+.cute-theme.acg-theme[data-font-size="26"] .acg-home-scene { min-height: 0; padding: 8px 10px; }
+.cute-theme.acg-theme .app-tile.acg-card { padding: 14px; border-radius: 22px; }
+.cute-theme.acg-theme .app-tile.acg-card:active { transform: scale(.97) translateY(2px); box-shadow: 0 1px var(--acg-shadow); }
+.cute-theme.acg-theme .todo-meter, .cute-theme.acg-theme .passport-meter { margin: 8px 0 12px; }
+.cute-theme.acg-theme .todo-cheer { margin-bottom: 12px; }
+.cute-theme.acg-theme label.todo { grid-template-columns: 28px minmax(0, 1fr); align-items: start; gap: 12px; min-height: 54px; }
+.cute-theme.acg-theme label.todo input[type="checkbox"] { width: 26px; height: 26px; margin-top: 2px; }
+.cute-theme.acg-theme .todo.acg-check:has(:checked) span { text-decoration: none; }
+.cute-theme.acg-theme .todo.acg-check:has(:checked) .entry-title { text-decoration: line-through; text-decoration-thickness: 2px; }
+.cute-theme.acg-theme .sf-pack-item.acg-check:has(:checked) span { text-decoration: none; }
+.cute-theme.acg-theme .sf-pack-item.acg-check:has(:checked) strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+.cute-theme.acg-theme .cute-group-words.acg-bubble { margin: 0; color: var(--acg-ink); background: var(--acg-panel); }
+/* P1-2：次要外部連結（#rate、#menu、#info）觸控高度 ≥ 48px */
+.cute-theme a.needs-net, .cute-theme #extra-list a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 48px;
+}
 
 /* 組頁（工具、安心） */
 .cute-theme .cute-group-intro { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; padding: 16px; }
@@ -2921,15 +2986,144 @@ html.cute-theme.app-root {
 .flight-plane .travel-icon, .app-icon .travel-icon { color: #592d20; }
 .nation-icon .travel-icon { width: 26px; height: 26px; }
 
+/* 在 html 加上 acg-theme，沿用 data-theme。只裝飾明確套用的元件。 */
+.acg-theme {
+  --acg-bg:#fff6e8; --acg-grid:#f3dfd2; --acg-panel:#fffdf8; --acg-ink:#38253f;
+  --acg-sub:#654963; --acg-line:#432944; --acg-shadow:#432944;
+  --acg-soft:#ffe3e9; --acg-mint:#d8f6ee; --acg-sky:#afe6fa;
+  --acg-track:#fff8ef; --acg-hot:#9c2449; --acg-focus:#4645ba;
+  --acg-gold:#ffda65; --acg-deep:#38253f;
+  color-scheme:light;
+}
+.acg-theme[data-theme="dark"] {
+  --acg-bg:#201c39; --acg-grid:#332d4b; --acg-panel:#342c4e; --acg-ink:#fff5df;
+  --acg-sub:#e2d2ed; --acg-line:#edd6ef; --acg-shadow:#100d22;
+  --acg-soft:#572e4c; --acg-mint:#194547; --acg-sky:#394778;
+  --acg-track:#251c3b; --acg-hot:#ffb5c7; --acg-focus:#79ecff;
+  color-scheme:dark;
+}
+.acg-theme .acg-paper {
+  background-color:var(--acg-bg); color:var(--acg-ink);
+  background-image:linear-gradient(var(--acg-grid) 1px, transparent 1px),
+                   linear-gradient(90deg,var(--acg-grid) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.acg-theme .acg-card {
+  background:var(--acg-panel); color:var(--acg-ink);
+  border:2.5px solid var(--acg-line); border-radius:26px;
+  box-shadow:0 5px var(--acg-shadow); padding:clamp(16px,3vw,24px);
+  min-width:0; overflow-wrap:anywhere;
+}
+.acg-theme .acg-heading {
+  font-size:clamp(1.35rem,4vw,1.7rem); font-weight:950; letter-spacing:.035em;
+  color:var(--acg-ink); line-height:1.35; -webkit-text-stroke:.03em currentColor;
+  paint-order:stroke fill; text-shadow:1px 3px var(--acg-soft);
+}
+.acg-theme .acg-button {
+  cursor:pointer; min-height:48px; min-width:48px; padding:9px 18px;
+  border-radius:18px; border:2px solid var(--acg-deep);
+  box-shadow:0 4px var(--acg-shadow),inset 0 3px #ffffff70;
+  font:inherit; font-weight:900; text-decoration:none;
+  background:var(--acg-gold); color:var(--acg-deep);
+  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+}
+.acg-theme .acg-button:active { transform:translateY(3px); box-shadow:0 1px var(--acg-shadow) }
+.acg-theme .acg-button:focus-visible, .acg-theme .acg-card :focus-visible,
+.acg-theme .acg-card:focus-visible { outline:3px solid var(--acg-focus); outline-offset:4px }
+.acg-theme .acg-bubble {
+  position:relative; background:var(--acg-panel); color:var(--acg-ink);
+  border:2px solid var(--acg-line); border-radius:20px; padding:12px 16px;
+  line-height:1.5; font-weight:750; overflow-wrap:anywhere; font-size:1rem;
+}
+.acg-bubble::after {
+  content:""; position:absolute; width:14px; height:14px; left:-9px; top:calc(50% - 8px);
+  transform:rotate(45deg); background:inherit;
+  border:solid var(--acg-line); border-width:0 0 2px 2px;
+}
+.acg-scene {
+  position:relative; isolation:isolate; overflow:hidden; background:var(--acg-sky);
+  margin:-2px; border-radius:22px; border:2px solid var(--acg-line);
+  display:flex; align-items:flex-start; min-height:240px; padding:16px 14px 142px;
+}
+.acg-scene .acg-bubble { z-index:1; box-shadow:0 3px var(--acg-shadow); max-width:100% }
+.acg-scene .acg-bubble::after {
+  left:68%; top:auto; bottom:-9px; border-width:0 2px 2px 0;
+}
+.acg-scene .acg-landscape {
+  position:absolute; bottom:0; right:0; width:100%; height:auto; z-index:0;
+}
+.acg-theme .acg-stats { display:grid; gap:16px }
+.acg-stat { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:3px 12px }
+.acg-stat > .acg-icon { grid-row:span 2 }
+.acg-icon { width:2.35rem; height:2.35rem; flex:none; vertical-align:middle }
+.acg-stat strong, .acg-stat span { font-weight:850; line-height:1.3; font-variant-numeric:tabular-nums }
+.acg-theme progress.acg-meter {
+  --acg-fill:#fa708f; grid-column:2/-1; display:block; appearance:none;
+  background:var(--acg-track); border:2px solid var(--acg-line); border-radius:20px;
+  width:100%; height:17px; overflow:hidden; padding:0;
+  --acg-stripes:repeating-linear-gradient(115deg,#ffffff38 0 7px,transparent 7px 14px),linear-gradient(#ffffff45 36%,transparent 36%),var(--acg-fill);
+}
+.acg-theme progress.acg-pack { --acg-fill:#37c2ac }
+.acg-theme progress.acg-collect { --acg-fill:#ffbd45 }
+.acg-theme .acg-meter::-webkit-progress-bar { background:var(--acg-track) }
+.acg-theme .acg-meter::-webkit-progress-value { background:var(--acg-stripes); border-radius:20px }
+.acg-theme .acg-meter::-moz-progress-bar { background:var(--acg-stripes); border-radius:20px }
+.acg-theme .acg-check {
+  display:flex; gap:12px; align-items:center; min-height:54px;
+  padding:9px 12px; cursor:pointer; font-weight:750; border-radius:16px;
+  border:2px solid var(--acg-line); color:var(--acg-ink); background:var(--acg-panel);
+}
+.acg-check input { flex:none; width:26px; height:26px; accent-color:#146657; margin:0 }
+.acg-theme[data-theme="dark"] .acg-check input { accent-color:var(--acg-gold) }
+.acg-theme[data-theme="dark"] .acg-icon { filter:drop-shadow(0 1px 0 #fff5df) }
+.acg-theme .acg-check:has(:checked) { background:var(--acg-mint) }
+.acg-check:has(:checked) span { text-decoration:line-through; text-decoration-thickness:2px }
+.acg-theme .acg-badge {
+  position:relative; display:flex; align-items:center; gap:14px;
+  padding:12px 16px; border-radius:20px; background:var(--acg-soft);
+  border:2px dashed var(--acg-line); color:var(--acg-ink); font-weight:700;
+}
+.acg-badge .acg-medal { width:4rem; height:4rem; flex:none; transform:rotate(-10deg) }
+.acg-badge strong { display:block; color:var(--acg-hot); font-size:1.15rem }
+.acg-theme .acg-badge[hidden] { display:none }
+.acg-twinkle::before, .acg-twinkle::after {
+  content:""; position:absolute; width:26px; height:32px; background:var(--acg-gold);
+  clip-path:polygon(50% 0,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%,0 50%,35% 36%);
+  pointer-events:none; top:-17px; right:16px;
+}
+.acg-twinkle::after { left:2px; top:68%; width:18px; height:23px }
+@media (min-width:461px) {
+  .acg-scene { padding-bottom:36% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .acg-twinkle::before,.acg-twinkle::after { animation:acg-spark .7s ease-out both }
+  .acg-twinkle::after { animation-delay:.09s }
+  .acg-twinkle .acg-medal { animation:acg-pop .45s ease-out }
+  @keyframes acg-spark {
+    from { transform:scale(.1) rotate(-45deg); opacity:0 }
+    50% { transform:scale(1.32) rotate(12deg); opacity:1 }
+    to { transform:scale(1) }
+  }
+  @keyframes acg-pop {
+    from { transform:scale(.75) rotate(6deg) }
+    60% { transform:scale(1.1) rotate(-16deg) }
+  }
+}
+@media (forced-colors:active) {
+  .acg-theme progress.acg-meter { appearance:auto }
+  .acg-twinkle::before,.acg-twinkle::after { display:none }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#211915">
+<meta name="theme-color" content="#201c39">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="捷匈奧">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icons/3aedd4a147fc/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/3aedd4a147fc/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/3aedd4a147fc/apple-touch-icon-180.png">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" class="cute-art-library" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -3718,7 +3912,7 @@ html.cute-theme.app-root {
         <section class="app-page" id="page-home" data-page="home">
           <div class="app-heading app-home-heading">
             <p class="app-caption" lang="en">CZ · AT · HU 2027</p>
-            <h1 id="page-title-home" tabindex="-1">捷匈奧手帳</h1>
+            <h1 id="page-title-home" class="acg-heading" tabindex="-1">捷匈奧手帳</h1>
             <p class="app-muted" id="trip-date"></p>
           </div>
           <div class="app-hero-grid">
@@ -3964,6 +4158,7 @@ html.cute-theme.app-root {
     "nightLabel": "布拉格 (1/4)",
     "lat": 50.0916,
     "lon": 14.4404,
+    "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4167,6 +4362,7 @@ html.cute-theme.app-root {
     "nightLabel": "布拉格 (2/4)",
     "lat": 50.0916,
     "lon": 14.4404,
+    "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4328,6 +4524,7 @@ html.cute-theme.app-root {
     "nightLabel": "布拉格 (3/4)",
     "lat": 50.0916,
     "lon": 14.4404,
+    "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4495,6 +4692,7 @@ html.cute-theme.app-root {
     "nightLabel": "布拉格 (4/4)",
     "lat": 50.0916,
     "lon": 14.4404,
+    "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4655,6 +4853,7 @@ html.cute-theme.app-root {
     "nightLabel": "CK 小鎮 (1/2)",
     "lat": 48.81033,
     "lon": 14.32359,
+    "address": "Kaplická 21, 381 01 Český Krumlov",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Penzion+Gardena+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
@@ -4803,6 +5002,7 @@ html.cute-theme.app-root {
     "nightLabel": "CK 小鎮 (2/2)",
     "lat": 48.81033,
     "lon": 14.32359,
+    "address": "Kaplická 21, 381 01 Český Krumlov",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Penzion+Gardena+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
@@ -4931,6 +5131,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (1/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5065,6 +5266,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (2/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5210,6 +5412,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (3/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5354,6 +5557,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (4/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5515,6 +5719,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (5/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5644,6 +5849,7 @@ html.cute-theme.app-root {
     "nightLabel": "布達佩斯 (6/6)",
     "lat": 47.48819,
     "lon": 19.07221,
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5820,6 +6026,7 @@ html.cute-theme.app-root {
     "nightLabel": "維也納 (1/3)",
     "lat": 48.1835,
     "lon": 16.381,
+    "address": "Sonnwendgasse 8, 1100 Wien",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -5995,6 +6202,7 @@ html.cute-theme.app-root {
     "nightLabel": "維也納 (2/3)",
     "lat": 48.1835,
     "lon": 16.381,
+    "address": "Sonnwendgasse 8, 1100 Wien",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -6172,6 +6380,7 @@ html.cute-theme.app-root {
     "nightLabel": "維也納 (3/3)",
     "lat": 48.1835,
     "lon": 16.381,
+    "address": "Sonnwendgasse 8, 1100 Wien",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -6363,6 +6572,7 @@ html.cute-theme.app-root {
     "mapQuery": "B&B Hotel Prague City Praha",
     "lat": 50.0916,
     "lon": 14.4404,
+    "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -11311,7 +11521,8 @@ html.cute-theme.app-root {
        "images/stays/a_bb-2.webp",
        "images/stays/a_bb-3.webp"
       ],
-      "tag": "原訂"
+      "tag": "原訂",
+      "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín"
      },
      {
       "id": "daily",
@@ -11333,7 +11544,8 @@ html.cute-theme.app-root {
        "images/stays/b_daily-2.webp",
        "images/stays/b_daily-3.webp"
       ],
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "res44",
@@ -11355,7 +11567,8 @@ html.cute-theme.app-root {
        "images/stays/bk-res44-2.webp",
        "images/stays/bk-res44-3.webp"
       ],
-      "note": "Karlín 區河畔，離 Florenc 巴士站很近"
+      "note": "Karlín 區河畔，離 Florenc 巴士站很近",
+      "address": "Pobřežní 362/44, 186 00 Praha 8 – Karlín"
      },
      {
       "id": "gregory",
@@ -11376,7 +11589,8 @@ html.cute-theme.app-root {
        "images/stays/bk-gregory-1.webp",
        "images/stays/bk-gregory-2.webp",
        "images/stays/bk-gregory-3.webp"
-      ]
+      ],
+      "address": "Řehořova 933/29, 130 00 Praha 3 – Žižkov"
      },
      {
       "id": "karlzeit",
@@ -11399,7 +11613,8 @@ html.cute-theme.app-root {
        "images/stays/bk-karlzeit-3.webp"
       ],
       "note": "類 Habyt：捷克 9.3 高分連鎖精品公寓，深木極簡新裝潢、26㎡ 空間附完整廚房與空調電梯，質感最接近 Habyt；不可退約 NT$21,291。2026/12/13 查價（含稅免費取消價，為未登入頁顯示之 Genius 預覽價，預訂時需免費登入會員）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Krakovská 2, 110 00 Praha 1 – Nové Město"
      },
      {
       "id": "numapoise",
@@ -11422,7 +11637,8 @@ html.cute-theme.app-root {
        "images/stays/bk-numapoise-3.webp"
       ],
       "note": "類 Habyt：歐洲指標數位旅宿品牌 NUMA，全面翻新溫潤木質 27㎡ 大房＋電梯冷氣，散步 8 分到舊城廣場；同館附廚房一室公寓免費取消約 NT$26,424。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價，預訂需免費登入會員）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Národní 1022/27, 110 00 Praha 1 – Staré Město"
      },
      {
       "id": "goldenangel",
@@ -11445,7 +11661,8 @@ html.cute-theme.app-root {
        "images/stays/bk-goldenangel-3.webp"
       ],
       "note": "類 Habyt：人字拼木地板新潮設計公寓，30㎡ 大空間＋小廚房電梯冷氣，地點評分高達 9.8、下樓即是皇家大道；入住前需 €150 可退還信用卡押金。2026/12/13 查價（為 Genius 預覽價，預訂需免費登入會員）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Celetná 588/29, 110 00 Praha 1 – Staré Město"
      }
     ],
     "ck": [
@@ -11471,7 +11688,8 @@ html.cute-theme.app-root {
       ],
       "note": "2027 年房間還沒在 Booking 開賣，要定期回去看",
       "tag": "原訂",
-      "unavailable": true
+      "unavailable": true,
+      "address": "Kaplická 21, 381 01 Český Krumlov"
      },
      {
       "id": "conti",
@@ -11493,7 +11711,8 @@ html.cute-theme.app-root {
        "images/stays/b_conti-2.webp",
        "images/stays/b_conti-3.webp"
       ],
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "Nové město 25, 381 01 Český Krumlov"
      },
      {
       "id": "tilia",
@@ -11514,7 +11733,8 @@ html.cute-theme.app-root {
        "images/stays/bk-tilia-1.webp",
        "images/stays/bk-tilia-2.webp",
        "images/stays/bk-tilia-3.webp"
-      ]
+      ],
+      "address": "Křížová 82, 381 01 Český Krumlov"
      },
      {
       "id": "povode",
@@ -11535,7 +11755,8 @@ html.cute-theme.app-root {
        "images/stays/bk-povode-1.webp",
        "images/stays/bk-povode-2.webp",
        "images/stays/bk-povode-3.webp"
-      ]
+      ],
+      "address": "Po Vodě 99, 381 01 Český Krumlov"
      },
      {
       "id": "arcadie",
@@ -11556,7 +11777,8 @@ html.cute-theme.app-root {
        "images/stays/bk-arcadie-1.webp",
        "images/stays/bk-arcadie-2.webp",
        "images/stays/bk-arcadie-3.webp"
-      ]
+      ],
+      "address": "Kostelní 176, 381 01 Český Krumlov"
      },
      {
       "id": "masaryk",
@@ -11579,7 +11801,8 @@ html.cute-theme.app-root {
        "images/stays/bk-masaryk-3.webp"
       ],
       "note": "鹿人影片 06:46–07:08 同棟門牌（T. G. Masaryka 197）公寓；主打多人空間與停車（另有 3 樓三臥室含稅 NT$13,332），2 人入住單價較高。2026/12/12 查價（含稅免費取消價）。",
-      "tag": "影片中的住宿"
+      "tag": "影片中的住宿",
+      "address": "T. G. Masaryka 197, 381 01 Český Krumlov"
      },
      {
       "id": "uzamku",
@@ -11602,7 +11825,8 @@ html.cute-theme.app-root {
        "images/stays/bk-uzamku-3.webp"
       ],
       "note": "類 Habyt（CK 放寬為新翻修精品公寓）：古鎮無現代電梯公寓酒店，此間具純白木質新裝潢、25㎡ 完整廚房＋冷氣＋城堡景陽台＋密碼自助入住，距 Špičák 站近免走石板路；2026/12/13 查價（含稅免費取消非會員公開價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Špičák 133, 381 01 Český Krumlov"
      },
      {
       "id": "mono",
@@ -11625,7 +11849,8 @@ html.cute-theme.app-root {
        "images/stays/bk-mono-3.webp"
       ],
       "note": "類 Habyt（CK 放寬為新翻修設計旅店）：小鎮少見純白北歐極簡風成人限定旅宿，25㎡ 空間明亮有獨立冷氣，出門 50 公尺就是彩繪塔；無廚房與電梯。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價；同館 30㎡ 公開價 NT$8,616）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Latrán 73, 381 01 Český Krumlov"
      },
      {
       "id": "kovarna",
@@ -11648,7 +11873,8 @@ html.cute-theme.app-root {
        "images/stays/bk-kovarna-3.webp"
       ],
       "note": "類 Habyt（CK 放寬為高分翻新設計旅宿）：9.6 分極高評價，畫家屋主全面翻新為北歐設計風＋冷氣強＋頂級早餐，離巴士站 350 公尺拉行李最輕鬆；無廚房與電梯。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Rooseveltova 25, 381 01 Český Krumlov"
      }
     ],
     "budapest": [
@@ -11673,7 +11899,8 @@ html.cute-theme.app-root {
        "images/stays/a_prince-3.webp"
       ],
       "tag": "原訂",
-      "group": "公寓（有廚房，多為自助入住）"
+      "group": "公寓（有廚房，多為自助入住）",
+      "address": "Kisfaludy utca 18-20, 1082 Budapest"
      },
      {
       "id": "eliza",
@@ -11696,7 +11923,8 @@ html.cute-theme.app-root {
        "images/stays/b_eliza-3.webp"
       ],
       "tag": "推薦",
-      "group": "公寓（有廚房，多為自助入住）"
+      "group": "公寓（有廚房，多為自助入住）",
+      "address": "Kisfaludy utca 18-20, 1082 Budapest"
      },
      {
       "id": "little",
@@ -11718,7 +11946,8 @@ html.cute-theme.app-root {
        "images/stays/bk-little-2.webp",
        "images/stays/bk-little-3.webp"
       ],
-      "group": "公寓（有廚房，多為自助入住）"
+      "group": "公寓（有廚房，多為自助入住）",
+      "address": "Bajcsy-Zsilinszky út 57, 1065 Budapest"
      },
      {
       "id": "jozsef",
@@ -11740,7 +11969,8 @@ html.cute-theme.app-root {
        "images/stays/bk-jozsef-2.webp",
        "images/stays/bk-jozsef-3.webp"
       ],
-      "group": "公寓（有廚房，多為自助入住）"
+      "group": "公寓（有廚房，多為自助入住）",
+      "address": "József körút 36, 1085 Budapest"
      },
      {
       "id": "corvinhotel",
@@ -11764,7 +11994,8 @@ html.cute-theme.app-root {
       ],
       "note": "四星飯店，價格已含早餐；有餐廳、酒吧",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Angyal utca 31, 1094 Budapest"
      },
      {
       "id": "escala",
@@ -11788,7 +12019,8 @@ html.cute-theme.app-root {
       ],
       "note": "四星套房飯店，有客廳與廚房，同一區（1082）",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Nagytemplom utca 31, 1082 Budapest"
      },
      {
       "id": "zichy",
@@ -11812,7 +12044,8 @@ html.cute-theme.app-root {
       ],
       "note": "19 世紀宮殿改建的四星飯店，有健身房、三溫暖",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Lőrinc pap tér 2, 1088 Budapest"
      },
      {
       "id": "amberlyn",
@@ -11836,7 +12069,8 @@ html.cute-theme.app-root {
       ],
       "note": "四星套房飯店，評論近 6,000 則",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Rökk Szilárd utca 4, 1085 Budapest"
      },
      {
       "id": "threecorners",
@@ -11860,7 +12094,8 @@ html.cute-theme.app-root {
       ],
       "note": "四星設計飯店，有健身房；每晚約 5,900，比預算高一點",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Hőgyes Endre utca 4, 1092 Budapest"
      },
      {
       "id": "zenit",
@@ -11884,7 +12119,8 @@ html.cute-theme.app-root {
       ],
       "note": "靠近佛羅修馬提廣場與鏈子橋，觀光走路就到",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Apáczai Csere János utca 7, 1052 Budapest"
      },
      {
       "id": "leon",
@@ -11908,7 +12144,8 @@ html.cute-theme.app-root {
       ],
       "note": "在布達側，到原行程的佩斯景點要搭車或過橋",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Lánchíd utca 19, 1013 Budapest"
      },
      {
       "id": "baltazar",
@@ -11932,7 +12169,8 @@ html.cute-theme.app-root {
       ],
       "note": "在城堡山上很有氣氛，但上下山與到佩斯都要搭車",
       "tag": "四星飯店",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Országház utca 31, 1014 Budapest"
      },
      {
       "id": "marone",
@@ -11956,7 +12194,8 @@ html.cute-theme.app-root {
       ],
       "note": "類 Habyt：近年全新開幕 9.4 高分精品公寓酒店（設施 9.6），木格柵＋墨綠廚櫃雜誌美學最像 Habyt！30㎡ 附洗碗機與房內洗脫烘衣機、電梯冷氣，連住 6 晚不到 3 萬；不可退約 NT$26,706。2026/12/13 查價（為 Genius 預覽價）。",
       "tag": "類 Habyt",
-      "group": "公寓（有廚房，多為自助入住）"
+      "group": "公寓（有廚房，多為自助入住）",
+      "address": "Horváth Mihály tér 15, 1082 Budapest"
      },
      {
       "id": "k46",
@@ -11980,7 +12219,8 @@ html.cute-theme.app-root {
       ],
       "note": "類 Habyt：現代 4 星設計感公寓酒店，極簡白廚房配跳色沙發、34㎡ 大空間（選正常雙人床款避開沙發床房型）、附洗碗機與房內洗衣機，雙中庭鬧中取靜；入住需 €100 現金押金。2026/12/13 查價（為 Genius 預覽價）。",
       "tag": "類 Habyt",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Király utca 46, 1061 Budapest"
      },
      {
       "id": "7seasons",
@@ -12004,7 +12244,8 @@ html.cute-theme.app-root {
       ],
       "note": "類 Habyt：近萬則好評 24 小時櫃台公寓酒店，37㎡ 暖木北歐大空間含洗碗機烤箱洗衣機，地點評分 9.7 緊鄰三線地鐵樞紐；空調依大樓季節（約 6–10 月）啟用，入住刷 €150 可退押金。2026/12/13 查價（為 Genius 預覽價）。",
       "tag": "類 Habyt",
-      "group": "四星飯店（有 24 小時大廳櫃台與電梯）"
+      "group": "四星飯店（有 24 小時大廳櫃台與電梯）",
+      "address": "Király utca 8, 1061 Budapest"
      }
     ],
     "vienna": [
@@ -12028,7 +12269,8 @@ html.cute-theme.app-root {
        "images/stays/a_premier-2.webp",
        "images/stays/a_premier-3.webp"
       ],
-      "tag": "原訂"
+      "tag": "原訂",
+      "address": "Sonnwendgasse 8, 1100 Wien"
      },
      {
       "id": "lime",
@@ -12050,7 +12292,8 @@ html.cute-theme.app-root {
        "images/stays/b_lime-2.webp",
        "images/stays/b_lime-3.webp"
       ],
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "Favoritenstraße 73, 1100 Wien"
      },
      {
       "id": "rock",
@@ -12071,7 +12314,8 @@ html.cute-theme.app-root {
        "images/stays/bk-rock-1.webp",
        "images/stays/bk-rock-2.webp",
        "images/stays/bk-rock-3.webp"
-      ]
+      ],
+      "address": "Buchengasse 53, 1100 Wien"
      },
      {
       "id": "urban",
@@ -12092,7 +12336,8 @@ html.cute-theme.app-root {
        "images/stays/bk-urban-1.webp",
        "images/stays/bk-urban-2.webp",
        "images/stays/bk-urban-3.webp"
-      ]
+      ],
+      "address": "訂房後請填入"
      },
      {
       "id": "habyt",
@@ -12115,7 +12360,8 @@ html.cute-theme.app-root {
        "images/stays/bk-habyt-3.webp"
       ],
       "note": "鹿人影片 22:53–23:16 盛讚「又新又潮」的現代公寓飯店（Bruno-Marek-Allee 26），有冷氣、健身房、三溫暖與自助洗衣（每 3 天打掃一次）；不可退款含稅價約 NT$12,946。2026/12/12 查價（含稅免費取消價）。",
-      "tag": "影片中的住宿"
+      "tag": "影片中的住宿",
+      "address": "Bruno-Marek-Allee 26, 1020 Wien"
      },
      {
       "id": "gabriels",
@@ -12138,7 +12384,8 @@ html.cute-theme.app-root {
        "images/stays/bk-gabriels-3.webp"
       ],
       "note": "類 Habyt：9.4 高分（設施 9.7）現代黑白極簡公寓，31㎡ 大空間兼具冷氣、電梯、洗碗機廚房與房內獨立洗衣烘衣機，搭 U4 去美泉宮與往 Wien Hbf 都順暢。2026/12/13 查價（含稅免費取消價，為 Genius 預覽價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Turmburggasse 4, 1060 Wien"
      },
      {
       "id": "rioca2",
@@ -12161,7 +12408,8 @@ html.cute-theme.app-root {
        "images/stays/bk-rioca2-3.webp"
       ],
       "note": "類 Habyt：1.5 萬則 8.9 分維也納人氣設計公寓品牌，巴西里約潮牌美學配吊椅陽台與黑色極簡廚房（附洗碗機與館內洗衣房）；注意未設冷氣空調（有陽台通風）。2026/12/13 查價（含稅免費取消非會員公開價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Viehmarktgasse 4, 1030 Wien"
      },
      {
       "id": "resinn",
@@ -12184,7 +12432,8 @@ html.cute-theme.app-root {
        "images/stays/bk-resinn-3.webp"
       ],
       "note": "類 Habyt：2023/8 全新開幕萬豪長住公寓酒店（清潔 9.6、舒適 9.5），溫潤橡木新裝潢＋冷氣＋洗碗機小廚房＋24 小時櫃台健身房，還免費附自助早餐；入住刷 €250 可退押金。2026/12/13 查價（非會員公開價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Nottendorfer Gasse 13, 1030 Wien"
      }
     ],
     "prague-last": [
@@ -12208,7 +12457,8 @@ html.cute-theme.app-root {
        "images/stays/a_bb-2.webp",
        "images/stays/a_bb-3.webp"
       ],
-      "tag": "原訂・推薦"
+      "tag": "原訂・推薦",
+      "address": "Prvního pluku 29, 186 00 Praha 8 – Karlín"
      },
      {
       "id": "hartig",
@@ -12229,7 +12479,8 @@ html.cute-theme.app-root {
        "images/stays/bk-hartig-1.webp",
        "images/stays/bk-hartig-2.webp",
        "images/stays/bk-hartig-3.webp"
-      ]
+      ],
+      "address": "Hartigova 28/29, 130 00 Praha 3 – Žižkov"
      },
      {
       "id": "retreat",
@@ -12250,7 +12501,8 @@ html.cute-theme.app-root {
        "images/stays/bk-retreat-1.webp",
        "images/stays/bk-retreat-2.webp",
        "images/stays/bk-retreat-3.webp"
-      ]
+      ],
+      "address": "訂房後請填入"
      },
      {
       "id": "aaron",
@@ -12271,7 +12523,8 @@ html.cute-theme.app-root {
        "images/stays/bk-aaron-1.webp",
        "images/stays/bk-aaron-2.webp",
        "images/stays/bk-aaron-3.webp"
-      ]
+      ],
+      "address": "Žerotínova 39, 130 00 Praha 3"
      },
      {
       "id": "urban48",
@@ -12294,7 +12547,8 @@ html.cute-theme.app-root {
        "images/stays/bk-urban48-3.webp"
       ],
       "note": "類 Habyt：9.1 高分新翻修精品公寓酒店，實測 1 晚可訂！33㎡ 寬敞空間好整理大行李，房內還有獨立洗衣機、冷氣與電梯，免費取消含稅只要 NT$4,285 性價比極高。2026/12/13 查價（為 Genius 預覽價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Jaromírova 48, 120 00 Praha 2 – Nusle"
      },
      {
       "id": "citypop",
@@ -12317,7 +12571,8 @@ html.cute-theme.app-root {
        "images/stays/bk-citypop-3.webp"
       ],
       "note": "類 Habyt：瑞士智慧公寓酒店品牌布拉格新據點，定位最接近 Habyt！實測 1 晚可訂，暖木霧黑廚房配洗碗機烤箱＋電梯冷氣，離 AE 機場巴士 800 公尺超順路；同館 18㎡ 經典公寓免費取消 NT$5,803。2026/12/13 查價（非會員公開價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Legerova 1607/63, 120 00 Praha 2 – Nové Město"
      },
      {
       "id": "goldenangel1br",
@@ -12340,7 +12595,8 @@ html.cute-theme.app-root {
        "images/stays/bk-goldenangel1br-3.webp"
       ],
       "note": "類 Habyt：實測 1 晚可訂且 36㎡ 一房一廳與開放式房型同價，整理回程行李空間超大；下樓即是老城採買伴手禮，隔早去主車站搭 AE 巴士約 5 分車程；需 €150 可退押金。2026/12/13 查價（為 Genius 預覽價）。",
-      "tag": "類 Habyt"
+      "tag": "類 Habyt",
+      "address": "Celetná 588/29, 110 00 Praha 1 – Staré Město"
      }
     ]
    },
@@ -12367,7 +12623,8 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "舊城區 Praha 1，有洗衣機、可寄放行李",
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "1031175823380807093",
@@ -12389,7 +12646,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1031175823380807093-3.webp"
       ],
       "superhost": true,
-      "note": "走 7 分鐘到 Florenc 巴士站"
+      "note": "走 7 分鐘到 Florenc 巴士站",
+      "address": "訂房後請填入"
      },
      {
       "id": "24255785",
@@ -12410,7 +12668,8 @@ html.cute-theme.app-root {
        "images/stays/ab-24255785-2.webp",
        "images/stays/ab-24255785-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "1536191284818746944",
@@ -12432,7 +12691,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1536191284818746944-3.webp"
       ],
       "superhost": true,
-      "note": "兩間臥室，各睡各的也方便"
+      "note": "兩間臥室，各睡各的也方便",
+      "address": "訂房後請填入"
      }
     ],
     "ck": [
@@ -12457,7 +12717,8 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "住客說房東會到巴士站接人、幫忙提行李",
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "6069280",
@@ -12480,7 +12741,8 @@ html.cute-theme.app-root {
       ],
       "orig": 5324,
       "superhost": true,
-      "note": "就在河邊，花園看得到美景"
+      "note": "就在河邊，花園看得到美景",
+      "address": "訂房後請填入"
      },
      {
       "id": "51242629",
@@ -12501,7 +12763,8 @@ html.cute-theme.app-root {
        "images/stays/ab-51242629-2.webp",
        "images/stays/ab-51242629-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "22721910",
@@ -12522,7 +12785,8 @@ html.cute-theme.app-root {
        "images/stays/ab-22721910-2.webp",
        "images/stays/ab-22721910-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "43153791",
@@ -12544,7 +12808,8 @@ html.cute-theme.app-root {
        "images/stays/ab-43153791-3.webp"
       ],
       "note": "鹿人影片 06:46–07:08 同棟門牌（T. G. Masaryka 197）三房公寓，旅客精選；空間寬敞但無冷氣、須爬 3 樓，對 2 人行程價格偏高。2026/12/12 查價（含所有費用）。",
-      "tag": "影片中的住宿"
+      "tag": "影片中的住宿",
+      "address": "訂房後請填入"
      }
     ],
     "budapest": [
@@ -12568,7 +12833,8 @@ html.cute-theme.app-root {
        "images/stays/c_budapest-3.webp"
       ],
       "note": "有洗衣機、空調",
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "1191980717752022057",
@@ -12589,7 +12855,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1191980717752022057-2.webp",
        "images/stays/ab-1191980717752022057-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "1389027942722016025",
@@ -12609,7 +12876,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1389027942722016025-1.webp",
        "images/stays/ab-1389027942722016025-2.webp",
        "images/stays/ab-1389027942722016025-3.webp"
-      ]
+      ],
+      "address": "訂房後請填入"
      },
      {
       "id": "5795176",
@@ -12630,7 +12898,8 @@ html.cute-theme.app-root {
        "images/stays/ab-5795176-2.webp",
        "images/stays/ab-5795176-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      }
     ],
     "vienna": [
@@ -12654,7 +12923,8 @@ html.cute-theme.app-root {
        "images/stays/c_vienna-3.webp"
       ],
       "note": "有私人露台",
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "1429849355951098239",
@@ -12675,7 +12945,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1429849355951098239-2.webp",
        "images/stays/ab-1429849355951098239-3.webp"
       ],
-      "note": "評論數較少"
+      "note": "評論數較少",
+      "address": "訂房後請填入"
      },
      {
       "id": "1437796825946466813",
@@ -12696,7 +12967,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1437796825946466813-2.webp",
        "images/stays/ab-1437796825946466813-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "1160958972838044467",
@@ -12717,7 +12989,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1160958972838044467-2.webp",
        "images/stays/ab-1160958972838044467-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      }
     ],
     "prague-last": [
@@ -12742,7 +13015,8 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "有洗衣機，最後一晚洗好衣服再回家",
-      "tag": "推薦"
+      "tag": "推薦",
+      "address": "訂房後請填入"
      },
      {
       "id": "1100007422950966966",
@@ -12762,7 +13036,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1100007422950966966-1.webp",
        "images/stays/ab-1100007422950966966-2.webp",
        "images/stays/ab-1100007422950966966-3.webp"
-      ]
+      ],
+      "address": "訂房後請填入"
      },
      {
       "id": "29627285",
@@ -12783,7 +13058,8 @@ html.cute-theme.app-root {
        "images/stays/ab-29627285-2.webp",
        "images/stays/ab-29627285-3.webp"
       ],
-      "superhost": true
+      "superhost": true,
+      "address": "訂房後請填入"
      },
      {
       "id": "1708586818603439797",
@@ -12805,7 +13081,8 @@ html.cute-theme.app-root {
        "images/stays/ab-1708586818603439797-3.webp"
       ],
       "superhost": true,
-      "note": "評論只有 5 則"
+      "note": "評論只有 5 則",
+      "address": "訂房後請填入"
      }
     ]
    }
@@ -13370,6 +13647,9 @@ function renderPassport() {
   panel.firstElementChild.id = 'passport-title'
   const count = paragraph('', 'passport-count')
   count.setAttribute('aria-live', 'polite')
+  const meter = element('progress', '', 'acg-meter acg-collect passport-meter')
+  meter.max = Math.max(1, places.length)
+  meter.value = 0
   const grid = element('div', '', 'stamps')
   const stamps = places.map((place, index) => {
     const button = element('button', '', 'stamp')
@@ -13384,8 +13664,8 @@ function renderPassport() {
     grid.append(button)
     return { place, button, date }
   })
-  panel.append(count, grid)
-  passportView = { stamps, count }
+  panel.append(count, meter, grid)
+  passportView = { stamps, count, meter }
   updatePassport('')
 }
 
@@ -13402,6 +13682,10 @@ function updatePassport(date) {
     const md = place.date.slice(5).split('-').map(Number).join('/')
     setIconText(label, stamped ? ':icon(check): ' + md : md)
     button.setAttribute('aria-label', routeShort(place) + '，' + dateLabel(place.date) + (stamped ? '，已蓋章' : '，還沒到') + '，按一下看那天行程')
+  }
+  if (passportView.meter) {
+    passportView.meter.max = Math.max(1, passportView.stamps.length)
+    passportView.meter.value = done
   }
   setIconText(passportView.count, done
     ? '已蓋 ' + done + '／' + passportView.stamps.length + ' 個章' + (done === passportView.stamps.length ? '　:icon(party): 全部集滿！' : '')
@@ -13635,11 +13919,11 @@ function tonightStay(day) {
     if (opt) {
       // Airbnb 房源名稱不是地名，搜尋地圖沒有意義：只給訂房頁
       const mapUrl = opt.scale === 5 ? '' : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(opt.name)
-      return { name: opt.name, source: 'chosen', platform: plat.name, url: opt.url, mapUrl }
+      return { name: opt.name, address: opt.address || '', segId: seg.id, source: 'chosen', platform: plat.name, url: opt.url, mapUrl }
     }
   }
   const name = hotelName(day.hotel)
-  return name ? { name, source: 'default', url: day.hotel?.url, mapUrl: day.hotel?.mapUrl } : null
+  return name ? { name, address: day.hotel?.address || '', segId: seg?.id || '', source: 'default', url: day.hotel?.url, mapUrl: day.hotel?.mapUrl } : null
 }
 
 function stayBadge(stay) {
@@ -14042,7 +14326,9 @@ function renderOfflineStatus() {
   const parts = []
   if (offlineState.core) {
     parts.push(':icon(check): 行程已可離線使用')
-    if (offlineState.total && offlineState.photos < offlineState.total) parts.push('照片 ' + offlineState.photos + '/' + offlineState.total + ' 已存')
+    if (offlineState.total) parts.push('照片 ' + offlineState.photos + '/' + offlineState.total + ' 已存')
+    const voiceReady = typeof vpHasKey === 'function' && vpHasKey()
+    parts.push(voiceReady ? '語音：專屬導遊已啟用' : '語音：使用手機語音')
   } else {
     parts.push(':icon(loading): 正在準備離線使用，請保持連線開著這一頁')
   }
@@ -14302,14 +14588,32 @@ function renderBookings(body, progress) {
     warning.hidden = false
   }
   const list = element('ul', '', 'entries')
+  const meter = element('progress', '', 'acg-meter todo-meter')
+  meter.max = Math.max(1, bookings.length)
+  meter.value = 0
+  const cheer = element('div', '', 'acg-badge todo-cheer')
+  cheer.setAttribute('role', 'status')
+  cheer.hidden = true
+  if (typeof cuteSvg === 'function') cheer.append(cuteSvg('cute-acg-medal', 'acg-medal', '0 0 112 112'))
+  const cheerCopy = element('div', '')
+  cheerCopy.append(element('strong', '行前待辦全部完成！'), element('span', '訂票與準備都搞定了，安心期待出發吧。'))
+  cheer.append(cheerCopy)
+  let prevDone = bookings.filter(entry => completed.has(String(entry.id ?? entry.text))).length === bookings.length
   const refresh = () => {
-    progress.textContent = bookings.filter(entry => completed.has(String(entry.id ?? entry.text))).length
-      + '／' + bookings.length + ' 已完成'
+    const done = bookings.filter(entry => completed.has(String(entry.id ?? entry.text))).length
+    progress.textContent = done + '／' + bookings.length + ' 已完成'
+    meter.max = Math.max(1, bookings.length)
+    meter.value = done
+    const allDone = bookings.length > 0 && done === bookings.length
+    cheer.hidden = !allDone
+    if (allDone && !prevDone) cheer.classList.add('acg-twinkle')
+    else if (!allDone) cheer.classList.remove('acg-twinkle')
+    prevDone = allDone
   }
   for (const entry of bookings) {
     const id = String(entry.id ?? entry.text)
     const item = element('li')
-    const label = element('label', '', 'todo')
+    const label = element('label', '', 'todo acg-check')
     const checkbox = element('input')
     checkbox.type = 'checkbox'
     checkbox.checked = completed.has(id)
@@ -14336,7 +14640,7 @@ function renderBookings(body, progress) {
     }
     list.append(item)
   }
-  body.append(warning, list)
+  body.append(meter, cheer, warning, list)
   refresh()
 }
 
@@ -15405,6 +15709,7 @@ const TK = {
   tickets: 'itinerary.tickets.v1',
   memories: 'itinerary.memories.v1',
   seen: 'itinerary.seenTools.v1',
+  hotelAddr: 'itinerary.hotelAddress.v1',
 }
 const tkCountries = new Map(array(toolkit.countries).map(country => [country.code, country]))
 const currencyOf = { CZ: 'CZK', HU: 'HUF', AT: 'EUR' }
@@ -15936,11 +16241,37 @@ function slotSpeech(slot) {
   return [timeLabel(slot.time), slotText(slot), slot.detail, ...array(slot.points)].map(clean).filter(Boolean).join('。')
 }
 
-// ── 今晚住哪：沿用第 2 輪的 tonightStay（已選方案優先） ──
+// ── 今晚住哪：沿用第 2 輪的 tonightStay（已選方案優先，絕不回填舊預設飯店地址） ──
+function getManualHotelAddress(key) {
+  if (!key) return ''
+  const map = readJSON(TK.hotelAddr, {})
+  return typeof map?.[key] === 'string' ? map[key].trim() : ''
+}
+
+function saveManualHotelAddress(key, value) {
+  if (!key) return false
+  const map = { ...(readJSON(TK.hotelAddr, {}) || {}) }
+  const clean = String(value || '').trim()
+  if (clean) map[key] = clean
+  else delete map[key]
+  return storeJSON(TK.hotelAddr, map)
+}
+
 function stayAddress(day) {
   const stay = tonightStay(day)
   if (!stay) return null
-  return { name: stay.name, address: stay.address || day.hotel?.address || '', source: stay.source }
+  const key = stay.segId || day?.date || ''
+  const manual = getManualHotelAddress(key)
+  const raw = stay.source === 'chosen' ? String(stay.address || '').trim() : String(stay.address || day?.hotel?.address || '').trim()
+  const isPlaceholder = !raw || raw === '訂房後請填入'
+  return {
+    name: stay.name,
+    address: manual || (isPlaceholder ? '' : raw),
+    needsManual: !manual && isPlaceholder,
+    manual,
+    key,
+    source: stay.source,
+  }
 }
 
 // ── 今日旅伴卡 ──
@@ -16014,7 +16345,7 @@ function renderCompanion() {
     const title = element('h2', dateLabel(day.date, day.weekday) + '　' + place + (phase === 'trip' ? '　' + local.time : ''), 'companion-home-title')
     title.id = 'companion-home-title'
     const greetShort = greeting.text.split('！')[0] + (greeting.text.includes('！') ? '！' : '')
-    const greetEl = element('p', greetShort, 'companion-home-greet')
+    const greetEl = element('p', greetShort, 'companion-home-greet acg-bubble')
     greetEl.dataset.slot = greeting.slot
     const nextShortTime = nextEvent ? timeLabel(nextEvent.slot.time) : ''
     const nextLine = element('p', '', 'companion-home-next')
@@ -16025,13 +16356,21 @@ function renderCompanion() {
       ? ['旅程回顧 ' + dateLabel(tripStart) + '–' + dateLabel(tripEnd), ':icon(coin): ' + rateLine(currency)].join('　·　')
       : [wShort ? ':icon(weather): ' + (phase === 'pre' ? '旅程參考 ' : '') + wShort : '', ':icon(coin): ' + rateLine(currency)].filter(Boolean).join('　·　')
     const metaLine = element('p', homeMeta, 'companion-home-meta')
-    const parts = [title, greetEl, nextLine, metaLine]
+    // ACG 城市電車對話場景（旅途中「下一站」置頂，避免把行程推到首屏外）
+    let sceneNode = greetEl
+    if (typeof cuteSvg === 'function' && typeof cuteHas === 'function' && cuteHas('cute-acg-express')) {
+      const scene = element('div', '', 'acg-scene acg-home-scene')
+      const landscape = cuteSvg('cute-acg-express', 'acg-landscape', '0 0 520 236')
+      scene.append(greetEl, landscape)
+      sceneNode = scene
+    }
+    const parts = phase === 'trip' ? [title, nextLine, sceneNode, metaLine] : [title, sceneNode, nextLine, metaLine]
     if (medDue.length) {
       const medLink = element('a', ':icon(pill): 吃藥時間到：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + ' →', 'companion-med-alert')
       medLink.href = '#medicine'
       parts.push(medLink)
     }
-    const cta = element('a', '', 'tk-button tk-button--primary companion-home-cta')
+    const cta = element('a', '', 'tk-button tk-button--primary acg-button companion-home-cta')
     cta.href = href
     cta.append(tkIcon(iconName), element('span', label))
     parts.push(cta)
@@ -16663,12 +17002,39 @@ function renderPhrases(body, ctx) {
       button.dataset.phrase = phrase.id
       button.append(element('span', phrase.zh, 'phrase-zh'), element('span', phraseText(phrase, lang), 'phrase-local'))
       button.addEventListener('click', () => {
-        const lines = [{ text: phraseText(phrase, lang), zh: phrase.zh, lang, voiceKey: 'phrase-' + phrase.id }]
-        if (phrase.id === 'transit-address' && stay) {
-          // 有原文地址就用地址，沒有就用住宿名稱
-          lines.push({ text: stay.address || stay.name, zh: '今晚住宿：' + stay.name + (stay.source === 'chosen' ? '（已選方案）' : '（行程預設）'), lang: '' })
+        const currentStay = stayAddress(ctx.day)
+        const openTransitCard = st => {
+          const lines = [{ text: phraseText(phrase, lang), zh: phrase.zh, lang, voiceKey: 'phrase-' + phrase.id }]
+          if (phrase.id === 'transit-address' && st) {
+            const addrText = st.address || (st.needsManual ? '訂房後請填入（請看訂房確認單）' : st.name)
+            lines.push({
+              text: addrText,
+              zh: '今晚住宿：' + st.name + (st.source === 'chosen' ? '（已選方案）' : '（行程預設）') + (st.needsManual ? '・請在下方手動輸入街道地址' : ''),
+              lang: '',
+            })
+          }
+          const extra = phrase.id === 'transit-address' && st ? (() => {
+            const box = element('div', '', 'tk-stack big-manual-addr')
+            const field = element('label', '', 'ticket-field')
+            const input = element('input', '', 'tk-field big-manual-addr-input')
+            input.type = 'text'
+            input.value = st.manual || ''
+            input.placeholder = st.address || '手動輸入飯店／民宿街道地址（存在這支手機）'
+            field.append(element('span', '手動輸入／修改今晚住宿地址（給司機看）'), input)
+            const save = tkButton(':icon(save): 套用並儲存地址', 'secondary')
+            save.classList.add('big-manual-addr-save')
+            save.addEventListener('click', () => {
+              saveManualHotelAddress(st.key, input.value)
+              const d = get('tk-big')
+              if (d?.open) d.close()
+              openTransitCard(stayAddress(ctx.day))
+            })
+            box.append(field, save)
+            return box
+          })() : null
+          openBig(lines, { eyebrow: '請給對方看・' + langName[lang], lang, extra })
         }
-        openBig(lines, { eyebrow: '請給對方看・' + langName[lang], lang })
+        openTransitCard(currentStay)
       })
       section.append(button)
     }
@@ -17458,8 +17824,11 @@ function themeMode() {
 const themeNames = { dark: ':icon(moon): 深色', light: ':icon(sun): 淺色', system: ':icon(screen): 跟隨系統' }
 function applyTheme(mode) {
   const system = matchMedia('(prefers-color-scheme: light)').matches
-  document.documentElement.dataset.theme = mode === 'light' || (mode === 'system' && system) ? 'light' : 'dark'
+  const effective = mode === 'light' || (mode === 'system' && system) ? 'light' : 'dark'
+  document.documentElement.dataset.theme = effective
   document.documentElement.dataset.themeMode = mode
+  const metaTheme = document.querySelector('meta[name="theme-color"]')
+  if (metaTheme) metaTheme.setAttribute('content', effective === 'light' ? '#fff6e8' : '#201c39')
   for (const chip of document.querySelectorAll('button[data-theme-mode]')) chip.setAttribute('aria-pressed', String(chip.dataset.themeMode === mode))
 }
 
@@ -17654,7 +18023,11 @@ function renderSettings(body) {
   installButton.type = 'button'
   installButton.id = 'install-app'
   installButton.append(tkIcon('add'), element('span', '加入主畫面'))
-  install.append(installStatus, installButton)
+  install.append(
+    installStatus,
+    installButton,
+    paragraph('iPhone 若主畫面圖示沒有更新，請先確認資料正常，刪除舊的主畫面圖示，再重新加入一次。', 'app-muted install-icon-tip')
+  )
   device.append(install, clearDataPanel())
 
   body.prepend(display, voiceGroup, tripGroup, device)
@@ -19074,7 +19447,7 @@ function renderPacking(body) {
   const summary = element('section', '', 'tk-card tk-stack sf-pack-summary')
   const progText = element('p', '', 'tk-amount sf-pack-progress')
   const mustText = element('p', '', 'tk-muted sf-pack-must')
-  const bar = element('progress', '', 'sf-progress')
+  const bar = element('progress', '', 'sf-progress acg-meter acg-pack')
   const status = tkStatus()
   const updateProgress = () => {
     const total = allItems.length
@@ -19085,6 +19458,18 @@ function renderPacking(body) {
     mustText.textContent = '其中「必帶」已完成 ' + mustDone + '／' + mustAll.length + ' 項'
     bar.max = Math.max(1, total)
     bar.value = done
+    body.dataset.packTotal = String(total)
+    body.dataset.packDone = String(done)
+    body.dataset.packCat = packingCat || ''
+    if (packingCat) {
+      const catItems = allItems.filter(i => i.cat === packingCat)
+      body.dataset.packCatTotal = String(catItems.length)
+      body.dataset.packCatDone = String(catItems.filter(i => state.checked.has(i.key)).length)
+    } else {
+      body.dataset.packCatTotal = '0'
+      body.dataset.packCatDone = '0'
+    }
+    if (typeof cuteSyncPackCheer === 'function') cuteSyncPackCheer()
   }
   updateProgress()
 
@@ -19136,7 +19521,7 @@ function renderPacking(body) {
     card.append(head)
     for (const item of items) {
       const rowEl = element('div', '', 'sf-pack-row' + (state.checked.has(item.key) ? ' is-done' : ''))
-      const label = element('label', '', 'tk-check sf-pack-item')
+      const label = element('label', '', 'tk-check sf-pack-item acg-check')
       const box = element('input')
       box.type = 'checkbox'
       box.checked = state.checked.has(item.key)
@@ -20379,7 +20764,7 @@ function appHeading(id) {
     caption.lang = 'en'
     head.append(caption)
   }
-  const title = element('h1', page.title)
+  const title = element('h1', page.title, 'acg-heading')
   title.id = 'page-title-' + id
   title.tabIndex = -1
   head.append(title, element('p', page.hint, 'app-muted app-heading-hint'))
@@ -20740,7 +21125,7 @@ function appGroupsFor(phase) {
 
 function appTile(id) {
   const page = APP_PAGES[id]
-  const tile = element('a', '', 'app-tile cute-tile')
+  const tile = element('a', '', 'app-tile cute-tile acg-card')
   tile.href = '#' + id
   tile.dataset.page = id
   tile.dataset.tone = cuteTone(id)
@@ -21381,18 +21766,48 @@ function cuteSyncStamps(scope = document) {
   cuteSyncPackCheer()
 }
 
-// 打包全部完成：加油版電車
+// 打包完成判定（R16 修篩選誤報）：全量完成才頒「全部打包好了」勳章，單一分類收齊僅提示「這一類收好了」
+let packPrevAllDone = false
 function cuteSyncPackCheer() {
   const body = get('tool-body-packing')
   if (!body) return
-  const boxes = [...body.querySelectorAll('.sf-pack-row input[type="checkbox"]')]
-  const done = boxes.length > 0 && boxes.every(box => box.checked)
+  const total = Number(body.dataset.packTotal || 0)
+  const done = Number(body.dataset.packDone || 0)
+  const cat = body.dataset.packCat || ''
+  const catTotal = Number(body.dataset.packCatTotal || 0)
+  const catDone = Number(body.dataset.packCatDone || 0)
+  const allDone = total > 0 && done === total
+  const catOnlyDone = !allDone && !!cat && catTotal > 0 && catDone === catTotal
   let cheer = body.querySelector('.cute-pack-cheer')
-  if (!done) { if (cheer) cheer.remove(); return }
-  if (cheer) return
-  cheer = element('div', '', 'cute-paper cute-pack-cheer')
-  cheer.append(cuteArt('tram-cheer', 'cute-mascot'), element('p', '全部打包好了！小電車幫你加油，安心出發吧。', 'cute-pack-cheer-text'))
+
+  if (!allDone && !catOnlyDone) {
+    packPrevAllDone = false
+    if (cheer) cheer.remove()
+    return
+  }
+
+  const wantKind = allDone ? 'all' : 'cat:' + cat
+  if (cheer && cheer.dataset.cheerKind === wantKind) {
+    packPrevAllDone = allDone
+    return
+  }
+  if (cheer) cheer.remove()
+
+  cheer = element('div', '', 'acg-badge cute-pack-cheer' + (allDone ? '' : ' cute-pack-cheer--cat'))
+  cheer.dataset.cheerKind = wantKind
+  cheer.setAttribute('role', 'status')
+  const copy = element('div', '', 'cute-pack-cheer-copy')
+  if (allDone) {
+    if (!packPrevAllDone) cheer.classList.add('acg-twinkle')
+    cheer.append(cuteHas('cute-acg-medal') ? cuteSvg('cute-acg-medal', 'acg-medal', '0 0 112 112') : cuteArt('tram-cheer', 'cute-mascot'))
+    copy.append(element('strong', '全部打包好了！'), element('p', '小電車幫你加油，安心出發吧。', 'cute-pack-cheer-text'))
+  } else {
+    cheer.append(cuteArt('tram-happy', 'cute-mascot'))
+    copy.append(element('strong', '這一類收好了！'), element('p', '「' + cat + '」已全部勾完，切回「全部」繼續打包。', 'cute-pack-cheer-text'))
+  }
+  cheer.append(copy)
   body.prepend(cheer)
+  packPrevAllDone = allDone
 }
 
 // ── 首頁與組頁的方塊：按下彈跳一下再換頁（鍵盤、程式點擊、減少動態時直接換頁） ──
@@ -21422,7 +21837,7 @@ function cuteRenderGroupPage(id) {
   if (!box || !group) return
   const [pose, words] = CUTE_GROUP_ART[id] || ['tram-happy', group.note]
   const intro = element('div', '', 'cute-paper cute-taped cute-group-intro')
-  intro.append(cuteTape(), cuteArt(pose, 'cute-mascot'), element('p', words, 'cute-group-words'))
+  intro.append(cuteTape(), cuteArt(pose, 'cute-mascot'), element('p', words, 'cute-group-words acg-bubble'))
   const grid = element('div', '', 'app-grid cute-group-grid')
   for (const pageId of group.pages) if (APP_PAGES[pageId]) grid.append(appTile(pageId))
   const parts = [intro, grid]
