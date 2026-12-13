@@ -1787,6 +1787,38 @@ select.tk-field { min-height: 52px; }
 .stay-final-total { margin: 4px 0 0; font-size: 21px; font-weight: 900; color: var(--text); }
 .stay-reset-default { min-height: 48px; }
 .stay-other-options > summary { min-height: 48px; font-size: 19px; font-weight: 800; }
+.stay-platform-banner {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 850;
+  border: 2px solid var(--tk-teal);
+  background: var(--tk-teal-bg);
+  color: var(--tk-teal);
+}
+.stay-platform-banner[data-platform="airbnb"] {
+  border-color: var(--tk-gold);
+  background: var(--tk-gold-bg);
+  color: var(--tk-gold);
+}
+.choice-platform-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 850;
+  border: 1.5px solid var(--tk-teal);
+  background: var(--tk-teal-bg);
+  color: var(--tk-teal);
+  white-space: nowrap;
+}
+.choice-platform-badge[data-platform="airbnb"] {
+  border-color: var(--tk-gold);
+  background: var(--tk-gold-bg);
+  color: var(--tk-gold);
+}
 
 
 
@@ -15359,12 +15391,13 @@ function loadStayChoice(info) {
 function stayChoiceText(info, state) {
   const plat = array(info.platforms).find(p => p.id === state.platform)
   if (!plat) return ''
+  const platShort = plat.id === 'booking' ? 'Booking' : plat.id === 'airbnb' ? 'Airbnb' : plat.name
   let total = 0
   const rows = array(info.segments).map((seg, i) => {
     const opt = array(info.options?.[plat.id]?.[seg.id]).find(o => o.id === state.picks[plat.id][seg.id])
     const sure = opt && state.marks[plat.id][seg.id][opt.id] === 'chosen'
     total += Number(opt?.price) || 0
-    return (i + 1) + '. ' + seg.city + ' ' + seg.when + '（' + seg.nights + ' 晚）：' + (opt ? opt.name + ' ' + money(opt.price) + (sure ? '【已選方案，尚未確認訂房】' : '【暫定】') : '未選')
+    return (i + 1) + '. ' + seg.city + ' ' + seg.when + '（' + seg.nights + ' 晚）：【' + platShort + '】' + (opt ? opt.name + ' ' + money(opt.price) + (sure ? '【已選方案，尚未確認訂房】' : '【暫定】') : '未選')
   })
   return ['【2027 捷匈奧 住宿選擇】', '平台：' + plat.name, ...rows.map(placeFull), '合計：' + money(total)].join('\n')
 }
@@ -15465,7 +15498,10 @@ function renderStayChoice() {
     platformCards.set(plat.id, label)
     platformGrid.append(label)
   }
-  platformSet.append(platformGrid)
+  const platformBanner = element('p', '', 'stay-platform-banner')
+  platformBanner.id = 'stay-platform-banner'
+  platformBanner.setAttribute('aria-live', 'polite')
+  platformSet.append(platformGrid, platformBanner)
   otherBody.append(platformSet)
 
   const hint = paragraph(':icon(up): 請先選一個平台，下面才會列出每段住宿的選項。', 'choice-hint')
@@ -15522,7 +15558,10 @@ function renderStayChoice() {
         input.addEventListener('change', () => { state.picks[plat.id][seg.id] = opt.id; save(); refresh() })
         const body = element('span', '', 'choice-body')
         const head = element('span', '', 'choice-head')
-        head.append(element('span', opt.name, 'choice-name'))
+        const platShort = plat.id === 'booking' ? 'Booking' : plat.id === 'airbnb' ? 'Airbnb' : plat.name
+        const platBadge = element('span', platShort, 'choice-platform-badge')
+        platBadge.dataset.platform = plat.id
+        head.append(platBadge, element('span', opt.name, 'choice-name'))
         if (opt.tag) head.append(element('span', opt.tag, 'choice-tag' + (/推薦/.test(opt.tag) ? ' is-reco' : '')))
         body.append(head)
         const photos = planPhotos(opt, {
@@ -15599,9 +15638,12 @@ function renderStayChoice() {
   content.append(otherBox)
 
   function refresh() {
-    // 同步頂部「最終住宿」摘要卡
+    // 同步頂部「最終住宿」摘要卡與目前平台標示
     const activePlat = state.platform || info.defaultPlatform || 'booking'
     const activePlatObj = array(info.platforms).find(p => p.id === activePlat)
+    const activeShort = activePlat === 'booking' ? 'Booking' : activePlat === 'airbnb' ? 'Airbnb' : (activePlatObj?.name || activePlat)
+    platformBanner.dataset.platform = activePlat
+    platformBanner.textContent = '目前：' + activeShort + (activePlat === 'booking' ? '（Booking.com 飯店與公寓）' : activePlat === 'airbnb' ? '（Airbnb 民宿與公寓）' : '')
     finalLead.textContent = state.isDefault
       ? '已預設套用你確定的 5 間 Booking.com 最終住宿（所有手機開啟皆相同）；如需改選其他候選，請展開下方「其他方案」。'
       : '目前顯示你在此手機自選的 ' + (activePlatObj?.name || activePlat) + ' 方案；按下方按鈕可隨時恢復成行程預設住宿。'
@@ -15614,8 +15656,11 @@ function renderStayChoice() {
       const item = element('article', '', 'stay-final-item')
       item.dataset.segment = seg.id
       const top = element('div', '', 'stay-final-head')
+      const finalPlatBadge = element('span', activeShort, 'choice-platform-badge')
+      finalPlatBadge.dataset.platform = activePlat
       top.append(
         element('strong', (idx + 1) + '. ' + placeFull(seg.city) + '（' + seg.when + '・' + seg.nights + ' 晚）'),
+        finalPlatBadge,
         element('span', '已選，尚未訂房', 'stay-final-status')
       )
       const nameRow = element('p', opt ? opt.name : '未選', 'stay-final-name')
