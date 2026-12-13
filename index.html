@@ -1732,6 +1732,14 @@ select.tk-field { min-height: 52px; }
 .vp-sfx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
 .vp-sfx-test, .vp-zh-btn, .vp-foreign-btn, .vp-preload, .vp-remove-key, .vp-key-apply { min-height: 48px; }
 .vp-choice-group { gap: 8px; }
+.vp-choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.vp-choice .app-button { min-width: 0; padding-inline: 10px; white-space: normal; }
+.vp-preview { min-height: 48px; }
+.vp-preview:not([data-speaking="true"])::before {
+  content: ""; border-block: .34em solid transparent; border-left: .55em solid currentColor;
+}
+.tk-speech { flex-wrap: wrap; justify-content: center; }
+.speech-source { font-size: max(18px, 1rem); line-height: 1.25; font-weight: 500; }
 .vp-paste-box summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; }
 .vp-key-input { width: 100%; min-height: 48px; }
 
@@ -13019,6 +13027,13 @@ function renderDay(day) {
   })
 
   const content = element('div', '', 'day-content')
+  if (summary && typeof speechButton === 'function') {
+    const parts = [summary.headline, ...array(summary.highlights)]
+    if (array(summary.mustBring).length) parts.push('必帶提醒：' + summary.mustBring.join('，'))
+    const listen = speechButton(parts.filter(Boolean).map(part => part.replace(/。+$/, '')).join('。'),
+      'zh-TW', '念行程摘要', true, null, 'day-' + day.date)
+    if (listen) content.append(listen)
+  }
   const schedule = element('ol', '', 'schedule')
   for (const slot of array(day.slots)) schedule.append(slotItem(slot))
   content.append(lineCopy(day), schedule)
@@ -14540,7 +14555,7 @@ function clearSpeechNotice(button) {
 function setSpeaking(button, on) {
   if (!button) return
   button.dataset.speaking = String(on)
-  const label = button.querySelector('span:last-child')
+  const label = button.querySelector('.speech-label')
   if (label) setIconText(label, on ? ':icon(stop): 停止' : button.dataset.label)
 }
 
@@ -14552,7 +14567,7 @@ function stopSpeech() {
   speakingButton = null
 }
 
-function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') {
+function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '', preview = null) {
   const raw = plainIconText(text)
   if (!raw) return
   if (button && speakingButton === button) {
@@ -14624,44 +14639,62 @@ function speak(text, lang = 'zh-TW', button = null, rate = null, voiceKey = '') 
   }
 
   // 有金鑰時優先嘗試加密動漫語音包（無金鑰時不發任何網路請求，同步走原生語音）
-  if (typeof vpWantsPack === 'function' && vpWantsPack(base)) {
-    unlockSpeech()
-    vpUnlockAudio()
+  const keys = Array.isArray(voiceKey) ? voiceKey : voiceKey ? [voiceKey] : []
+  const charId = preview?.voice || vpVoice(base)
+  if (keys.length && charId !== 'system') {
+    const failed = () => {
+      if (mySession !== speechSession) return
+      finish()
+      showSpeechNotice(button, '專屬語音播放失敗。請確認網路或專屬連結，再點一次試試。')
+    }
+    if (!preview?.sample) vpUnlockAudio()
     speakingButton = button
     setSpeaking(button, true)
-    vpTrySpeak(raw, lang, button, rate, mySession, voiceKey, fallbackWebSpeech).then(handled => {
-      if (!handled) fallbackWebSpeech()
-    }, fallbackWebSpeech)
+    vpTrySpeak(keys, base, button, rate, mySession, charId, failed, preview?.sample).then(handled => {
+      if (handled || mySession !== speechSession) return
+      if (preview) return failed()
+      button?.querySelector('.speech-source')?.removeAttribute('hidden')
+      fallbackWebSpeech()
+    }, failed)
     return
   }
   fallbackWebSpeech()
 }
 
-function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact = false, rate = null) {
+function refreshSpeechSource(button) {
+  const source = button.querySelector('.speech-source')
+  if (source) source.hidden = !!button.dataset.voiceKey && vpVoice(button.dataset.lang) !== 'system'
+}
+
+function speechButton(getText, lang = 'zh-TW', label = '念給我聽', compact = false, rate = null, voiceKey = '') {
   if (!canSpeak) return null
   const button = element('button', '', compact ? 'speech-inline tk-speech' : 'tk-button tk-button--secondary tk-speech')
   button.type = 'button'
   button.dataset.label = label
   if (rate !== SLOW_RATE) button.append(travelSymbol('sound'))
-  button.append(element('span', label))
+  button.dataset.lang = lang.slice(0, 2)
+  button.dataset.voiceKey = Array.isArray(voiceKey) ? voiceKey.join(' ') : voiceKey
+  button.append(element('span', label, 'speech-label'), element('small', '手機語音', 'speech-source'))
+  refreshSpeechSource(button)
   button.addEventListener('click', event => {
     event.preventDefault()
-    speak(typeof getText === 'function' ? getText() : getText, lang, button, rate)
+    refreshSpeechSource(button)
+    speak(typeof getText === 'function' ? getText() : getText, lang, button, rate, voiceKey)
   })
   return button
 }
 
-function slowButton(getText, lang, compact = false) {
-  const button = speechButton(getText, lang, ':icon(turtle): 慢慢念', compact, SLOW_RATE)
+function slowButton(getText, lang, compact = false, voiceKey = '') {
+  const button = speechButton(getText, lang, ':icon(turtle): 慢慢念', compact, SLOW_RATE, voiceKey)
   button?.classList.add('tk-speech-slow')
   return button
 }
 
 // 一行文字配「念出來」「慢慢念」兩顆小按鈕（給服務生看的每道菜、每句常用句）
-function speakRow(getText, lang) {
+function speakRow(getText, lang, voiceKey = '') {
   if (!canSpeak || !lang) return null
   const row = element('div', '', 'speak-row')
-  row.append(speechButton(getText, lang, '念出來', true), slowButton(getText, lang, true))
+  row.append(speechButton(getText, lang, '念出來', true, null, voiceKey), slowButton(getText, lang, true, voiceKey))
   return row
 }
 
@@ -15121,6 +15154,9 @@ function openBig(lines, options = {}) {
     if (line.zh) content.append(element('p', line.zh, 'tk-phrase-zh'))
     if (options.speakEach && line.lang) {
       const row = speakRow(line.say || line.text, speechLang[line.lang] || line.lang)
+      if (row && line.dishKey && vpVoice(line.lang) !== 'system') {
+        row.append(speechButton(line.dish, speechLang[line.lang], '只念菜名', true, null, line.dishKey))
+      }
       if (row) content.append(row)
     }
   }
@@ -15130,13 +15166,22 @@ function openBig(lines, options = {}) {
   const allText = () => options.allSay
     ? (typeof options.allSay === 'function' ? options.allSay() : options.allSay)
     : lines.map(line => line.say || line.text).join(joinSep)
-  const listen = lang ? speechButton(allText, lang, '念出來') : null
+  const voiceKeys = !options.allSay && lines.every(line => line.voiceKey)
+    ? lines.map(line => line.voiceKey + '-' + line.lang) : []
+  const listen = lang ? speechButton(allText, lang, '念出來', false, null, voiceKeys) : null
   if (listen) {
     listen.className = 'tk-button tk-button--primary tk-speech'
     actions.append(listen)
   }
-  const slow = lang ? slowButton(allText, lang) : null
+  const slow = lang ? slowButton(allText, lang, false, voiceKeys) : null
   if (slow) actions.append(slow)
+  if (listen && lines[0]?.voiceKey && !voiceKeys.length && vpVoice(lines[0].lang) !== 'system') {
+    actions.append(speechButton(lines[0].text, lang, '只念請求', false, null, lines[0].voiceKey + '-' + lines[0].lang))
+  }
+  if (listen && lines[0]?.voiceKey && vpVoice('zh') !== 'system') {
+    const phrases = lines.filter(line => line.voiceKey)
+    actions.append(speechButton(phrases.map(line => line.zh).join('。'), 'zh-TW', '念中文意思', false, null, phrases.map(line => line.voiceKey)))
+  }
   const close = tkButton('關閉', 'secondary')
   close.classList.add('tk-big-close')
   close.addEventListener('click', () => { playSfx('cancel'); dialog.close() })
@@ -15395,7 +15440,7 @@ function renderPhrases(body, ctx) {
       button.dataset.phrase = phrase.id
       button.append(element('span', phrase.zh, 'phrase-zh'), element('span', phraseText(phrase, lang), 'phrase-local'))
       button.addEventListener('click', () => {
-        const lines = [{ text: phraseText(phrase, lang), zh: phrase.zh, lang }]
+        const lines = [{ text: phraseText(phrase, lang), zh: phrase.zh, lang, voiceKey: 'phrase-' + phrase.id }]
         if (phrase.id === 'transit-address' && stay) {
           // 有原文地址就用地址，沒有就用住宿名稱
           lines.push({ text: stay.address || stay.name, zh: '今晚住宿：' + stay.name + (stay.source === 'chosen' ? '（已選方案）' : '（行程預設）'), lang: '' })
@@ -15427,7 +15472,7 @@ function renderPhrases(body, ctx) {
     const picked = boxes.filter(([input]) => input.checked).map(([, item]) => item)
     if (!picked.length) { setStatus(status, '請先勾選至少一項', true); return }
     setStatus(status, '')
-    openBig(picked.map(item => ({ text: phraseText(item, lang), zh: item.zh, lang })), { eyebrow: '我的飲食禁忌・' + langName[lang], lang })
+    openBig(picked.map(item => ({ text: phraseText(item, lang), zh: item.zh, lang, voiceKey: 'diet-' + item.id })), { eyebrow: '我的飲食禁忌・' + langName[lang], lang })
   })
   diet.append(show, status)
   body.append(diet)
@@ -15491,11 +15536,14 @@ function showWaiter(menu, totals) {
   for (const phrase of phrases) {
     const card = element('div', '', 'waiter-phrase')
     card.append(element('strong', phraseText(phrase, lang)), element('span', phrase.zh))
-    const speakIt = speakRow(phraseText(phrase, lang), speechLang[lang])
+    const speakIt = speakRow(phraseText(phrase, lang), speechLang[lang], 'phrase-' + phrase.id + '-' + lang)
     if (speakIt) card.append(speakIt)
     extra.append(card)
   }
-  openBig(totals.lines.map(({ item, qty }) => ({ text: qty + ' × ' + item.local, say: spokenOrderItem(lang, item, qty), lang })),
+  openBig(totals.lines.map(({ item, qty }) => ({
+    text: qty + ' × ' + item.local, say: spokenOrderItem(lang, item, qty), lang,
+    dish: cleanDishSpeech(lang, item.local), dishKey: 'menu-dish-' + order.menu + '-' + menu.items.indexOf(item) + '-' + lang,
+  })),
     { eyebrow: '請給服務生看・' + menu.restaurant, paper: true, lang, before: say, extra, speakEach: true, allSay: spokenSentence })
 }
 
@@ -15559,7 +15607,7 @@ function renderMenus(body, ctx) {
   if (menu?.tip) {
     const tip = element('div', '', 'menu-tip')
     tip.append(element('p', ':icon(bulb): ' + menu.tip, 'menu-tip-text'))
-    const listen = speechButton(menu.tip, 'zh-TW', '念給我聽', true)
+    const listen = speechButton(menu.tip, 'zh-TW', '念給我聽', true, null, 'menu-tip-' + order.menu)
     if (listen) tip.append(listen)
     itemsCard.append(tip)
   }
@@ -16271,7 +16319,7 @@ function renderSettings(body) {
       saveSpeech()
     })
     label.append(element('span', '念的速度'), range, value)
-    const test = speechButton('這是念給我聽的試聽。下一站，查理大橋。', 'zh-TW', '試聽')
+    const test = speechButton('請問廁所在哪裡？', 'zh-TW', '試聽語速', false, null, 'phrase-ask-toilet')
     const auto = element('label', '', 'app-choice speech-auto')
     const box = element('input')
     box.type = 'checkbox'
@@ -16726,7 +16774,7 @@ async function vpCacheClear() {
 }
 
 async function vpClearAll() {
-  vpStopAudio()
+  stopSpeech()
   try { localStorage.removeItem(VP.key) } catch {}
   try { localStorage.removeItem(VP.prefs) } catch {}
   vpCryptoKeyPromise = null
@@ -16742,17 +16790,17 @@ async function vpLoadManifest() {
     vpManifestPromise = fetch(VP.manifestUrl)
       .then(res => res.ok ? res.json() : null)
       .catch(() => null)
-      .then(data => { if (!data) vpManifestPromise = null; return data })
+      .then(async data => {
+        if (data?.entries) {
+          await vpCachePut('manifest', data)
+          return data
+        }
+        const cached = await vpCacheGet('manifest')
+        vpManifestPromise = null
+        return cached
+      })
   }
   return vpManifestPromise
-}
-
-async function vpTextHash(langBase, text) {
-  if (!crypto?.subtle) return ''
-  const norm = String(text || '').trim().replace(/\s+/g, ' ')
-  const bytes = new TextEncoder().encode(langBase + '|' + norm)
-  const digest = await crypto.subtle.digest('SHA-256', bytes)
-  return [...new Uint8Array(digest)].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
 async function vpDecryptFile(relPath, mime = 'audio/mp4') {
@@ -16797,10 +16845,12 @@ function vpStopAudio() {
   }
 }
 
-function vpWantsPack(base) {
-  if (!vpHasKey() || !crypto?.subtle) return false
+function vpVoice(base) {
+  if (!vpHasKey() || !globalThis.crypto?.subtle) return 'system'
   const prefs = vpLoadPrefs()
-  return base === 'zh' ? prefs.zhVoice !== 'system' : prefs.foreignMode === 'anime'
+  if (base === 'zh') return prefs.zhVoice
+  if (prefs.foreignMode !== 'anime') return 'system'
+  return prefs.zhVoice === 'system' ? 'ganyu' : prefs.zhVoice
 }
 
 function vpUnlockAudio() {
@@ -16828,29 +16878,27 @@ function vpUnlockAudio() {
 }
 
 // 供 toolkit.js 的 speak() 呼叫：回傳 true 表示由加密語音包接手播放；false 表示退回原生語音
-async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '', onPlaybackError) {
-  if (!vpHasKey() || !crypto?.subtle) return false
-  const prefs = vpLoadPrefs()
-  const base = String(lang || 'zh-TW').replace('_', '-').toLowerCase().slice(0, 2)
-  const isZh = base === 'zh'
-  if (isZh && prefs.zhVoice === 'system') return false
-  if (!isZh && prefs.foreignMode !== 'anime') return false
-  const charId = prefs.zhVoice !== 'system' ? prefs.zhVoice : 'ganyu'
-  const manifest = await vpLoadManifest()
-  if (!manifest || mySession !== speechSession) return false
-
-  let segId = voiceKey && manifest.entries?.[voiceKey] ? voiceKey : ''
-  if (!segId) {
-    const lookupText = isZh ? speakableZh(text) || text : String(text || '').trim()
-    const h = await vpTextHash(base, lookupText)
-    if (h && manifest.byHash?.[h]) segId = manifest.byHash[h]
+async function vpTrySpeak(keys, base, button, rate, mySession, charId, onPlaybackError, sample) {
+  let blobs
+  if (sample) {
+    blobs = [sample]
+  } else {
+    const manifest = await vpLoadManifest()
+    if (mySession !== speechSession) return true
+    if (!manifest?.entries) throw new Error('manifest')
+    if (keys.some(id => manifest.entries[id]?.lang !== base || !manifest.entries[id].files?.[charId])) return false
+    blobs = await Promise.all(keys.map(id => vpGetAudioBlob(charId, id, manifest)))
+    await vpAudioUnlock
+    if (mySession !== speechSession) return true
+    if (blobs.some(blob => !blob)) throw new Error('audio')
   }
-  if (!segId || mySession !== speechSession) return false
+  const play = index => vpPlaySegment(blobs[index], charId, keys[index], base, button, rate, mySession,
+    onPlaybackError, index + 1 < keys.length ? () => play(index + 1).catch(onPlaybackError) : null)
+  await play(0)
+  return true
+}
 
-  const blob = await vpGetAudioBlob(charId, segId, manifest)
-  await vpAudioUnlock
-  if (!blob || mySession !== speechSession) return false
-
+async function vpPlaySegment(blob, charId, segId, base, button, rate, mySession, onPlaybackError, next) {
   vpStopAudio()
   const url = URL.createObjectURL(blob)
   vpActiveUrl = url
@@ -16871,7 +16919,11 @@ async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '', on
       speakingButton = null
     }
   }
-  audio.addEventListener('ended', cleanup, options)
+  audio.addEventListener('ended', () => {
+    if (mySession !== speechSession || vpActiveUrl !== url) return
+    if (next) next()
+    else cleanup()
+  }, options)
   audio.addEventListener('error', () => {
     if (!started || mySession !== speechSession || vpActiveUrl !== url) return
     cleanup()
@@ -16883,9 +16935,9 @@ async function vpTrySpeak(text, lang, button, rate, mySession, voiceKey = '', on
     started = true
     window.__vpPlayed = (window.__vpPlayed || []).concat([{ charId, segId, lang: base, rate: audio.playbackRate }])
     return true
-  } catch {
+  } catch (error) {
     cleanup()
-    return false
+    throw error
   }
 }
 
@@ -17016,47 +17068,62 @@ function mountVoicePackSettings(voicePanel, refreshers) {
     packBox.replaceChildren()
     packBox.append(element('p', '專屬導遊語音（甘雨／楓原萬葉）', 'app-muted speech-voice-heading'))
 
+    document.querySelectorAll('.tk-speech').forEach(refreshSpeechSource)
+    const locked = () => { statusEl.textContent = '需要先打開專屬連結' }
+    const group = (name, field, title, choices) => {
+      const zh = field === 'zhVoice'
+      const selected = hasKey ? prefs[field] : 'system'
+      const lang = zh ? 'zh-TW' : 'cs-CZ'
+      const key = zh ? 'phrase-ask-toilet' : 'phrase-ask-toilet-cs'
+      const text = zh ? '請問廁所在哪裡？' : 'Promiňte, kde je prosím toaleta?'
+      const row = element('div', '', 'app-stack vp-choice-group vp-' + name + '-options')
+      row.setAttribute('role', 'group')
+      row.setAttribute('aria-label', title)
+      row.append(element('span', title, 'app-muted'))
+      for (const [val, label] of choices) {
+        const choice = element('div', '', 'vp-choice')
+        const b = element('button', label, 'app-button vp-' + name + '-btn')
+        b.type = 'button'
+        b.dataset[field] = val
+        b.setAttribute('aria-pressed', String(selected === val))
+        b.addEventListener('click', () => {
+          if (!hasKey && val !== 'system') return locked()
+          stopSpeech()
+          vpSavePrefs({ [field]: val })
+          playSfx('tip')
+          draw()
+        })
+        const voice = val === 'anime' ? (prefs.zhVoice === 'kazuha' ? 'kazuha' : 'ganyu') : val
+        const preview = element('button', '', 'app-button vp-preview')
+        preview.type = 'button'
+        preview.dataset.label = '試聽'
+        preview.dataset.preview = name + '-' + val
+        preview.setAttribute('aria-label', '試聽' + label + (zh ? '，中文' : '，捷克語'))
+        preview.append(element('span', '試聽', 'speech-label'))
+        let sample = null
+        if (hasKey && voice !== 'system' && document.getElementById('settings-sheet')?.open) {
+          vpLoadManifest().then(async manifest => {
+            const file = manifest?.entries?.[key]?.files?.[voice]
+            if (!file || !preview.isConnected) return
+            sample = await vpCacheGet(voice + '/' + key) || await vpDecryptFile(file, manifest.mime)
+          }).catch(() => {})
+        }
+        preview.addEventListener('click', () => {
+          if (voice !== 'system' && !vpHasKey()) return locked()
+          statusEl.textContent = ''
+          if (!sample && voice !== 'system') vpAudioUnlock = null
+          speak(text, lang, preview, null, key, { voice, sample })
+        })
+        choice.append(b, preview)
+        row.append(choice)
+      }
+      packBox.append(row)
+    }
+    // 中文語音 3 選 1
+    group('zh', 'zhVoice', '中文語音', [['ganyu', '甘雨（溫柔姐姐）'], ['kazuha', '楓原萬葉（清爽少年）'], ['system', '手機預設']])
+    // 外語朗讀 2 選 1
+    group('foreign', 'foreignMode', '外語朗讀（試聽捷克語）', [['system', '手機原生（預設）'], ['anime', '動漫聲線・' + (prefs.zhVoice === 'kazuha' ? '楓原萬葉' : '甘雨')]])
     if (hasKey) {
-      // 中文語音 3 選 1
-      const zhRow = element('div', '', 'app-stack vp-choice-group')
-      zhRow.append(element('span', '中文語音', 'app-muted'))
-      const zhBtns = element('div', '', 'app-options vp-zh-options')
-      zhBtns.setAttribute('role', 'group')
-      zhBtns.setAttribute('aria-label', '中文語音角色')
-      for (const [val, label] of [['ganyu', '甘雨（溫柔姐姐）'], ['kazuha', '楓原萬葉（清爽少年）'], ['system', '手機預設']]) {
-        const b = element('button', label, 'app-button vp-zh-btn')
-        b.type = 'button'
-        b.dataset.zhVoice = val
-        b.setAttribute('aria-pressed', String(prefs.zhVoice === val))
-        b.addEventListener('click', () => {
-          vpSavePrefs({ zhVoice: val })
-          playSfx('tip')
-          draw()
-        })
-        zhBtns.append(b)
-      }
-      zhRow.append(zhBtns)
-
-      // 外語朗讀 2 選 1
-      const fgRow = element('div', '', 'app-stack vp-choice-group')
-      fgRow.append(element('span', '外語朗讀（捷／德／匈／英）', 'app-muted'))
-      const fgBtns = element('div', '', 'app-options vp-foreign-options')
-      fgBtns.setAttribute('role', 'group')
-      fgBtns.setAttribute('aria-label', '外語朗讀模式')
-      for (const [val, label] of [['system', '手機原生（預設、推薦）'], ['anime', '同款動漫聲線＋大字原文']]) {
-        const b = element('button', label, 'app-button vp-foreign-btn')
-        b.type = 'button'
-        b.dataset.foreignMode = val
-        b.setAttribute('aria-pressed', String(prefs.foreignMode === val))
-        b.addEventListener('click', () => {
-          vpSavePrefs({ foreignMode: val })
-          playSfx('tip')
-          draw()
-        })
-        fgBtns.append(b)
-      }
-      fgRow.append(fgBtns)
-
       // 單角色預載與移除金鑰
       const actRow = element('div', '', 'app-inline vp-actions')
       const preloadBtn = element('button', ':icon(download): 預載目前角色離線語音', 'app-button app-button--primary vp-preload')
@@ -17078,7 +17145,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
         statusEl.textContent = '已移除專屬語音金鑰，恢復為手機預設語音。'
       })
       actRow.append(preloadBtn, removeBtn)
-      packBox.append(zhRow, fgRow, actRow)
+      packBox.append(actRow)
     } else {
       packBox.append(paragraph('目前使用手機預設語音。若有專屬連結（#vk=…），點開一次或貼在下方即可啟用離線動漫導遊聲。', 'app-muted'))
     }
@@ -17114,7 +17181,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
   }
 
   renderVoicePackUI = draw
-  refreshers.push(draw)
+  refreshers.push(() => queueMicrotask(draw))
   draw()
   wrap.append(sfxBox, packBox)
   voicePanel.append(wrap)
@@ -17417,12 +17484,12 @@ function renderLost(body, ctx) {
     chips.append(chip)
   }
   phraseCard.append(chips)
-  for (const p of array(current.phrases)) {
+  for (const [index, p] of array(current.phrases).entries()) {
     const btn = element('button', '', 'phrase-item sf-lost-phrase')
     btn.type = 'button'
     btn.append(element('span', p.zh, 'phrase-zh'), element('span', phraseText(p, lang), 'phrase-local'))
     btn.addEventListener('click', () => {
-      openBig([{ text: phraseText(p, lang), zh: p.zh, lang }], { eyebrow: '緊急求助・' + langName[lang], lang })
+      openBig([{ text: phraseText(p, lang), zh: p.zh, lang, voiceKey: 'lost-' + current.id + '-' + index }], { eyebrow: '緊急求助・' + langName[lang], lang })
     })
     phraseCard.append(btn)
   }
@@ -17579,12 +17646,12 @@ function renderMedicine(body, ctx) {
     chips.append(chip)
   }
   phraseCard.append(chips)
-  for (const p of array(safety.medicine?.phrases)) {
+  for (const [index, p] of array(safety.medicine?.phrases).entries()) {
     const btn = element('button', '', 'phrase-item sf-med-phrase')
     btn.type = 'button'
     btn.append(element('span', p.zh, 'phrase-zh'), element('span', phraseText(p, lang), 'phrase-local'))
     btn.addEventListener('click', () => {
-      openBig([{ text: phraseText(p, lang), zh: p.zh, lang }], { eyebrow: '看診與買藥・' + langName[lang], lang })
+      openBig([{ text: phraseText(p, lang), zh: p.zh, lang, voiceKey: 'med-' + index }], { eyebrow: '看診與買藥・' + langName[lang], lang })
     })
     phraseCard.append(btn)
   }
