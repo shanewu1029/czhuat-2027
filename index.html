@@ -1743,6 +1743,20 @@ select.tk-field { min-height: 52px; }
 .vp-paste-box summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; }
 .vp-key-input { width: 100%; min-height: 48px; }
 
+/* 我走失了（#sos） */
+.sf-sos-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.sf-sos-tag { min-height: 48px; font-size: 18px; }
+.sf-sos-subhead { margin: 4px 0 0; font-size: 18px; font-weight: 800; color: var(--text); }
+.sf-sos-text { min-height: 180px; font-size: 18px; line-height: 1.5; }
+.sf-sos-photo-label { position: relative; overflow: hidden; cursor: pointer; }
+.sf-sos-photo-input { position: absolute; inset: 0; opacity: 0; font-size: 18px; cursor: pointer; }
+.sf-sos-photo-preview { display: grid; gap: 10px; justify-items: start; }
+.sf-sos-photo-thumb { max-width: min(260px, 100%); max-height: 220px; border-radius: 14px; border: 1px solid var(--line); object-fit: cover; }
+.sf-sos-actions { display: grid; gap: 10px; }
+@media (min-width: 600px) {
+  .sf-sos-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 
 
 .app-root {
@@ -3948,6 +3962,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/ibis-praha-old-town.zh-cn.html",
     "mapQuery": "B&B Hotel Prague City Praha",
     "nightLabel": "布拉格 (1/4)",
+    "lat": 50.0916,
+    "lon": 14.4404,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4149,6 +4165,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/ibis-praha-old-town.zh-cn.html",
     "mapQuery": "B&B Hotel Prague City Praha",
     "nightLabel": "布拉格 (2/4)",
+    "lat": 50.0916,
+    "lon": 14.4404,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4308,6 +4326,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/ibis-praha-old-town.zh-cn.html",
     "mapQuery": "B&B Hotel Prague City Praha",
     "nightLabel": "布拉格 (3/4)",
+    "lat": 50.0916,
+    "lon": 14.4404,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4473,6 +4493,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/ibis-praha-old-town.zh-cn.html",
     "mapQuery": "B&B Hotel Prague City Praha",
     "nightLabel": "布拉格 (4/4)",
+    "lat": 50.0916,
+    "lon": 14.4404,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -4631,6 +4653,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/apartments-latran-98-by-lh.cs.html",
     "mapQuery": "Penzion Gardena Český Krumlov",
     "nightLabel": "CK 小鎮 (1/2)",
+    "lat": 48.81033,
+    "lon": 14.32359,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Penzion+Gardena+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
@@ -4777,6 +4801,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/apartments-latran-98-by-lh.cs.html",
     "mapQuery": "Penzion Gardena Český Krumlov",
     "nightLabel": "CK 小鎮 (2/2)",
+    "lat": 48.81033,
+    "lon": 14.32359,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Penzion+Gardena+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
@@ -4903,6 +4929,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (1/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5035,6 +5063,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (2/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5178,6 +5208,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (3/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5320,6 +5352,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (4/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5479,6 +5513,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (5/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5606,6 +5642,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/hu/corvin-center-suites.html",
     "mapQuery": "Prince Apartments Kisfaludy utca Budapest",
     "nightLabel": "布達佩斯 (6/6)",
+    "lat": 47.48819,
+    "lon": 19.07221,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Prince+Apartments+Kisfaludy+utca+Budapest"
    },
    "slots": [
@@ -5780,6 +5818,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.de.html",
     "mapQuery": "Premier Inn Wien City Hauptbahnhof Wien",
     "nightLabel": "維也納 (1/3)",
+    "lat": 48.1835,
+    "lon": 16.381,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -5953,6 +5993,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.de.html",
     "mapQuery": "Premier Inn Wien City Hauptbahnhof Wien",
     "nightLabel": "維也納 (2/3)",
+    "lat": 48.1835,
+    "lon": 16.381,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -6128,6 +6170,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/at/b-amp-b-wien-hbf.de.html",
     "mapQuery": "Premier Inn Wien City Hauptbahnhof Wien",
     "nightLabel": "維也納 (3/3)",
+    "lat": 48.1835,
+    "lon": 16.381,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Premier+Inn+Wien+City+Hauptbahnhof+Wien"
    },
    "slots": [
@@ -6317,6 +6361,8 @@ html.cute-theme.app-root {
     "backupUrl": "https://www.booking.com/hotel/cz/k-k-fenix.zh-tw.html",
     "nightLabel": "布拉格 (末晚)",
     "mapQuery": "B&B Hotel Prague City Praha",
+    "lat": 50.0916,
+    "lon": 14.4404,
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=B%26B+Hotel+Prague+City+Praha"
    },
    "slots": [
@@ -7017,6 +7063,8 @@ html.cute-theme.app-root {
      "h": 720
     }
    ],
+   "lat": 50.08727,
+   "lon": 14.42781,
    "dates": [
     "2027-05-13"
    ],
@@ -7049,6 +7097,8 @@ html.cute-theme.app-root {
      "h": 479
     }
    ],
+   "lat": 50.08702,
+   "lon": 14.42073,
    "dates": [
     "2027-05-13"
    ],
@@ -7081,6 +7131,8 @@ html.cute-theme.app-root {
      "h": 640
     }
    ],
+   "lat": 50.08648,
+   "lon": 14.41144,
    "dates": [
     "2027-05-14"
    ],
@@ -7113,6 +7165,8 @@ html.cute-theme.app-root {
      "h": 626
     }
    ],
+   "lat": 50.09089,
+   "lon": 14.40051,
    "dates": [
     "2027-05-14"
    ],
@@ -7145,6 +7199,8 @@ html.cute-theme.app-root {
      "h": 600
     }
    ],
+   "lat": 50.08627,
+   "lon": 14.40679,
    "dates": [
     "2027-05-14"
    ],
@@ -7177,6 +7233,8 @@ html.cute-theme.app-root {
      "h": 622
     }
    ],
+   "lat": 50.07548,
+   "lon": 14.41416,
    "dates": [
     "2027-05-15"
    ],
@@ -7209,6 +7267,8 @@ html.cute-theme.app-root {
      "h": 484
     }
    ],
+   "lat": 50.06444,
+   "lon": 14.41778,
    "dates": [
     "2027-05-15"
    ],
@@ -7241,6 +7301,8 @@ html.cute-theme.app-root {
      "h": 720
     }
    ],
+   "lat": 50.22503,
+   "lon": 12.88202,
    "dates": [
     "2027-05-16"
    ],
@@ -7273,6 +7335,8 @@ html.cute-theme.app-root {
      "h": 480
     }
    ],
+   "lat": 50.21942,
+   "lon": 12.87266,
    "dates": [
     "2027-05-16"
    ],
@@ -7305,6 +7369,8 @@ html.cute-theme.app-root {
      "h": 540
     }
    ],
+   "lat": 48.81242,
+   "lon": 14.31339,
    "dates": [
     "2027-05-17"
    ],
@@ -7337,6 +7403,8 @@ html.cute-theme.app-root {
      "h": 635
     }
    ],
+   "lat": 48.8127,
+   "lon": 14.3152,
    "dates": [
     "2027-05-18"
    ],
@@ -7369,6 +7437,8 @@ html.cute-theme.app-root {
      "h": 638
     }
    ],
+   "lat": 47.49899,
+   "lon": 19.04369,
    "dates": [
     "2027-05-19"
    ],
@@ -7401,6 +7471,8 @@ html.cute-theme.app-root {
      "h": 529
     }
    ],
+   "lat": 47.50089,
+   "lon": 19.05399,
    "dates": [
     "2027-05-20"
    ],
@@ -7433,6 +7505,8 @@ html.cute-theme.app-root {
      "h": 640
     }
    ],
+   "lat": 47.50273,
+   "lon": 19.05832,
    "dates": [
     "2027-05-20"
    ],
@@ -7465,6 +7539,8 @@ html.cute-theme.app-root {
      "h": 518
     }
    ],
+   "lat": 47.4962,
+   "lon": 19.03957,
    "dates": [
     "2027-05-21"
    ],
@@ -7497,6 +7573,8 @@ html.cute-theme.app-root {
      "h": 640
     }
    ],
+   "lat": 47.50195,
+   "lon": 19.03421,
    "dates": [
     "2027-05-21"
    ],
@@ -7529,6 +7607,8 @@ html.cute-theme.app-root {
      "h": 587
     }
    ],
+   "lat": 47.50218,
+   "lon": 19.03477,
    "dates": [
     "2027-05-21"
    ],
@@ -7561,6 +7641,8 @@ html.cute-theme.app-root {
      "h": 660
     }
    ],
+   "lat": 47.51865,
+   "lon": 19.08238,
    "dates": [
     "2027-05-22"
    ],
@@ -7593,6 +7675,8 @@ html.cute-theme.app-root {
      "h": 638
     }
    ],
+   "lat": 47.51494,
+   "lon": 19.07787,
    "dates": [
     "2027-05-22"
    ],
@@ -7625,6 +7709,8 @@ html.cute-theme.app-root {
      "h": 540
     }
    ],
+   "lat": 47.50712,
+   "lon": 19.04567,
    "dates": [
     "2027-05-24"
    ],
@@ -7657,6 +7743,8 @@ html.cute-theme.app-root {
      "h": 645
     }
    ],
+   "lat": 47.50389,
+   "lon": 19.0448,
    "dates": [
     "2027-05-24"
    ],
@@ -7689,6 +7777,8 @@ html.cute-theme.app-root {
      "h": 450
     }
    ],
+   "lat": 48.20849,
+   "lon": 16.37313,
    "dates": [
     "2027-05-25"
    ],
@@ -7721,6 +7811,8 @@ html.cute-theme.app-root {
      "h": 641
     }
    ],
+   "lat": 48.20651,
+   "lon": 16.36555,
    "dates": [
     "2027-05-25"
    ],
@@ -7753,6 +7845,8 @@ html.cute-theme.app-root {
      "h": 636
     }
    ],
+   "lat": 47.56414,
+   "lon": 13.64943,
    "dates": [
     "2027-05-26"
    ],
@@ -7785,6 +7879,8 @@ html.cute-theme.app-root {
      "h": 374
     }
    ],
+   "lat": 48.18487,
+   "lon": 16.31224,
    "dates": [
     "2027-05-27"
    ],
@@ -7817,6 +7913,8 @@ html.cute-theme.app-root {
      "h": 642
     }
    ],
+   "lat": 48.19152,
+   "lon": 16.3809,
    "dates": [
     "2027-05-27"
    ],
@@ -7849,6 +7947,8 @@ html.cute-theme.app-root {
      "h": 573
     }
    ],
+   "lat": 48.20322,
+   "lon": 16.36911,
    "dates": [
     "2027-05-27"
    ],
@@ -18408,7 +18508,9 @@ function renderEmergency(body, ctx) {
   sos.append(element('h3', ':icon(sos): 緊急撥號（隨時可用）'))
   const euBtn = element('a', ':icon(sos): 歐盟緊急電話（警察／救護／消防）　' + (em.euEmergency || '112'), 'tk-button tk-button--primary sf-big-call')
   euBtn.href = 'tel:' + (em.euEmergency || '112')
-  sos.append(euBtn)
+  const lostHelpBtn = element('a', ':icon(pin): 我走失了・傳位置與地標到 LINE →', 'tk-button tk-button--secondary sf-goto-sos')
+  lostHelpBtn.href = '#sos'
+  sos.append(euBtn, lostHelpBtn)
   if (mofa.phone) {
     const intl = dialNumber(mofa.phoneIntl) || '+886800085095'
     const mofaIntlBtn = element('a', ':icon(phone): ' + (mofa.zh || '外交部緊急聯絡中心') + '（海外撥回）　' + intl, 'tk-button tk-button--secondary sf-call')
@@ -18544,6 +18646,10 @@ function renderLost(body, ctx) {
   const status = tkStatus()
 
   body.append(paragraph('遇到東西不見先別慌，點下面的狀況一步一步跟著做；步驟打勾會自動記在這支手機。', 'tk-muted'))
+
+  const goSos = element('a', ':icon(pin): 人走失了？點這裡傳目前位置與最近地標到 LINE →', 'tk-button tk-button--primary sf-goto-sos')
+  goSos.href = '#sos'
+  body.append(goSos)
 
   // 5 種情境大按鈕
   const grid = element('div', '', 'sf-lost-grid')
@@ -19616,8 +19722,430 @@ function renderPayerSettingsPanel(refreshers) {
   return panel
 }
 
-// 註冊 8 項新工具到 toolList
+// ── 9. 我走失了（#sos）：單次定位＋離線最近地標＋周遭描述＋LINE 分享 ──
+const SOS_TAGS = [
+  '河邊', '橋旁', '教堂', '廣場', '地鐵站口', '電車站', '公車站', '商店街',
+  '公園', '大馬路旁', '小巷子', '石板路坡道', '咖啡廳', '速食店', '商場', '觀光人潮多', '人很少',
+]
+const sosState = {
+  coords: null,
+  acc: null,
+  street: '',
+  tags: new Set(),
+  note: '',
+  photoFile: null,
+  photoUrl: '',
+  customEdited: false,
+  customText: '',
+  lastNominatimAt: 0,
+}
+
+function sosDistanceMeters(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180
+  const dLat = (lat2 - lat1) * rad
+  const dLon = (lon2 - lon1) * rad
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+}
+
+function sosFormatDist(meters) {
+  if (!Number.isFinite(meters)) return ''
+  if (meters < 1000) {
+    const rounded = meters >= 100 ? Math.round(meters / 10) * 10 : Math.max(1, Math.round(meters))
+    return '約 ' + rounded + ' 公尺'
+  }
+  return '約 ' + (meters / 1000).toFixed(1) + ' 公里'
+}
+
+function sosKnownLandmarks() {
+  const list = []
+  const seen = new Set()
+  for (const g of array(data.attractionGuides)) {
+    if (Number.isFinite(g.lat) && Number.isFinite(g.lon) && !seen.has(g.id)) {
+      seen.add(g.id)
+      list.push({ id: g.id, title: g.title, lat: g.lat, lon: g.lon })
+    }
+  }
+  return list
+}
+
+function sosNearestLandmarks(lat, lon, count = 3) {
+  return sosKnownLandmarks()
+    .map(item => {
+      const meters = sosDistanceMeters(lat, lon, item.lat, item.lon)
+      return { ...item, meters, distText: sosFormatDist(meters) }
+    })
+    .sort((a, b) => a.meters - b.meters)
+    .slice(0, count)
+}
+
+function sosTonightHotelDistance(ctx, lat, lon) {
+  const day = ctx?.day
+  if (!day) return null
+  const stay = typeof tonightStay === 'function' ? tonightStay(day) : null
+  let hLat = null, hLon = null, hName = ''
+  if (stay?.source === 'chosen' && Number.isFinite(stay.lat) && Number.isFinite(stay.lon)) {
+    hLat = stay.lat; hLon = stay.lon; hName = stay.name
+  } else if ((!stay || stay.source === 'default') && Number.isFinite(day.hotel?.lat) && Number.isFinite(day.hotel?.lon)) {
+    hLat = day.hotel.lat; hLon = day.hotel.lon; hName = day.hotel.name || stay?.name || '今晚住宿'
+  }
+  if (!Number.isFinite(hLat) || !Number.isFinite(hLon)) return null
+  const meters = sosDistanceMeters(lat, lon, hLat, hLon)
+  return { name: hName, meters, distText: sosFormatDist(meters) }
+}
+
+async function sosReverseGeocode(lat, lon) {
+  if (navigator.onLine === false) return ''
+  const now = Date.now()
+  if (now - sosState.lastNominatimAt < 1100) return sosState.street
+  sosState.lastNominatimAt = now
+  const controller = typeof AbortController === 'function' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), 6000) : 0
+  try {
+    const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat.toFixed(6)) + '&lon=' + encodeURIComponent(lon.toFixed(6)) + '&accept-language=zh-TW,en'
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json' },
+      referrerPolicy: 'strict-origin-when-cross-origin',
+      signal: controller?.signal,
+    })
+    if (!res.ok) return ''
+    const info = await res.json()
+    const addr = info?.address || {}
+    const road = [addr.road || addr.pedestrian || addr.footway || addr.square || addr.attraction || '', addr.house_number || ''].filter(Boolean).join(' ')
+    const area = addr.suburb || addr.neighbourhood || addr.quarter || addr.city_district || ''
+    const city = addr.city || addr.town || addr.village || ''
+    const built = [road, area, city].filter(Boolean).join(', ')
+    return built || String(info?.display_name || '').split(',').slice(0, 3).join(',').trim()
+  } catch {
+    return ''
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+function sosComposeMessage(ctx) {
+  const lines = ['我走失了，請來找我！']
+  if (sosState.coords) {
+    const { lat, lon } = sosState.coords
+    const mapLink = 'https://maps.google.com/?q=' + lat.toFixed(5) + ',' + lon.toFixed(5)
+    const accPart = Number.isFinite(sosState.acc) ? '（精準度約 ' + Math.round(sosState.acc) + ' 公尺）' : ''
+    lines.push('【位置】' + mapLink + accPart)
+    const nearest = sosNearestLandmarks(lat, lon, 3)
+    if (nearest.length) {
+      lines.push('【最近地標】' + nearest.map(x => x.title + '（' + x.distText + '）').join('、'))
+    }
+    const hotel = sosTonightHotelDistance(ctx, lat, lon)
+    if (hotel) lines.push('【離今晚住宿】' + hotel.name + '（' + hotel.distText + '）')
+    if (sosState.street) lines.push('【街名】' + sosState.street)
+  }
+  if (sosState.tags.size) lines.push('【我旁邊有】' + [...sosState.tags].join('、'))
+  const note = sosState.note.trim()
+  if (note) lines.push('【補充】' + note)
+  const liveCtx = tkContext()
+  const ts = liveCtx.simulated ? liveCtx.timestamp : Date.now()
+  const tz = safety.timezone || { europe: 'Europe/Prague', taiwan: 'Asia/Taipei' }
+  const eu = clockAt(ts, tz.europe || europeZone)
+  const tw = clockAt(ts, tz.taiwan || homeZone)
+  lines.push('【時間】當地 ' + eu.time + '／台灣 ' + tw.time)
+  return lines.join('\n')
+}
+
+function renderSos(body, ctx) {
+  body.append(paragraph('先深呼吸不用慌！照著下面 3 步按一下，就能把現在的位置、最近地標和周遭樣子傳到 LINE 請旅伴來找你。', 'tk-muted'))
+
+  // ── 步驟 1：取得現在位置 ──
+  const locCard = element('section', '', 'tk-card tk-stack sf-sos-step')
+  locCard.append(element('h3', '1. 取得現在位置'))
+  const locateBtn = tkButton(':icon(pin): 取得我的位置', 'primary')
+  locateBtn.id = 'sos-locate'
+  locateBtn.classList.add('sf-sos-locate')
+  const locStatus = tkStatus()
+  locStatus.id = 'sos-loc-status'
+  const locHelp = element('div', '', 'tk-note sf-sos-help')
+  locHelp.id = 'sos-loc-help'
+  locHelp.hidden = true
+  const locResult = element('div', '', 'tk-stack sf-sos-result')
+  locResult.id = 'sos-loc-result'
+  locResult.hidden = true
+  locCard.append(
+    locateBtn,
+    paragraph('只在你按下時定位，不會背景追蹤也不會存歷史位置。有網路時，位置會送到 OpenStreetMap 查詢街名。', 'tk-muted'),
+    locStatus,
+    locHelp,
+    locResult
+  )
+  body.append(locCard)
+
+  // ── 步驟 2：周遭描述＋自由補充＋照片 ──
+  const envCard = element('section', '', 'tk-card tk-stack sf-sos-step')
+  envCard.append(element('h3', '2. 選一下你旁邊有什麼（可多選）'))
+  const tagGrid = element('div', '', 'tk-chips sf-sos-tags')
+  tagGrid.setAttribute('role', 'group')
+  tagGrid.setAttribute('aria-label', '周遭環境快選標籤')
+  for (const tag of SOS_TAGS) {
+    const chip = element('button', tag, 'tk-chip sf-sos-tag')
+    chip.type = 'button'
+    chip.dataset.sosTag = tag
+    chip.setAttribute('aria-pressed', String(sosState.tags.has(tag)))
+    chip.addEventListener('click', () => {
+      if (sosState.tags.has(tag)) sosState.tags.delete(tag)
+      else sosState.tags.add(tag)
+      chip.setAttribute('aria-pressed', String(sosState.tags.has(tag)))
+      playSfx('check')
+      sosState.customEdited = false
+      syncMessage()
+    })
+    tagGrid.append(chip)
+  }
+  const noteField = element('label', '', 'ticket-field')
+  const noteInput = element('input', '', 'tk-field sf-sos-note')
+  noteInput.id = 'sos-note'
+  noteInput.type = 'text'
+  noteInput.value = sosState.note
+  noteInput.placeholder = '例如：我在紅色咖啡廳門口（可點鍵盤麥克風用說的）'
+  noteInput.addEventListener('input', () => {
+    sosState.note = noteInput.value
+    sosState.customEdited = false
+    syncMessage()
+  })
+  noteField.append(element('span', '補充一句周遭的樣子（選填）'), noteInput)
+
+  const photoWrap = element('div', '', 'tk-stack sf-sos-photo-wrap')
+  const photoLabel = element('label', '', 'tk-button tk-button--secondary sf-sos-photo-label')
+  const photoInput = element('input', '', 'sf-sos-photo-input')
+  photoInput.id = 'sos-photo-input'
+  photoInput.type = 'file'
+  photoInput.accept = 'image/*'
+  photoInput.setAttribute('capture', 'environment')
+  photoLabel.append(travelSymbol('camera'), element('span', '拍一張周遭照片（選填）'), photoInput)
+  const photoPreviewBox = element('div', '', 'sf-sos-photo-preview')
+  photoPreviewBox.id = 'sos-photo-preview'
+  photoPreviewBox.hidden = true
+  const photoImg = document.createElement('img')
+  photoImg.alt = '周遭環境照片預覽'
+  photoImg.className = 'sf-sos-photo-thumb'
+  const photoClear = tkButton('移除照片', 'secondary')
+  photoClear.id = 'sos-photo-clear'
+  photoPreviewBox.append(photoImg, photoClear)
+
+  const syncPhotoPreview = () => {
+    if (sosState.photoUrl) {
+      photoImg.src = sosState.photoUrl
+      photoPreviewBox.hidden = false
+    } else {
+      photoImg.removeAttribute('src')
+      photoPreviewBox.hidden = true
+    }
+  }
+  photoInput.addEventListener('change', () => {
+    const file = photoInput.files?.[0] || null
+    if (sosState.photoUrl) { try { URL.revokeObjectURL(sosState.photoUrl) } catch {} }
+    sosState.photoFile = file
+    sosState.photoUrl = file ? URL.createObjectURL(file) : ''
+    syncPhotoPreview()
+  })
+  photoClear.addEventListener('click', () => {
+    if (sosState.photoUrl) { try { URL.revokeObjectURL(sosState.photoUrl) } catch {} }
+    sosState.photoFile = null
+    sosState.photoUrl = ''
+    photoInput.value = ''
+    syncPhotoPreview()
+  })
+  syncPhotoPreview()
+  photoWrap.append(photoLabel, photoPreviewBox)
+  envCard.append(tagGrid, noteField, photoWrap)
+  body.append(envCard)
+
+  // ── 步驟 3：檢視並分享到 LINE ──
+  const shareCard = element('section', '', 'tk-card tk-stack sf-sos-step')
+  shareCard.append(element('h3', '3. 確認求助訊息並傳到 LINE'), paragraph('送出前可以直接點進文字框修改內容。', 'tk-muted'))
+  const msgArea = element('textarea', '', 'tk-field sf-sos-text')
+  msgArea.id = 'sos-message'
+  msgArea.rows = 7
+  msgArea.setAttribute('aria-label', '走失求助訊息內容')
+  const rebuildBtn = tkButton('重新套用自動組好的訊息', 'secondary')
+  rebuildBtn.id = 'sos-rebuild'
+  rebuildBtn.hidden = true
+  const shareStatus = tkStatus()
+  shareStatus.id = 'sos-share-status'
+
+  const lineBtn = element('a', ':icon(chat): 傳到 LINE :icon(external):', 'tk-button tk-button--primary sf-sos-line needs-net')
+  lineBtn.id = 'sos-share-line'
+  lineBtn.target = '_blank'
+  lineBtn.rel = 'noopener noreferrer'
+  lineBtn.append(element('span', '需要網路', 'net-badge'))
+
+  const copyBtn = tkButton(':icon(copy): 複製訊息', 'secondary')
+  copyBtn.id = 'sos-copy'
+
+  const actions = element('div', '', 'sf-actions sf-sos-actions')
+  actions.append(lineBtn, copyBtn)
+  shareCard.append(msgArea, rebuildBtn, actions, shareStatus)
+  body.append(shareCard)
+
+  // ── 現場協助：給路人看大字卡 ＋ 打給旅伴／緊急聯絡人 ──
+  const helpCard = element('section', '', 'tk-card tk-stack sf-sos-assist')
+  helpCard.append(element('h3', '現場其他協助'))
+  const showPasserby = tkButton(':icon(chat): 給路人看「我迷路了，請幫我」大字卡', 'secondary')
+  showPasserby.id = 'sos-show-card'
+  showPasserby.addEventListener('click', () => {
+    const lang = langOf[ctx.country] || 'cs'
+    const lostP = array(toolkit.phrases).find(p => p.id === 'emerg-lost')
+    const hereP = array(toolkit.phrases).find(p => p.id === 'ask-here')
+    const lines = []
+    if (lostP) lines.push({ text: phraseText(lostP, lang), zh: lostP.zh + '，請幫幫我', lang, voiceKey: 'phrase-emerg-lost-' + lang })
+    if (hereP) lines.push({ text: phraseText(hereP, lang), zh: hereP.zh, lang, voiceKey: 'phrase-ask-here-' + lang })
+    if (!lines.length) lines.push({ text: 'I am lost. Could you please help me?', zh: '我迷路了，請問可以幫我嗎？', lang: 'en' })
+    openBig(lines, { eyebrow: '向路人求助・' + langName[lang], lang })
+  })
+
+  const personal = readStored(SK.personal, {}).value || {}
+  const cPhone = dialNumber(personal.emergencyContactPhone)
+  const cName = String(personal.emergencyContactName || '').trim()
+  let contactEl
+  if (cPhone) {
+    contactEl = element('a', ':icon(phone): 打給 ' + (cName || '旅伴／緊急聯絡人') + '（' + personal.emergencyContactPhone + '）', 'tk-button tk-button--primary sf-sos-call')
+    contactEl.id = 'sos-call-contact'
+    contactEl.href = 'tel:' + cPhone
+  } else {
+    contactEl = element('a', ':icon(phone): 還沒填緊急聯絡人，前往急難安心卡填寫 →', 'tk-button tk-button--secondary sf-sos-call')
+    contactEl.id = 'sos-call-contact'
+    contactEl.href = '#emergency'
+  }
+  helpCard.append(showPasserby, contactEl)
+  body.append(helpCard)
+
+  // ── 同步函式 ──
+  const syncLineHref = () => {
+    const text = msgArea.value
+    lineBtn.href = 'https://line.me/R/share?text=' + encodeURIComponent(text)
+  }
+
+  const syncMessage = () => {
+    if (!sosState.customEdited) {
+      msgArea.value = sosComposeMessage(ctx)
+      sosState.customText = msgArea.value
+    } else {
+      msgArea.value = sosState.customText
+    }
+    rebuildBtn.hidden = !sosState.customEdited
+    syncLineHref()
+  }
+
+  const renderLocResult = () => {
+    if (!sosState.coords) { locResult.hidden = true; return }
+    const { lat, lon } = sosState.coords
+    const mapUrl = 'https://maps.google.com/?q=' + lat.toFixed(5) + ',' + lon.toFixed(5)
+    const parts = [
+      paragraph('座標：' + lat.toFixed(5) + ', ' + lon.toFixed(5) + (Number.isFinite(sosState.acc) ? '（精準度約 ' + Math.round(sosState.acc) + ' 公尺）' : ''), 'sf-meta sf-sos-coords'),
+    ]
+    const mapBtn = extLink(':icon(pin): 在 Google 地圖查看位置 :icon(external):', mapUrl)
+    if (mapBtn) parts.push(mapBtn)
+    if (sosState.street) parts.push(paragraph('推估街名：' + sosState.street, 'sf-meta sf-sos-street'))
+    const nearest = sosNearestLandmarks(lat, lon, 3)
+    if (nearest.length) {
+      parts.push(element('p', '最近的 3 個已知地標（離線可算）：', 'sf-sos-subhead'))
+      const ul = element('ul', '', 'tk-list sf-sos-landmarks')
+      for (const item of nearest) ul.append(element('li', item.title + '（' + item.distText + '）'))
+      parts.push(ul)
+    }
+    const hotel = sosTonightHotelDistance(ctx, lat, lon)
+    if (hotel) parts.push(paragraph('離今晚住宿（' + hotel.name + '）' + hotel.distText, 'sf-meta sf-sos-hotel-dist'))
+    locResult.replaceChildren(...parts)
+    locResult.hidden = false
+  }
+
+  msgArea.addEventListener('input', () => {
+    sosState.customEdited = true
+    sosState.customText = msgArea.value
+    rebuildBtn.hidden = false
+    syncLineHref()
+  })
+  rebuildBtn.addEventListener('click', () => {
+    sosState.customEdited = false
+    syncMessage()
+  })
+
+  lineBtn.addEventListener('click', async event => {
+    syncLineHref()
+    if (sosState.photoFile && typeof navigator.canShare === 'function' && typeof navigator.share === 'function') {
+      try {
+        if (navigator.canShare({ files: [sosState.photoFile] })) {
+          event.preventDefault()
+          await navigator.share({ title: '我走失了，請來找我', text: msgArea.value, files: [sosState.photoFile] })
+          setStatus(shareStatus, ':icon(check): 已開啟分享選單，請選擇 LINE 傳給旅伴。')
+          return
+        }
+      } catch (err) {
+        if (err?.name === 'AbortError') return
+        // 若系統分享失敗，退回開啟 LINE 分享網址
+        window.open(lineBtn.href, '_blank', 'noopener,noreferrer')
+      }
+    }
+  })
+
+  copyBtn.addEventListener('click', async () => {
+    playSfx('confirm')
+    try {
+      await navigator.clipboard.writeText(msgArea.value)
+      setStatus(shareStatus, ':icon(check): 已複製求助訊息，打開 LINE 直接貼上送出即可！')
+    } catch {
+      msgArea.focus()
+      msgArea.select()
+      setStatus(shareStatus, '請長按上方文字框全選後複製，再貼到 LINE。')
+    }
+  })
+
+  locateBtn.addEventListener('click', () => {
+    playSfx('open')
+    locHelp.hidden = true
+    if (!('geolocation' in navigator)) {
+      setStatus(locStatus, ':icon(warning): 這個瀏覽器不支援定位功能。', true)
+      locHelp.textContent = '沒關係！請直接往下點選周遭環境標籤，寫一句附近招牌或特徵，一樣能傳到 LINE。'
+      locHelp.hidden = false
+      return
+    }
+    locateBtn.disabled = true
+    setStatus(locStatus, ':icon(loading): 正在取得目前位置（最多等待 15 秒）…')
+    navigator.geolocation.getCurrentPosition(
+      async pos => {
+        locateBtn.disabled = false
+        sosState.coords = { lat: pos.coords.latitude, lon: pos.coords.longitude }
+        sosState.acc = pos.coords.accuracy
+        sosState.street = ''
+        sosState.customEdited = false
+        setStatus(locStatus, ':icon(check): 已取得位置並算出最近地標！')
+        renderLocResult()
+        syncMessage()
+        if (navigator.onLine !== false) {
+          const street = await sosReverseGeocode(sosState.coords.lat, sosState.coords.lon)
+          if (street && sosState.coords) {
+            sosState.street = street
+            renderLocResult()
+            if (!sosState.customEdited) syncMessage()
+          }
+        }
+      },
+      err => {
+        locateBtn.disabled = false
+        const denied = err?.code === 1
+        setStatus(locStatus, ':icon(warning): ' + (denied ? '尚未允許定位權限。' : '暫時抓不到 GPS 訊號，請走到室外再試一次。'), true)
+        locHelp.textContent = denied
+          ? '如何開啟定位：iPhone 到「設定 → 隱私權與安全性 → 定位服務 → Safari」選「使用 App 期間」；Android 到「設定 → 位置 → Chrome」允許位置。暫時不想開也沒關係，下面直接選周遭環境一樣可以傳到 LINE！'
+          : '在室內或地下室有時收不到 GPS。請先往下選周遭環境標籤、補充招牌名稱，照樣可以立刻傳到 LINE。'
+        locHelp.hidden = false
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    )
+  })
+
+  renderLocResult()
+  syncMessage()
+}
+
+// 註冊 9 項安心與行前工具到 toolList
 toolList.push(
+  { id: 'sos', name: '我走失了', render: renderSos },
   { id: 'emergency', name: '急難安心卡', render: renderEmergency },
   { id: 'lost', name: '遺失被偷', render: renderLost },
   { id: 'medicine', name: '吃藥提醒', render: renderMedicine },
@@ -19654,6 +20182,7 @@ const APP_PAGES = {
   menu: { title: '點菜單', en: 'ORDER', hint: '查菜色與小費', icon: 'menu', tool: true },
   rate: { title: '匯率', en: 'EXCHANGE', hint: '換算成新台幣', icon: 'rate', tool: true },
   weather: { title: '天氣穿衣', en: 'WEATHER', hint: '今天帶哪件外套', icon: 'weather', tool: true },
+  sos: { title: '我走失了', en: 'I AM LOST', hint: '傳位置、地標與照片到 LINE', icon: 'pin', tool: true },
   emergency: { title: '急難安心卡', en: 'EMERGENCY', hint: '代表處、112 與個人資料', icon: 'shield', tool: true },
   lost: { title: '遺失被偷', en: 'LOST & THEFT', hint: '護照、錢包與行李處理', icon: 'alert', tool: true },
   medicine: { title: '吃藥提醒', en: 'MEDICINE', hint: '每天打勾與看診藥單', icon: 'pill', tool: true },
@@ -19675,7 +20204,7 @@ const APP_GROUPS = [
   { id: 'now', title: '今天', note: '今天去哪、要帶什麼', pages: ['today', 'checks'] },
   { id: 'trip', title: '行程與住宿', note: '全程 19 天（歐洲 17 天 16 夜）與住宿', pages: ['days', 'route', 'stay', 'info'] },
   { id: 'local', title: '當地好幫手', note: '看不懂、找不到的時候', pages: ['nearby', 'phrase', 'translate', 'menu', 'rate', 'weather', 'guides'] },
-  { id: 'safety', title: '安心與緊急', note: '遇到狀況先看這裡', pages: ['emergency', 'lost', 'medicine', 'clock'] },
+  { id: 'safety', title: '安心與緊急', note: '遇到狀況先看這裡', pages: ['sos', 'emergency', 'lost', 'medicine', 'clock'] },
   { id: 'prep', title: '行前準備', note: '出發前一項一項準備好', pages: ['todo', 'packing', 'customs', 'tax'] },
   { id: 'keep', title: '花費與回憶', note: '票券、花費和照片都在這', pages: ['expense', 'tickets', 'memory'] },
 ]
@@ -20691,7 +21220,7 @@ function cuteIcon(name) { return cuteSvg('cute-' + name, 'cute-icon', '0 0 24 24
 const travelTiles = {
   today: 'clock', days: 'tram', route: 'map', nearby: 'pin', phrase: 'chat',
   translate: 'language', menu: 'meal', rate: 'calc', weather: 'weather',
-  guides: 'headphones', expense: 'wallet', memory: 'camera'
+  guides: 'headphones', expense: 'wallet', memory: 'camera', sos: 'sos'
 }
 function cutePageIcon(id) {
   if (travelTiles[id]) return travelSymbol(travelTiles[id])
