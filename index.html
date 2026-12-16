@@ -1857,7 +1857,8 @@ select.tk-field { min-height: 52px; }
   text-decoration: underline;
 }
 
-
+/* 確定版住宿：已確定的狀態（深淺色都用高對比底色） */
+.stay-final-status.is-sure { background: #1f6b3a; border-color: #1f6b3a; color: #fff; }
 
 .app-root {
   color-scheme: dark;
@@ -4317,7 +4318,7 @@ html.cute-theme.app-root {
       "訂房後先問房東可否提早放行李",
       "離 Florenc 巴士站步行約 7 分"
      ],
-     "url": "https://www.booking.com/hotel/cz/b-amp-b-prague-city.zh-tw.html",
+     "url": "https://www.airbnb.com.tw/rooms/1031175823380807093",
      "mapQuery": "Karlín Florenc Praha 8",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Karl%C3%ADn+Florenc+Praha+8"
     },
@@ -4392,7 +4393,7 @@ html.cute-theme.app-root {
     {
      "time": "1700",
      "type": "hotel",
-     "text": "回布拉格公寓自助入住＆梳洗小睡",
+     "text": "回布拉格公寓入住＆梳洗小睡",
      "detail": "搭地鐵 B 線回 Florenc 進房休息，紓解長途飛行疲勞。",
      "points": [
       "先洗澡換裝補水，小睡 1 小時",
@@ -4955,18 +4956,17 @@ html.cute-theme.app-root {
    "country": "CZ",
    "city": "庫倫洛夫（CK 小鎮）",
    "hotel": {
-    "name": "河畔度假村",
-    "url": "https://www.airbnb.com.tw/rooms/6069280",
-    "backup": "Apartmány U zámku",
-    "backupUrl": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
-    "mapQuery": "Český Krumlov Vltava riverfront",
+    "name": "Apartmány U zámku",
+    "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+    "backup": "Muzeon ck",
+    "backupUrl": "https://www.airbnb.com.tw/rooms/22245127",
+    "mapQuery": "Špičák 133, 381 01 Český Krumlov",
     "nightLabel": "CK 小鎮 (1/2)",
-    "lat": 48.81,
-    "lon": 14.321,
-    "area": "Český Krumlov 伏爾塔瓦河畔（舊城步行約 5 分）",
-    "address": "Český Krumlov 伏爾塔瓦河畔（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+    "lat": 48.814607,
+    "lon": 14.312537,
+    "area": "Český Krumlov Špičák（城堡北側）",
+    "address": "Špičák 133, 381 01 Český Krumlov",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
     {
@@ -4999,31 +4999,31 @@ html.cute-theme.app-root {
      "time": "1200",
      "type": "transit",
      "text": "RegioJet 巴士：布拉格 ➔ CK 小鎮",
-     "detail": "已查證有 12:00 直達班次，約 2h 40m（14:40 抵 AN 總站）。",
+     "detail": "已查證有 12:00 直達班次，約 2h 40m；在 Špičák 站下車離住宿最近。",
      "points": [
       "通常於 1 號月台搭車，以看板為準",
-      "下車點依房東確切地址再選站",
-      "抵站後用地圖導航到河畔房源"
+      "買票時確認班次有停 Špičák 站",
+      "沒停就坐到 AN 總站再叫車"
      ],
      "cost": "單程約 €8–11 / 人（需出發前確認）",
      "url": "https://regiojet.com/",
      "mapFrom": "Na Knížecí Bus Station Praha",
-     "mapTo": "Autobusové nádraží Český Krumlov",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Na+Kn%C3%AD%C5%BEec%C3%AD+Bus+Station+Praha&destination=Autobusov%C3%A9+n%C3%A1dra%C5%BE%C3%AD+%C4%8Cesk%C3%BD+Krumlov&travelmode=transit"
+     "mapTo": "Český Krumlov Špičák bus stop",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Na+Kn%C3%AD%C5%BEec%C3%AD+Bus+Station+Praha&destination=%C4%8Cesk%C3%BD+Krumlov+%C5%A0pi%C4%8D%C3%A1k+bus+stop&travelmode=transit"
     },
     {
      "time": "1445",
      "type": "hotel",
-     "text": "用地圖導航抵河畔度假村入住",
-     "detail": "AN 總站下車走 2 分直達，免在老城石板路拉大行李！",
+     "text": "抵達 Apartmány U zámku 入住",
+     "detail": "從 Špičák 站走約 4 分鐘，不用拉行李走石板路。",
      "points": [
-      "大略位置在伏爾塔瓦河畔（舊城旁）",
-      "智慧鎖自助入住，訂房後填確切地址",
+      "地址：Špičák 133",
+      "14:30 後自助入住，先收好入住密碼",
       "換雙平底好走鞋再漫步進老城"
      ],
      "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
-     "mapQuery": "Český Krumlov Vltava riverfront",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+     "mapQuery": "Špičák 133, 381 01 Český Krumlov",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
     },
     {
      "time": "1530",
@@ -5082,20 +5082,20 @@ html.cute-theme.app-root {
     {
      "time": "2130",
      "type": "hotel",
-     "text": "步行返回河畔度假村休息",
-     "detail": "老城走回民宿不到 10 分鐘，徹底享受寧靜小鎮夜。",
+     "text": "步行返回 Apartmány U zámku",
+     "detail": "從老城走回住宿約 10–15 分鐘，享受寧靜小鎮夜。",
      "points": [
       "公寓附廚房可自製隔日簡易早餐",
       "明天繼續睡到 10 點慢活玩！"
      ],
-     "mapQuery": "Český Krumlov Vltava riverfront",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+     "mapQuery": "Špičák 133, 381 01 Český Krumlov",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
     }
    ],
    "rainPlan": "若下午下雨，改參觀埃貢·席勒藝術中心或城堡博物館，並在河畔暖呼呼咖啡館看雨景。",
    "tips": [
     "已查證 RegioJet 12:00 有直達班次，睡到 10:00 再出門，抵達 CK 剛好直接進房免寄行李。",
-    "CK 老城多為鵝卵石路，務必在 Špičák 站下車步行約 4 分即達 Apartmány U zámku，免拖行李走石板路。"
+    "CK 老城多為鵝卵石路，在 Špičák 站下車走約 4 分鐘就到 Apartmány U zámku，免拖行李走石板路。"
    ]
   },
   {
@@ -5106,18 +5106,17 @@ html.cute-theme.app-root {
    "country": "CZ",
    "city": "庫倫洛夫（CK 小鎮）",
    "hotel": {
-    "name": "河畔度假村",
-    "url": "https://www.airbnb.com.tw/rooms/6069280",
-    "backup": "Apartmány U zámku",
-    "backupUrl": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
-    "mapQuery": "Český Krumlov Vltava riverfront",
+    "name": "Apartmány U zámku",
+    "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+    "backup": "Muzeon ck",
+    "backupUrl": "https://www.airbnb.com.tw/rooms/22245127",
+    "mapQuery": "Špičák 133, 381 01 Český Krumlov",
     "nightLabel": "CK 小鎮 (2/2)",
-    "lat": 48.81,
-    "lon": 14.321,
-    "area": "Český Krumlov 伏爾塔瓦河畔（舊城步行約 5 分）",
-    "address": "Český Krumlov 伏爾塔瓦河畔（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+    "lat": 48.814607,
+    "lon": 14.312537,
+    "area": "Český Krumlov Špičák（城堡北側）",
+    "address": "Špičák 133, 381 01 Český Krumlov",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
    },
    "slots": [
     {
@@ -5129,8 +5128,8 @@ html.cute-theme.app-root {
       "在河畔花園享早茶或去老城吃早餐",
       "穿平底好走鞋漫步紅瓦小鎮"
      ],
-     "mapQuery": "Český Krumlov Vltava riverfront",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+     "mapQuery": "Špičák 133, 381 01 Český Krumlov",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
     },
     {
      "time": "1100",
@@ -5186,14 +5185,14 @@ html.cute-theme.app-root {
     {
      "time": "1730",
      "type": "hotel",
-     "text": "回河畔度假村小憩＆預先打包行李",
+     "text": "回 Apartmány U zámku 小憩＆打包行李",
      "detail": "明天搭 11:30 專車去布達佩斯，趁傍晚先收好大行李。",
      "points": [
       "核對明天 CK Shuttle 預約確認信",
       "確認是否須準備現金尾款給司機"
      ],
-     "mapQuery": "Český Krumlov Vltava riverfront",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+     "mapQuery": "Špičák 133, 381 01 Český Krumlov",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
     },
     {
      "time": "1900",
@@ -5213,7 +5212,7 @@ html.cute-theme.app-root {
     {
      "time": "2100",
      "type": "sight",
-     "text": "告別 CK 最後夜拍・步回河畔房源",
+     "text": "告別 CK 最後夜拍・步回住宿",
      "detail": "吃飽散步再看一眼彩繪塔河畔倒影，回房一夜好眠。",
      "points": [
       "小鎮夜晚安靜安全，步回房源近",
@@ -5226,7 +5225,7 @@ html.cute-theme.app-root {
    "rainPlan": "雨天買彩繪塔＋博物館聯票，加購城堡室內導覽路線（週二開放），下午改室內咖啡館放空。",
    "tips": [
     "Šatlava 地窖餐廳沒訂位幾乎吃不到，2027/4 月務必提早預約 19:00 時段。",
-    "明天 CK Shuttle 會直接開到 Apartmány U zámku（Špičák 133）門口接人，超輕鬆。"
+    "明天 CK Shuttle 會到 Apartmány U zámku（Špičák 133）門口接人，預約時請給這個地址。"
    ]
   },
   {
@@ -5237,18 +5236,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "布達佩斯",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (1/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5260,8 +5258,8 @@ html.cute-theme.app-root {
       "檢查房內物品無遺漏再鎖門退房",
       "11:15 前於約定接送點等候專車"
      ],
-     "mapQuery": "Český Krumlov Vltava riverfront",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C4%8Cesk%C3%BD+Krumlov+Vltava+riverfront"
+     "mapQuery": "Špičák 133, 381 01 Český Krumlov",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
     },
     {
      "time": "1130",
@@ -5276,8 +5274,8 @@ html.cute-theme.app-root {
      "cost": "約 €65–85 / 人（2026/12 鎖定預訂）",
      "url": "https://www.ckshuttle.cz/",
      "mapFrom": "Český Krumlov",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=%C4%8Cesk%C3%BD+Krumlov&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=%C4%8Cesk%C3%BD+Krumlov&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     },
     {
      "time": "1430",
@@ -5293,16 +5291,16 @@ html.cute-theme.app-root {
     {
      "time": "1800",
      "type": "hotel",
-     "text": "抵布達佩斯中心公寓入住",
-     "detail": "連住 6 晚中段基地！附廚房洗衣機，立刻把衣服丟去洗。",
+     "text": "抵達 ELIZA Rooms 入住",
+     "detail": "連住 6 晚中段基地！公寓有廚房，離 Corvin-negyed 地鐵站很近。",
      "points": [
-      "大略位置在市中心（訂房後填地址）",
-      "密碼鑰匙盒入住，附洗衣機與空調",
+      "地址：Kisfaludy utca 18-20",
+      "自助入住，入住方式以訂房通知為準",
       "接下來 6 晚完全免換房超輕鬆"
      ],
-     "url": "https://www.booking.com/hotel/hu/mango.zh-tw.html",
-     "mapQuery": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+     "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
+     "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
      "time": "1915",
@@ -5330,9 +5328,9 @@ html.cute-theme.app-root {
      ],
      "cost": "約 6,300 HUF / 人（15 日券，需確認）",
      "url": "https://bkk.hu/en/tickets-and-passes/",
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Széchenyi Lánchíd Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Sz%C3%A9chenyi+L%C3%A1nch%C3%ADd+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Sz%C3%A9chenyi+L%C3%A1nch%C3%ADd+Budapest&travelmode=transit"
     },
     {
      "time": "2050",
@@ -5350,14 +5348,14 @@ html.cute-theme.app-root {
     {
      "time": "2200",
      "type": "hotel",
-     "text": "用地圖導航返市中心公寓休息",
+     "text": "用地圖導航返 ELIZA Rooms休息",
      "detail": "搭 24 小時營運的 4/6 號黃色電車輕鬆回公寓，晾衣服睡覺。",
      "points": [
       "市中心深夜電車與公車班次密集",
       "明天繼續睡到 10:15 慢遊佩斯！"
      ],
-     "mapQuery": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+     "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     }
    ],
    "rainPlan": "若抵達下雨，取消河岸散步，改逛 Corvin Plaza 美食街吃熱食、回公寓洗衣服早點休息。",
@@ -5374,18 +5372,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "布達佩斯",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (2/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5404,12 +5401,12 @@ html.cute-theme.app-root {
      "text": "搭地鐵或電車往中央大市場（約 15 分）",
      "detail": "搭藍線 M3 至 Kálvin tér，再步行 5 分即達。",
      "points": [
-      "依房源確切位置用地圖導航出發",
+      "從 Corvin-negyed 站出發最方便",
       "全程刷布達佩斯多日交通券"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Nagycsarnok Central Market Hall Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Nagycsarnok+Central+Market+Hall+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Nagycsarnok+Central+Market+Hall+Budapest&travelmode=transit"
     },
     {
      "time": "1145",
@@ -5497,15 +5494,15 @@ html.cute-theme.app-root {
     {
      "time": "2100",
      "type": "transit",
-     "text": "用地圖導航搭車返回市中心公寓",
-     "detail": "晚餐後用地圖導航搭夜間電車或地鐵回布達佩斯市中心公寓。",
+     "text": "用地圖導航搭車返回 ELIZA Rooms",
+     "detail": "晚餐後用地圖導航搭夜間電車或地鐵回 ELIZA Rooms。",
      "points": [
       "市中心夜間電車密集，免走遠路",
       "明天重頭戲是夜景，可睡到 10:30！"
      ],
      "mapFrom": "Oktogon Budapest",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Oktogon+Budapest&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Oktogon+Budapest&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     }
    ],
    "rainPlan": "中央市場與聖伊什特萬聖殿全在室內超耐雨；若雨大瓦采街改逛 Westend 商場或菸草街會堂。",
@@ -5522,18 +5519,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "布達佩斯",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (3/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5555,9 +5551,9 @@ html.cute-theme.app-root {
       "用地圖導航至 Deák 站轉 16 號公車",
       "於 Dísz tér 下車即城堡區核心"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Dísz tér Buda Castle Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=D%C3%ADsz+t%C3%A9r+Buda+Castle+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=D%C3%ADsz+t%C3%A9r+Buda+Castle+Budapest&travelmode=transit"
     },
     {
      "time": "1230",
@@ -5644,15 +5640,15 @@ html.cute-theme.app-root {
     {
      "time": "2145",
      "type": "transit",
-     "text": "16 號公車轉市區交通返房源（約 30 分）",
+     "text": "16 號公車轉市區交通返公寓（約 30 分）",
      "detail": "搭 16 號公車下山至 Deák Ferenc tér 轉 M3 藍線回公寓。",
      "points": [
       "免走暗路下山，公車直達市區",
       "明天睡到 10:15 再去泡宮殿溫泉！"
      ],
      "mapFrom": "Halászbástya Budapest",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hal%C3%A1szb%C3%A1stya+Budapest&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hal%C3%A1szb%C3%A1stya+Budapest&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     }
    ],
    "rainPlan": "下雨可直接參觀布達皇宮內的匈牙利國家美術館、馬加什教堂室內，或岩石醫院核掩體博物館。",
@@ -5669,18 +5665,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "布達佩斯",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (4/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5699,12 +5694,12 @@ html.cute-theme.app-root {
      "text": "搭地鐵轉百年黃線 M1 至溫泉",
      "detail": "車程約 25 分，出 Széchenyi fürdő 站大門就在眼前。",
      "points": [
-      "依房源位置轉乘百年黃線 M1",
+      "M3 到 Deák 站轉百年黃線 M1",
       "搭往 Mexikói út 方向至溫泉站"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Széchenyi fürdő Metro Station Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Sz%C3%A9chenyi+f%C3%BCrd%C5%91+Metro+Station+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Sz%C3%A9chenyi+f%C3%BCrd%C5%91+Metro+Station+Budapest&travelmode=transit"
     },
     {
      "time": "1200",
@@ -5754,14 +5749,14 @@ html.cute-theme.app-root {
     {
      "time": "1800",
      "type": "hotel",
-     "text": "回市中心公寓洗泳衣＆小憩",
+     "text": "回 ELIZA Rooms洗泳衣＆小憩",
      "detail": "搭 M1 轉 M3 回公寓把濕泳衣丟洗衣機，換裝休息一下。",
      "points": [
       "泡湯完容易睏，小休 1 小時充電",
       "晚上再去猶太區感受熱鬧夜生活"
      ],
-     "mapQuery": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+     "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
      "time": "1945",
@@ -5772,9 +5767,9 @@ html.cute-theme.app-root {
       "目標 Kazinczy utca 街區",
       "20:30 前進廢墟酒吧可避長排隊"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Blaha Lujza tér Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Blaha+Lujza+t%C3%A9r+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Blaha+Lujza+t%C3%A9r+Budapest&travelmode=transit"
     },
     {
      "time": "2000",
@@ -5808,15 +5803,15 @@ html.cute-theme.app-root {
     {
      "time": "2230",
      "type": "transit",
-     "text": "用地圖導航返回市中心公寓休息",
+     "text": "用地圖導航返回 ELIZA Rooms休息",
      "detail": "布達佩斯市中心夜間電車班次密集，用地圖導航回公寓安心好眠。",
      "points": [
       "明天聖安德烈輕鬆玩，10:15 起床",
       "記得確認明天 H5 補票方式"
      ],
      "mapFrom": "Szimpla Kert Budapest",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Szimpla+Kert+Budapest&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Szimpla+Kert+Budapest&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     }
    ],
    "rainPlan": "雨中泡塞切尼戶外熱溫泉反而超有氣氛（室內更有 15 池）；英雄廣場雨大可改參觀美術博物館。",
@@ -5833,18 +5828,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "聖安德烈（布達佩斯當日來回）",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (5/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5929,20 +5923,20 @@ html.cute-theme.app-root {
     {
      "time": "1900",
      "type": "transit",
-     "text": "搭電車返回市中心公寓（約 20 分）",
-     "detail": "從瑪格麗特橋搭電車用地圖導航返回市中心公寓，輕鬆清冰箱洗衣。",
+     "text": "搭電車返回 ELIZA Rooms（約 20 分）",
+     "detail": "從瑪格麗特橋搭電車用地圖導航返回 ELIZA Rooms，輕鬆清冰箱洗衣。",
      "points": [
-      "依房源確切地址用地圖導航回房",
+      "4/6 號電車到 Corvin-negyed 站下車",
       "今晚輕鬆清冰箱順便最後洗衣"
      ],
      "mapFrom": "Margitsziget Budapest",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Margitsziget+Budapest&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Margitsziget+Budapest&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     },
     {
      "time": "1930",
      "type": "meal",
-     "text": "晚餐：市中心公寓清冰箱自炊",
+     "text": "晚餐：公寓清冰箱自炊",
      "detail": "把冰箱食材煮光光、把衣服再洗一輪，省錢又能早點放鬆。",
      "points": [
       "明天是布達佩斯最後華麗壓軸日",
@@ -5965,18 +5959,17 @@ html.cute-theme.app-root {
    "country": "HU",
    "city": "布達佩斯",
    "hotel": {
-    "name": "布達佩斯中心公寓@市中心",
-    "url": "https://www.airbnb.com.tw/rooms/597554208627266368",
+    "name": "ELIZA Rooms",
+    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
     "backup": "Little Americas NW Apartments",
     "backupUrl": "https://www.booking.com/hotel/hu/little-americas-north-west.zh-tw.html",
-    "mapQuery": "Budapest city centre Pest",
+    "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
     "nightLabel": "布達佩斯 (6/6)",
-    "lat": 47.495,
-    "lon": 19.07,
-    "area": "Budapest 市中心（佩斯區）",
-    "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+    "lat": 47.4882,
+    "lon": 19.0723,
+    "area": "Budapest 第 8 區（Corvin-negyed 地鐵站附近）",
+    "address": "Kisfaludy utca 18-20, 1082 Budapest",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
    },
    "slots": [
     {
@@ -5998,9 +5991,9 @@ html.cute-theme.app-root {
       "出站即見超宏偉歌德式國會大廈",
       "先在自由廣場周邊簡單吃午餐"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Kossuth Lajos tér Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Kossuth+Lajos+t%C3%A9r+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Kossuth+Lajos+t%C3%A9r+Budapest&travelmode=transit"
     },
     {
      "time": "1210",
@@ -6084,8 +6077,8 @@ html.cute-theme.app-root {
       "明天 11:40 搭高鐵去維也納，輕鬆！",
       "確認明天火車票與發車站（Keleti）"
      ],
-     "mapQuery": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+     "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
      "time": "1945",
@@ -6096,9 +6089,9 @@ html.cute-theme.app-root {
       "報到地點：佩斯側 Dock 7 碼頭",
       "提早 15 分鐘登船搶上層好視野"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Legenda City Cruises Dock 7 Budapest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Legenda+City+Cruises+Dock+7+Budapest&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Legenda+City+Cruises+Dock+7+Budapest&travelmode=transit"
     },
     {
      "time": "2015",
@@ -6126,8 +6119,8 @@ html.cute-theme.app-root {
       "檢查冰箱與洗衣機免遺留衣物"
      ],
      "mapFrom": "Legenda City Cruises Dock 7 Budapest",
-     "mapTo": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Legenda+City+Cruises+Dock+7+Budapest&destination=Budapest+city+centre+Pest&travelmode=transit"
+     "mapTo": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Legenda+City+Cruises+Dock+7+Budapest&destination=Kisfaludy+utca+18-20%2C+1082+Budapest&travelmode=transit"
     }
    ],
    "rainPlan": "國會大廈與紐約咖啡館全在室內，Legenda 遊船具全景玻璃船艙，下雨依然照常開船好拍！",
@@ -6144,18 +6137,17 @@ html.cute-theme.app-root {
    "country": "AT",
    "city": "維也納",
    "hotel": {
-    "name": "Leibniz Flats 公寓 18",
-    "url": "https://www.airbnb.com.tw/rooms/1457250712060466084",
+    "name": "Habyt Vienna Aparthotel",
+    "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
     "backup": "limehome Vienna Favoritenstraße",
     "backupUrl": "https://www.booking.com/hotel/at/limehome-vienna-favoritenstr.zh-tw.html",
-    "mapQuery": "Leibnizgasse 1100 Wien",
+    "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
     "nightLabel": "維也納 (1/3)",
-    "lat": 48.176,
-    "lon": 16.377,
-    "area": "1100 Wien – Favoriten（Leibnizgasse／U1 Reumannplatz 一帶）",
-    "address": "1100 Wien – Favoriten（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+    "lat": 48.224427,
+    "lon": 16.392832,
+    "area": "1020 Wien – Nordbahnviertel（Praterstern 站北邊）",
+    "address": "Bruno-Marek-Allee 26, 1020 Wien",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
    },
    "slots": [
     {
@@ -6167,8 +6159,8 @@ html.cute-theme.app-root {
       "檢查洗衣機、冰箱與浴室無遺留",
       "依指示歸還公寓鑰匙再出發"
      ],
-     "mapQuery": "Budapest city centre Pest",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Budapest+city+centre+Pest"
+     "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
      "time": "1055",
@@ -6179,9 +6171,9 @@ html.cute-theme.app-root {
       "行李多建議 2 人叫 Bolt 約 10 分",
       "若訂 RegioJet 請確認發車站別"
      ],
-     "mapFrom": "Budapest city centre Pest",
+     "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Budapest-Keleti pályaudvar",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Budapest+city+centre+Pest&destination=Budapest-Keleti+p%C3%A1lyaudvar&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Budapest-Keleti+p%C3%A1lyaudvar&travelmode=transit"
     },
     {
      "time": "1140",
@@ -6202,33 +6194,33 @@ html.cute-theme.app-root {
     {
      "time": "1425",
      "type": "hotel",
-     "text": "抵維也納車站➔用地圖導航至 Leibniz Flats 公寓 18",
-     "detail": "抵達剛好近入住時間！放完行李在車站順買市區交通券。",
+     "text": "搭 O 線電車到 Habyt Vienna 入住",
+     "detail": "中央車站搭 O 線電車約 25 分到 Bruno-Marek-Allee，走幾步就到飯店。",
      "points": [
-      "區域：1100 Wien Favoriten（大略）",
-      "可搭 U1 一站至 Reumannplatz 再走",
-      "手機密碼鎖自助入住（訂房後填址）"
+      "地址：Bruno-Marek-Allee 26",
+      "24 小時大廳櫃台，先辦入住放行李",
+      "先在車站買好市區交通券再上車"
      ],
      "cost": "市區交通券約 €14–19（需確認）",
-     "url": "https://www.booking.com/hotel/at/premier-inn-wien-city-hauptbahnhof.zh-cn.html",
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     },
     {
-     "time": "1510",
+     "time": "1525",
      "type": "transit",
-     "text": "地鐵 U1 往市中心聖斯德望（約 8 分）",
-     "detail": "中央車站搭紅線 U1 坐 3 站直達大教堂！",
+     "text": "地鐵 U1 往市中心聖斯德望（約 20 分）",
+     "detail": "搭 O 線電車或步行到 Praterstern 站，轉紅線 U1 坐 3 站到大教堂。",
      "points": [
-      "搭往 Leopoldau 方向",
+      "U1 搭往市中心方向",
       "出站抬頭就是維也納地標大教堂"
      ],
-     "mapFrom": "Südtiroler Platz Hauptbahnhof Wien",
+     "mapFrom": "Bruno-Marek-Allee 26, 1020 Wien",
      "mapTo": "Stephansplatz Wien",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=S%C3%BCdtiroler+Platz+Hauptbahnhof+Wien&destination=Stephansplatz+Wien&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Bruno-Marek-Allee+26%2C+1020+Wien&destination=Stephansplatz+Wien&travelmode=transit"
     },
     {
-     "time": "1520",
+     "time": "1545",
      "type": "sight",
      "text": "聖斯德望主教座堂＆格拉本大街",
      "detail": "欣賞哥德大教堂與黑死病紀念柱，漫步超華麗老城名品街。",
@@ -6242,7 +6234,7 @@ html.cute-theme.app-root {
      "guideId": "stephens-cathedral"
     },
     {
-     "time": "1630",
+     "time": "1645",
      "type": "sight",
      "text": "霍夫堡皇宮＆人民公園 5 月玫瑰",
      "detail": "逛哈布斯堡冬宮英雄廣場，5 月正好遇見免費盛開玫瑰園！",
@@ -6272,40 +6264,40 @@ html.cute-theme.app-root {
     {
      "time": "1945",
      "type": "transit",
-     "text": "地鐵 U1 返回中央車站（約 8 分）",
-     "detail": "從 Stephansplatz 搭紅線 U1 回 Hauptbahnhof。",
+     "text": "地鐵 U1 返回 Praterstern 站（約 5 分）",
+     "detail": "從 Stephansplatz 搭紅線 U1 坐 3 站到 Praterstern。",
      "points": [
-      "順路在車站超市買明天早班車早餐",
+      "搭往 Leopoldau 方向",
       "明天唯一早起去哈修塔特，早點睡"
      ],
      "mapFrom": "Stephansplatz Wien",
-     "mapTo": "Wien Hauptbahnhof Wien",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Stephansplatz+Wien&destination=Wien+Hauptbahnhof+Wien&travelmode=transit"
+     "mapTo": "Praterstern Wien",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Stephansplatz+Wien&destination=Praterstern+Wien&travelmode=transit"
     },
     {
      "time": "2000",
      "type": "shop",
-     "text": "中央車站 Interspar 超市買早車早餐",
-     "detail": "買好明天 06:55 火車上吃的麵包牛奶，並確認 €8 渡輪現金。",
+     "text": "Praterstern 站超市買明天早餐",
+     "detail": "買麵包、水果和水，明早帶上火車吃。",
      "points": [
-      "5/27 是國定假日，這間超市仍會開",
+      "營業時間出發前確認",
       "備妥歐元零錢 €8/人給明天渡輪用"
      ],
      "cost": "約 NT$150–250 / 人",
-     "mapQuery": "INTERSPAR pronto Wien Hauptbahnhof",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=INTERSPAR+pronto+Wien+Hauptbahnhof"
+     "mapQuery": "Praterstern Wien supermarket",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Praterstern+Wien+supermarket"
     },
     {
      "time": "2045",
      "type": "hotel",
-     "text": "Leibniz Flats 公寓 18 休息・設 06:15 鬧鐘",
-     "detail": "住車站旁走 4 分鐘就是最大本錢，明早火車上再補眠 3 小時！",
+     "text": "Habyt Vienna 休息・設 05:45 鬧鐘",
+     "detail": "明天 06:10 要出門搭電車去中央車站，火車上可以再補眠 3 小時。",
      "points": [
       "把 ÖBB 早鳥票與現金 €8 放小包",
       "帶件防風外套應付山區湖畔溫差"
      ],
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     }
    ],
    "rainPlan": "下午若下雨，直接進霍夫堡茜茜博物館、奧地利國家圖書館大廳，或去中央咖啡館躲雨喝咖啡。",
@@ -6322,29 +6314,32 @@ html.cute-theme.app-root {
    "country": "AT",
    "city": "哈修塔特（維也納當日來回）",
    "hotel": {
-    "name": "Leibniz Flats 公寓 18",
-    "url": "https://www.airbnb.com.tw/rooms/1457250712060466084",
+    "name": "Habyt Vienna Aparthotel",
+    "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
     "backup": "limehome Vienna Favoritenstraße",
     "backupUrl": "https://www.booking.com/hotel/at/limehome-vienna-favoritenstr.zh-tw.html",
-    "mapQuery": "Leibnizgasse 1100 Wien",
+    "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
     "nightLabel": "維也納 (2/3)",
-    "lat": 48.176,
-    "lon": 16.377,
-    "area": "1100 Wien – Favoriten（Leibnizgasse／U1 Reumannplatz 一帶）",
-    "address": "1100 Wien – Favoriten（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+    "lat": 48.224427,
+    "lon": 16.392832,
+    "area": "1020 Wien – Nordbahnviertel（Praterstern 站北邊）",
+    "address": "Bruno-Marek-Allee 26, 1020 Wien",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
    },
    "slots": [
     {
-     "time": "0615",
+     "time": "0545",
      "type": "note",
-     "text": "起床・輕裝走 4 分去搭早班火車",
-     "detail": "全趟唯一一日遊早起例外！住車站旁 06:35 出門就好，車上補眠。",
+     "text": "起床・06:10 出門搭車去中央車站",
+     "detail": "全趟唯一早起日！O 線電車約 25 分到中央車站，上火車再補眠。",
      "points": [
-      "帶上昨晚買的麵包在火車上吃",
-      "必帶歐元現金 €8/人與防風外套"
-     ]
+      "06:10 前出門，06:40 左右到車站",
+      "趕不上電車就叫 Bolt 或計程車",
+      "帶昨晚買的麵包和歐元現金 €8/人"
+     ],
+     "mapFrom": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapTo": "Wien Hauptbahnhof Wien",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Bruno-Marek-Allee+26%2C+1020+Wien&destination=Wien+Hauptbahnhof+Wien&travelmode=transit"
     },
     {
      "time": "0655",
@@ -6468,7 +6463,7 @@ html.cute-theme.app-root {
      "text": "返抵維也納中央車站吃晚餐",
      "detail": "直接在車站美食街吃熱麵、烤肉捲或肉餅麵包，免再搭車！",
      "points": [
-      "吃飽搭 U1 一站或步行回 Favoriten",
+      "吃飽搭 O 線電車約 25 分回飯店",
       "順手確認明天假日營業的麵包店"
      ],
      "cost": "約 NT$250–400 / 人（€7–12）",
@@ -6478,19 +6473,19 @@ html.cute-theme.app-root {
     {
      "time": "2100",
      "type": "hotel",
-     "text": "回 Leibniz Flats 公寓 18 休息・註冊歌劇帳號",
+     "text": "回 Habyt Vienna 休息・註冊歌劇帳號",
      "detail": "睡前註冊好歌劇院帳號，明早 10:00 躺床上搶站票就好！",
      "points": [
       "明天可睡到 09:50 在床上搶票！",
       "把星宇訂位代號也先備在手機裡"
      ],
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     }
    ],
    "rainPlan": "若起霧看不到湖景，改參加全室內的「哈修塔特千年鹽礦導覽」（有礦工溜滑梯超好玩）或世界遺產博物館。",
    "tips": [
-    "早起原因：哈修塔特單程火車接渡輪約 3 小時 40 分，若 10 點起床 14:35 才登岸、離纜車 18:00 休園只剩 3.5 小時太趕；住車站旁走 4 分上車可在火車上補眠 3 小時。",
+    "早起原因：哈修塔特單程火車接渡輪約 3 小時 40 分，太晚出發會趕不上纜車；Habyt 到中央車站約 25 分，所以 06:10 就要出門，火車上可補眠 3 小時。",
     "渡輪只收現金 €4 單程 / €8 來回，務必備好歐元零錢。"
    ]
   },
@@ -6502,18 +6497,17 @@ html.cute-theme.app-root {
    "country": "AT",
    "city": "維也納",
    "hotel": {
-    "name": "Leibniz Flats 公寓 18",
-    "url": "https://www.airbnb.com.tw/rooms/1457250712060466084",
+    "name": "Habyt Vienna Aparthotel",
+    "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
     "backup": "limehome Vienna Favoritenstraße",
     "backupUrl": "https://www.booking.com/hotel/at/limehome-vienna-favoritenstr.zh-tw.html",
-    "mapQuery": "Leibnizgasse 1100 Wien",
+    "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
     "nightLabel": "維也納 (3/3)",
-    "lat": 48.176,
-    "lon": 16.377,
-    "area": "1100 Wien – Favoriten（Leibnizgasse／U1 Reumannplatz 一帶）",
-    "address": "1100 Wien – Favoriten（大略位置，訂房後請填入確切地址）",
-    "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+    "lat": 48.224427,
+    "lon": 16.392832,
+    "area": "1020 Wien – Nordbahnviertel（Praterstern 站北邊）",
+    "address": "Bruno-Marek-Allee 26, 1020 Wien",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
    },
    "slots": [
     {
@@ -6533,31 +6527,31 @@ html.cute-theme.app-root {
     {
      "time": "1100",
      "type": "meal",
-     "text": "早餐：中央車站麵包店（假日照開）",
-     "detail": "今天是奧地利國定假日，車站內麵包店與超市照常營業！",
+     "text": "早餐：Praterstern 站麵包店",
+     "detail": "今天是國定假日，車站裡的店比較可能有開（營業時間出發前確認）。",
      "points": [
       "市區一般商店公休，皇宮景點照開",
       "買個可頌配咖啡邊吃邊去搭地鐵"
      ],
      "cost": "約 NT$150–250 / 人",
-     "mapQuery": "Wien Hauptbahnhof Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wien+Hauptbahnhof+Wien"
+     "mapQuery": "Praterstern Wien bakery",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Praterstern+Wien+bakery"
     },
     {
      "time": "1120",
      "type": "transit",
-     "text": "地鐵 U1 轉 U4 往美泉宮（約 25 分）",
-     "detail": "搭紅線 U1 至 Karlsplatz 轉綠線 U4 抵美泉宮。",
+     "text": "地鐵 U1 轉 U4 往美泉宮（約 35–40 分）",
+     "detail": "Praterstern 搭紅線 U1 至 Karlsplatz 轉綠線 U4 到美泉宮。",
      "points": [
       "國定假日地鐵採假日班表稍留意",
       "出站走 5 分即見鵝黃美泉宮前院"
      ],
-     "mapFrom": "Wien Hauptbahnhof Wien",
+     "mapFrom": "Praterstern Wien",
      "mapTo": "Schloss Schönbrunn Wien",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Wien+Hauptbahnhof+Wien&destination=Schloss+Sch%C3%B6nbrunn+Wien&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Praterstern+Wien&destination=Schloss+Sch%C3%B6nbrunn+Wien&travelmode=transit"
     },
     {
-     "time": "1150",
+     "time": "1200",
      "type": "sight",
      "text": "美泉宮免費皇家花園＆凱旋門",
      "detail": "免費暢遊法式大花園與海神噴泉，走上凱旋門俯瞰維也納！",
@@ -6608,7 +6602,7 @@ html.cute-theme.app-root {
      "points": [
       "國定假日人多，務必先訂 15:45 票",
       "成人約 €23/人（價格時間出發前確認）",
-      "逛完可搭車或步行回 Favoriten 休息"
+      "逛完搭 O 線電車回飯店休息"
      ],
      "cost": "約 €23 / 人（約 NT$805，需確認）",
      "url": "https://www.belvedere.at/en",
@@ -6619,27 +6613,27 @@ html.cute-theme.app-root {
     {
      "time": "1730",
      "type": "hotel",
-     "text": "回 Leibniz Flats 公寓 18 換裝＆小憩",
+     "text": "回 Habyt Vienna 換裝＆小憩",
      "detail": "換套簡約正式一點的衣服與好站軟鞋，帶條小圍巾佔站位！",
      "points": [
       "避免短褲拖鞋，但不用穿燕尾服",
       "小圍巾可依傳統繫欄杆保留站位"
      ],
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     },
     {
-     "time": "1820",
+     "time": "1810",
      "type": "transit",
-     "text": "搭 D 號電車或 U1 往國家歌劇院",
-     "detail": "車程約 10–15 分，若沒搶到線上票須提早 80 分排現場。",
+     "text": "搭 U1 往國家歌劇院（約 25 分）",
+     "detail": "Praterstern 搭 U1 到 Karlsplatz，走幾分鐘就到；若沒搶到線上票須提早排現場。",
      "points": [
       "現場站票口在 Operngasse 側門",
       "實際開演時間依 2027/5/27 節目表"
      ],
-     "mapFrom": "Wien Hauptbahnhof Wien",
+     "mapFrom": "Bruno-Marek-Allee 26, 1020 Wien",
      "mapTo": "Wiener Staatsoper Wien",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Wien+Hauptbahnhof+Wien&destination=Wiener+Staatsoper+Wien&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Bruno-Marek-Allee+26%2C+1020+Wien&destination=Wiener+Staatsoper+Wien&travelmode=transit"
     },
     {
      "time": "1900",
@@ -6672,14 +6666,14 @@ html.cute-theme.app-root {
     {
      "time": "2245",
      "type": "hotel",
-     "text": "搭 U1 往 Reumannplatz 返回 Leibniz Flats 公寓 18",
+     "text": "搭 U1 到 Praterstern，返回 Habyt Vienna",
      "detail": "明天改搭 12:10 火車回布拉格，一樣睡到 10:00 再退房！",
      "points": [
       "晚上大概收一下行李即可不急",
       "享受在維也納的最後一晚好眠"
      ],
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     }
    ],
    "rainPlan": "美泉宮雨天改購室內導覽或改逛維也納藝術史博物館；上美景宮與國家歌劇院全室內不受影響。",
@@ -6696,18 +6690,18 @@ html.cute-theme.app-root {
    "country": "CZ",
    "city": "布拉格",
    "hotel": {
-    "name": "霍萊索維斯舒適公寓",
-    "url": "https://www.airbnb.com.tw/rooms/1059532660421444662",
+    "name": "布拉格末晚住宿（還沒決定，暫定 City Center 公寓）",
+    "url": "https://www.airbnb.com.tw/rooms/1708586818603439797",
     "backup": "Private Retreat Praha 3",
     "backupUrl": "https://www.booking.com/hotel/cz/private-room-in-praha-3.zh-tw.html",
-    "mapQuery": "Holešovice Praha 7",
+    "mapQuery": "Křižíkova Metro Station Praha",
     "nightLabel": "布拉格 (末晚)",
-    "lat": 50.103,
-    "lon": 14.442,
-    "area": "Praha 7 – Holešovice",
-    "address": "Praha 7 – Holešovice（大略位置，訂房後請填入確切地址）",
+    "lat": 50.0885,
+    "lon": 14.4485,
+    "area": "Praha 3 – Žižkov（靠近 Vítkov 公園）",
+    "address": "Praha 3 – Žižkov（大略位置，訂房後請填入確切地址）",
     "addressApprox": true,
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hole%C5%A1ovice+Praha+7"
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha"
    },
    "slots": [
     {
@@ -6716,17 +6710,18 @@ html.cute-theme.app-root {
      "text": "起床・最後整理行李・退房",
      "detail": "改搭 12:10 火車回布拉格！睡飽到 10:00 從容退房。",
      "points": [
+      "10:50 前出門，搭 O 線電車約 25 分到車站",
       "奧地利退稅單收據全部集中收好",
       "明天在布拉格機場一次辦歐盟退稅"
      ],
-     "mapQuery": "Leibnizgasse 1100 Wien",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Leibnizgasse+1100+Wien"
+     "mapQuery": "Bruno-Marek-Allee 26, 1020 Wien",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bruno-Marek-Allee+26%2C+1020+Wien"
     },
     {
      "time": "1125",
      "type": "meal",
      "text": "維也納中央車站買早餐＆巧克力",
-     "detail": "走 4 分到車站買熱麵包咖啡，順買超市版莫札特巧克力最便宜！",
+     "detail": "到車站買熱麵包咖啡，順買超市版莫札特巧克力最便宜！",
      "points": [
       "超市版 Mirabell 莫札特球價格實惠",
       "買點車上零食準備搭 4 小時火車"
@@ -6753,29 +6748,29 @@ html.cute-theme.app-root {
     {
      "time": "1610",
      "type": "transit",
-     "text": "地鐵 C 線往 Holešovice（約 10 分）",
-     "detail": "買 30 分單程票（30 CZK）搭紅線 C 坐 1 站即回熟悉飯店。",
+     "text": "前往布拉格最後一晚住宿（約 15–20 分）",
+     "detail": "住宿還沒決定，目前暫定 City Center 公寓（Žižkov）。行李多可叫 Bolt。",
      "points": [
-      "搭紅線 C 往 Letňany 方向坐 2–3 站",
-      "依房東確切地址用地圖導航到房源"
+      "訂好後依確切地址用地圖導航",
+      "大眾運輸買 30 分單程票（30 CZK）"
      ],
      "mapFrom": "Praha hlavní nádraží",
-     "mapTo": "Vltavská Metro Station Praha",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Praha+hlavn%C3%AD+n%C3%A1dra%C5%BE%C3%AD&destination=Vltavsk%C3%A1+Metro+Station+Praha&travelmode=transit"
+     "mapTo": "Křižíkova Metro Station Praha",
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Praha+hlavn%C3%AD+n%C3%A1dra%C5%BE%C3%AD&destination=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha&travelmode=transit"
     },
     {
      "time": "1635",
      "type": "hotel",
-     "text": "霍萊索維斯舒適公寓入住・帶護照出門",
+     "text": "布拉格最後一晚住宿入住・帶護照出門",
      "detail": "放下大行李立刻出發掃貨！記得帶護照滿額才能開退稅單。",
      "points": [
-      "區域：Praha 7 Holešovice（大略）",
-      "密碼鑰匙盒入住，附洗衣機可洗衣",
+      "住宿還沒決定，訂房後請填入確切地址",
+      "先問清楚入住方式與密碼",
       "帶大購物袋先直衝菠丹妮總店"
      ],
-     "url": "https://www.booking.com/hotel/cz/b-amp-b-prague-city.zh-tw.html",
-     "mapQuery": "Holešovice Praha 7",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hole%C5%A1ovice+Praha+7"
+     "url": "https://www.airbnb.com.tw/rooms/1708586818603439797",
+     "mapQuery": "Křižíkova Metro Station Praha",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha"
     },
     {
      "time": "1700",
@@ -6828,8 +6823,8 @@ html.cute-theme.app-root {
       "所有退稅單今晚先填好英文姓名卡號",
       "托運退稅品明早先海關蓋章再託運"
      ],
-     "mapQuery": "Holešovice Praha 7",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hole%C5%A1ovice+Praha+7"
+     "mapQuery": "Křižíkova Metro Station Praha",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha"
     }
    ],
    "rainPlan": "全天為火車移動與室內採買行程（菠丹妮、Palladium 購物中心與餐廳），完全不受雨影響。",
@@ -6863,8 +6858,8 @@ html.cute-theme.app-root {
       "吃口昨晚買的麵包墊胃出發",
       "護照與退稅收據放最外層方便拿"
      ],
-     "mapQuery": "Holešovice Praha 7",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hole%C5%A1ovice+Praha+7"
+     "mapQuery": "Křižíkova Metro Station Praha",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha"
     },
     {
      "time": "0650",
@@ -6876,9 +6871,9 @@ html.cute-theme.app-root {
       "省錢法：用地圖導航搭地鐵轉 59 號"
      ],
      "cost": "40 CZK（大眾）或約 NT$350–450 / 人（Bolt）",
-     "mapFrom": "Holešovice Praha 7",
+     "mapFrom": "Křižíkova Metro Station Praha",
      "mapTo": "Václav Havel Airport Prague Terminal 1",
-     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hole%C5%A1ovice+Praha+7&destination=V%C3%A1clav+Havel+Airport+Prague+Terminal+1&travelmode=transit"
+     "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=K%C5%99i%C5%BE%C3%ADkova+Metro+Station+Praha&destination=V%C3%A1clav+Havel+Airport+Prague+Terminal+1&travelmode=transit"
     },
     {
      "time": "0735",
@@ -7053,48 +7048,48 @@ html.cute-theme.app-root {
  ],
  "lodging": [
   {
-   "name": "布拉格市中心舒適溫馨單間公寓（已選，尚未訂房）",
+   "name": "布拉格市中心舒適溫馨單間公寓（已訂好）",
    "dates": "5/13–5/17（前 4 晚）",
-   "detail": "布拉格 · Praha 8 – Karlín（大略位置，訂房後請填入確切地址）· NT$ 12,883 · 4/13 前免費取消｜備案：Karl BY ZEITRAUM",
+   "detail": "布拉格 · Praha 8 – Karlín（大略位置，訂房後請填入確切地址）· NT$ 13,158 · 房東接待入住 14:00–22:00",
    "url": "https://www.airbnb.com.tw/rooms/1031175823380807093"
   },
   {
-   "name": "河畔度假村（已選，尚未訂房）",
+   "name": "Apartmány U zámku 一室公寓－帶浴缸（已選定，尚未訂房）",
    "dates": "5/17–5/19（2 晚）",
-   "detail": "CK 小鎮 · Český Krumlov 伏爾塔瓦河畔（大略位置，訂房後請填入確切地址）· NT$ 4,771 · 5/12 前免費取消｜備案：Apartmány U zámku",
-   "url": "https://www.airbnb.com.tw/rooms/6069280"
+   "detail": "CK 小鎮 · Špičák 133, 381 01 Český Krumlov · 約 NT$ 6,753 · 含早餐 · 5/12 前免費取消｜備案：Muzeon ck",
+   "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html"
   },
   {
-   "name": "布達佩斯中心公寓@市中心（已選，尚未訂房）",
+   "name": "ELIZA Rooms（已訂好）",
    "dates": "5/19–5/25（6 晚）",
-   "detail": "布達佩斯 · Budapest 市中心（大略位置，訂房後請填入確切地址）· NT$ 13,516 · 附廚房與洗衣機 · 4/19 前免費取消｜備案：Little Americas NW Apartments",
-   "url": "https://www.airbnb.com.tw/rooms/597554208627266368"
+   "detail": "布達佩斯 · Kisfaludy utca 18-20, 1082 Budapest · NT$ 14,984 · 有廚房與電梯",
+   "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html"
   },
   {
-   "name": "Leibniz Flats 公寓 18（已選，尚未訂房）",
+   "name": "Habyt Vienna Aparthotel（已訂好）",
    "dates": "5/25–5/28（3 晚）",
-   "detail": "維也納 · 1100 Wien – Favoriten（大略位置，訂房後請填入確切地址）· NT$ 10,204 · 手機密碼鎖 · 5/20 前免費取消｜備案：limehome Vienna Favoritenstraße",
-   "url": "https://www.airbnb.com.tw/rooms/1457250712060466084"
+   "detail": "維也納 · Bruno-Marek-Allee 26, 1020 Wien · NT$ 11,625 · 24 小時櫃台",
+   "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html"
   },
   {
-   "name": "霍萊索維斯舒適公寓（已選，尚未訂房）",
+   "name": "布拉格最後一晚（還沒決定）",
    "dates": "5/28–5/29（末晚 1 晚）",
-   "detail": "布拉格末晚 · Praha 7 – Holešovice（大略位置，訂房後請填入確切地址）· NT$ 2,496 · 附洗衣機 · 5/23 前免費取消｜備案：Private Retreat Praha 3",
-   "url": "https://www.airbnb.com.tw/rooms/1059532660421444662"
+   "detail": "目前暫定 City Center 公寓（Airbnb，Praha 3 – Žižkov）· 約 NT$ 3,063 · 4/28 前免費取消",
+   "url": "https://www.airbnb.com.tw/rooms/1708586818603439797"
   },
   {
    "name": "訂房原則與合計",
-   "detail": "16 晚共 5 張 Airbnb 訂單，目前合計 NT$ 43,870（已選，尚未訂房）。訂房後請將房東提供的確切地址填入「住宿選擇」頁，全站大字卡、走失頁、報平安與旅伴卡會自動同步。"
+   "detail": "16 晚合計約 NT$ 49,583，其中 3 段已訂好（NT$ 39,767）。取消期限以訂房確認信為準；確切地址請填入「住宿選擇」頁，全站大字卡、走失頁、報平安與旅伴卡會自動同步。"
   }
  ],
  "bookings": [
   {
    "id": "hotels",
-   "when": "2026 年 12 月（依各段免費取消期限管理）",
-   "text": "訂房（各段免費取消期限）：完成 5 間最終 Airbnb 住宿預訂（合計 NT$ 43,870）",
-   "detail": "① 布拉格 布拉格市中心舒適溫馨單間公寓（4/13 前免費取消）｜② CK 小鎮 河畔度假村（5/12 前免費取消）｜③ 布達佩斯 布達佩斯中心公寓@市中心（4/19 前免費取消）｜④ 維也納 Leibniz Flats 公寓 18（5/20 前免費取消）｜⑤ 布拉格末晚 霍萊索維斯舒適公寓（5/23 前免費取消）。訂房後記得到「住宿選擇」頁填入確切地址。",
-   "url": "https://www.airbnb.com.tw/",
-   "linkLabel": "Airbnb"
+   "when": "2026 年 12 月（愈早訂選擇愈多）",
+   "text": "訂房：還有 2 間要訂（庫倫洛夫、布拉格最後一晚）",
+   "detail": "已訂好：布拉格、布達佩斯、維也納。要訂：① 庫倫洛夫 Apartmány U zámku 一室公寓－帶浴缸（5/12 前免費取消）｜② 布拉格最後一晚，暫定 City Center 公寓（4/28 前免費取消）。訂好後把確切地址填入「住宿選擇」頁。",
+   "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+   "linkLabel": "庫倫洛夫住宿"
   },
   {
    "id": "ck-shuttle",
@@ -7183,7 +7178,7 @@ html.cute-theme.app-root {
  ],
  "budget": {
   "basis": "預估（2 人）",
-  "total": "NT$ 151,312 – 156,812（單人約 NT$ 7.6–7.8 萬）",
+  "total": "NT$ 157,025 – 162,525（單人約 NT$ 7.9–8.1 萬）",
   "items": [
    {
     "label": "星宇直飛來回機票",
@@ -7191,9 +7186,9 @@ html.cute-theme.app-root {
     "detail": "單人 NT$ 30,656，已確認票價"
    },
    {
-    "label": "16 晚住宿（Airbnb）",
-    "amount": "NT$ 43,870",
-    "detail": "單人 NT$ 21,935（5 間整套公寓合計）"
+    "label": "16 晚住宿",
+    "amount": "約 NT$ 49,583",
+    "detail": "3 段已訂好 NT$ 39,767，另 2 段為目前查到的價格"
    },
    {
     "label": "跨城與跨國交通",
@@ -9469,7 +9464,7 @@ html.cute-theme.app-root {
    "time": "10:30",
    "from": "布拉格",
    "to": "布拉格",
-   "note": "Airbnb 自助入住（Praha 8 Karlín 一帶）；訂房後請將房東給的確切地址與入住密碼填入本手帳。"
+   "note": "Airbnb 房東接待入住（14:00–22:00，Praha 8 Karlín 一帶）；早到請先問房東能否寄放行李，並把確切地址填入本手帳。"
   },
   {
    "id": "meal-lokal",
@@ -9534,12 +9529,12 @@ html.cute-theme.app-root {
   {
    "id": "hotel-stay-2",
    "type": "hotel",
-   "title": "第2段住宿：庫倫洛夫・河畔度假村（2 晚）",
+   "title": "第2段住宿：庫倫洛夫・Apartmány U zámku（2 晚）",
    "date": "2027-05-17",
    "time": "14:45",
    "from": "庫倫洛夫",
    "to": "庫倫洛夫",
-   "note": "Airbnb 智慧鎖入住（伏爾塔瓦河畔，離舊城約走 5 分）；訂房後請將確切地址與開鎖碼填入本手帳。"
+   "note": "Booking，14:30 後自助入住（Špičák 133）；已選定，訂好後請把確認信與入住密碼存進手機。"
   },
   {
    "id": "meal-satlava",
@@ -9564,12 +9559,12 @@ html.cute-theme.app-root {
   {
    "id": "hotel-stay-3",
    "type": "hotel",
-   "title": "第3段住宿：布達佩斯・布達佩斯中心公寓@市中心（6 晚）",
+   "title": "第3段住宿：布達佩斯・ELIZA Rooms（6 晚）",
    "date": "2027-05-19",
    "time": "18:00",
    "from": "布達佩斯",
    "to": "布達佩斯",
-   "note": "Airbnb 密碼鑰匙盒入住（佩斯市中心，附洗衣機與空調）；訂房後請將確切地址與取鑰匙教學存進手機。"
+   "note": "Booking 訂房，自助入住（Kisfaludy utca 18-20, 1082 Budapest）；請把入住方式與確認信存進手機。"
   },
   {
    "id": "meal-menza",
@@ -9634,12 +9629,12 @@ html.cute-theme.app-root {
   {
    "id": "hotel-stay-4",
    "type": "hotel",
-   "title": "第4段住宿：維也納・Leibniz Flats 公寓 18（3 晚）",
+   "title": "第4段住宿：維也納・Habyt Vienna Aparthotel（3 晚）",
    "date": "2027-05-25",
    "time": "14:25",
    "from": "維也納中央車站",
    "to": "維也納",
-   "note": "Airbnb 手機密碼鎖入住（1100 Wien Favoriten 一帶）；訂房後請將確切地址與門鎖密碼填入本手帳。"
+   "note": "Booking 訂房，24 小時大廳櫃台（Bruno-Marek-Allee 26, 1020 Wien）；從中央車站搭 O 線電車約 25 分。"
   },
   {
    "id": "meal-figlmueller",
@@ -9714,12 +9709,12 @@ html.cute-theme.app-root {
   {
    "id": "hotel-stay-5",
    "type": "hotel",
-   "title": "第5段住宿：布拉格末晚・霍萊索維斯舒適公寓（1 晚）",
+   "title": "第5段住宿：布拉格末晚・還沒決定（1 晚）",
    "date": "2027-05-28",
    "time": "16:35",
    "from": "布拉格",
    "to": "布拉格",
-   "note": "Airbnb 密碼鑰匙盒入住（Praha 7 Holešovice，附洗衣機）；訂房後填入確切地址，晚上填妥退稅單。"
+   "note": "目前暫定 City Center 公寓（Airbnb，Praha 3 Žižkov）；訂房後填入確切地址，晚上填妥退稅單。"
   },
   {
    "id": "flight-jx102",
@@ -10683,12 +10678,12 @@ html.cute-theme.app-root {
    "headline": "午間奔童話小鎮，拍點燈紅屋頂",
    "highlights": [
     "睡到十點退房，搭中午十二點巴士出發",
-    "抵達伏爾塔瓦河畔房源放行李，智慧鎖入住",
+    "抵達庫倫洛夫住宿放行李",
     "走五層高斗篷橋，傍晚拍絕美藍調夜景"
    ],
    "mustBring": [
     "早上搭地鐵去巴士站需買單程票",
-    "訂房後把河畔度假村確切地址填入本手帳",
+    "在 Špičák 站下車，先收好住宿的入住密碼",
     "小鎮全是石板路，穿最舒服平底鞋"
    ],
    "mood": "紅瓦陶土橘「#D8643A」",
@@ -10975,13 +10970,13 @@ html.cute-theme.app-root {
  "pretrip": [
   {
    "month": "2026-12",
-   "title": "先訂好全部 5 間 Airbnb 公寓和跨國專車！",
+   "title": "訂好剩下 2 間住宿和跨國專車！",
    "items": [
     {
-     "text": "上 Airbnb 訂完 16 晚（5 張單，合計 NT$ 43,870），訂房後把確切地址填入本手帳",
+     "text": "訂好庫倫洛夫 Apartmány U zámku（5/17–19），並決定布拉格最後一晚（5/28）住哪",
      "remind": "2026-12-10",
      "time": "20:00",
-     "note": "5 間皆有免費取消期限（最早 4/13），訂好房取得確切地址後即可預約 CK Shuttle。"
+     "note": "布拉格、布達佩斯、維也納已訂好；庫倫洛夫訂好後，就能預約 CK Shuttle。"
     },
     {
      "text": "上 CK Shuttle 預約 5/19 從童話小鎮直達布達佩斯的午間共乘專車",
@@ -11327,8 +11322,8 @@ html.cute-theme.app-root {
   },
   {
    "label": "17 天雙人總預算",
-   "value": "NT$ 15.1–15.7 萬",
-   "sub": "單人約 NT$ 7.6–7.8 萬（高 CP 小資）",
+   "value": "NT$ 15.7–16.3 萬",
+   "sub": "單人約 NT$ 7.9–8.1 萬（高 CP 小資）",
    "icon": "coin"
   }
  ],
@@ -11399,22 +11394,22 @@ html.cute-theme.app-root {
   "note": "5/12 白天照常上班、晚上再去機場；5/30 星期日清晨到家，有一整天睡飽洗衣服調時差，5/31 星期一準時上班完全不浪費特休！"
  },
  "budget": {
-  "total": "NT$ 151,312 – 156,812",
-  "perPerson": "約 NT$ 7.6 – 7.8 萬 / 人",
+  "total": "NT$ 157,025 – 162,525",
+  "perPerson": "約 NT$ 7.9 – 8.1 萬 / 人",
   "items": [
    {
     "label": "星宇直飛來回機票",
     "amount": "NT$ 61,312",
     "perPerson": "NT$ 30,656 / 人",
-    "pct": 39.8,
+    "pct": 38.0,
     "color": "#6366F1",
     "detail": "已確認票價，經濟艙超值含稅與服務費"
    },
    {
-    "label": "16 晚住宿（Airbnb 5 張單）",
-    "amount": "NT$ 43,870",
-    "perPerson": "NT$ 21,935 / 人",
-    "pct": 27.4,
+    "label": "16 晚住宿（3 段已訂好）",
+    "amount": "約 NT$ 49,583",
+    "perPerson": "約 NT$ 24,792 / 人",
+    "pct": 30.7,
     "color": "#22D3EE",
     "detail": "布拉格 5 晚＋童話小鎮 2 晚＋布達佩斯 6 晚＋維也納 3 晚"
    },
@@ -11422,7 +11417,7 @@ html.cute-theme.app-root {
     "label": "16 天餐飲伙食",
     "amount": "約 NT$ 32,000",
     "perPerson": "約 NT$ 16,000 / 人",
-    "pct": 20.8,
+    "pct": 19.8,
     "color": "#F59E0B",
     "detail": "超市早餐＋布達佩斯公寓自炊＋穿插名店（烤豬腳、炸豬排、地窖烤肉）"
    },
@@ -11430,7 +11425,7 @@ html.cute-theme.app-root {
     "label": "跨城與跨國交通",
     "amount": "約 NT$ 11,000",
     "perPerson": "約 NT$ 5,500 / 人",
-    "pct": 7.1,
+    "pct": 6.8,
     "color": "#FB7185",
     "detail": "含長途巴士、門口專車、兩段跨國高鐵、哈修塔特火車與渡輪現金（€8/人）"
    },
@@ -11438,7 +11433,7 @@ html.cute-theme.app-root {
     "label": "市區交通券＋必去門票",
     "amount": "約 NT$ 7,500",
     "perPerson": "約 NT$ 3,750 / 人",
-    "pct": 4.9,
+    "pct": 4.7,
     "color": "#34D399",
     "detail": "三城無限搭車票、國會大廈、塞切尼溫泉、多瑙河遊船、天空步道、歌劇站票"
    }
@@ -11449,7 +11444,7 @@ html.cute-theme.app-root {
   {
    "when": "2026 年 12 月",
    "amount": "約 NT$ 0 – 20,000",
-   "what": "上 Airbnb 訂好 5 間最終公寓（合計約 NT$ 43,870），皆具免費取消期限；訂房後記得把確切地址填入本手帳，方便大字卡與導航。"
+   "what": "布拉格、布達佩斯、維也納已訂好（共 NT$ 39,767）；庫倫洛夫已選定、等訂房，布拉格最後一晚還要決定。全部合計約 NT$ 49,583，取消期限以訂房確認信為準。"
   },
   {
    "when": "2026 年 12 月中 – 2027 年 3 月",
@@ -11464,7 +11459,7 @@ html.cute-theme.app-root {
  ],
  "cardTips": [
   "刷卡防坑第一條：訂房與當地刷卡一律選「當地貨幣（歐元／克朗／福林）」，千萬別選台幣以免被收 3%–5% 匯差（DCC）！",
-  "訂房留意免費取消期限：5 間 Airbnb 皆可免費取消，訂房後立即把房東給的確切地址填入本手帳「住宿選擇」頁。",
+  "訂房留意免費取消期限：以每張訂房確認信上的日期為準；Airbnb 訂好後，把房東給的確切地址填入本手帳「住宿選擇」頁。",
   "現金只要備一點點：歐洲刷卡超方便，但「哈修塔特湖上渡輪」只收現金（每人來回 €8），布拉格週六市集小攤也可帶少許克朗零錢。",
   "挑張海外神卡：選海外回饋 2.5%–3% 以上的信用卡，扣掉 1.5% 海外手續費還能倒賺回饋！"
  ],
@@ -11593,9 +11588,14 @@ html.cute-theme.app-root {
   ]
  },
  "lodgingChoice": {
-  "intro": "先選平台，再替每一段住宿選一間。選擇會記在這支手機裡，下面會自動算出總價。確認後按「複製我的選擇」傳給規劃的人，行程會再依你的選擇更新。",
-  "checked": "2026/12/5 用同樣日期、2 位大人查詢；Booking 為會員價（需登入），Airbnb 為含清潔費與服務費的總價（標「影片中的住宿」者為 2026/12/12 同日期查價）。房價每天會變。",
+  "intro": "「確定版」已放好訂好和選定的住宿，只剩布拉格最後一晚要挑。想看全部候選，可切換到 Booking 版或 Airbnb 版。選擇會記在這支手機裡，按「複製我的選擇」可以傳給規劃的人。",
+  "checked": "2026/12/5 用同樣日期、2 位大人查詢；Booking 為會員價（需登入），Airbnb 為含清潔費與服務費的總價（標「影片中的住宿」者為 2026/12/12 同日期查價）。Airbnb 已於 2026/12/16 重新核對價格與空房（維也納僅核對已選的那間）。房價每天會變。",
   "platforms": [
+   {
+    "id": "final",
+    "name": "確定版",
+    "desc": "已訂好 3 段、已選定 1 段，布拉格最後一晚還沒決定"
+   },
    {
     "id": "booking",
     "name": "Booking 版",
@@ -11620,28 +11620,28 @@ html.cute-theme.app-root {
     "city": "CK 小鎮",
     "when": "5/17–5/19",
     "nights": 2,
-    "defaultSelected": "6069280"
+    "defaultSelected": "uzamku-bath"
    },
    {
     "id": "budapest",
     "city": "布達佩斯",
     "when": "5/19–5/25",
     "nights": 6,
-    "defaultSelected": "597554208627266368"
+    "defaultSelected": "eliza"
    },
    {
     "id": "vienna",
     "city": "維也納",
     "when": "5/25–5/28",
     "nights": 3,
-    "defaultSelected": "1457250712060466084"
+    "defaultSelected": "habyt"
    },
    {
     "id": "prague-last",
     "city": "布拉格末晚",
     "when": "5/28–5/29",
     "nights": 1,
-    "defaultSelected": "1059532660421444662"
+    "defaultSelected": "1708586818603439797"
    }
   ],
   "options": {
@@ -11816,18 +11816,44 @@ html.cute-theme.app-root {
     ],
     "ck": [
      {
+      "id": "uzamku-bath",
+      "name": "Apartmány U zámku（一室公寓－帶浴缸）",
+      "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+      "rating": "9.0",
+      "reviews": "1,214",
+      "scale": 10,
+      "distance": "距 Špičák 巴士站 300 公尺（城堡與斗篷橋約 650 公尺）",
+      "room": "一室公寓 27㎡（浴缸、完整廚房）",
+      "price": 6753,
+      "orig": null,
+      "breakfast": "含早餐（房內冰箱備妥豐盛食材）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "沒有電梯（樓層請先問）",
+      "checkin": "14:30 後自助入住",
+      "photos": [
+       "images/stays/bk-uzamku-1.webp",
+       "images/stays/bk-uzamku-2.webp",
+       "images/stays/bk-uzamku-3.webp"
+      ],
+      "note": "含早餐。要留意：設備清單沒有冷氣和陽台、在大馬路旁可能有車聲、淋浴要跨進浴缸。2026/12/16 查價（含城市稅），照片為同館其他房型。",
+      "tag": "已選定",
+      "address": "Špičák 133, 381 01 Český Krumlov",
+      "lat": 48.81461,
+      "lon": 14.31254
+     },
+     {
       "id": "gardena",
       "name": "Penzion Gardena",
       "url": "https://www.booking.com/hotel/cz/penzion-gardena.zh-tw.html",
-      "rating": "9.3",
-      "reviews": "763",
+      "rating": "9.4",
+      "reviews": "769",
       "scale": 10,
       "distance": "原訂住處",
       "room": "標準雙人房",
-      "price": null,
+      "price": 9767,
       "orig": null,
       "breakfast": "含早餐",
-      "cancel": "",
+      "cancel": "5/10 前免費取消",
       "elevator": "只有樓梯",
       "checkin": "民宿主人接待",
       "photos": [
@@ -11835,10 +11861,78 @@ html.cute-theme.app-root {
        "images/stays/a_gardena-2.webp",
        "images/stays/a_gardena-3.webp"
       ],
-      "note": "2027 年房間還沒在 Booking 開賣，要定期回去看",
+      "note": "2027 年已開賣；不含早餐約 NT$8,488。2026/12/16 查價（含城市稅）。",
       "tag": "原訂",
-      "unavailable": true,
       "address": "Kaplická 21, 381 01 Český Krumlov"
+     },
+     {
+      "id": "muzeum",
+      "name": "Residence Muzeum Vltavínů",
+      "url": "https://www.booking.com/hotel/cz/residence-muzeum-vltavana.zh-tw.html",
+      "rating": "9.1",
+      "reviews": "516",
+      "scale": 10,
+      "distance": "舊城內，走到河邊約 2 分鐘",
+      "room": "閣樓一室公寓 52㎡（廚房、空調）",
+      "price": 6131,
+      "orig": null,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/10 前免費取消",
+      "elevator": "只有樓梯（房間在頂樓）",
+      "checkin": "15:00–18:00 入住（須先告知抵達時間）",
+      "photos": [
+       "images/stays/bk-muzeum-1.webp",
+       "images/stays/bk-muzeum-2.webp",
+       "images/stays/bk-muzeum-3.webp"
+      ],
+      "note": "空間大、價格合適。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Panská 19, 381 01 Český Krumlov"
+     },
+     {
+      "id": "certkaca",
+      "name": "Pension Čert a Káča",
+      "url": "https://www.booking.com/hotel/cz/pension-cert-a-kaca.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "228",
+      "scale": 10,
+      "distance": "舊城內，離廣場幾步路",
+      "room": "雙床房 15㎡",
+      "price": 5844,
+      "orig": null,
+      "breakfast": "不含早餐（有公共廚房）",
+      "cancel": "4/17 前免費取消",
+      "elevator": "沒有電梯",
+      "checkin": "須先和旅館約抵達時間",
+      "photos": [
+       "images/stays/bk-certkaca-1.webp",
+       "images/stays/bk-certkaca-2.webp",
+       "images/stays/bk-certkaca-3.webp"
+      ],
+      "note": "傳統木造風格小旅館。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Dlouhá 100, 381 01 Český Krumlov"
+     },
+     {
+      "id": "castleview",
+      "name": "Castle View Apartments",
+      "url": "https://www.booking.com/hotel/cz/castle-view-apartments-daily-and-weekly-rentals.zh-tw.html",
+      "rating": "9.2",
+      "reviews": "399",
+      "scale": 10,
+      "distance": "離主廣場約 1 分鐘",
+      "room": "地面樓層一室公寓 24㎡（簡易廚房）",
+      "price": 8061,
+      "orig": null,
+      "breakfast": "不含早餐（有簡易廚房）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "房間在地面樓層，不用爬樓梯",
+      "checkin": "14:00–18:00 入住",
+      "photos": [
+       "images/stays/bk-castleview-1.webp",
+       "images/stays/bk-castleview-2.webp",
+       "images/stays/bk-castleview-3.webp"
+      ],
+      "note": "總價已含清潔費。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Šatlavská 140, 381 01 Český Krumlov"
      },
      {
       "id": "conti",
@@ -11977,8 +12071,7 @@ html.cute-theme.app-root {
       "tag": "類 Habyt",
       "address": "Špičák 133, 381 01 Český Krumlov",
       "lat": 48.81461,
-      "lon": 14.31254,
-      "status": "已選，尚未訂房"
+      "lon": 14.31254
      },
      {
       "id": "mono",
@@ -12076,7 +12169,9 @@ html.cute-theme.app-root {
       ],
       "tag": "推薦",
       "group": "公寓（有廚房，多為自助入住）",
-      "address": "Kisfaludy utca 18-20, 1082 Budapest"
+      "address": "Kisfaludy utca 18-20, 1082 Budapest",
+      "lat": 47.4882,
+      "lon": 19.0723
      },
      {
       "id": "little",
@@ -12502,7 +12597,7 @@ html.cute-theme.app-root {
       "name": "Habyt Vienna Aparthotel",
       "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
       "rating": "9.3",
-      "reviews": "1,965",
+      "reviews": "2,034",
       "scale": 10,
       "distance": "離原住處約 4.8 公里（門口電車 O 線 25 分直達中央車站）",
       "room": "標準單房公寓 25㎡（有小廚房、空調）",
@@ -12519,7 +12614,9 @@ html.cute-theme.app-root {
       ],
       "note": "鹿人影片 22:53–23:16 盛讚「又新又潮」的現代公寓飯店（Bruno-Marek-Allee 26），有冷氣、健身房、三溫暖與自助洗衣（每 3 天打掃一次）；不可退款含稅價約 NT$12,946。2026/12/12 查價（含稅免費取消價）。",
       "tag": "影片中的住宿",
-      "address": "Bruno-Marek-Allee 26, 1020 Wien"
+      "address": "Bruno-Marek-Allee 26, 1020 Wien",
+      "lat": 48.224427,
+      "lon": 16.392832
      },
      {
       "id": "gabriels",
@@ -12764,6 +12861,77 @@ html.cute-theme.app-root {
    "airbnb": {
     "prague": [
      {
+      "id": "16747846",
+      "name": "Garden Towers 套房公寓",
+      "url": "https://www.airbnb.com.tw/rooms/16747846",
+      "rating": "4.97",
+      "reviews": "276",
+      "scale": 5,
+      "distance": "Praha 3 Žižkov；搭電車到市中心約 10 分鐘",
+      "room": "整套公寓・標準雙人床",
+      "price": 13661,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/8 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-16747846-1.webp",
+       "images/stays/ab-16747846-2.webp",
+       "images/stays/ab-16747846-3.webp"
+      ],
+      "superhost": true,
+      "note": "14 樓，有洗衣機、可寄放行李。2026/12/16 查價。",
+      "tag": "推薦",
+      "address": "訂房後請填入"
+     },
+     {
+      "id": "1554254527117018534",
+      "name": "A&S 工業閣樓（東單位）",
+      "url": "https://www.airbnb.com.tw/rooms/1554254527117018534",
+      "rating": "4.97",
+      "reviews": "37",
+      "scale": 5,
+      "distance": "Praha 7，靠近 Vltavská 地鐵站",
+      "room": "整套公寓・2 張單人床",
+      "price": 13889,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "4/29 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "16:00 後入住",
+      "photos": [
+       "images/stays/ab-1554254527117018534-1.webp",
+       "images/stays/ab-1554254527117018534-2.webp",
+       "images/stays/ab-1554254527117018534-3.webp"
+      ],
+      "superhost": true,
+      "note": "5/28 最後一晚也能訂，可以兩段住同一間；有洗衣機、烘衣機，可寄放行李。2026/12/16 查價。",
+      "tag": "兩段可住同一間",
+      "address": "訂房後請填入"
+     },
+     {
+      "id": "37495301",
+      "name": "歷史建築中的新公寓",
+      "url": "https://www.airbnb.com.tw/rooms/37495301",
+      "rating": "4.98",
+      "reviews": "131",
+      "scale": 5,
+      "distance": "Praha 7 Holešovice，門口有電車站",
+      "room": "整套公寓・特大雙人床",
+      "price": 11180,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "有電梯，但房東說仍要走樓梯",
+      "checkin": "10:00–19:00 入住",
+      "photos": [
+       "images/stays/ab-37495301-1.webp",
+       "images/stays/ab-37495301-2.webp",
+       "images/stays/ab-37495301-3.webp"
+      ],
+      "superhost": true,
+      "note": "53㎡，有洗衣機；超市走路 2 分鐘。2026/12/16 查價。",
+      "address": "訂房後請填入"
+     },
+     {
       "id": "52327103",
       "name": "Sarah 和 Jan 的 Soukenicka Studio",
       "url": "https://www.airbnb.com.tw/rooms/52327103",
@@ -12784,8 +12952,9 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "舊城區 Praha 1，有洗衣機、可寄放行李",
-      "tag": "推薦",
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      },
      {
       "id": "1031175823380807093",
@@ -12800,7 +12969,7 @@ html.cute-theme.app-root {
       "breakfast": "不含早餐（有廚房）",
       "cancel": "4/13 前免費取消",
       "elevator": "有電梯",
-      "checkin": "自助入住",
+      "checkin": "房東接待入住（14:00–22:00）",
       "photos": [
        "images/stays/ab-1031175823380807093-1.webp",
        "images/stays/ab-1031175823380807093-2.webp",
@@ -12812,7 +12981,9 @@ html.cute-theme.app-root {
       "area": "Praha 8 – Karlín（Florenc 巴士站步行約 7 分）",
       "addressApprox": true,
       "lat": 50.091,
-      "lon": 14.441
+      "lon": 14.441,
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      },
      {
       "id": "24255785",
@@ -12834,7 +13005,9 @@ html.cute-theme.app-root {
        "images/stays/ab-24255785-3.webp"
       ],
       "superhost": true,
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      },
      {
       "id": "1536191284818746944",
@@ -12857,7 +13030,9 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "兩間臥室，各睡各的也方便",
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      }
     ],
     "ck": [
@@ -12870,7 +13045,7 @@ html.cute-theme.app-root {
       "scale": 5,
       "distance": "離 Gardena 約 490 公尺",
       "room": "整套公寓・特大雙人床＋單人床",
-      "price": 4991,
+      "price": 4945,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/16 前免費取消",
       "elevator": "電梯未標示",
@@ -12883,6 +13058,80 @@ html.cute-theme.app-root {
       "superhost": true,
       "note": "住客說房東會到巴士站接人、幫忙提行李",
       "tag": "推薦",
+      "address": "Český Krumlov 舊城區（大略位置，訂房後請填入確切地址）",
+      "addressApprox": true,
+      "area": "Český Krumlov 舊城區",
+      "lat": 48.8107,
+      "lon": 14.3152
+     },
+     {
+      "id": "1400516155903626230",
+      "name": "Vltavín Relax 公寓 I",
+      "url": "https://www.airbnb.com.tw/rooms/1400516155903626230",
+      "rating": "4.92",
+      "reviews": "39",
+      "scale": 5,
+      "distance": "走到舊城約 10 分鐘",
+      "room": "整套公寓・特大雙人床",
+      "price": 6166,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-1400516155903626230-1.webp",
+       "images/stays/ab-1400516155903626230-2.webp",
+       "images/stays/ab-1400516155903626230-3.webp"
+      ],
+      "superhost": true,
+      "note": "全新現代公寓，可寄放行李。2026/12/16 查價。",
+      "tag": "有電梯",
+      "address": "訂房後請填入"
+     },
+     {
+      "id": "47407773",
+      "name": "Konekt 公寓",
+      "url": "https://www.airbnb.com.tw/rooms/47407773",
+      "rating": "4.95",
+      "reviews": "185",
+      "scale": 5,
+      "distance": "Český Krumlov（位置訂房後提供）",
+      "room": "整套公寓・2 張小雙人床",
+      "price": 7213,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/3 前免費取消",
+      "elevator": "需要走樓梯",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-47407773-1.webp",
+       "images/stays/ab-47407773-2.webp",
+       "images/stays/ab-47407773-3.webp"
+      ],
+      "superhost": true,
+      "note": "2026/12/16 查價。",
+      "address": "訂房後請填入"
+     },
+     {
+      "id": "971693923380158953",
+      "name": "中央河景公寓",
+      "url": "https://www.airbnb.com.tw/rooms/971693923380158953",
+      "rating": "5.0",
+      "reviews": "41",
+      "scale": 5,
+      "distance": "河邊，走路可到舊城",
+      "room": "整套房源・2 張床",
+      "price": 7763,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "4/17 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-971693923380158953-1.webp",
+       "images/stays/ab-971693923380158953-2.webp",
+       "images/stays/ab-971693923380158953-3.webp"
+      ],
+      "superhost": true,
+      "note": "有河景露台和洗衣機（短住不建議用，沒有烘衣機）。2026/12/16 查價。",
       "address": "訂房後請填入"
      },
      {
@@ -12911,7 +13160,9 @@ html.cute-theme.app-root {
       "area": "Český Krumlov 伏爾塔瓦河畔（舊城步行約 5 分）",
       "addressApprox": true,
       "lat": 48.81,
-      "lon": 14.321
+      "lon": 14.321,
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      },
      {
       "id": "51242629",
@@ -12922,7 +13173,7 @@ html.cute-theme.app-root {
       "scale": 5,
       "distance": "離 Gardena 約 410 公尺",
       "room": "整套公寓・雙人床＋小雙人床",
-      "price": 5846,
+      "price": 5793,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/16 前免費取消",
       "elevator": "電梯未標示",
@@ -12933,21 +13184,22 @@ html.cute-theme.app-root {
        "images/stays/ab-51242629-3.webp"
       ],
       "superhost": true,
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "note": "走到巴士總站約 3–5 分鐘，可寄放行李"
      },
      {
       "id": "22721910",
       "name": "Apartmány Krumlov 公寓 2",
       "url": "https://www.airbnb.com.tw/rooms/22721910",
       "rating": "4.92",
-      "reviews": "155",
+      "reviews": "157",
       "scale": 5,
       "distance": "離 Gardena 約 400 公尺",
       "room": "整套公寓・小雙人床＋沙發",
-      "price": 6065,
+      "price": 6009,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "4/17 前免費取消",
-      "elevator": "需要走樓梯",
+      "elevator": "需要走樓梯（7 級）",
       "checkin": "密碼鑰匙盒",
       "photos": [
        "images/stays/ab-22721910-1.webp",
@@ -12955,7 +13207,8 @@ html.cute-theme.app-root {
        "images/stays/ab-22721910-3.webp"
       ],
       "superhost": true,
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "note": "就在舊城中心"
      },
      {
       "id": "43153791",
@@ -12966,7 +13219,7 @@ html.cute-theme.app-root {
       "scale": 5,
       "distance": "離舊城廣場約 540 公尺（門牌 T. G. Masaryka 197）",
       "room": "整套公寓・3 間臥室・3 張床（含廚房、洗衣機）",
-      "price": 15265,
+      "price": 15678,
       "breakfast": "不含早餐（有廚房；附近咖啡館可付費加購）",
       "cancel": "5/12 前免費取消",
       "elevator": "無電梯・需要走樓梯（位於 3 樓）",
@@ -13002,23 +13255,24 @@ html.cute-theme.app-root {
        "images/stays/c_budapest-3.webp"
       ],
       "note": "有洗衣機、空調",
-      "tag": "推薦",
       "address": "Budapest 市中心（大略位置，訂房後請填入確切地址）",
       "area": "Budapest 市中心（佩斯區）",
       "addressApprox": true,
       "lat": 47.495,
-      "lon": 19.07
+      "lon": 19.07,
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
      },
      {
       "id": "1191980717752022057",
       "name": "Flower Studio 公寓",
       "url": "https://www.airbnb.com.tw/rooms/1191980717752022057",
-      "rating": "4.93",
-      "reviews": "86",
+      "rating": "4.92",
+      "reviews": "87",
       "scale": 5,
       "distance": "離原住處約 280 公尺",
       "room": "整套公寓・小雙人床＋沙發",
-      "price": 12009,
+      "price": 11997,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/14 前免費取消",
       "elevator": "電梯未標示（先問房東）",
@@ -13029,18 +13283,19 @@ html.cute-theme.app-root {
        "images/stays/ab-1191980717752022057-3.webp"
       ],
       "superhost": true,
-      "address": "訂房後請填入"
+      "address": "訂房後請填入",
+      "tag": "推薦"
      },
      {
       "id": "1389027942722016025",
       "name": "中央－陽光明媚・安靜好睡",
       "url": "https://www.airbnb.com.tw/rooms/1389027942722016025",
       "rating": "4.9",
-      "reviews": "93",
+      "reviews": "94",
       "scale": 5,
       "distance": "離原住處約 340 公尺",
       "room": "整套公寓・兩張雙人床（臥室＋客廳）",
-      "price": 18260,
+      "price": 18172,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/18 前免費取消",
       "elevator": "有電梯",
@@ -13057,11 +13312,11 @@ html.cute-theme.app-root {
       "name": "Clara・市中心寧靜角落",
       "url": "https://www.airbnb.com.tw/rooms/5795176",
       "rating": "4.85",
-      "reviews": "608",
+      "reviews": "609",
       "scale": 5,
       "distance": "離原住處約 870 公尺",
       "room": "整套公寓・雙人床",
-      "price": 16888,
+      "price": 16889,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/18 前免費取消",
       "elevator": "有電梯",
@@ -13080,12 +13335,12 @@ html.cute-theme.app-root {
       "id": "1457250712060466084",
       "name": "Leibniz Flats 公寓 18",
       "url": "https://www.airbnb.com.tw/rooms/1457250712060466084",
-      "rating": "4.87",
-      "reviews": "67",
+      "rating": "4.84",
+      "reviews": "70",
       "scale": 5,
       "distance": "離原住處約 960 公尺",
       "room": "整套公寓・特大雙人床＋沙發床",
-      "price": 10204,
+      "price": 10155,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/20 前免費取消",
       "elevator": "有電梯",
@@ -13192,23 +13447,48 @@ html.cute-theme.app-root {
       ],
       "superhost": true,
       "note": "有洗衣機，最後一晚洗好衣服再回家",
-      "tag": "推薦",
       "address": "Praha 7 – Holešovice（大略位置，訂房後請填入確切地址）",
       "area": "Praha 7 – Holešovice",
       "addressApprox": true,
       "lat": 50.103,
-      "lon": 14.442
+      "lon": 14.442,
+      "unavailable": true,
+      "unavailableText": "這段日期已不能訂"
+     },
+     {
+      "id": "1554254527117018534",
+      "name": "A&S 工業閣樓（東單位）",
+      "url": "https://www.airbnb.com.tw/rooms/1554254527117018534",
+      "rating": "4.97",
+      "reviews": "37",
+      "scale": 5,
+      "distance": "Praha 7，靠近 Vltavská 地鐵站",
+      "room": "整套公寓・2 張單人床",
+      "price": 4442,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/14 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "16:00 後入住",
+      "photos": [
+       "images/stays/ab-1554254527117018534-1.webp",
+       "images/stays/ab-1554254527117018534-2.webp",
+       "images/stays/ab-1554254527117018534-3.webp"
+      ],
+      "superhost": true,
+      "note": "和第一段同一間，路和環境都熟；有洗衣機、烘衣機。2026/12/16 查價。",
+      "tag": "兩段可住同一間",
+      "address": "訂房後請填入"
      },
      {
       "id": "1100007422950966966",
       "name": "街道公寓 Street Flat",
       "url": "https://www.airbnb.com.tw/rooms/1100007422950966966",
       "rating": "4.81",
-      "reviews": "334",
+      "reviews": "336",
       "scale": 5,
       "distance": "離原住處約 760 公尺",
       "room": "整套公寓・雙人床",
-      "price": 3542,
+      "price": 3510,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "5/27 前免費取消",
       "elevator": "電梯未標示",
@@ -13224,12 +13504,12 @@ html.cute-theme.app-root {
       "id": "29627285",
       "name": "Divine 私人公寓",
       "url": "https://www.airbnb.com.tw/rooms/29627285",
-      "rating": "4.81",
-      "reviews": "226",
+      "rating": "4.8",
+      "reviews": "229",
       "scale": 5,
       "distance": "離原住處約 1.3 公里",
       "room": "整套公寓・雙人床＋沙發床",
-      "price": 3792,
+      "price": 6158,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "4/28 前免費取消",
       "elevator": "有電梯",
@@ -13247,11 +13527,11 @@ html.cute-theme.app-root {
       "name": "City Center 公寓",
       "url": "https://www.airbnb.com.tw/rooms/1708586818603439797",
       "rating": "5.0",
-      "reviews": "5",
+      "reviews": "6",
       "scale": 5,
       "distance": "離原住處約 1.3 公里",
       "room": "整套公寓・小雙人床＋沙發",
-      "price": 3092,
+      "price": 3063,
       "breakfast": "不含早餐（有廚房）",
       "cancel": "4/28 前免費取消",
       "elevator": "有電梯",
@@ -13262,8 +13542,599 @@ html.cute-theme.app-root {
        "images/stays/ab-1708586818603439797-3.webp"
       ],
       "superhost": true,
-      "note": "評論只有 5 則",
-      "address": "訂房後請填入"
+      "note": "評論只有 6 則；有洗衣機和陽台",
+      "address": "Praha 3 – Žižkov（大略位置，訂房後請填入確切地址）",
+      "tag": "推薦",
+      "addressApprox": true,
+      "area": "Praha 3 – Žižkov（靠近 Vítkov 公園）",
+      "lat": 50.0885,
+      "lon": 14.4485
+     },
+     {
+      "id": "851474384692814442",
+      "name": "普魯霍尼公寓",
+      "url": "https://www.airbnb.com.tw/rooms/851474384692814442",
+      "rating": "4.87",
+      "reviews": "95",
+      "scale": 5,
+      "distance": "Praha 7，靠近 Nádraží Holešovice 站",
+      "room": "整套公寓・小雙人床",
+      "price": 3339,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/27 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "15:00–22:00 入住",
+      "photos": [
+       "images/stays/ab-851474384692814442-1.webp",
+       "images/stays/ab-851474384692814442-2.webp",
+       "images/stays/ab-851474384692814442-3.webp"
+      ],
+      "superhost": true,
+      "address": "訂房後請填入",
+      "note": "有洗衣機。2026/12/16 查價。"
+     }
+    ]
+   },
+   "final": {
+    "prague": [
+     {
+      "id": "1031175823380807093",
+      "name": "布拉格市中心舒適溫馨單間公寓",
+      "url": "https://www.airbnb.com.tw/rooms/1031175823380807093",
+      "rating": "4.82",
+      "reviews": "158",
+      "scale": 5,
+      "distance": "離原住處約 180 公尺",
+      "room": "整套公寓・標準雙人床＋沙發床",
+      "price": 13158,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "以訂房確認信為準",
+      "elevator": "有電梯",
+      "checkin": "房東接待入住（14:00–22:00）",
+      "photos": [
+       "images/stays/ab-1031175823380807093-1.webp",
+       "images/stays/ab-1031175823380807093-2.webp",
+       "images/stays/ab-1031175823380807093-3.webp"
+      ],
+      "superhost": true,
+      "note": "已訂好。房東接待入住，抵達時間先和房東約好。",
+      "address": "Praha 8 – Karlín（大略位置，訂房後請填入確切地址）",
+      "area": "Praha 8 – Karlín（Florenc 巴士站步行約 7 分）",
+      "addressApprox": true,
+      "lat": 50.091,
+      "lon": 14.441,
+      "src": "airbnb"
+     }
+    ],
+    "ck": [
+     {
+      "id": "uzamku-bath",
+      "name": "Apartmány U zámku（一室公寓－帶浴缸）",
+      "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html",
+      "rating": "9.0",
+      "reviews": "1,214",
+      "scale": 10,
+      "distance": "距 Špičák 巴士站 300 公尺（城堡與斗篷橋約 650 公尺）",
+      "room": "一室公寓 27㎡（浴缸、完整廚房）",
+      "price": 6753,
+      "orig": null,
+      "breakfast": "含早餐（房內冰箱備妥豐盛食材）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "沒有電梯（樓層請先問）",
+      "checkin": "14:30 後自助入住",
+      "photos": [
+       "images/stays/bk-uzamku-1.webp",
+       "images/stays/bk-uzamku-2.webp",
+       "images/stays/bk-uzamku-3.webp"
+      ],
+      "note": "含早餐。要留意：設備清單沒有冷氣和陽台、在大馬路旁可能有車聲、淋浴要跨進浴缸。2026/12/16 查價（含城市稅），照片為同館其他房型。",
+      "tag": "已選定",
+      "address": "Špičák 133, 381 01 Český Krumlov",
+      "lat": 48.81461,
+      "lon": 14.31254,
+      "src": "booking"
+     },
+     {
+      "id": "22245127",
+      "name": "Muzeon ck",
+      "url": "https://www.airbnb.com.tw/rooms/22245127",
+      "rating": "4.92",
+      "reviews": "314",
+      "scale": 5,
+      "distance": "離 Gardena 約 490 公尺",
+      "room": "整套公寓・特大雙人床＋單人床",
+      "price": 4945,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/16 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/c_ck-1.webp",
+       "images/stays/c_ck-2.webp",
+       "images/stays/c_ck-3.webp"
+      ],
+      "superhost": true,
+      "note": "住客說房東會到巴士站接人、幫忙提行李",
+      "tag": "推薦",
+      "address": "Český Krumlov 舊城區（大略位置，訂房後請填入確切地址）",
+      "addressApprox": true,
+      "area": "Český Krumlov 舊城區",
+      "lat": 48.8107,
+      "lon": 14.3152,
+      "src": "airbnb"
+     },
+     {
+      "id": "1400516155903626230",
+      "name": "Vltavín Relax 公寓 I",
+      "url": "https://www.airbnb.com.tw/rooms/1400516155903626230",
+      "rating": "4.92",
+      "reviews": "39",
+      "scale": 5,
+      "distance": "走到舊城約 10 分鐘",
+      "room": "整套公寓・特大雙人床",
+      "price": 6166,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-1400516155903626230-1.webp",
+       "images/stays/ab-1400516155903626230-2.webp",
+       "images/stays/ab-1400516155903626230-3.webp"
+      ],
+      "superhost": true,
+      "note": "全新現代公寓，可寄放行李。2026/12/16 查價。",
+      "tag": "有電梯",
+      "address": "訂房後請填入",
+      "src": "airbnb"
+     },
+     {
+      "id": "51242629",
+      "name": "LIPAA 房源",
+      "url": "https://www.airbnb.com.tw/rooms/51242629",
+      "rating": "4.97",
+      "reviews": "205",
+      "scale": 5,
+      "distance": "離 Gardena 約 410 公尺",
+      "room": "整套公寓・雙人床＋小雙人床",
+      "price": 5793,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/16 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-51242629-1.webp",
+       "images/stays/ab-51242629-2.webp",
+       "images/stays/ab-51242629-3.webp"
+      ],
+      "superhost": true,
+      "address": "訂房後請填入",
+      "note": "走到巴士總站約 3–5 分鐘，可寄放行李",
+      "src": "airbnb"
+     },
+     {
+      "id": "22721910",
+      "name": "Apartmány Krumlov 公寓 2",
+      "url": "https://www.airbnb.com.tw/rooms/22721910",
+      "rating": "4.92",
+      "reviews": "157",
+      "scale": 5,
+      "distance": "離 Gardena 約 400 公尺",
+      "room": "整套公寓・小雙人床＋沙發",
+      "price": 6009,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "4/17 前免費取消",
+      "elevator": "需要走樓梯（7 級）",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-22721910-1.webp",
+       "images/stays/ab-22721910-2.webp",
+       "images/stays/ab-22721910-3.webp"
+      ],
+      "superhost": true,
+      "address": "訂房後請填入",
+      "note": "就在舊城中心",
+      "src": "airbnb"
+     },
+     {
+      "id": "47407773",
+      "name": "Konekt 公寓",
+      "url": "https://www.airbnb.com.tw/rooms/47407773",
+      "rating": "4.95",
+      "reviews": "185",
+      "scale": 5,
+      "distance": "Český Krumlov（位置訂房後提供）",
+      "room": "整套公寓・2 張小雙人床",
+      "price": 7213,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/3 前免費取消",
+      "elevator": "需要走樓梯",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-47407773-1.webp",
+       "images/stays/ab-47407773-2.webp",
+       "images/stays/ab-47407773-3.webp"
+      ],
+      "superhost": true,
+      "note": "2026/12/16 查價。",
+      "address": "訂房後請填入",
+      "src": "airbnb"
+     },
+     {
+      "id": "971693923380158953",
+      "name": "中央河景公寓",
+      "url": "https://www.airbnb.com.tw/rooms/971693923380158953",
+      "rating": "5.0",
+      "reviews": "41",
+      "scale": 5,
+      "distance": "河邊，走路可到舊城",
+      "room": "整套房源・2 張床",
+      "price": 7763,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "4/17 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-971693923380158953-1.webp",
+       "images/stays/ab-971693923380158953-2.webp",
+       "images/stays/ab-971693923380158953-3.webp"
+      ],
+      "superhost": true,
+      "note": "有河景露台和洗衣機（短住不建議用，沒有烘衣機）。2026/12/16 查價。",
+      "address": "訂房後請填入",
+      "src": "airbnb"
+     },
+     {
+      "id": "muzeum",
+      "name": "Residence Muzeum Vltavínů",
+      "url": "https://www.booking.com/hotel/cz/residence-muzeum-vltavana.zh-tw.html",
+      "rating": "9.1",
+      "reviews": "516",
+      "scale": 10,
+      "distance": "舊城內，走到河邊約 2 分鐘",
+      "room": "閣樓一室公寓 52㎡（廚房、空調）",
+      "price": 6131,
+      "orig": null,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/10 前免費取消",
+      "elevator": "只有樓梯（房間在頂樓）",
+      "checkin": "15:00–18:00 入住（須先告知抵達時間）",
+      "photos": [
+       "images/stays/bk-muzeum-1.webp",
+       "images/stays/bk-muzeum-2.webp",
+       "images/stays/bk-muzeum-3.webp"
+      ],
+      "note": "空間大、價格合適。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Panská 19, 381 01 Český Krumlov",
+      "src": "booking"
+     },
+     {
+      "id": "certkaca",
+      "name": "Pension Čert a Káča",
+      "url": "https://www.booking.com/hotel/cz/pension-cert-a-kaca.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "228",
+      "scale": 10,
+      "distance": "舊城內，離廣場幾步路",
+      "room": "雙床房 15㎡",
+      "price": 5844,
+      "orig": null,
+      "breakfast": "不含早餐（有公共廚房）",
+      "cancel": "4/17 前免費取消",
+      "elevator": "沒有電梯",
+      "checkin": "須先和旅館約抵達時間",
+      "photos": [
+       "images/stays/bk-certkaca-1.webp",
+       "images/stays/bk-certkaca-2.webp",
+       "images/stays/bk-certkaca-3.webp"
+      ],
+      "note": "傳統木造風格小旅館。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Dlouhá 100, 381 01 Český Krumlov",
+      "src": "booking"
+     },
+     {
+      "id": "conti",
+      "name": "康帝別墅 Villa Conti",
+      "url": "https://www.booking.com/hotel/cz/villa-conti.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "901",
+      "scale": 10,
+      "distance": "離 Gardena 250 公尺",
+      "room": "雙人房",
+      "price": 5541,
+      "orig": 6168,
+      "breakfast": "含早餐",
+      "cancel": "5/10 前免費取消",
+      "elevator": "只有樓梯（訂房備註低樓層）",
+      "checkin": "民宿主人接待",
+      "photos": [
+       "images/stays/b_conti-1.webp",
+       "images/stays/b_conti-2.webp",
+       "images/stays/b_conti-3.webp"
+      ],
+      "tag": "推薦",
+      "address": "Nové město 25, 381 01 Český Krumlov",
+      "src": "booking"
+     },
+     {
+      "id": "castleview",
+      "name": "Castle View Apartments",
+      "url": "https://www.booking.com/hotel/cz/castle-view-apartments-daily-and-weekly-rentals.zh-tw.html",
+      "rating": "9.2",
+      "reviews": "399",
+      "scale": 10,
+      "distance": "離主廣場約 1 分鐘",
+      "room": "地面樓層一室公寓 24㎡（簡易廚房）",
+      "price": 8061,
+      "orig": null,
+      "breakfast": "不含早餐（有簡易廚房）",
+      "cancel": "5/12 前免費取消",
+      "elevator": "房間在地面樓層，不用爬樓梯",
+      "checkin": "14:00–18:00 入住",
+      "photos": [
+       "images/stays/bk-castleview-1.webp",
+       "images/stays/bk-castleview-2.webp",
+       "images/stays/bk-castleview-3.webp"
+      ],
+      "note": "總價已含清潔費。2026/12/16 查價（含城市稅），照片為同館房間。",
+      "address": "Šatlavská 140, 381 01 Český Krumlov",
+      "src": "booking"
+     },
+     {
+      "id": "gardena",
+      "name": "Penzion Gardena",
+      "url": "https://www.booking.com/hotel/cz/penzion-gardena.zh-tw.html",
+      "rating": "9.4",
+      "reviews": "769",
+      "scale": 10,
+      "distance": "原訂住處",
+      "room": "標準雙人房",
+      "price": 9767,
+      "orig": null,
+      "breakfast": "含早餐",
+      "cancel": "5/10 前免費取消",
+      "elevator": "只有樓梯",
+      "checkin": "民宿主人接待",
+      "photos": [
+       "images/stays/a_gardena-1.webp",
+       "images/stays/a_gardena-2.webp",
+       "images/stays/a_gardena-3.webp"
+      ],
+      "note": "2027 年已開賣；不含早餐約 NT$8,488。2026/12/16 查價（含城市稅）。",
+      "tag": "原訂",
+      "address": "Kaplická 21, 381 01 Český Krumlov",
+      "src": "booking"
+     }
+    ],
+    "budapest": [
+     {
+      "id": "eliza",
+      "name": "ELIZA Rooms",
+      "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html",
+      "rating": "8.9",
+      "reviews": "218",
+      "scale": 10,
+      "distance": "和原住處同一棟",
+      "room": "單臥室公寓",
+      "price": 14984,
+      "orig": 17201,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "以訂房確認信為準",
+      "elevator": "有電梯",
+      "checkin": "自助入住",
+      "photos": [
+       "images/stays/b_eliza-1.webp",
+       "images/stays/b_eliza-2.webp",
+       "images/stays/b_eliza-3.webp"
+      ],
+      "tag": "推薦",
+      "address": "Kisfaludy utca 18-20, 1082 Budapest",
+      "lat": 47.4882,
+      "lon": 19.0723,
+      "src": "booking",
+      "note": "已訂好。"
+     }
+    ],
+    "vienna": [
+     {
+      "id": "habyt",
+      "name": "Habyt Vienna Aparthotel",
+      "url": "https://www.booking.com/hotel/at/habyt-vienna-green-cube.zh-tw.html",
+      "rating": "9.3",
+      "reviews": "2,034",
+      "scale": 10,
+      "distance": "離原住處約 4.8 公里（門口電車 O 線 25 分直達中央車站）",
+      "room": "標準單房公寓 25㎡（有小廚房、空調）",
+      "price": 11625,
+      "orig": 17822,
+      "breakfast": "不含早餐（有小廚房）",
+      "cancel": "以訂房確認信為準",
+      "elevator": "有電梯",
+      "checkin": "24 小時大廳櫃台",
+      "photos": [
+       "images/stays/bk-habyt-1.webp",
+       "images/stays/bk-habyt-2.webp",
+       "images/stays/bk-habyt-3.webp"
+      ],
+      "note": "已訂好。有冷氣、健身房與自助洗衣；O 線電車約 25 分到中央車站。",
+      "tag": "影片中的住宿",
+      "address": "Bruno-Marek-Allee 26, 1020 Wien",
+      "lat": 48.224427,
+      "lon": 16.392832,
+      "src": "booking"
+     }
+    ],
+    "prague-last": [
+     {
+      "id": "1708586818603439797",
+      "name": "City Center 公寓",
+      "url": "https://www.airbnb.com.tw/rooms/1708586818603439797",
+      "rating": "5.0",
+      "reviews": "6",
+      "scale": 5,
+      "distance": "離原住處約 1.3 公里",
+      "room": "整套公寓・小雙人床＋沙發",
+      "price": 3063,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "4/28 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "自助入住",
+      "photos": [
+       "images/stays/ab-1708586818603439797-1.webp",
+       "images/stays/ab-1708586818603439797-2.webp",
+       "images/stays/ab-1708586818603439797-3.webp"
+      ],
+      "superhost": true,
+      "note": "評論只有 6 則；有洗衣機和陽台",
+      "address": "Praha 3 – Žižkov（大略位置，訂房後請填入確切地址）",
+      "tag": "推薦",
+      "addressApprox": true,
+      "area": "Praha 3 – Žižkov（靠近 Vítkov 公園）",
+      "lat": 50.0885,
+      "lon": 14.4485,
+      "src": "airbnb"
+     },
+     {
+      "id": "851474384692814442",
+      "name": "普魯霍尼公寓",
+      "url": "https://www.airbnb.com.tw/rooms/851474384692814442",
+      "rating": "4.87",
+      "reviews": "95",
+      "scale": 5,
+      "distance": "Praha 7，靠近 Nádraží Holešovice 站",
+      "room": "整套公寓・小雙人床",
+      "price": 3339,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/27 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "15:00–22:00 入住",
+      "photos": [
+       "images/stays/ab-851474384692814442-1.webp",
+       "images/stays/ab-851474384692814442-2.webp",
+       "images/stays/ab-851474384692814442-3.webp"
+      ],
+      "superhost": true,
+      "address": "訂房後請填入",
+      "note": "有洗衣機。2026/12/16 查價。",
+      "src": "airbnb"
+     },
+     {
+      "id": "1100007422950966966",
+      "name": "街道公寓 Street Flat",
+      "url": "https://www.airbnb.com.tw/rooms/1100007422950966966",
+      "rating": "4.81",
+      "reviews": "336",
+      "scale": 5,
+      "distance": "離原住處約 760 公尺",
+      "room": "整套公寓・雙人床",
+      "price": 3510,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/27 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "密碼鑰匙盒",
+      "photos": [
+       "images/stays/ab-1100007422950966966-1.webp",
+       "images/stays/ab-1100007422950966966-2.webp",
+       "images/stays/ab-1100007422950966966-3.webp"
+      ],
+      "address": "訂房後請填入",
+      "src": "airbnb"
+     },
+     {
+      "id": "1554254527117018534",
+      "name": "A&S 工業閣樓（東單位）",
+      "url": "https://www.airbnb.com.tw/rooms/1554254527117018534",
+      "rating": "4.97",
+      "reviews": "37",
+      "scale": 5,
+      "distance": "Praha 7，靠近 Vltavská 地鐵站",
+      "room": "整套公寓・2 張單人床",
+      "price": 4442,
+      "breakfast": "不含早餐（有廚房）",
+      "cancel": "5/14 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "16:00 後入住",
+      "photos": [
+       "images/stays/ab-1554254527117018534-1.webp",
+       "images/stays/ab-1554254527117018534-2.webp",
+       "images/stays/ab-1554254527117018534-3.webp"
+      ],
+      "superhost": true,
+      "note": "和第一段同一間，路和環境都熟；有洗衣機、烘衣機。2026/12/16 查價。",
+      "tag": "兩段可住同一間",
+      "address": "訂房後請填入",
+      "src": "airbnb"
+     },
+     {
+      "id": "hartig",
+      "name": "Hotel Hartig",
+      "url": "https://www.booking.com/hotel/cz/ea-voyage.zh-tw.html",
+      "rating": "8.7",
+      "reviews": "753",
+      "scale": 10,
+      "distance": "離原住處 1.2 公里",
+      "room": "三人房（2 人住）",
+      "price": 3477,
+      "orig": 4261,
+      "breakfast": "早餐另付 NT$466／人",
+      "cancel": "5/26 前免費取消",
+      "elevator": "有電梯",
+      "checkin": "接待櫃台",
+      "photos": [
+       "images/stays/bk-hartig-1.webp",
+       "images/stays/bk-hartig-2.webp",
+       "images/stays/bk-hartig-3.webp"
+      ],
+      "address": "Hartigova 28/29, 130 00 Praha 3 – Žižkov",
+      "src": "booking"
+     },
+     {
+      "id": "aaron",
+      "name": "亞倫酒店 Aaron",
+      "url": "https://www.booking.com/hotel/cz/aaron.zh-tw.html",
+      "rating": "8.6",
+      "reviews": "2,330",
+      "scale": 10,
+      "distance": "離原住處 800 公尺",
+      "room": "雙人房",
+      "price": 3619,
+      "orig": 3619,
+      "breakfast": "不含早餐",
+      "cancel": "5/26 前免費取消",
+      "elevator": "電梯未標示",
+      "checkin": "接待櫃台",
+      "photos": [
+       "images/stays/bk-aaron-1.webp",
+       "images/stays/bk-aaron-2.webp",
+       "images/stays/bk-aaron-3.webp"
+      ],
+      "address": "Žerotínova 39, 130 00 Praha 3",
+      "src": "booking"
+     },
+     {
+      "id": "urban48",
+      "name": "Prague Urban Apartments 48",
+      "url": "https://www.booking.com/hotel/cz/prague-urban-apartments-48.zh-tw.html",
+      "rating": "9.1",
+      "reviews": "519",
+      "scale": 10,
+      "distance": "距紅線 Vyšehrad 地鐵 550 公尺（搭 3 站 6 分直達主車站轉 AE 機場快線）",
+      "room": "一室公寓套房 33㎡（小廚房、空調、房內獨立洗衣機）",
+      "price": 4285,
+      "orig": 5247,
+      "breakfast": "不含早餐（有小廚房）",
+      "cancel": "5/26 前免費取消（5/24 前無需付款）",
+      "elevator": "有電梯",
+      "checkin": "支援自助入住（09:00–15:00 櫃台可免費寄行李）",
+      "photos": [
+       "images/stays/bk-urban48-1.webp",
+       "images/stays/bk-urban48-2.webp",
+       "images/stays/bk-urban48-3.webp"
+      ],
+      "note": "類 Habyt：9.1 高分新翻修精品公寓酒店，實測 1 晚可訂！33㎡ 寬敞空間好整理大行李，房內還有獨立洗衣機、冷氣與電梯，免費取消含稅只要 NT$4,285 性價比極高。2026/12/13 查價（為 Genius 預覽價）。",
+      "tag": "類 Habyt",
+      "address": "Jaromírova 48, 120 00 Praha 2 – Nusle",
+      "src": "booking"
      }
     ]
    }
@@ -13276,14 +14147,26 @@ html.cute-theme.app-root {
    "標「影片中的住宿」是依鹿人歐洲旅遊影片加入的選項（2026/12/12 同日期查價）：維也納為 Habyt Vienna Aparthotel、CK 小鎮為 T. G. Masaryka 197 的 Apartmán Masaryk；影片中另一間「Dormio Resort Obertraun」位於哈修塔特湖區上特勞恩，因本行程哈修塔特為 5/26 維也納當日來回（未在湖區過夜），不在過夜路線上故不列入候選。",
    "選好後行程裡的住宿、地址、地圖連結、CK Shuttle 接送地點與預算會一起更新。"
   ],
-  "defaultPlatform": "airbnb",
+  "defaultPlatform": "final",
   "defaultSelected": {
    "prague": "1031175823380807093",
-   "ck": "6069280",
-   "budapest": "597554208627266368",
-   "vienna": "1457250712060466084",
-   "prague-last": "1059532660421444662"
-  }
+   "ck": "uzamku-bath",
+   "budapest": "eliza",
+   "vienna": "habyt",
+   "prague-last": "1708586818603439797"
+  },
+  "finalAt": "2026-12-16T02:29:00.000Z",
+  "confirmed": [
+   "prague",
+   "ck",
+   "budapest",
+   "vienna"
+  ],
+  "booked": [
+   "prague",
+   "budapest",
+   "vienna"
+  ]
  }
 }
 </script>
@@ -14113,7 +14996,7 @@ function tonightStay(day) {
         const mapUrl = manual
           ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(manual)
           : (approx ? '' : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(opt.address || opt.name))
-        return { name: opt.name, address: opt.address || '', area: opt.area || '', addressApprox: approx, lat: opt.lat, lon: opt.lon, segId: seg.id, source: 'chosen', platform: plat.name, url: opt.url, mapUrl }
+        return { name: opt.name, address: opt.address || '', area: opt.area || '', addressApprox: approx, lat: opt.lat, lon: opt.lon, segId: seg.id, source: 'chosen', platform: stayShort(plat.id, opt, plat.name), url: opt.url, mapUrl }
       }
     }
   }
@@ -15362,7 +16245,7 @@ function photoViewer() {
     const status = mark === 'chosen' ? ':icon(check): 已選方案' : mark === 'out' ? ':icon(cross): 已淘汰' : ctx.isPicked && ctx.isPicked(stay) ? '● 目前選這間' : ''
     if (status) title.append(element('span', status, 'pv-status' + (mark === 'out' ? ' is-out' : '')))
     if (!isGuide) {
-      const price = stay.unavailable || !stay.price ? '尚未開放預訂' : money(stay.price) + (ctx.nights ? '（每晚 ' + money(Math.round(stay.price / ctx.nights)) + '）' : '')
+      const price = stay.unavailable || !stay.price ? (stay.unavailableText || '尚未開放預訂') : money(stay.price) + (ctx.nights ? '（每晚 ' + money(Math.round(stay.price / ctx.nights)) + '）' : '')
       meta.textContent = [stay.distance, stay.room, price].filter(Boolean).join('・')
     }
     track.replaceChildren(...photos.map((item, n) => {
@@ -15445,6 +16328,13 @@ function planPhotos(stay, context = {}) {
 // 住宿選擇：Booking／Airbnb 兩個版本，每段住宿單選；可「確定選取」或「確定淘汰」，全部存在這支手機
 const STAY_KEY = 'itinerary.stayChoice.v1'
 const money = value => 'NT$ ' + Number(value).toLocaleString('en-US')
+// 「確定版」混用兩個平台：以選項自己的來源（src）決定標示 Airbnb 或 Booking
+const staySource = (platId, opt) => platId === 'final' ? (opt?.src || 'final') : platId
+const stayShort = (platId, opt, fallback = '') => ({ booking: 'Booking', airbnb: 'Airbnb' })[staySource(platId, opt)] || fallback || '確定版'
+// 已訂好（booked）／已選定但還沒訂（confirmed）；改選別間就不再算
+const stayFixed = (info, platId, segId, opt, key) => platId === 'final' && array(info[key]).includes(segId) && opt?.id === info.defaultSelected?.[segId]
+const stayBooked = (info, platId, segId, opt) => stayFixed(info, platId, segId, opt, 'booked')
+const stayConfirmed = (info, platId, segId, opt) => stayFixed(info, platId, segId, opt, 'confirmed')
 
 function loadStayChoice(info) {
   let raw = null
@@ -15463,9 +16353,11 @@ function loadStayChoice(info) {
   const platforms = array(info.platforms).map(p => p.id)
   const defPlat = platforms.includes(info.defaultPlatform) ? info.defaultPlatform : (platforms[0] || '')
   const defMap = info.defaultSelected || {}
+  // 這次確定住宿之前存的舊選擇：改顯示確定版，其他平台的舊紀錄保留
+  const outdated = hasUserSaved && !!saved.savedAt && !!info.finalAt && saved.savedAt < info.finalAt
   const state = {
-    isDefault: !hasUserSaved,
-    platform: hasUserSaved ? (platforms.includes(saved.platform) ? saved.platform : '') : defPlat,
+    isDefault: !hasUserSaved || outdated,
+    platform: hasUserSaved && !outdated ? (platforms.includes(saved.platform) ? saved.platform : '') : defPlat,
     picks: {},
     marks: {},
     savedAt: saved.savedAt || '',
@@ -15476,13 +16368,14 @@ function loadStayChoice(info) {
     for (const seg of array(info.segments)) {
       const options = array(info.options?.[plat]?.[seg.id])
       const marks = {}
+      const fromSaved = hasUserSaved && !(plat === defPlat && !saved.marks?.[plat])
       const defOptId = plat === defPlat ? (defMap[seg.id] || seg.defaultSelected || '') : ''
-      if (hasUserSaved) {
+      if (fromSaved) {
         for (const [id, mark] of Object.entries(saved.marks?.[plat]?.[seg.id] || {})) {
           const opt = options.find(o => o.id === id)
           if (opt && !opt.unavailable && (mark === 'chosen' || mark === 'out')) marks[id] = mark
         }
-      } else if (defOptId && options.some(o => o.id === defOptId && !o.unavailable)) {
+      } else if (defOptId && options.some(o => o.id === defOptId && !o.unavailable) && (!info.confirmed || info.confirmed.includes(seg.id))) {
         marks[defOptId] = 'chosen'
       }
       // 每段最多一個「確定選取」
@@ -15490,7 +16383,7 @@ function loadStayChoice(info) {
       chosen.slice(1).forEach(id => delete marks[id])
       state.marks[plat][seg.id] = marks
       const usable = options.filter(o => !o.unavailable && marks[o.id] !== 'out')
-      const kept = hasUserSaved ? saved.picks?.[plat]?.[seg.id] : defOptId
+      const kept = fromSaved ? saved.picks?.[plat]?.[seg.id] : defOptId
       state.picks[plat][seg.id] = chosen[0]
         || (usable.some(o => o.id === kept) ? kept : (usable.find(o => /推薦/.test(o.tag || ''))?.id || usable[0]?.id || ''))
     }
@@ -15501,13 +16394,12 @@ function loadStayChoice(info) {
 function stayChoiceText(info, state) {
   const plat = array(info.platforms).find(p => p.id === state.platform)
   if (!plat) return ''
-  const platShort = plat.id === 'booking' ? 'Booking' : plat.id === 'airbnb' ? 'Airbnb' : plat.name
   let total = 0
   const rows = array(info.segments).map((seg, i) => {
     const opt = array(info.options?.[plat.id]?.[seg.id]).find(o => o.id === state.picks[plat.id][seg.id])
     const sure = opt && state.marks[plat.id][seg.id][opt.id] === 'chosen'
     total += Number(opt?.price) || 0
-    return (i + 1) + '. ' + seg.city + ' ' + seg.when + '（' + seg.nights + ' 晚）：【' + platShort + '】' + (opt ? opt.name + ' ' + money(opt.price) + (sure ? '【已選方案，尚未確認訂房】' : '【暫定】') : '未選')
+    return (i + 1) + '. ' + seg.city + ' ' + seg.when + '（' + seg.nights + ' 晚）：【' + stayShort(plat.id, opt, plat.name) + '】' + (opt ? opt.name + ' ' + money(opt.price) + (stayBooked(info, plat.id, seg.id, opt) ? '【已訂好】' : stayConfirmed(info, plat.id, seg.id, opt) ? '【已選定，尚未訂房】' : sure ? '【已選方案，尚未確認訂房】' : '【暫定】') : '未選')
   })
   return ['【2027 捷匈奧 住宿選擇】', '平台：' + plat.name, ...rows.map(placeFull), '合計：' + money(total)].join('\n')
 }
@@ -15537,7 +16429,7 @@ function renderStayChoice() {
       if (radio) radio.checked = state.platform === id
     }
     document.dispatchEvent(new CustomEvent('staychoice'))
-    setIconText(status, ':icon(check): 已恢復成行程預設的 5 間最終住宿（合計 ' + money(totalOf(state.platform)) + '）')
+    setIconText(status, ':icon(check): 已恢復成行程預設的住宿（合計 ' + money(totalOf(state.platform)) + '）')
     refresh()
   }
   const segments = array(info.segments)
@@ -15571,7 +16463,7 @@ function renderStayChoice() {
   const finalCard = element('section', '', 'tk-card tk-stack stay-final-summary')
   finalCard.id = 'stay-final-summary'
   finalCard.setAttribute('aria-labelledby', 'stay-final-title')
-  const finalTitle = element('h3', '最終住宿（已選，尚未訂房）')
+  const finalTitle = element('h3', '最終住宿')
   finalTitle.id = 'stay-final-title'
   const finalLead = paragraph('', 'tk-muted stay-final-lead')
   const finalList = element('div', '', 'tk-stack stay-final-list')
@@ -15586,14 +16478,14 @@ function renderStayChoice() {
   // 其他方案區（預設收合，保留全部 Booking 與 Airbnb 候選，絕不刪除）
   const otherBox = element('details', '', 'extra stay-other-options')
   otherBox.id = 'stay-other-options'
-  otherBox.append(element('summary', '其他方案（比較全部 Booking 與 Airbnb 候選）'))
+  otherBox.append(element('summary', '其他方案（挑還沒決定的住宿、比較全部候選）'))
   const otherBody = element('div', '', 'extra-body stay-other-body')
   if (info.intro) otherBody.append(paragraph(info.intro, 'plans-intro'))
   if (info.checked) otherBody.append(paragraph(info.checked, 'plans-photo-note'))
   otherBody.append(paragraph('每個選項下方有「:icon(check): 選定此方案」和「:icon(cross): 淘汰」。選定只是記在這支手機、方便比較和同步到「今晚住哪」，不會幫你訂房；淘汰的方案預設收起，可按「顯示已淘汰」再按「:icon(back): 復原」改回來。', 'choice-howto'))
 
   const platformSet = element('fieldset', '', 'choice-step platform-choice')
-  platformSet.append(element('legend', '① 先選平台（只用一個平台訂，比較好管理）'))
+  platformSet.append(element('legend', '① 先選版本（一般看「確定版」就好）'))
   const platformGrid = element('div', '', 'choice-grid platform-grid')
   const platformCards = new Map()
   for (const plat of array(info.platforms)) {
@@ -15668,9 +16560,8 @@ function renderStayChoice() {
         input.addEventListener('change', () => { state.picks[plat.id][seg.id] = opt.id; save(); refresh() })
         const body = element('span', '', 'choice-body')
         const head = element('span', '', 'choice-head')
-        const platShort = plat.id === 'booking' ? 'Booking' : plat.id === 'airbnb' ? 'Airbnb' : plat.name
-        const platBadge = element('span', platShort, 'choice-platform-badge')
-        platBadge.dataset.platform = plat.id
+        const platBadge = element('span', stayShort(plat.id, opt, plat.name), 'choice-platform-badge')
+        platBadge.dataset.platform = staySource(plat.id, opt)
         head.append(platBadge, element('span', opt.name, 'choice-name'))
         if (opt.tag) head.append(element('span', opt.tag, 'choice-tag' + (/推薦/.test(opt.tag) ? ' is-reco' : '')))
         body.append(head)
@@ -15684,7 +16575,7 @@ function renderStayChoice() {
         body.append(element('span', ':icon(pin): ' + opt.distance, 'choice-meta'))
         body.append(element('span', ':icon(bed): ' + opt.room, 'choice-meta'))
         const price = element('span', '', 'choice-price')
-        if (opt.unavailable || !opt.price) price.textContent = '尚未開放預訂'
+        if (opt.unavailable || !opt.price) price.textContent = opt.unavailableText || '尚未開放預訂'
         else {
           price.textContent = money(opt.price)
           const extra = '每晚 ' + money(Math.round(opt.price / seg.nights)) + (opt.orig && opt.orig !== opt.price ? '・原價 ' + money(opt.orig) : '')
@@ -15753,9 +16644,9 @@ function renderStayChoice() {
     const activePlatObj = array(info.platforms).find(p => p.id === activePlat)
     const activeShort = activePlat === 'booking' ? 'Booking' : activePlat === 'airbnb' ? 'Airbnb' : (activePlatObj?.name || activePlat)
     platformBanner.dataset.platform = activePlat
-    platformBanner.textContent = '目前：' + activeShort + (activePlat === 'booking' ? '（Booking.com 飯店與公寓）' : activePlat === 'airbnb' ? '（Airbnb 民宿與公寓）' : '')
+    platformBanner.textContent = '目前：' + activeShort + (activePlat === 'booking' ? '（Booking.com 飯店與公寓）' : activePlat === 'airbnb' ? '（Airbnb 民宿與公寓）' : '（Airbnb 和 Booking 混合）')
     finalLead.textContent = state.isDefault
-      ? '已預設套用你確定的 5 間 ' + (activePlat === 'airbnb' ? 'Airbnb' : activePlat === 'booking' ? 'Booking.com' : (activePlatObj?.name || activePlat)) + ' 最終住宿（所有手機開啟皆相同）；訂房後請在下方填入確切地址，全站會自動同步。如需改選其他候選，請展開下方「其他方案」。'
+      ? '已訂好 ' + array(info.booked).length + ' 段、已選定待訂 ' + (array(info.confirmed).length - array(info.booked).length) + ' 段，還有 ' + (segments.length - array(info.confirmed).length) + ' 段沒決定（先放暫定建議）。要改選請展開下方「其他方案」；訂房後在這裡填入確切地址，全站會自動同步。'
       : '目前顯示你在此手機自選的 ' + (activePlatObj?.name || activePlat) + ' 方案；按下方按鈕可隨時恢復成行程預設住宿。'
     resetBtn.hidden = !!state.isDefault
     let finalSum = 0
@@ -15768,12 +16659,14 @@ function renderStayChoice() {
       const item = element('article', '', 'stay-final-item')
       item.dataset.segment = seg.id
       const top = element('div', '', 'stay-final-head')
-      const finalPlatBadge = element('span', activeShort, 'choice-platform-badge')
-      finalPlatBadge.dataset.platform = activePlat
+      const sure = stayBooked(info, activePlat, seg.id, opt)
+      const picked = chosenIn(activePlat, seg.id) === opt?.id
+      const finalPlatBadge = element('span', stayShort(activePlat, opt, activeShort), 'choice-platform-badge')
+      finalPlatBadge.dataset.platform = staySource(activePlat, opt)
       top.append(
         element('strong', (idx + 1) + '. ' + placeFull(seg.city) + '（' + seg.when + '・' + seg.nights + ' 晚）'),
         finalPlatBadge,
-        element('span', '已選，尚未訂房', 'stay-final-status')
+        element('span', sure ? '已訂好' : stayConfirmed(info, activePlat, seg.id, opt) ? '已選定，尚未訂房' : picked ? '已選，尚未訂房' : '還沒決定（暫定）', 'stay-final-status' + (sure ? ' is-sure' : ''))
       )
       const nameRow = element('p', opt ? opt.name : '未選', 'stay-final-name')
       const addrDesc = savedAddr
@@ -15812,7 +16705,7 @@ function renderStayChoice() {
       const foot = element('div', '', 'stay-final-foot')
       foot.append(element('span', priceNum ? money(priceNum) : '尚未開放', 'stay-final-price'))
       if (opt?.url) {
-        const bookLabel = activePlat === 'booking' ? '去 Booking 訂房' : activePlat === 'airbnb' ? '去 Airbnb 訂房' : '去 ' + (activePlatObj?.name || '訂房頁') + ' 訂房'
+        const bookLabel = sure ? '看 ' + stayShort(activePlat, opt) + ' 住宿頁' : '去 ' + stayShort(activePlat, opt, activePlatObj?.name) + ' 訂房'
         const bookLink = link(bookLabel + ' :icon(external):', opt.url)
         if (bookLink) {
           bookLink.className = 'tk-button tk-button--primary stay-final-book needs-net'
