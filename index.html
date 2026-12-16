@@ -13632,7 +13632,8 @@ html.cute-theme.app-root {
       "address": "Špičák 133, 381 01 Český Krumlov",
       "lat": 48.81461,
       "lon": 14.31254,
-      "src": "booking"
+      "src": "booking",
+      "photoNote": "照片是同一棟的其他房型，不是帶浴缸那間。"
      },
      {
       "id": "22245127",
@@ -16693,7 +16694,15 @@ function renderStayChoice() {
           foot.append(bookLink)
         }
       }
-      item.append(top, nameRow, meta, addrForm, foot)
+      // 每間附照片（點一下可放大）；不是訂的那個房型時要寫清楚
+      const photos = opt ? planPhotos(opt, {
+        options: [opt], nights: seg.nights,
+        where: placeFull(seg.city) + '｜' + seg.when + '・' + seg.nights + ' 晚（' + stayShort(activePlat, opt, activeShort) + '）',
+        isPicked: () => true, markOf: o => state.marks[activePlat]?.[seg.id]?.[o.id] || '' }) : null
+      item.append(top, nameRow)
+      if (photos) item.append(photos)
+      if (photos && opt.photoNote) item.append(element('p', opt.photoNote, 'tk-muted stay-final-photo-note'))
+      item.append(meta, addrForm, foot)
       return item
     })
     finalList.replaceChildren(...rows)
