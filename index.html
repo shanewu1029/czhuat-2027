@@ -11586,12 +11586,12 @@ html.cute-theme.app-root {
   ]
  },
  "lodgingChoice": {
-  "intro": "「確定版」已放好訂好的 4 段住宿，只剩布拉格最後一晚要挑。想看全部候選，可切換到 Booking 版或 Airbnb 版。選擇會記在這支手機裡，按「複製我的選擇」可以傳給規劃的人。",
+  "intro": "「確認版」已放好訂好的 4 段住宿，只剩布拉格最後一晚要挑。想看全部候選，可切換到 Booking 版或 Airbnb 版。選擇會記在這支手機裡，按「複製我的選擇」可以傳給規劃的人。",
   "checked": "2026/12/5 用同樣日期、2 位大人查詢；Booking 為會員價（需登入），Airbnb 為含清潔費與服務費的總價（標「影片中的住宿」者為 2026/12/12 同日期查價）。Airbnb 已於 2026/12/16 重新核對價格與空房（維也納僅核對已選的那間）。房價每天會變。",
   "platforms": [
    {
     "id": "final",
-    "name": "確定版",
+    "name": "確認版",
     "desc": "已訂好 4 段，只剩布拉格最後一晚還沒決定"
    },
    {
@@ -14134,7 +14134,7 @@ html.cute-theme.app-root {
    "vienna": "habyt",
    "prague-last": "1708586818603439797"
   },
-  "finalAt": "2026-12-16T02:29:00.000Z",
+  "finalAt": "2026-12-16T03:18:00.000Z",
   "confirmed": [
    "prague",
    "ck",
@@ -16308,9 +16308,9 @@ function planPhotos(stay, context = {}) {
 // 住宿選擇：Booking／Airbnb 兩個版本，每段住宿單選；可「確定選取」或「確定淘汰」，全部存在這支手機
 const STAY_KEY = 'itinerary.stayChoice.v1'
 const money = value => 'NT$ ' + Number(value).toLocaleString('en-US')
-// 「確定版」混用兩個平台：以選項自己的來源（src）決定標示 Airbnb 或 Booking
+// 「確認版」混用兩個平台：以選項自己的來源（src）決定標示 Airbnb 或 Booking
 const staySource = (platId, opt) => platId === 'final' ? (opt?.src || 'final') : platId
-const stayShort = (platId, opt, fallback = '') => ({ booking: 'Booking', airbnb: 'Airbnb' })[staySource(platId, opt)] || fallback || '確定版'
+const stayShort = (platId, opt, fallback = '') => ({ booking: 'Booking', airbnb: 'Airbnb' })[staySource(platId, opt)] || fallback || '確認版'
 // 已訂好（booked）／已選定但還沒訂（confirmed）；改選別間就不再算
 const stayFixed = (info, platId, segId, opt, key) => platId === 'final' && array(info[key]).includes(segId) && opt?.id === info.defaultSelected?.[segId]
 const stayBooked = (info, platId, segId, opt) => stayFixed(info, platId, segId, opt, 'booked')
@@ -16333,8 +16333,8 @@ function loadStayChoice(info) {
   const platforms = array(info.platforms).map(p => p.id)
   const defPlat = platforms.includes(info.defaultPlatform) ? info.defaultPlatform : (platforms[0] || '')
   const defMap = info.defaultSelected || {}
-  // 這次確定住宿之前存的舊選擇：改顯示確定版，其他平台的舊紀錄保留
-  const outdated = hasUserSaved && !!saved.savedAt && !!info.finalAt && saved.savedAt < info.finalAt
+  // 這次確定住宿之前存的舊選擇：改顯示確認版，其他平台的舊紀錄保留
+  const outdated = hasUserSaved && !!saved.savedAt && !!info.finalAt && saved.savedAt < info.finalAt && saved.platform !== defPlat
   const state = {
     isDefault: !hasUserSaved || outdated,
     platform: hasUserSaved && !outdated ? (platforms.includes(saved.platform) ? saved.platform : '') : defPlat,
@@ -16443,7 +16443,7 @@ function renderStayChoice() {
   const finalCard = element('section', '', 'tk-card tk-stack stay-final-summary')
   finalCard.id = 'stay-final-summary'
   finalCard.setAttribute('aria-labelledby', 'stay-final-title')
-  const finalTitle = element('h3', '最終住宿')
+  const finalTitle = element('h3', '確認版住宿')
   finalTitle.id = 'stay-final-title'
   const finalLead = paragraph('', 'tk-muted stay-final-lead')
   const finalList = element('div', '', 'tk-stack stay-final-list')
@@ -16465,7 +16465,7 @@ function renderStayChoice() {
   otherBody.append(paragraph('每個選項下方有「:icon(check): 選定此方案」和「:icon(cross): 淘汰」。選定只是記在這支手機、方便比較和同步到「今晚住哪」，不會幫你訂房；淘汰的方案預設收起，可按「顯示已淘汰」再按「:icon(back): 復原」改回來。', 'choice-howto'))
 
   const platformSet = element('fieldset', '', 'choice-step platform-choice')
-  platformSet.append(element('legend', '① 先選版本（一般看「確定版」就好）'))
+  platformSet.append(element('legend', '① 先選版本（一般看「確認版」就好）'))
   const platformGrid = element('div', '', 'choice-grid platform-grid')
   const platformCards = new Map()
   for (const plat of array(info.platforms)) {
