@@ -529,6 +529,7 @@
   .map-place.side-top { transform: translate(-50%, calc(-100% - 36px)); }
   .map-place.is-current { color: #12223a; background: #ffe09a; }
   .route-plate .route-tip { z-index: 3; }
+  .route-plate .route-tip svg { position: static; width: 1.1em; height: 1.1em; vertical-align: -.15em; }
 
   /* v6b：趣味設計 */
   .flight-strip { display: flex; align-items: center; gap: 12px; margin-top: 8px; max-width: 420px; }
@@ -1860,6 +1861,111 @@ select.tk-field { min-height: 52px; }
 /* 確定版住宿：已確定的狀態（深淺色都用高對比底色） */
 .stay-final-status.is-sure { background: #1f6b3a; border-color: #1f6b3a; color: #fff; }
 
+#home-actions, .country-switch, .ticket-list { display: grid; min-width: 0; gap: 10px; }
+.trip-actions, .country-options, .ticket-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.country-options { grid-template-columns: repeat(auto-fit,minmax(min(100%,85px),1fr)); }
+.country-switch { background: var(--cute-paper-alt); border: 1px solid var(--cute-line); padding: 12px; border-radius: 18px; gap: 6px; }
+#today-country { grid-column: 1 / -1; }
+.country-context, .country-switch strong { font-size: max(18px,1.125rem); margin: 0; }
+#app-pages :is(.country-options,.ticket-row,.trip-actions,.ticket-filters,.guide-cities) .tk-button {
+  padding: 6px 4px; min-height: 48px; min-width: 48px; font-size: max(18px,1.125rem); line-height: 1.3; text-align: center;
+}
+#app-pages :is(.country-options,.ticket-filters,.guide-cities,.ticket-row) [aria-pressed=true] {
+  background: var(--tk-primary); color: var(--tk-primary-ink); border-color: var(--tk-primary);
+}
+#app-pages :is(.ticket-filters,.guide-cities) button { padding-inline: 12px; flex: 1 0 auto; max-width: 100%; }
+#app-pages .tk-ticket { display: grid; gap: 6px; padding: 12px; min-width: 0; }
+#app-pages .ticket-row { grid-template-columns: minmax(0,1fr) minmax(0,.72fr) minmax(0,1.15fr); }
+.ticket-head { flex-wrap: wrap; }
+.tk-ticket-meta { display: grid; gap: 2px; font-size: max(18px,1.125rem); }
+.ticket-editor { border-top: 1px solid var(--line); padding-top: 10px; }
+#app-pages .ticket-editor .ticket-fields { grid-template-columns: 1fr; }
+#app-pages summary, #settings-body summary { cursor: pointer; min-height: 48px; font-size: max(18px,1.125rem); font-weight: 750; }
+#app-pages :is(.day-brief,.menu-picker,.now-more,.guide-card,.stay-final-addr,.companion-fold) > summary, .card-drawer > summary { padding-block: 10px; }
+#app-pages .guide-card { display: block; padding: 6px 14px; }
+.guide-card summary h3 { display: inline; }
+.guide-card[open] > :not(summary), .menu-picker section, .companion-fold > :not(summary) { margin-block: 12px; }
+#app-pages :is(.guide-credit-link,.day-notes a,.stay-addr-link), #app-pages .day-content a { display: inline-flex; min-height: 48px; min-width: 48px; align-items: center; }
+#app-pages .stay-final-addr { display: block; padding-block: 0; }
+#app-pages .stay-final-addr[open] { padding-bottom: 12px; }
+#app-pages .stay-priority { color: var(--accent); font-size: 1.25rem; }
+#app-pages .stay-final-meta { overflow-wrap: anywhere; font-weight: 750; }
+#tk-big .driver-layout { grid-template-rows: 1fr auto; }
+#app-pages .sf-big-call { color: white; background: #941c2a; border-color: #741422; }
+#settings-body .clear-data { border: 2px solid #bd543e; }
+#settings-body .clear-start { color: var(--text); border: 2px solid #bd543e; background: transparent; }
+#app-pages .budget-summary .money-pair { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+#app-pages .money-pair dd { display: flex; flex-wrap: wrap; column-gap: .25em; margin: 0; font-size: max(18px,1.125rem); }
+.money-pair dd span { white-space: nowrap; }
+#page-days[data-day-mode=single] :is(.day-country-chips,.flight-strip,.app-caption,.app-heading-hint) { display: none; }
+#page-days[data-day-mode=single] { gap: 8px; }
+#page-days[data-day-mode=single] .day-summary-copy { display: flex; align-items: center; padding: 0; gap: 6px; justify-content: space-between; }
+#page-days[data-day-mode=single] .day-headline { font-size: max(18px,1.125rem); margin: 0; }
+#page-days[data-day-mode=single] .day-toggle { flex: none; margin: 0; }
+#page-days[data-day-mode=single] .day-toggle span { display: none; }
+#page-days[data-day-mode=single] .day-content { padding-top: 0; }
+#page-days[data-day-mode=single] .date-nav { margin: 0; }
+#page-days[data-day-mode=single] .date-nav label { grid-column: span 2; }
+#page-today .now-more { grid-column: 1/-1; }
+#page-today #companion { padding-block: 4px; }
+#page-today .now-journey { grid-template-areas: none; align-items: start; }
+#page-today .now-journey > * { grid-area: auto; }
+#page-today .now-journey > .now-more { grid-column: 1/-1; }
+#cute-nav .cute-nav-label, #app-pages :is(.acg-bubble,.route-label,.tk-chip,.sf-pill,.day-country,.app-caption) { font-size: max(18px,1.125rem); }
+@media(min-width:820px) {
+  .ticket-list { grid-template-columns: repeat(auto-fit, minmax(min(100%,340px),1fr)); align-items: start; }
+  #home-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%,380px),1fr)); align-items: center; }
+}
+@media(max-width:600px) {
+  #page-home:has(#home-actions:not([hidden])) .acg-home-scene { display: none; }
+  #page-home:has(#home-actions:not([hidden])) .companion-home-title { padding-right: 66px; }
+  #page-days[data-day-mode=single] .day-mode button { padding-inline: 4px; }
+  #page-today .now-heading, #page-today .now-headline { display: none; }
+  #page-today .now-journey > :first-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  #page-today .now-journey { gap: 6px; }
+  #page-today .now-big { font-size: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  #page-home:has(#home-actions:not([hidden])) { gap: 8px; }
+  #page-home:has(#home-actions:not([hidden])) .app-caption { display:none; }
+  #page-home .app-home-heading { margin-top: 2px; }
+}
+
+#app-pages :is(.stay-final-addr,.guide-card,.menu-picker,.day-brief,.companion-fold,.now-more):not([open]) > :not(summary),
+.card-drawer:not([open]) > :not(summary) { display:none; }
+#app-pages :is(.ticket-filters,.guide-cities) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); }
+#app-pages .ticket-filters { grid-template-columns:1.3fr 1fr; }
+#app-pages :is(.ticket-filters,.guide-cities) button { width:100%; padding-inline:4px; }
+#app-pages :is(.stay-final-addr,.guide-card,.day-brief,.menu-picker,.companion-fold,.now-more) > summary::after,
+.card-drawer > summary::after { content:'＋'; float:right; margin-left:4px; color:inherit; }
+#app-pages :is(.stay-final-addr,.guide-card,.day-brief,.menu-picker,.companion-fold,.now-more)[open] > summary::after,
+.card-drawer[open] > summary::after { content:'−'; }
+#page-home .companion-mascot { pointer-events:none; }
+#page-home .companion-home-next { text-wrap:pretty; }
+
+#app-pages :is(.nation,.route-pin,.map-country,.map-water,.map-place,.stamp,.stamp-date,.store-sub,.plan-status,.plan-total-note,.plan-when,.plan-meta,.plan-price small,.plan-note,.plan-room,.plans-photo-note,.choice-tag,.choice-desc,.choice-meta,.choice-price small,.choice-chip,.choice-note,.choice-summary-seg,.choice-saved,.choice-progress,.choice-seg-state),
+#app-pages .choice-card.is-checked::after, .pv-position,.pv-meta,.photo-viewer-count { font-size: 18px; }
+#app-pages .stay-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr)); }
+#app-pages .stay-actions > * { font-size:max(18px,1.125rem);padding-inline:4px; }
+#page-today .now-journey > .now-plan { grid-column:1/-1; margin:0; }
+#page-today .next-tools summary { padding-block:10px; }
+#page-today .next-tools:not([open]) .next-actions { display:none; }
+#page-today .now-more { min-width:0; }
+#page-today .now-more .now-details { margin-top:12px; }
+#page-today .now-journey .next-stop .map-link { margin-top:8px; }
+@media(max-width:600px) {
+  #page-today { gap:8px; }
+  #page-today .app-heading :is(.app-caption,.app-heading-hint) { display:none; }
+  #page-today .now-big strong { font-size: 1.75rem; }
+  #page-today .now-big span { font-size:18px; }
+  #page-today .now-journey .next-mode:not(.is-manual) { display:none; }
+  #page-today .next-stop > .map-link { float:left; margin-right:10px; }
+  #page-today .next-tools { margin-top:8px; }
+  #page-today .next-tools .next-actions { clear:both; }
+  #page-today .now-journey { grid-template-columns:minmax(0,1fr); }
+}
+
 .app-root {
   color-scheme: dark;
   --app-safe-top: env(safe-area-inset-top, 0px);
@@ -2928,6 +3034,12 @@ html.cute-theme.app-root {
 /* 平板、電腦：首頁主卡依內容高度，不被旁邊的地圖卡撐出大片空白 */
 @media (min-width: 600px) {
   .cute-theme #companion-home { align-self: start; align-content: start; }
+  /* 下一站的字讓出右側小電車的位置 */
+  .cute-theme #companion-home .companion-home-next { padding-inline-end: 72px; }
+}
+/* 兩欄版面：插圖照原比例完整顯示，不裁到電車的臉 */
+@media (min-width: 760px) {
+  .cute-theme.acg-theme:not([data-font-size="26"]) .acg-home-scene { aspect-ratio: 520 / 236; }
 }
 
 /* 手機首頁：底部導覽佔了約 70px，精簡上方留白，讓第一組標題與第一排方塊仍在第一個畫面 */
@@ -4016,6 +4128,7 @@ html.cute-theme.app-root {
             <h1 id="page-title-home" class="acg-heading" tabindex="-1">捷匈奧手帳</h1>
             <p class="app-muted" id="trip-date"></p>
           </div>
+          <div id="home-actions" hidden></div>
           <div class="app-hero-grid">
             <section class="tk-card tk-card--hero companion companion--compact" id="companion-home" aria-labelledby="companion-home-title"></section>
             <section class="app-panel app-route-card app-home-map" id="home-route" aria-labelledby="home-route-title"></section>
@@ -4025,6 +4138,7 @@ html.cute-theme.app-root {
         </section>
 
         <section class="app-page" id="page-today" data-page="today" hidden>
+          <div id="today-country" hidden></div>
           <section class="now" id="now" aria-labelledby="now-title">
             <div class="now-heading">
               <h2 id="now-title">現在</h2>
@@ -4168,7 +4282,7 @@ html.cute-theme.app-root {
      "detail": "白天正常上班不浪費特休，出發前核對必備證件。",
      "points": [
       "檢查護照效期須超過 6 個月",
-      "備妥 ETIAS 授權信與旅平險保單",
+      "備妥旅平險保單（ETIAS 開辦才需要）",
       "備好歐元現金（渡輪每人 €8）",
       "確認泳衣、拖鞋與歐規轉接頭"
      ]
@@ -4252,7 +4366,7 @@ html.cute-theme.app-root {
    "tips": [
     "早起原因：本晚搭直飛航班 JX101（5/12 23:40 起飛），須於 21:00 到桃園機場二航廈報到，下班後要準時離開。",
     "5/10（一）23:40（起飛前 48 小時）設鬧鐘搶去程免費選位 33J/K。",
-    "2027/4 月中旬務必完成歐盟 ETIAS 線上申請（€20/人）。"
+    "2027/3 先上歐盟官網查 ETIAS 開辦了沒；還沒開辦就不用申請，別在其他網站付費。"
    ]
   },
   {
@@ -4312,7 +4426,7 @@ html.cute-theme.app-root {
      "detail": "先問房東能不能 10:50 放行李；不行就寄放在 Florenc 巴士站。",
      "points": [
       "Sokolovská 231/35，1st floor",
-      "房東 14:00 起才接待入住",
+      "房東 14:00 起接待；可先約時間寄行李",
       "備案：ÚAN Florenc 行李寄存處"
      ],
      "url": "https://www.airbnb.com.tw/rooms/1031175823380807093",
@@ -4579,16 +4693,16 @@ html.cute-theme.app-root {
     {
      "time": "1915",
      "type": "meal",
-     "text": "晚餐：Karlín 區在地餐廳（Eska 等）",
-     "detail": "飯店周邊美食林立，吃點清爽料理或湯麵最剛好。",
+     "text": "晚餐：Lokál Hamburk 捷克生啤酒館",
+     "detail": "就在住處同一條街，每天開 11:00–23:00，走過去就能吃。",
      "points": [
-      "Eska 為米其林必比登文青餐酒館",
-      "也可改吃附近越式河粉或輕食",
-      "價格與營業時間需出發前確認"
+      "地址：Sokolovská 55",
+      "想清淡點可改吃附近越式河粉",
+      "Eska 只開到 18:00，晚上別去"
      ],
-     "cost": "約 NT$420–630 / 人（300–450 CZK）",
-     "mapQuery": "Eska Karlín Praha",
-     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Eska+Karl%C3%ADn+Praha"
+     "cost": "約 NT$440–730 / 人（300–500 CZK）",
+     "mapQuery": "Lokál Hamburk Sokolovská 55 Prague",
+     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lok%C3%A1l+Hamburk+Sokolovsk%C3%A1+55+Prague"
     },
     {
      "time": "2100",
@@ -4765,9 +4879,9 @@ html.cute-theme.app-root {
      "time": "1920",
      "type": "note",
      "text": "場勘 ÚAN Florenc 巴士站＆買早餐",
-     "detail": "確認明天 11:00 往 KV 巴士站位置，買好隔日早餐。",
+     "detail": "確認明天 10:30 往 KV 的上車位置，買好隔日早餐。",
      "points": [
-      "巴士總站離 Karlín 房源約走 7 分",
+      "巴士總站離住處約走 7 分",
       "確認手機內 RegioJet 電子車票"
      ]
     }
@@ -4810,7 +4924,7 @@ html.cute-theme.app-root {
      ]
     },
     {
-     "time": "1010",
+     "time": "1000",
      "type": "transit",
      "text": "步行至 ÚAN Florenc 巴士總站",
      "detail": "提早 15 分鐘看看板找黃色 RegioJet 月台。",
@@ -4968,7 +5082,7 @@ html.cute-theme.app-root {
      "detail": "改搭 12:00 巴士去童話小鎮！睡飽到 10 點再退房超舒服。",
      "points": [
       "檢查房內充電器與護照無遺漏",
-      "PID App 買 30 分單程票（約 36 CZK）"
+      "PID 買 30 分票 36＋行李票 23 CZK"
      ],
      "mapQuery": "Sokolovská 231/35, 186 00 Praha 8",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sokolovsk%C3%A1+231%2F35%2C+186+00+Praha+8"
@@ -4980,9 +5094,10 @@ html.cute-theme.app-root {
      "detail": "從飯店搭電車或地鐵至 Anděl／Na Knížecí 巴士站（約 15–20 分，建議用地圖導航）。",
      "points": [
       "走 Na Knížecí 出口上地面即達",
-      "大行李票規定需出發前於 App 確認"
+      "超過 25×45×70 公分要買行李票",
+      "上車前先買午餐，車上可以吃"
      ],
-     "cost": "約 30–50 CZK / 人",
+     "cost": "App 約 59 CZK / 人（車票＋大行李票）",
      "mapFrom": "Florenc Metro Station Praha",
      "mapTo": "Na Knížecí Bus Station Praha",
      "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Florenc+Metro+Station+Praha&destination=Na+Kn%C3%AD%C5%BEec%C3%AD+Bus+Station+Praha&travelmode=transit"
@@ -5208,7 +5323,7 @@ html.cute-theme.app-root {
      "detail": "吃飽散步再看一眼彩繪塔河畔倒影，回房一夜好眠。",
      "points": [
       "小鎮夜晚安靜安全，步回房源近",
-      "明天一樣可以睡到 10 點！"
+      "明天 10:00 前要退房，設 09:15 鬧鐘"
      ],
      "mapQuery": "Státní hrad a zámek Český Krumlov",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=St%C3%A1tn%C3%AD+hrad+a+z%C3%A1mek+%C4%8Cesk%C3%BD+Krumlov"
@@ -5242,16 +5357,28 @@ html.cute-theme.app-root {
    },
    "slots": [
     {
-     "time": "1000",
+     "time": "0915",
      "type": "hotel",
-     "text": "起床・整理退房・備車上零食",
-     "detail": "睡飽到 10 點再退房！今天只換一次車。",
+     "text": "起床・吃早餐・收行李",
+     "detail": "住宿規定 10:00 前退房，今天早一點起床。",
      "points": [
-      "檢查房內物品無遺漏再鎖門退房",
-      "準備車上水和零食"
+      "早餐材料在房內冰箱",
+      "檢查房內物品無遺漏",
+      "先問屋主能不能晚退或寄放行李"
      ],
      "mapQuery": "Špičák 133, 381 01 Český Krumlov",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%C5%A0pi%C4%8D%C3%A1k+133%2C+381+01+%C4%8Cesk%C3%BD+Krumlov"
+    },
+    {
+     "time": "1000",
+     "type": "hotel",
+     "text": "退房・寄放行李或喝咖啡",
+     "detail": "離 11:45 的車還有時間，別拖行李走老城石板路。",
+     "points": [
+      "能寄放：輕裝再逛一下河邊",
+      "不能寄放：叫車到巴士站附近等",
+      "順便買車上的水和零食"
+     ]
     },
     {
      "time": "1110",
@@ -5367,8 +5494,14 @@ html.cute-theme.app-root {
    ],
    "rainPlan": "今天幾乎都在車上，下雨影響不大；到站後直接叫 Bolt 回住處。",
    "tips": [
+    "早起原因：庫倫洛夫的住宿要在 10:00 前退房，行李先收好再吃早餐。",
     "2026/12/17 查證：FlixBus 11:45–13:00、RJX 1165 14:13–18:29 都查得到，出發前一週再確認一次時刻。",
     "布達佩斯 15 日票可能已停售，到 BudapestGO 看有沒有；沒有就買月票（約 8,950 HUF，要登記護照號碼）。"
+   ],
+   "countries": [
+    "CZ",
+    "AT",
+    "HU"
    ]
   },
   {
@@ -5492,7 +5625,7 @@ html.cute-theme.app-root {
      "detail": "就在廢墟酒吧隔壁，手撕豬漢堡、Lángos 漢堡與煙囪捲任挑。",
      "points": [
       "氛圍輕鬆活潑，現做平價又好吃",
-      "吃完走 10 秒就到 Szimpla Kert"
+      "吃完走幾步就到 Szimpla Kert"
      ],
      "cost": "約 NT$320–450 / 人（3,500–5,000 HUF）",
      "mapQuery": "Street Food Karaván Budapest",
@@ -5502,7 +5635,7 @@ html.cute-theme.app-root {
      "time": "2045",
      "type": "sight",
      "featured": true,
-     "text": "Szimpla Kert 廢墟酒吧朝聖",
+     "text": "Szimpla Kert 廢墟酒吧（累了可跳過）",
      "detail": "廢棄老宅塞滿霓虹燈、浴缸沙發與奇幻裝置，免費入場！",
      "points": [
       "布達佩斯最具代表性的廢墟酒吧",
@@ -5652,6 +5785,7 @@ html.cute-theme.app-root {
      "text": "漁人堡看國會大廈魔幻夜景",
      "detail": "5 月約 20:20 日落、20:45 全面點燈，全歐最震撼金色夜景！",
      "points": [
+      "19:45 先回到觀景點卡位",
       "從白拱門框拍國會大廈與河面倒影",
       "20:15–21:15 藍調到點燈最絕美"
      ],
@@ -5711,57 +5845,57 @@ html.cute-theme.app-root {
      ]
     },
     {
-     "time": "1145",
+     "time": "1135",
      "type": "transit",
      "text": "搭地鐵往國會大廈（約 15 分）",
      "detail": "M3 至 Deák 轉紅線 M2，1 站抵國會廣場。",
      "points": [
       "出站即見超宏偉歌德式國會大廈",
-      "先在自由廣場周邊簡單吃午餐"
+      "先到 Hungarikum 吃午餐"
      ],
      "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Kossuth Lajos tér Budapest",
      "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Kisfaludy+utca+18-20%2C+1082+Budapest&destination=Kossuth+Lajos+t%C3%A9r+Budapest&travelmode=transit"
     },
     {
-     "time": "1210",
+     "time": "1200",
      "type": "meal",
      "text": "午餐：Hungarikum Bisztró 或輕食",
-     "detail": "下午要去紐約咖啡館吃蛋糕，中午簡單吃點熱湯或預約小館。",
+     "detail": "12:00 開門就進去，13:25 前結帳，慢慢走到國會遊客中心。",
      "points": [
-      "Hungarikum 評價極高建議先預約",
-      "13:10 前吃完走去北側遊客中心安檢"
+      "Hungarikum 要先訂 12:00 的位子",
+      "13:40 到國會北側遊客中心安檢"
      ],
      "cost": "約 NT$270–500 / 人（3,000–5,500 HUF）",
      "mapQuery": "Hungarikum Bisztró Budapest",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarikum+Bisztr%C3%B3+Budapest"
     },
     {
-     "time": "1330",
+     "time": "1400",
      "type": "sight",
      "featured": true,
      "text": "匈牙利國會大廈中文語音導覽",
      "detail": "參觀黃金階梯、神聖王冠圓頂與議院廳，導覽約 45 分鐘。",
      "points": [
       "5 月開 08:00–18:00，下午皆有場次",
-      "搶 13:30 左右 Non-EU 中文場次",
-      "成人約 14,000 HUF（票價出發前確認）",
-      "提早 20 分鐘於北側遊客中心安檢"
+      "買 14:00 的 Non-EU 票＋中文語音",
+      "沒有 14:00 就買 13:30，午餐吃輕食",
+      "13:40 到北側遊客中心安檢"
      ],
-     "cost": "約 14,000 HUF / 人（約 NT$1,260，需確認）",
+     "cost": "約 14,000–14,800 HUF / 人（需確認）",
      "url": "https://www.jegymester.hu/en/production/480000/parlamenti-latogatas",
      "mapQuery": "Hungarian Parliament Building Budapest",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hungarian+Parliament+Building+Budapest",
      "guideId": "hungarian-parliament"
     },
     {
-     "time": "1445",
+     "time": "1500",
      "type": "sight",
      "text": "多瑙河畔之鞋紀念碑",
      "detail": "沿河岸南走 5 分鐘，60 雙鐵鞋靜靜悼念二戰受難者。",
      "points": [
       "莊嚴歷史地標，免費參觀拍照",
-      "傍晚前順路搭地鐵去紐約咖啡館"
+      "15:30 搭地鐵去紐約咖啡館"
      ],
      "mapQuery": "Shoes on the Danube Bank Budapest",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shoes+on+the+Danube+Bank+Budapest",
@@ -5960,11 +6094,11 @@ html.cute-theme.app-root {
     {
      "time": "1930",
      "type": "meal",
-     "text": "晚餐：公寓清冰箱自炊",
-     "detail": "把冰箱食材煮光光、把衣服再洗一輪，省錢又能早點放鬆。",
+     "text": "晚餐：公寓清冰箱自炊＋先收大行李",
+     "detail": "吃完先把大行李收好八成，明天晚上看遊船才不會趕。",
      "points": [
       "明天是布達佩斯最後華麗壓軸日",
-      "確認明天國會大廈門票與護照"
+      "明天晚上 19:30 就要出門搭遊船"
      ],
      "cost": "約 NT$150–250 / 人（超市食材）"
     }
@@ -6051,7 +6185,7 @@ html.cute-theme.app-root {
      "text": "聖伊什特萬聖殿＆觀景圓頂",
      "detail": "布達佩斯最高教堂，搭電梯登圓頂 360° 俯瞰佩斯紅屋頂。",
      "points": [
-      "先看教堂再上圓頂，週一可能較早關",
+      "週一約開到 17:45（需確認）",
       "內供奉開國國王聖右手遺物",
       "教堂＋圓頂聯票約 4,500–6,000 HUF"
      ],
@@ -6077,8 +6211,8 @@ html.cute-theme.app-root {
     {
      "time": "1800",
      "type": "hotel",
-     "text": "回公寓整理大行李＋簡單晚餐",
-     "detail": "搭 4/6 號電車回公寓把 6 晚大行李收好，帶防風外套去遊船。",
+     "text": "回公寓簡單晚餐＋拿外套",
+     "detail": "行李昨晚已收好大半，吃飽、休息一下再去遊船。",
      "points": [
       "明天 11:30 搭火車去維也納",
       "確認明天火車票與發車站（Keleti）"
@@ -6087,13 +6221,13 @@ html.cute-theme.app-root {
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
-     "time": "1945",
+     "time": "1930",
      "type": "transit",
      "text": "電車往 Dock 7 遊船碼頭（約 20 分）",
-     "detail": "搭 4/6 號轉 2 號電車抵 Vigadó tér 碼頭。",
+     "detail": "搭 4/6 號轉 2 號電車抵 Vigadó tér，20:00 前報到。",
      "points": [
       "報到地點：佩斯側 Dock 7 碼頭",
-      "提早 15 分鐘登船搶上層好視野"
+      "20:00 前到，先找到 Dock 7 再排隊"
      ],
      "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Legenda City Cruises Dock 7 Budapest",
@@ -6107,7 +6241,7 @@ html.cute-theme.app-root {
      "detail": "20:15 或 21:00 開船正值全岸點燈，從河面看金色國會超絕美！",
      "points": [
       "票價約 €25 含 1 杯飲品＋中文耳機",
-      "2027/4 月先官網預訂（價格需確認）",
+      "2027/4 月官網訂票，以票面時間為準",
       "夜間甲板風大，記得穿防風外套"
      ],
      "cost": "約 €25 / 人（約 NT$880，需確認）",
@@ -6120,9 +6254,9 @@ html.cute-theme.app-root {
      "time": "2145",
      "type": "transit",
      "text": "搭電車用地圖導航返回公寓",
-     "detail": "完美收尾布達佩斯 6 晚旅程，回房早點睡明天睡到 10 點！",
+     "detail": "完美收尾布達佩斯 6 晚旅程，回房早點睡。",
      "points": [
-      "明天 11:30 的火車，10 點起床就好",
+      "明天 10:00 前要退房，設 09:15 鬧鐘",
       "檢查冰箱與洗衣機免遺留衣物"
      ],
      "mapFrom": "Legenda City Cruises Dock 7 Budapest",
@@ -6158,25 +6292,25 @@ html.cute-theme.app-root {
    },
    "slots": [
     {
-     "time": "1000",
+     "time": "0915",
      "type": "hotel",
      "text": "起床・最後早餐・退房檢查",
-     "detail": "今天搭 11:30 的火車，睡到 10:00 剛好。",
+     "detail": "住宿規定 10:00 前退房，今天早一點起床。",
      "points": [
       "檢查洗衣機、冰箱與浴室無遺留",
-      "依指示歸還公寓鑰匙再出發"
+      "照訂房通知歸還鑰匙，10:00 前離開"
      ],
      "mapQuery": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kisfaludy+utca+18-20%2C+1082+Budapest"
     },
     {
-     "time": "1040",
+     "time": "1000",
      "type": "transit",
      "text": "出發往 Keleti 車站（約 20 分）",
-     "detail": "4/6 號轉綠線 M4 直達 Keleti 東站（或 Bolt）。",
+     "detail": "4/6 號轉綠線 M4 直達 Keleti 東站（或 Bolt）。早到就在車站吃東西等車。",
      "points": [
       "行李多建議 2 人叫 Bolt 約 10 分",
-      "若訂 RegioJet 請確認發車站別"
+      "到站先看大螢幕找月台"
      ],
      "mapFrom": "Kisfaludy utca 18-20, 1082 Budapest",
      "mapTo": "Budapest-Keleti pályaudvar",
@@ -6189,7 +6323,7 @@ html.cute-theme.app-root {
      "detail": "直達，2 小時 50 分，14:20 到維也納中央車站。",
      "points": [
       "沒有 11:40 的車，別訂錯",
-      "ÖBB 早鳥票最多前 180 天開賣",
+      "早鳥票現在就買得到，愈早愈便宜",
       "沒趕上：12:30、13:30 還有車"
      ],
      "cost": "早鳥約 €15–25 / 人（需出發前確認）",
@@ -6205,7 +6339,7 @@ html.cute-theme.app-root {
      "detail": "中央車站搭 O 線電車約 25 分到 Bruno-Marek-Allee，走幾步就到飯店。",
      "points": [
       "地址：Bruno-Marek-Allee 26",
-      "24 小時大廳櫃台，先辦入住放行李",
+      "約 14:50 到；15:00 入住，可先寄行李",
       "先買 24 小時票再上車"
      ],
      "cost": "24 小時票約 €9.70，三天約需 2 張＋1 張單程（需確認）",
@@ -6298,7 +6432,7 @@ html.cute-theme.app-root {
      "time": "2045",
      "type": "hotel",
      "text": "Habyt Vienna 休息・設 05:45 鬧鐘",
-     "detail": "明天 06:10 要出門搭電車去中央車站，火車上可以再補眠 3 小時。",
+     "detail": "明天 06:10 要出門搭電車去中央車站，上火車再補眠。",
      "points": [
       "把 ÖBB 早鳥票與現金 €8 放小包",
       "帶件防風外套應付山區湖畔溫差"
@@ -6309,8 +6443,13 @@ html.cute-theme.app-root {
    ],
    "rainPlan": "下午若下雨，直接進霍夫堡茜茜博物館、奧地利國家圖書館大廳，或去中央咖啡館躲雨喝咖啡。",
    "tips": [
+    "早起原因：布達佩斯的住宿要在 10:00 前退房，到車站再慢慢等 11:30 的火車。",
     "2026/12/17 查 2027 年班次：10:30、11:30、12:30 有車，沒有 11:40。",
     "今晚務必確認錢包有歐元現金 €8/人（明天哈修塔特渡輪不收信用卡）。"
+   ],
+   "countries": [
+    "HU",
+    "AT"
    ]
   },
   {
@@ -6354,8 +6493,8 @@ html.cute-theme.app-root {
      "text": "ÖBB 火車：Wien Hbf ➔ Attnang",
      "detail": "車程 2 小時，08:58 抵 Attnang，正好補眠！",
      "points": [
-      "ÖBB 最多前 180 天開賣早鳥票",
-      "2027/2/25 起盯盤搶 €19.9 起優惠",
+      "08:58 要下車轉車，記得設鬧鐘",
+      "早鳥票現在就買得到，愈早愈便宜",
       "實際時刻出發前於 ÖBB App 確認"
      ],
      "cost": "早鳥單程 €19.9 起（需確認）",
@@ -6480,8 +6619,8 @@ html.cute-theme.app-root {
     {
      "time": "2130",
      "type": "hotel",
-     "text": "回 Habyt Vienna 休息・註冊歌劇帳號",
-     "detail": "睡前註冊好歌劇院帳號，兩人各註冊一個比較保險。",
+     "text": "回 Habyt Vienna 休息・測試歌劇院帳號",
+     "detail": "帳號 4 月就先註冊好，今晚確認兩人都登得進去。",
      "points": [
       "明天可睡到 09:50 在床上搶票！",
       "把星宇訂位代號也先備在手機裡"
@@ -6664,7 +6803,7 @@ html.cute-theme.app-root {
      "time": "2310",
      "type": "hotel",
      "text": "搭 U1 到 Praterstern，返回 Habyt Vienna",
-     "detail": "明天搭 11:10 直達火車，09:15 起床。",
+     "detail": "明天搭 11:10 直達火車，09:15 起床、10:15 前退房出門。",
      "points": [
       "晚上先把大行李收好",
       "U1 平日約開到午夜過後"
@@ -6748,8 +6887,9 @@ html.cute-theme.app-root {
      "detail": "搭 26 號電車直達 Letenské náměstí，不用換車。",
      "points": [
       "主車站外的電車站搭 26 號，往 Dědina",
-      "兩人各買一張 30 分單程票",
-      "行李太重就叫 Bolt，約 15 分"
+      "每人買 24 小時票 140 CZK，含一件大行李",
+      "行李太重就叫 Bolt，約 15 分",
+      "這張票明天去機場還能用"
      ],
      "mapFrom": "Praha hlavní nádraží",
      "mapTo": "Ovenecká 32, 170 00 Praha 7",
@@ -6778,10 +6918,10 @@ html.cute-theme.app-root {
      "points": [
       "26 號坐到 Náměstí Republiky，再走路",
       "總店常駐中文店員溝通無障礙",
-      "滿 2,000 CZK 記得出示護照辦退稅",
+      "單店超過 2,000 CZK 才能退稅，帶護照",
       "順逛 Manufaktura 買啤酒洗髮精"
      ],
-     "cost": "依個人伴手禮預算（滿 2,000 CZK 退稅）",
+     "cost": "依個人伴手禮預算（超過 2,000 CZK 可退稅）",
      "url": "https://www.botanicus.cz/en",
      "mapQuery": "Botanicus Týn Courtyard Praha",
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Botanicus+T%C3%BDn+Courtyard+Praha"
@@ -6817,7 +6957,7 @@ html.cute-theme.app-root {
      "time": "2130",
      "type": "hotel",
      "text": "回公寓秤重打包＆填妥所有退稅單",
-     "detail": "托運退稅品集中放好、液體逾 100ml 全放托運，設 06:55 鬧鐘。",
+     "detail": "退稅品集中放好、液體逾 100ml 全放托運，設 06:35 鬧鐘。",
      "points": [
       "所有退稅單今晚先填好英文姓名卡號",
       "托運退稅品明早先海關蓋章再託運"
@@ -6830,6 +6970,10 @@ html.cute-theme.app-root {
    "tips": [
     "早起原因：11:10 是直達火車（15:23 到），12:10 那班要換車；火車若晚超過 45 分，就先寄放行李直接去菠丹妮。",
     "奧地利、匈牙利、捷克買的退稅單，明早統一在布拉格機場離境時辦理。"
+   ],
+   "countries": [
+    "AT",
+    "CZ"
    ]
   },
   {
@@ -6849,7 +6993,7 @@ html.cute-theme.app-root {
    },
    "slots": [
     {
-     "time": "0655",
+     "time": "0635",
      "type": "hotel",
      "text": "起床・簡易早餐・最終房檢退房",
      "detail": "再次確認護照、退稅單與信用卡全帶在隨身小包裡。",
@@ -6861,16 +7005,17 @@ html.cute-theme.app-root {
      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Oveneck%C3%A1+32%2C+170+00+Praha+7"
     },
     {
-     "time": "0735",
+     "time": "0715",
      "type": "transit",
      "text": "出發往布拉格機場一航廈（PRG T1）",
-     "detail": "叫 Bolt 最省力，約 20–25 分直達；大眾運輸約 45–50 分。",
+     "detail": "搭 26 號電車轉 59 號，含走路約 45–50 分。提早出門，留時間等車。",
      "points": [
-      "省力首選：2 人叫 Bolt 直達機場",
       "26 號電車坐到 Nádraží Veleslavín",
-      "省錢法只換一次：再轉 59 號到一航廈"
+      "再轉 59 號到一航廈",
+      "週六班次較少，前一晚先查好時間",
+      "備案：07:25 還沒等到車就叫 Bolt"
      ],
-     "cost": "40 CZK（大眾）或約 NT$350–450 / 人（Bolt）",
+     "cost": "用昨天買的 24 小時票，不用再買",
      "mapFrom": "Ovenecká 32, 170 00 Praha 7",
      "mapTo": "Václav Havel Airport Prague Terminal 1",
      "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Oveneck%C3%A1+32%2C+170+00+Praha+7&destination=V%C3%A1clav+Havel+Airport+Prague+Terminal+1&travelmode=transit"
@@ -6931,7 +7076,7 @@ html.cute-theme.app-root {
    ],
    "tips": [
     "早起原因：星宇 JX102 回程班機 11:30 起飛，加上機場海關退稅與安檢須提早 3 小時抵達一航廈。",
-    "行李滿載戰利品時，2 人合叫 Bolt 直達機場最省力又划算。"
+    "昨天 15:30 左右買的 24 小時票，今天早上去機場還在有效時間內，別再多買。"
    ]
   },
   {
@@ -7031,7 +7176,7 @@ html.cute-theme.app-root {
   },
   {
    "title": "回程 JX102｜2027/05/29（六）1130 → 5/30（日）0710",
-   "detail": "布拉格一航廈（PRG T1）→ 桃園二航廈（TPE T2）｜飛行 13 小時 40 分\n5/29 0735 從住宿出發，約 0820 抵達機場報到退稅。"
+   "detail": "布拉格一航廈（PRG T1）→ 桃園二航廈（TPE T2）｜飛行 13 小時 40 分\n5/29 0715 從住宿出發搭大眾運輸，約 0820 抵達機場報到退稅。"
   },
   {
    "title": "機票：2 人合計 NT$ 61,312",
@@ -7056,13 +7201,13 @@ html.cute-theme.app-root {
   {
    "name": "Apartmány U zámku 一室公寓－帶陽台（已訂好）",
    "dates": "5/17–5/19（2 晚）",
-   "detail": "CK 小鎮 · Špičák 133, 381 01 Český Krumlov · NT$ 6,701 · 含早餐",
+   "detail": "CK 小鎮 · Špičák 133, 381 01 Český Krumlov · NT$ 6,701 · 含早餐 · 10:00 前退房",
    "url": "https://www.booking.com/hotel/cz/apartmany-u-zamku-cesky-krumlov.zh-tw.html"
   },
   {
    "name": "ELIZA Rooms（已訂好）",
    "dates": "5/19–5/25（6 晚）",
-   "detail": "布達佩斯 · Kisfaludy utca 18-20, 1082 Budapest · NT$ 14,984 · 有廚房與電梯",
+   "detail": "布達佩斯 · Kisfaludy utca 18-20, 1082 Budapest · NT$ 14,984 · 有廚房、洗衣機與電梯 · 10:00 前退房",
    "url": "https://www.booking.com/hotel/hu/eliza-rooms.zh-tw.html"
   },
   {
@@ -7079,7 +7224,7 @@ html.cute-theme.app-root {
   },
   {
    "name": "訂房原則與合計",
-   "detail": "5 段 16 晚都訂好了，合計 NT$ 50,036。取消期限以訂房確認信為準；確切地址請填入「住宿選擇」頁，全站大字卡、走失頁、報平安與旅伴卡會自動同步。"
+   "detail": "5 段 16 晚都訂好了，合計 NT$ 50,036。取消期限以訂房確認信為準。地址都填好了，全站自動同步。"
   }
  ],
  "bookings": [
@@ -7087,7 +7232,7 @@ html.cute-theme.app-root {
    "id": "hotels",
    "when": "2026 年 12 月（愈早訂選擇愈多）",
    "text": "訂房：5 段都訂好了，核對確認信",
-   "detail": "核對每封確認信的日期、2 位大人和房型。5 段的地址都已經填好。",
+   "detail": "核對每封確認信的日期、2 位大人和房型。第 1 段（5/13–17）訂在 Airbnb，請開 Airbnb App 的「旅程」看；其他 4 段在 Booking。5 段的地址都已經填好。",
    "url": "https://secure.booking.com/myreservations.zh-tw.html",
    "linkLabel": "Booking 我的訂單"
   },
@@ -7102,8 +7247,8 @@ html.cute-theme.app-root {
   {
    "id": "spring-sale",
    "when": "2027 年 1 月 – 2 月中",
-   "text": "回頭比價飯店春季促銷",
-   "detail": "若更便宜就訂新退舊。"
+   "text": "看一次訂房單的取消期限",
+   "detail": "想換便宜的，先確定舊的還能免費取消，再訂新的。"
   },
   {
    "id": "hallstatt-rail",
@@ -7125,14 +7270,15 @@ html.cute-theme.app-root {
    "id": "parliament",
    "when": "2027 年 2 月底 – 3 月中",
    "text": "訂 5/22 匈牙利國會大廈導覽",
-   "detail": "選 Non-EU＋中文語音導覽，極易秒殺。",
+   "detail": "買 14:00 場，選 Non-EU＋中文語音導覽；沒有就買 13:30，午餐改吃輕食。",
    "url": "https://www.jegymester.hu/en/production/480000/parlamenti-latogatas",
    "linkLabel": "Jegymester"
   },
   {
    "id": "etias",
-   "when": "2027 年 4 月中",
-   "text": "申請 ETIAS 電子旅行授權（€20／人）",
+   "when": "2027 年 3 月查、4 月再查",
+   "text": "查 ETIAS 開辦了沒，開辦了才申請（€20／人）",
+   "detail": "目前還沒開放申請。只在歐盟官網辦，別在其他網站付費。",
    "url": "https://travel-europe.europa.eu/etias",
    "linkLabel": "歐盟 ETIAS"
   },
@@ -7146,13 +7292,13 @@ html.cute-theme.app-root {
    "id": "restaurants",
    "when": "2027 年 4 月中 – 5 月初",
    "text": "人氣餐廳線上訂位",
-   "detail": "布拉格：Pork's、Lokál、Café Louvre；CK：Šatlava 地窖、Papa's Living（5/17 晚）；布達佩斯：Menza（5/22 晚）、New York Café（5/22 16:00）；維也納：Figlmüller（5/25，約前 30 天開放）、Salm Bräu（5/27 假日）。"
+   "detail": "布拉格：Pork's、Lokál、Café Louvre；CK：Šatlava 地窖、Papa's Living（5/17 晚）；布達佩斯：Hungarikum（5/22 12:00）、Menza（5/22 晚）、New York Café（5/22 16:00）；維也納：Figlmüller（5/25，約前 30 天開放）、Salm Bräu（5/27 假日）。"
   },
   {
    "id": "bath-cruise",
    "when": "2027 年 4 月中 – 5 月初",
    "text": "買塞切尼溫泉、Legenda 遊船與上美景宮票",
-   "detail": "5/20 溫泉（自備泳衣／拖鞋／毛巾）；5/24 遊船 2015 或 2100；5/27 上美景宮 15:45（假日人多）。",
+   "detail": "5/20 溫泉（自備泳衣／拖鞋／毛巾）；5/24 遊船 2015；5/27 上美景宮 15:45（假日人多）。",
    "url": "https://legenda.hu/en",
    "linkLabel": "Legenda 遊船"
   },
@@ -7167,7 +7313,7 @@ html.cute-theme.app-root {
    "id": "apps",
    "when": "出發前",
    "text": "下載當地交通 App",
-   "detail": "PID Lítačka、BudapestGO、ČD Můj vlak、RegioJet、ÖBB、Bolt。"
+   "detail": "PID Lítačka、BudapestGO、RegioJet、ÖBB、FlixBus、Airbnb、Bolt。"
   },
   {
    "id": "seat-back",
@@ -7178,7 +7324,7 @@ html.cute-theme.app-root {
  ],
  "budget": {
   "basis": "預估（2 人）",
-  "total": "NT$ 157,478 – 162,978（單人約 NT$ 7.9–8.1 萬）",
+  "total": "NT$ 173,948 – 196,148（單人約 NT$ 8.7–9.8 萬）",
   "items": [
    {
     "label": "星宇直飛來回機票",
@@ -7192,26 +7338,31 @@ html.cute-theme.app-root {
    },
    {
     "label": "跨城與跨國交通",
-    "amount": "約 NT$ 11,000",
-    "detail": "RegioJet、FlixBus、三段跨國高鐵、哈修塔特火車與渡輪（渡輪付現）"
+    "amount": "約 NT$ 12,300 – 16,500",
+    "detail": "4 趟火車早鳥票、RegioJet、FlixBus、渡輪與機捷"
    },
    {
-    "label": "市區交通券＋必去門票",
-    "amount": "約 NT$ 7,500",
-    "detail": "三城交通卡、國會大廈、溫泉、遊船、天空步道、歌劇站票"
+    "label": "市區交通券＋門票",
+    "amount": "約 NT$ 19,600 – 21,500",
+    "detail": "三城車票、溫泉、國會大廈、遊船、天空步道、美景宮、城堡、歌劇等"
    },
    {
     "label": "16 天餐飲",
-    "amount": "約 NT$ 32,000",
-    "detail": "超市早午餐＋布達佩斯自炊＋穿插名店"
+    "amount": "約 NT$ 28,000 – 42,000",
+    "detail": "依每天行程寫的餐費加總"
+   },
+   {
+    "label": "保險＋手機上網",
+    "amount": "約 NT$ 2,700 – 4,800",
+    "detail": "旅平險和三國通用 eSIM，粗估"
    }
   ],
-  "note": "另備：申根旅平險（2 人約 NT$ 1,500）、ETIAS（2 人約 NT$ 1,400）。\n資金配置：2026/12 先訂房（全選延後扣款則 NT$ 0）；2027/2 底約 NT$ 9,000–11,000 搶車票與門票；2027/5 中約 NT$ 21,000–25,000 由飯店以當地貨幣扣款，搭配海外回饋 2.5%–3% 以上的信用卡。"
+  "note": "不含購物和伴手禮。ETIAS 如果出發前開辦，2 人再加約 NT$ 1,400。\n車票買好後換成實際金額。"
  },
  "entry": [
   {
-   "title": "ETIAS 電子旅行授權（€20／人）",
-   "detail": "免辦傳統簽證，但 2027 年 4 月中務必上歐盟官網確認並線上申請。",
+   "title": "ETIAS 電子旅行授權（還沒開辦）",
+   "detail": "2026/12/17 查到的資料都說還沒開放申請。2027 年 3 月和 4 月各上歐盟官網查一次，開辦了才申請（每人 €20），別在其他網站付費。",
    "url": "https://travel-europe.europa.eu/etias"
   },
   {
@@ -9014,7 +9165,7 @@ html.cute-theme.app-root {
    "city": "布達佩斯",
    "country": "HU",
    "dates": [
-    "2027-05-20"
+    "2027-05-22"
    ],
    "items": [
     {
@@ -9056,7 +9207,7 @@ html.cute-theme.app-root {
    "city": "布達佩斯",
    "country": "HU",
    "dates": [
-    "2027-05-24"
+    "2027-05-22"
    ],
    "items": [
     {
@@ -9303,7 +9454,7 @@ html.cute-theme.app-root {
    "city": "布達佩斯",
    "country": "HU",
    "dates": [
-    "2027-05-22"
+    "2027-05-20"
    ],
    "items": [
     {
@@ -9337,7 +9488,7 @@ html.cute-theme.app-root {
    "city": "布達佩斯",
    "country": "HU",
    "dates": [
-    "2027-05-24"
+    "2027-05-22"
    ],
    "items": [
     {
@@ -9439,12 +9590,14 @@ html.cute-theme.app-root {
   {
    "id": "entry-etias-ins",
    "type": "other",
-   "title": "歐盟 ETIAS 入境許可＆申根旅平險保單",
+   "title": "旅平險保單（ETIAS 開辦後再補）",
    "date": "2027-05-12",
    "time": "21:00",
    "from": "桃園二航廈",
    "to": "布拉格一航廈",
-   "note": "將 ETIAS 核准信與英文版旅平險保單存成離線 PDF，報到與申根入境時備查。"
+   "note": "把英文版旅平險保單存成離線 PDF。ETIAS 目前還沒開放申請，2027/3 再上歐盟官網查。",
+   "group": "ticket",
+   "buy": "check"
   },
   {
    "id": "flight-jx101",
@@ -9454,17 +9607,21 @@ html.cute-theme.app-root {
    "time": "23:40",
    "from": "桃園二航廈 TPE T2",
    "to": "布拉格一航廈 PRG T1",
-   "note": "5/12 21:00 到桃園二航廈星宇櫃檯出示護照報到（5/10 23:40 線上報到搶 33J/K）。"
+   "note": "5/12 21:00 到桃園二航廈星宇櫃檯出示護照報到（5/10 23:40 線上報到搶 33J/K）。",
+   "group": "transport",
+   "buy": "booked"
   },
   {
    "id": "hotel-stay-1",
    "type": "hotel",
    "title": "第1段住宿：布拉格・布拉格市中心舒適溫馨單間公寓（前 4 晚）",
    "date": "2027-05-13",
-   "time": "10:50",
+   "time": "14:00",
    "from": "布拉格",
    "to": "布拉格",
-   "note": "Sokolovská 231/35，1st floor，Praha 8。房東接待入住（14:00–22:00）；早到請先問房東能否寄放行李。"
+   "note": "Sokolovská 231/35，1st floor，Praha 8。房東 14:00–22:00 接待；要提早寄放行李，先跟房東約時間。",
+   "group": "hotel",
+   "buy": "booked"
   },
   {
    "id": "meal-lokal",
@@ -9474,7 +9631,10 @@ html.cute-theme.app-root {
    "time": "19:00",
    "from": "布拉格舊城區",
    "to": "Lokál Dlouhááá",
-   "note": "門口向接待人員出示英文訂位姓名與確認信。"
+   "note": "門口向接待人員出示英文訂位姓名與確認信。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "meal-porks",
@@ -9484,7 +9644,10 @@ html.cute-theme.app-root {
    "time": "12:15",
    "from": "查理大橋小城端",
    "to": "Pork's Mostecká",
-   "note": "出示訂位確認信，兩人先合點一份烤豬腳剛剛好。"
+   "note": "出示訂位確認信，兩人先合點一份烤豬腳剛剛好。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "museum-prague-castle",
@@ -9494,7 +9657,9 @@ html.cute-theme.app-root {
    "time": "14:00",
    "from": "Pražský hrad",
    "to": "聖維特大教堂等",
-   "note": "可現場購票或存電子票，進聖維特大教堂、舊皇宮、聖喬治大殿、黃金巷時逐一掃碼。"
+   "note": "可現場購票或存電子票，進聖維特大教堂、舊皇宮、聖喬治大殿、黃金巷時逐一掃碼。",
+   "group": "ticket",
+   "buy": "onsite"
   },
   {
    "id": "meal-louvre",
@@ -9504,7 +9669,10 @@ html.cute-theme.app-root {
    "time": "17:00",
    "from": "布拉格新城區",
    "to": "Café Louvre",
-   "note": "上二樓咖啡廳入口出示訂位姓名。"
+   "note": "上二樓咖啡廳入口出示訂位姓名。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "bus-kv-roundtrip",
@@ -9514,7 +9682,10 @@ html.cute-theme.app-root {
    "time": "10:30",
    "from": "Praha ÚAN Florenc",
    "to": "Karlovy Vary Tržnice",
-   "note": "去程 10:30 在 ÚAN Florenc 上車；回程 19:00 在 KV Terminál 站上車（不是 Tržnice）。出示手機 QR Code 車票。"
+   "note": "去程 10:30 在 ÚAN Florenc 上車；回程 19:00 在 KV Terminál 站上車（不是 Tržnice）。出示手機 QR Code 車票。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2027-03-10"
   },
   {
    "id": "bus-prg-ck",
@@ -9523,8 +9694,11 @@ html.cute-theme.app-root {
    "date": "2027-05-17",
    "time": "12:00",
    "from": "Praha Na Knížecí",
-   "to": "Český Krumlov AN",
-   "note": "上車出示電子票 QR Code，大行李放車下行李艙記得收好行李牌。"
+   "to": "Český Krumlov（Špičák 或 AN，以票面為準）",
+   "note": "上車出示電子票 QR Code，大行李放車下行李艙記得收好行李牌。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2027-03-10"
   },
   {
    "id": "hotel-stay-2",
@@ -9534,7 +9708,22 @@ html.cute-theme.app-root {
    "time": "14:45",
    "from": "庫倫洛夫",
    "to": "庫倫洛夫",
-   "note": "已訂好（Booking，Špičák 133），14:30 後自助入住；請把確認信與入住密碼存進手機。"
+   "note": "已訂好（Booking，Špičák 133），14:30 後自助入住；請把確認信與入住密碼存進手機。",
+   "group": "hotel",
+   "buy": "booked"
+  },
+  {
+   "id": "meal-papas",
+   "type": "restaurant",
+   "title": "餐廳訂位：Papa's Living 河畔晚餐",
+   "date": "2027-05-17",
+   "time": "18:30",
+   "from": "庫倫洛夫老城",
+   "to": "Papa's Living Restaurant",
+   "note": "想坐河邊要先訂位，進門出示訂位確認信。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "meal-satlava",
@@ -9544,27 +9733,36 @@ html.cute-theme.app-root {
    "time": "19:00",
    "from": "庫倫洛夫老城",
    "to": "Krčma v Šatlavské ulici",
-   "note": "高人氣地窖餐廳沒訂位很難吃得到，進門出示官網訂位確認信。"
+   "note": "高人氣地窖餐廳沒訂位很難吃得到，進門出示官網訂位確認信。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "bus-ck-shuttle",
    "type": "bus",
-   "title": "巴士：FlixBus 庫倫洛夫 ➔ Linz（還沒訂）",
+   "title": "巴士：FlixBus 庫倫洛夫 ➔ Linz",
    "date": "2027-05-19",
    "time": "11:45",
    "from": "CK 巴士總站",
    "to": "Linz Wissensturm（火車站旁）",
-   "note": "13:00 到。上車出示 FlixBus App 車票和護照；每人 1 大（20 公斤）1 小（7 公斤）行李。"
+   "note": "13:00 到。上車出示 FlixBus App 車票和護照；每人 1 大（20 公斤）1 小（7 公斤）行李。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2026-12-31"
   },
   {
    "id": "rail-linz-budapest",
    "type": "train",
-   "title": "火車：RJX 1165 Linz ➔ 布達佩斯（還沒訂）",
+   "title": "火車：RJX 1165 Linz ➔ 布達佩斯",
    "date": "2027-05-19",
    "time": "14:13",
    "from": "Linz Hbf",
    "to": "Budapest-Keleti",
-   "note": "直達，18:29 到。車上出示 ÖBB App 或 PDF 車票；早鳥票只能搭這一班。"
+   "note": "直達，18:29 到。車上出示 ÖBB App 或 PDF 車票；早鳥票只能搭這一班。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2026-12-31"
   },
   {
    "id": "hotel-stay-3",
@@ -9574,7 +9772,9 @@ html.cute-theme.app-root {
    "time": "19:00",
    "from": "布達佩斯",
    "to": "布達佩斯",
-   "note": "Booking 訂房，自助入住（Kisfaludy utca 18-20, 1082 Budapest）；請把入住方式與確認信存進手機。"
+   "note": "Booking 訂房，自助入住（Kisfaludy utca 18-20, 1082 Budapest）；請把入住方式與確認信存進手機。",
+   "group": "hotel",
+   "buy": "booked"
   },
   {
    "id": "museum-szechenyi",
@@ -9584,17 +9784,36 @@ html.cute-theme.app-root {
    "time": "12:00",
    "from": "Széchenyi fürdő",
    "to": "塞切尼溫泉浴場",
-   "note": "入口掃電子票 QR Code 換感應手環，務必自備泳衣、防滑拖鞋與大浴巾。"
+   "note": "入口掃電子票 QR Code 換感應手環，務必自備泳衣、防滑拖鞋與大浴巾。",
+   "group": "ticket",
+   "buy": "todo",
+   "buyBy": "2027-04-22"
+  },
+  {
+   "id": "meal-hungarikum",
+   "type": "restaurant",
+   "title": "餐廳訂位：Hungarikum Bisztró 午餐",
+   "date": "2027-05-22",
+   "time": "12:00",
+   "from": "國會大廈旁",
+   "to": "Hungarikum Bisztró",
+   "note": "訂 12:00 的位子，13:25 前結帳，才趕得上 14:00 國會導覽。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "museum-parliament",
    "type": "museum",
    "title": "門票：匈牙利國會大廈中文語音導覽",
    "date": "2027-05-22",
-   "time": "13:30",
+   "time": "14:00",
    "from": "Kossuth Lajos tér",
    "to": "國會大廈北側遊客中心",
-   "note": "提早 20 分鐘報到，務必同時出示電子門票（PDF／紙本）與護照正本過安檢！"
+   "note": "13:40 到遊客中心報到，同時出示電子門票（PDF 或紙本）和護照正本過安檢。",
+   "group": "ticket",
+   "buy": "todo",
+   "buyBy": "2027-03-15"
   },
   {
    "id": "meal-newyork",
@@ -9604,7 +9823,10 @@ html.cute-theme.app-root {
    "time": "16:00",
    "from": "Blaha Lujza tér",
    "to": "New York Café",
-   "note": "入口排隊區走「已預約通道」，出示官網訂位確認信大幅省時。"
+   "note": "入口排隊區走「已預約通道」，出示官網訂位確認信大幅省時。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "meal-menza",
@@ -9614,7 +9836,10 @@ html.cute-theme.app-root {
    "time": "19:30",
    "from": "李斯特廣場",
    "to": "Menza",
-   "note": "門口報訂位姓名入座，結帳時留意帳單是否已含 13%–15% 服務費。"
+   "note": "門口報訂位姓名入座，結帳時留意帳單是否已含 13%–15% 服務費。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "boat-legenda",
@@ -9624,7 +9849,10 @@ html.cute-theme.app-root {
    "time": "20:15",
    "from": "佩斯側 Dock 7 碼頭",
    "to": "多瑙河環線（1 小時）",
-   "note": "提早 15 分鐘至 Dock 7 出示電子船票登船，上船領中文導覽耳機與迎賓飲料。"
+   "note": "20:00 前到 Dock 7 出示電子船票登船，上船領中文導覽耳機與迎賓飲料。",
+   "group": "ticket",
+   "buy": "todo",
+   "buyBy": "2027-04-22"
   },
   {
    "id": "train-bud-vie",
@@ -9634,17 +9862,22 @@ html.cute-theme.app-root {
    "time": "11:30",
    "from": "Budapest-Keleti",
    "to": "Wien Hauptbahnhof",
-   "note": "RJX 1164，14:20 到維也納。存好 ÖBB 電子票 PDF 與護照備查。"
+   "note": "RJX 1164，14:20 到維也納。存好 ÖBB 電子票 PDF 與護照備查。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2026-12-31"
   },
   {
    "id": "hotel-stay-4",
    "type": "hotel",
    "title": "第4段住宿：維也納・Habyt Vienna Aparthotel（3 晚）",
    "date": "2027-05-25",
-   "time": "14:25",
+   "time": "14:50",
    "from": "維也納中央車站",
    "to": "維也納",
-   "note": "Booking 訂房，24 小時大廳櫃台（Bruno-Marek-Allee 26, 1020 Wien）；從中央車站搭 O 線電車約 25 分。"
+   "note": "Booking 訂房，24 小時大廳櫃台（Bruno-Marek-Allee 26, 1020 Wien）；從中央車站搭 O 線電車約 25 分。",
+   "group": "hotel",
+   "buy": "booked"
   },
   {
    "id": "meal-figlmueller",
@@ -9654,7 +9887,10 @@ html.cute-theme.app-root {
    "time": "18:00",
    "from": "Stephansplatz",
    "to": "Figlmüller",
-   "note": "核對預約的是 Wollzeile 老店或 Bäckerstraße 分店，門口出示確認信。"
+   "note": "核對預約的是 Wollzeile 老店或 Bäckerstraße 分店，門口出示確認信。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "train-vie-hallstatt",
@@ -9664,7 +9900,10 @@ html.cute-theme.app-root {
    "time": "06:57",
    "from": "Wien Hauptbahnhof",
    "to": "Hallstatt Bahnhof",
-   "note": "去程 06:57；回程 17:03（搭 16:45 的渡輪銜接，在 Linz 換車）。早鳥票只能搭票面班次。"
+   "note": "去程 06:57；回程 17:03（搭 16:45 的渡輪銜接，在 Linz 換車）。早鳥票只能搭票面班次。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2026-12-31"
   },
   {
    "id": "boat-hallstatt",
@@ -9674,7 +9913,21 @@ html.cute-theme.app-root {
    "time": "10:30",
    "from": "Hallstatt Bahnhof",
    "to": "Hallstatt Markt",
-   "note": "只收歐元現金（單程 €4／來回 €8）。回程搭 16:45 的船；末班船是 17:45。"
+   "note": "只收歐元現金（單程 €4／來回 €8）。回程搭 16:45 的船；末班船是 17:45。",
+   "group": "transport",
+   "buy": "onsite"
+  },
+  {
+   "id": "ticket-skywalk",
+   "type": "other",
+   "title": "門票：哈修塔特天空步道纜車來回",
+   "date": "2027-05-26",
+   "time": "13:45",
+   "from": "哈修塔特纜車站",
+   "to": "天空步道",
+   "note": "約 €29／人，現場可買。天氣不好就不用去；最晚 16:00 搭纜車下山。",
+   "group": "ticket",
+   "buy": "onsite"
   },
   {
    "id": "meal-salmbraeu",
@@ -9684,7 +9937,10 @@ html.cute-theme.app-root {
    "time": "14:15",
    "from": "美景宮周邊",
    "to": "Salm Bräu",
-   "note": "適逢奧地利國定假日，進門出示官網訂位確認信。"
+   "note": "適逢奧地利國定假日，進門出示官網訂位確認信。",
+   "group": "food",
+   "buy": "todo",
+   "buyBy": "2027-04-18"
   },
   {
    "id": "museum-belvedere",
@@ -9694,7 +9950,10 @@ html.cute-theme.app-root {
    "time": "15:45",
    "from": "上美景宮入口",
    "to": "Upper Belvedere",
-   "note": "依預約時段掃手機 QR Code 入場，大背包須免費寄放入口置物櫃。"
+   "note": "依預約時段掃手機 QR Code 入場，大背包須免費寄放入口置物櫃。",
+   "group": "ticket",
+   "buy": "todo",
+   "buyBy": "2027-04-22"
   },
   {
    "id": "other-staatsoper",
@@ -9704,7 +9963,9 @@ html.cute-theme.app-root {
    "time": "19:00",
    "from": "Wiener Staatsoper",
    "to": "歌劇院站票區",
-   "note": "當晚演《Arabella》，開演時間待公布。當天 10:00 官網搶站票；沒搶到就在開演前 80 分到 Operngasse 排現場，帶小圍巾佔位。"
+   "note": "當晚演《Arabella》，開演時間待公布。當天 10:00 官網搶站票；沒搶到就在開演前 80 分到 Operngasse 排現場，帶小圍巾佔位。",
+   "group": "ticket",
+   "buy": "check"
   },
   {
    "id": "train-vie-prg",
@@ -9714,7 +9975,10 @@ html.cute-theme.app-root {
    "time": "11:10",
    "from": "Wien Hauptbahnhof",
    "to": "Praha hlavní nádraží",
-   "note": "rj 252 直達，15:23 到。別買成 12:10，那班要換車。車上出示電子票 PDF 與護照。"
+   "note": "rj 252 直達，15:23 到。別買成 12:10，那班要換車。車上出示電子票 PDF 與護照。",
+   "group": "transport",
+   "buy": "todo",
+   "buyBy": "2026-12-31"
   },
   {
    "id": "hotel-stay-5",
@@ -9724,7 +9988,9 @@ html.cute-theme.app-root {
    "time": "16:00",
    "from": "布拉格",
    "to": "布拉格",
-   "note": "Ovenecká 32，Praha 7。16:00 後入住，先跟屋主約時間；主車站搭 26 號電車直達，晚上填妥退稅單。"
+   "note": "Ovenecká 32，Praha 7。16:00 後入住，先跟屋主約時間；主車站搭 26 號電車直達，晚上填妥退稅單。",
+   "group": "hotel",
+   "buy": "booked"
   },
   {
    "id": "flight-jx102",
@@ -9734,7 +10000,9 @@ html.cute-theme.app-root {
    "time": "11:30",
    "from": "布拉格一航廈 PRG T1",
    "to": "桃園二航廈 TPE T2",
-   "note": "08:20 抵一航廈先報到貼行李條➔海關蓋退稅章➔託運（5/27 當地 11:30 先線上搶 33A/B）。"
+   "note": "07:15 出門、08:20 抵一航廈先報到貼行李條➔海關蓋退稅章➔託運（5/27 當地 11:30 先線上搶 33A/B）。",
+   "group": "transport",
+   "buy": "booked"
   }
  ],
  "sources": [
@@ -10147,7 +10415,8 @@ html.cute-theme.app-root {
    "出發前 2–4 週回診時，請醫師開立「英文診斷證明與英文處方箋」（尤其含安眠藥、止痛藥等管制藥品或針劑），過海關或萬一要在歐洲看醫生時非常實用。",
    "所有日常必吃藥品務必放在「隨身登機包」裡，絕對不要全部放進託運行李，以免行李延誤斷藥。",
    "藥品保留原本的鋁箔排裝與中文／英文藥袋（不要全部拆成散裝混在一起），並多帶 3–5 天備用份量以防班機延誤。",
-   "利用手機鬧鐘或本 App 提醒功能，剛到歐洲前兩天特別容易忘記吃藥，建議每天固定放在飯店床頭或隨身小藥盒裡。"
+   "利用手機鬧鐘或本 App 提醒功能，剛到歐洲前兩天特別容易忘記吃藥，建議每天固定放在飯店床頭或隨身小藥盒裡。",
+   "晚上或假日找藥局，用地圖搜尋「值班藥局」：捷克 Lékárna pohotovost、奧地利 Nachtapotheke、匈牙利 Ügyeletes gyógyszertár。"
   ]
  },
  "timezone": {
@@ -10186,9 +10455,9 @@ html.cute-theme.app-root {
      "must": true
     },
     {
-     "zh": "歐盟 ETIAS 入境許可確認信（出發前確認 2027 實施進度）",
+     "zh": "歐盟 ETIAS 確認信（2027 年開辦了才需要帶）",
      "note": "印出紙本並存手機離線截圖",
-     "must": true
+     "must": false
     },
     {
      "zh": "申根旅遊平安險英文投保證明",
@@ -10317,7 +10586,7 @@ html.cute-theme.app-root {
     },
     {
      "zh": "歐洲上網 eSIM 或實體 SIM 卡（含退卡針）",
-     "note": "確認涵蓋捷克、匈牙利、奧地利三國漫遊，出發前先設好",
+     "note": "要涵蓋捷克、奧地利、匈牙利；台灣門號留著收刷卡驗證碼，關掉數據漫遊",
      "must": true
     },
     {
@@ -10587,7 +10856,7 @@ html.cute-theme.app-root {
     "晚上 23:40 搭星宇直飛捷克布拉格"
    ],
    "mustBring": [
-    "護照與歐洲線上入境許可確認信",
+    "護照與旅平險保單（存一份在手機）",
     "歐元現金（搭湖上渡輪必備每人 8 歐）",
     "頸枕、保暖外套與空的隨身水壺"
    ],
@@ -10714,7 +10983,7 @@ html.cute-theme.app-root {
    ],
    "mustBring": [
     "備妥地窖烤肉餐廳（Šatlava）訂位信",
-    "傍晚先收好大行李，隔天要換國家",
+    "傍晚先收好大行李，明天十點前要退房",
     "存好明天巴士和火車的電子車票"
    ],
    "mood": "地窖炭火紅「#B83B28」",
@@ -10729,7 +10998,7 @@ html.cute-theme.app-root {
    "icon": "bus",
    "headline": "巴士轉火車到匈牙利，住公寓洗衣服",
    "highlights": [
-    "睡到十點退房，十一點四十五搭巴士轉火車",
+    "九點一刻起床，十點前退房，十一點四十五搭巴士",
     "晚上七點入住附洗衣機與廚房的六晚基地",
     "到超市買早餐和水，今晚早點休息"
    ],
@@ -10757,7 +11026,7 @@ html.cute-theme.app-root {
    "mustBring": [
     "務必自備泳衣、防滑拖鞋與大毛巾",
     "帶防水袋裝濕泳衣，回公寓立刻洗",
-    "晚上八點半前進廢墟酒吧免排長隊"
+    "晚上酒吧是加碼，累了就直接回去休息"
    ],
    "mood": "塞切尼暖陽黃「#F2B705」",
    "location": {
@@ -10792,7 +11061,7 @@ html.cute-theme.app-root {
    "icon": "meal",
    "headline": "逛國會大廈、宮殿午茶、吃人氣晚餐",
    "highlights": [
-    "睡到十點一刻，下午聽國會中文導覽",
+    "中午吃飽，下午兩點聽國會中文導覽",
     "四點去金碧輝煌紐約宮殿咖啡喝午茶",
     "傍晚散步大街，晚餐去人氣餐廳 Menza"
    ],
@@ -10820,7 +11089,7 @@ html.cute-theme.app-root {
    "mustBring": [
     "搭郊區火車（H5）一定要買出城補票！",
     "帶輕便遮陽傘或墨鏡白天逛街好用",
-    "晚上回公寓清冰箱自炊再洗一輪衣"
+    "晚上清冰箱自炊，順便先收好大行李"
    ],
    "mood": "彩虹小鎮珊瑚粉「#FF6B8B」",
    "location": {
@@ -10836,11 +11105,11 @@ html.cute-theme.app-root {
    "highlights": [
     "睡到十點一刻，先去中央市場吃炸麵餅",
     "逛自由橋與瓦采大街，登金色大教堂",
-    "晚上八點多搭遊船看整片金色兩岸夜"
+    "晚上七點半出門，搭遊船看兩岸夜景"
    ],
    "mustBring": [
     "帶購物袋，市場買紅椒粉甜酒最划算",
-    "備妥遊船電子票，明天的行李先收好",
+    "備妥遊船電子票；明天十點前要退房",
     "夜間河面風大，多帶一件防風外套"
    ],
    "mood": "匈牙利紅椒暖橘「#E05A2B」",
@@ -10855,12 +11124,12 @@ html.cute-theme.app-root {
    "icon": "meal",
    "headline": "睡飽搭高鐵去維也納吃大炸豬排",
    "highlights": [
-    "睡到十點退房，搭十一點半火車出發",
+    "九點一刻起床，十點前退房，搭十一點半火車",
     "下午逛大教堂、霍夫堡與五月玫瑰花海",
     "晚上大嗑比臉大黃金脆炸豬排超滿足"
    ],
    "mustBring": [
-    "備妥跨國火車電子票，確認發車站別",
+    "備妥跨國火車電子票，Keleti 東站上車",
     "在維也納車站買好市區無限搭車票券",
     "今晚備好每人 8 歐元現金給明天搭船"
    ],
@@ -10876,14 +11145,14 @@ html.cute-theme.app-root {
    "icon": "mountain",
    "headline": "絕美湖畔小鎮！坐渡輪看雪山湖景",
    "highlights": [
-    "唯一早起日！火車上補眠三小時接渡輪",
+    "唯一大早起日！火車上補眠，記得九點前轉車",
     "湖邊拍明信片經典美景、吃現烤鮮鱒魚",
     "搭新翻修登山纜車上天空步道俯瞰大湖"
    ],
    "mustBring": [
     "必備每人 8 歐元現金（渡輪拒刷卡）",
     "手機存好奧地利國鐵去回早鳥車票",
-    "睡前註冊歌劇院帳號，明早躺床搶票"
+    "睡前確認歌劇院帳號登得進去，明早搶票"
    ],
    "mood": "阿爾卑斯湖水藍「#2A9D8F」",
    "location": {
@@ -10939,14 +11208,14 @@ html.cute-theme.app-root {
    "icon": "plane",
    "headline": "機場辦退稅，搭直飛班機回家！",
    "highlights": [
-    "早上七點三十五分出發往布拉格一航廈",
+    "早上七點一刻出發，搭電車轉公車去機場",
     "海關蓋章退稅、免稅店把剩餘零錢花光",
     "早上十一點半搭星宇直飛班機回台灣"
    ],
    "mustBring": [
     "護照、填好的退稅單和收據拿在手上",
     "乳液、護手霜與酒（逾 100ml）全托運",
-    "行李重可直接兩人合叫計程車去機場"
+    "昨天買的 24 小時車票還能用，別丟掉"
    ],
    "mood": "歸途晨曦藍「#4A90E2」",
    "location": {
@@ -10986,19 +11255,19 @@ html.cute-theme.app-root {
      "text": "核對 5 段住宿的訂房確認信：日期、2 位大人、房型",
      "remind": "2026-12-18",
      "time": "20:00",
-     "note": "5 段住宿都訂好了，地址也都確定了。"
+     "note": "也核對退房時間。庫倫洛夫和布達佩斯是 10:00 前，可以先問能不能晚退。"
     },
     {
      "text": "訂 5/19 車票：先買 Linz 到布達佩斯的火車早鳥票，再買 FlixBus",
      "remind": "2026-12-18",
      "time": "20:00",
-     "note": "FlixBus 11:45 到 Linz，火車 RJX 1165 14:13 開。"
+     "note": "FlixBus 11:45 開、13:00 到 Linz；火車 RJX 1165 是 14:13 開。"
     },
     {
      "text": "訂 5/26 維也納⇄哈修塔特早鳥火車票：去 06:57、回 17:03",
      "remind": "2026-12-20",
      "time": "20:00",
-     "note": "ÖBB 早鳥票最多前 180 天開賣，愈早愈便宜，€19.9 起。"
+     "note": "現在就買得到。姓名照護照：First name 填名，Last name 填姓。座位要另外加選。"
     },
     {
      "text": "訂 5/25 布達佩斯➔維也納 11:30、5/28 維也納➔布拉格 11:10 直達火車",
@@ -11010,25 +11279,25 @@ html.cute-theme.app-root {
   },
   {
    "month": "2027-01",
-   "title": "查護照效期，順便刷飯店春季特價",
+   "title": "查護照效期，核對訂房取消期限",
    "items": [
     {
      "text": "檢查兩人護照效期須超過 2027 年 12 月，不足半年立刻換新",
      "remind": "2027-01-10",
      "time": "20:00",
-     "note": "入境歐洲申根區須滿 6 個月效期，提早換發免得影響 4 月辦 ETIAS。"
+     "note": "效期太短會影響入境，發現不夠就早點換發。"
     },
     {
-     "text": "回頭比價 5 張訂房單，若春季促銷更便宜直接訂新退舊",
+     "text": "看一次 5 張訂房單的取消期限，寫進手機行事曆",
      "remind": "2027-01-20",
      "time": "20:00",
-     "note": "1 月中至 2 月中為歐洲春季特價期，趁免費取消期撿便宜。"
+     "note": "想換便宜的，先確定舊的還能免費取消，再訂新的。"
     },
     {
      "text": "確認海外回饋 2.5% 以上信用卡額度與海外刷卡通知功能",
      "remind": "2027-01-25",
      "time": "20:00",
-     "note": "2 月起要開始刷多張跨國火車票，預先備妥高回饋卡最省手續費。"
+     "note": "把刷卡驗證改成 App 通知最方便，出國後收不到簡訊也能付款。"
     }
    ]
   },
@@ -11046,7 +11315,7 @@ html.cute-theme.app-root {
   },
   {
    "month": "2027-03",
-   "title": "訂完捷克巴士＋搶秒殺國會大廈門票",
+   "title": "訂捷克巴士、國會大廈門票，查 ETIAS 開辦了沒",
    "items": [
     {
      "text": "上 RegioJet 訂 5/16 溫泉鎮來回（去 10:30、回 19:00）、5/17 12:00 童話小鎮巴士",
@@ -11055,31 +11324,37 @@ html.cute-theme.app-root {
      "note": "RegioJet 約於出發前 60–90 天開賣，開賣後搶晚起黃金時段最好選位。"
     },
     {
-     "text": "鎖定 5/22 下午 13:30 左右匈牙利國會大廈（非歐盟＋中文語音導覽）",
+     "text": "買 5/22 下午 14:00 匈牙利國會大廈門票（非歐盟＋中文語音導覽）",
      "remind": "2027-03-15",
      "time": "20:00",
-     "note": "5 月旺季中文語音導覽常於出發前 1–2 個月售罄，務必 3 月搶妥。"
+     "note": "沒有 14:00 就買 13:30，午餐改吃輕食。5 月是旺季，開賣就買。"
     },
     {
      "text": "把所有買好的火車、巴士與門票 PDF 統一存進手機離線資料夾",
      "remind": "2027-03-28",
      "time": "20:00",
      "note": "避免歐洲地下月台收訊不佳，離線存好 QR Code 查票最安心。"
+    },
+    {
+     "text": "上歐盟官網查 ETIAS（歐盟入境許可）開辦了沒",
+     "remind": "2027-03-20",
+     "time": "20:00",
+     "note": "還沒開辦就不用申請。只看 travel-europe.europa.eu，別在其他網站付費。"
     }
    ]
   },
   {
    "month": "2027-04",
-   "title": "辦歐洲入境許可、保旅平險、訂人氣餐廳！",
+   "title": "保旅平險、訂人氣餐廳，再查一次 ETIAS",
    "items": [
     {
-     "text": "上歐盟官網申請線上入境許可（ETIAS，每人 €20）並投保申根旅平險",
+     "text": "投保申根旅平險；再查一次 ETIAS，開辦了才申請",
      "remind": "2027-04-15",
      "time": "20:00",
-     "note": "歐盟建議出發前 2–4 週辦理 ETIAS，預留萬一須人工審核的時間。"
+     "note": "ETIAS 官方費用每人 €20，只在歐盟官網辦。"
     },
     {
-     "text": "線上訂位：Pork's、Lokál、羅浮、Šatlava、Papa's Living、Menza、紐約咖啡、Figlmüller、Salm Bräu",
+     "text": "線上訂位：Pork's、Lokál、羅浮、Šatlava、Papa's Living、Hungarikum、Menza、紐約咖啡、Figlmüller、Salm Bräu",
      "remind": "2027-04-18",
      "time": "20:00",
      "note": "人氣餐廳旺季提前 3–4 週常滿位，特別是地窖烤肉與紐約咖啡館。"
@@ -11091,7 +11366,7 @@ html.cute-theme.app-root {
      "note": "5/27 適逢奧地利國定假日，美景宮指定入場時段須提前 3 週鎖定。"
     },
     {
-     "text": "查 5/27 維也納國家歌劇院當晚劇目，並兩人各註冊一個官網帳號",
+     "text": "查 5/27《Arabella》開演時間，並兩人各註冊一個官網帳號",
      "remind": "2027-04-28",
      "time": "20:00",
      "note": "站票僅於演出當日 10:00 開賣即秒殺，預先建好帳號才搶得贏。"
@@ -11103,7 +11378,7 @@ html.cute-theme.app-root {
    "title": "裝當地搭車程式、換歐元＋5/10 晚上搶機位！",
    "items": [
     {
-     "text": "下載並註冊當地交通與叫車程式（PID、BudapestGO、ÖBB、RegioJet、Bolt）",
+     "text": "下載並註冊交通與住宿程式（PID、BudapestGO、ÖBB、RegioJet、FlixBus、Airbnb、Bolt）",
      "remind": "2027-05-05",
      "time": "20:00",
      "note": "註冊與綁定信用卡常需收台灣手機簡訊驗證碼，務必出國前在台灣辦好。"
@@ -11332,8 +11607,8 @@ html.cute-theme.app-root {
   },
   {
    "label": "17 天雙人總預算",
-   "value": "NT$ 15.7–16.3 萬",
-   "sub": "單人約 NT$ 7.9–8.1 萬（高 CP 小資）",
+   "value": "NT$ 17.4–19.6 萬",
+   "sub": "單人約 NT$ 8.7–9.8 萬（不含購物）",
    "icon": "coin"
   }
  ],
@@ -11404,74 +11679,89 @@ html.cute-theme.app-root {
   "note": "5/12 白天照常上班、晚上再去機場；5/30 星期日上午到家，有一整天睡飽洗衣服調時差，5/31 星期一準時上班完全不浪費特休！"
  },
  "budget": {
-  "total": "NT$ 157,478 – 162,978",
-  "perPerson": "約 NT$ 7.9 – 8.1 萬 / 人",
+  "total": "NT$ 173,948 – 196,148",
+  "perPerson": "約 NT$ 8.7 – 9.8 萬 / 人",
   "items": [
    {
-    "label": "星宇直飛來回機票",
+    "label": "機票（星宇直飛來回）",
     "amount": "NT$ 61,312",
     "perPerson": "NT$ 30,656 / 人",
-    "pct": 38.3,
+    "pct": 33.1,
+    "mid": 61312,
     "color": "#6366F1",
-    "detail": "已確認票價，經濟艙超值含稅與服務費"
+    "detail": "已確認票價，含稅與服務費"
    },
    {
     "label": "16 晚住宿（5 段都訂好）",
     "amount": "NT$ 50,036",
     "perPerson": "約 NT$ 25,018 / 人",
-    "pct": 30.2,
+    "pct": 27.0,
+    "mid": 50036,
     "color": "#22D3EE",
     "detail": "布拉格 5 晚＋童話小鎮 2 晚＋布達佩斯 6 晚＋維也納 3 晚"
    },
    {
-    "label": "16 天餐飲伙食",
-    "amount": "約 NT$ 32,000",
-    "perPerson": "約 NT$ 16,000 / 人",
-    "pct": 20.0,
-    "color": "#F59E0B",
-    "detail": "超市早餐＋布達佩斯公寓自炊＋穿插名店（烤豬腳、炸豬排、地窖烤肉）"
-   },
-   {
     "label": "跨城與跨國交通",
-    "amount": "約 NT$ 11,000",
-    "perPerson": "約 NT$ 5,500 / 人",
-    "pct": 6.9,
+    "amount": "約 NT$ 12,300 – 16,500",
+    "perPerson": "約 NT$ 6,200 – 8,300 / 人",
+    "pct": 7.8,
+    "mid": 14400,
     "color": "#FB7185",
-    "detail": "含長途巴士、三段跨國高鐵、哈修塔特火車與渡輪現金（€8/人）"
+    "detail": "4 趟火車早鳥票約 9,000–12,500；巴士、渡輪、機捷約 3,300–4,000。買好後換成實際金額"
    },
    {
-    "label": "市區交通券＋必去門票",
-    "amount": "約 NT$ 7,500",
-    "perPerson": "約 NT$ 3,750 / 人",
-    "pct": 4.6,
+    "label": "市區交通券＋門票",
+    "amount": "約 NT$ 19,600 – 21,500",
+    "perPerson": "約 NT$ 9,800 – 10,800 / 人",
+    "pct": 11.1,
+    "mid": 20550,
     "color": "#34D399",
-    "detail": "三城無限搭車票、國會大廈、塞切尼溫泉、多瑙河遊船、天空步道、歌劇站票"
+    "detail": "三城車票約 5,100；溫泉、國會、天空步道、遊船、美景宮、城堡、歌劇等門票約 14,500–16,400"
+   },
+   {
+    "label": "16 天餐飲伙食",
+    "amount": "約 NT$ 28,000 – 42,000",
+    "perPerson": "約 NT$ 14,000 – 21,000 / 人",
+    "pct": 18.9,
+    "mid": 35000,
+    "color": "#F59E0B",
+    "detail": "依每天行程寫的餐費加總，含超市早餐"
+   },
+   {
+    "label": "保險＋手機上網",
+    "amount": "約 NT$ 2,700 – 4,800",
+    "perPerson": "約 NT$ 1,400 – 2,400 / 人",
+    "pct": 2.0,
+    "mid": 3750,
+    "color": "#A78BFA",
+    "detail": "旅平險和三國通用 eSIM，粗估，買前再比價"
    }
   ],
-  "extras": "另預備申根旅遊平安險（2 人約 NT$ 1,500）與歐盟 ETIAS 線上入境許可（2 人約 NT$ 1,400）。"
+  "extras": "不含購物和伴手禮。ETIAS 如果出發前開辦，2 人再加約 NT$ 1,400。"
  },
  "cashflow": [
   {
-   "when": "2026 年 12 月",
-   "amount": "約 NT$ 0 – 20,000",
-   "what": "5 段住宿都訂好了，共 NT$ 50,036。付款日和取消期限以訂房確認信為準。"
+   "when": "住宿（5 段都訂好）",
+   "amount": "NT$ 50,036",
+   "what": "每間的付款日和取消期限不一樣，以訂房確認信為準。已付的可以記在票夾備註。"
   },
   {
-   "when": "2026 年 12 月中 – 2027 年 3 月",
-   "amount": "約 NT$ 9,000 – 11,000",
-   "what": "用剩下的 1 萬多元餘額分批搶早鳥車票與門票：12/13 改點後先刷 ÖBB 跨國與哈修塔特火車，2–3 月再收尾捷克巴士、FlixBus與匈牙利國會大廈門票。"
+   "when": "2026 年 12 月 – 2027 年 4 月",
+   "amount": "約 NT$ 25,000 – 33,000",
+   "what": "12 月先買 4 趟火車和 FlixBus；3 月買捷克巴士和國會大廈；4 月買溫泉、遊船、美景宮，並買保險。"
   },
   {
-   "when": "2027 年 5 月中",
-   "amount": "約 NT$ 21,000 – 25,000",
-   "what": "入住前系統以當地貨幣自動扣款布拉格與維也納 8 晚房費，搭配海外刷卡回饋 2.5%–3% 以上信用卡結算最划算。"
+   "when": "旅途中",
+   "amount": "約 NT$ 38,000 – 52,000",
+   "what": "餐飲、市區車票、現場門票。大多刷卡，渡輪要付現金每人 €8。"
   }
  ],
  "cardTips": [
   "刷卡防坑第一條：訂房與當地刷卡一律選「當地貨幣（歐元／克朗／福林）」，千萬別選台幣以免被收 3%–5% 匯差（DCC）！",
-  "訂房留意免費取消期限：以每張訂房確認信上的日期為準；Airbnb 訂好後，把房東給的確切地址填入本手帳「住宿選擇」頁。",
+  "每間住宿的免費取消期限不同，以訂房確認信上的日期為準。",
   "現金只要備一點點：歐洲刷卡超方便，但「哈修塔特湖上渡輪」只收現金（每人來回 €8），布拉格週六市集小攤也可帶少許克朗零錢。",
-  "挑張海外神卡：選海外回饋 2.5%–3% 以上的信用卡，扣掉 1.5% 海外手續費還能倒賺回饋！"
+  "挑張海外神卡：選海外回饋 2.5%–3% 以上的信用卡，扣掉 1.5% 海外手續費還能倒賺回饋！",
+  "提款找銀行門口的提款機，避開觀光區常見的藍黃色 Euronet，手續費和匯差通常比較高。"
  ],
  "apps": {
   "intro": "出發前在台灣先裝好、註冊帳號、綁好信用卡，到歐洲就不用手忙腳亂。",
@@ -11490,9 +11780,18 @@ html.cute-theme.app-root {
      },
      {
       "icon": "building",
+      "name": "Airbnb",
+      "use": "布拉格前 4 晚的訂單，和房東約入住時間",
+      "when": "5/13–5/17",
+      "ios": "401626263",
+      "android": "com.airbnb.android",
+      "must": true
+     },
+     {
+      "icon": "building",
       "name": "Booking.com",
-      "use": "5 間住宿訂單、入住時間與飯店聯絡",
-      "when": "全程",
+      "use": "後 4 間住宿的訂單、入住時間與聯絡",
+      "when": "5/17 起",
       "ios": "367003839",
       "android": "com.booking",
       "must": true
@@ -11546,6 +11845,15 @@ html.cute-theme.app-root {
       "ios": "983071129",
       "android": "cz.dpp.praguepublictransport",
       "must": true
+     },
+     {
+      "icon": "bus",
+      "name": "FlixBus",
+      "use": "庫倫洛夫到 Linz 的巴士電子票",
+      "when": "5/19",
+      "ios": "778437357",
+      "android": "de.flixbus.app",
+      "must": true
      }
     ],
     "country": "CZ"
@@ -11572,7 +11880,7 @@ html.cute-theme.app-root {
       "icon": "tram",
       "name": "ÖBB 奧地利國鐵",
       "use": "跨國火車票與座位，實際車班以 App 為準",
-      "when": "5/25 往維也納、5/26 哈修塔特、5/28 回布拉格",
+      "when": "5/19 往布達佩斯、5/25 往維也納、5/26 哈修塔特、5/28 回布拉格",
       "ios": "1041401604",
       "android": "at.oebb.ts",
       "must": true
@@ -11620,6 +11928,7 @@ html.cute-theme.app-root {
   "segments": [
    {
     "id": "prague",
+    "country": "CZ",
     "city": "布拉格",
     "when": "5/13–5/17",
     "nights": 4,
@@ -11627,6 +11936,7 @@ html.cute-theme.app-root {
    },
    {
     "id": "ck",
+    "country": "CZ",
     "city": "CK 小鎮",
     "when": "5/17–5/19",
     "nights": 2,
@@ -11634,6 +11944,7 @@ html.cute-theme.app-root {
    },
    {
     "id": "budapest",
+    "country": "HU",
     "city": "布達佩斯",
     "when": "5/19–5/25",
     "nights": 6,
@@ -11641,6 +11952,7 @@ html.cute-theme.app-root {
    },
    {
     "id": "vienna",
+    "country": "AT",
     "city": "維也納",
     "when": "5/25–5/28",
     "nights": 3,
@@ -11648,6 +11960,7 @@ html.cute-theme.app-root {
    },
    {
     "id": "prague-last",
+    "country": "CZ",
     "city": "布拉格末晚",
     "when": "5/28–5/29",
     "nights": 1,
@@ -13713,7 +14026,7 @@ html.cute-theme.app-root {
       "breakfast": "不含早餐（有廚房）",
       "cancel": "以訂房確認信為準",
       "elevator": "有電梯",
-      "checkin": "房東接待入住（14:00–22:00）",
+      "checkin": "14:00–22:00（房東接待）",
       "photos": [
        "images/stays/ab-1031175823380807093-1.webp",
        "images/stays/ab-1031175823380807093-2.webp",
@@ -13727,7 +14040,8 @@ html.cute-theme.app-root {
       "lat": 50.091,
       "lon": 14.441,
       "src": "airbnb",
-      "addressExact": true
+      "addressExact": true,
+      "checkout": "以訂房確認信為準"
      }
     ],
     "ck": [
@@ -13745,7 +14059,7 @@ html.cute-theme.app-root {
       "breakfast": "含早餐（房內冰箱備妥豐盛食材）",
       "cancel": "以訂房確認信為準",
       "elevator": "沒有電梯（樓層請先問）",
-      "checkin": "14:30 後自助入住",
+      "checkin": "14:30 以後",
       "photos": [
        "images/stays/bk-uzamku-1.webp",
        "images/stays/bk-uzamku-2.webp",
@@ -13757,7 +14071,8 @@ html.cute-theme.app-root {
       "lat": 48.81461,
       "lon": 14.31254,
       "src": "booking",
-      "photoNote": "照片是同一棟的房型，可能不是你訂的那間。"
+      "photoNote": "照片是同一棟的房型，可能不是你訂的那間。",
+      "checkout": "10:00 前"
      },
      {
       "id": "22245127",
@@ -14046,7 +14361,7 @@ html.cute-theme.app-root {
       "breakfast": "不含早餐（有廚房）",
       "cancel": "以訂房確認信為準",
       "elevator": "有電梯",
-      "checkin": "自助入住",
+      "checkin": "15:00–23:00",
       "photos": [
        "images/stays/b_eliza-1.webp",
        "images/stays/b_eliza-2.webp",
@@ -14057,7 +14372,8 @@ html.cute-theme.app-root {
       "lat": 47.4882,
       "lon": 19.0723,
       "src": "booking",
-      "note": "已訂好。"
+      "note": "已訂好。有廚房、洗衣機和電梯，10:00 前要退房。",
+      "checkout": "10:00 前"
      }
     ],
     "vienna": [
@@ -14075,7 +14391,7 @@ html.cute-theme.app-root {
       "breakfast": "不含早餐（有小廚房）",
       "cancel": "以訂房確認信為準",
       "elevator": "有電梯",
-      "checkin": "24 小時大廳櫃台",
+      "checkin": "15:00 以後",
       "photos": [
        "images/stays/bk-habyt-1.webp",
        "images/stays/bk-habyt-2.webp",
@@ -14086,7 +14402,8 @@ html.cute-theme.app-root {
       "address": "Bruno-Marek-Allee 26, 1020 Wien",
       "lat": 48.224427,
       "lon": 16.392832,
-      "src": "booking"
+      "src": "booking",
+      "checkout": "11:00 前"
      }
     ],
     "prague-last": [
@@ -14104,7 +14421,7 @@ html.cute-theme.app-root {
       "breakfast": "不含早餐（有廚房）",
       "cancel": "以訂房確認信為準",
       "elevator": "有電梯",
-      "checkin": "16:00 後入住",
+      "checkin": "16:00 以後",
       "photos": [
        "images/stays/bk-esmoa-1.webp",
        "images/stays/bk-esmoa-2.webp",
@@ -14116,7 +14433,8 @@ html.cute-theme.app-root {
       "area": "Praha 7 – Letná（Letenské náměstí 電車站附近）",
       "lat": 50.101074,
       "lon": 14.423975,
-      "src": "booking"
+      "src": "booking",
+      "checkout": "11:00 前"
      }
     ]
    }
@@ -14433,7 +14751,7 @@ function renderRoute(id) {
       plate.append(item)
     }
     for (const [label, lng, lat] of [['德國', 12.75, 48.75], ['捷克', 16.1, 49.55], ['波蘭', 17.6, 50.85],
-      ['斯洛伐克', 19.0, 48.95], ['奧地利', 15.0, 47.25], ['匈牙利', 17.75, 47.15]]) {
+      ['斯洛伐克', 19.0, 48.95], ['奧地利', 15.0, 47.25], ['匈牙利', 16.95, 47.1]]) {
       at(element('span', label, 'map-country'), lng, lat)
     }
     at(element('span', '多瑙河', 'map-water'), 17.55, 48.0)
@@ -15147,7 +15465,13 @@ function nextCard(day, timestamp, localZone) {
     back.addEventListener('click', () => setNextChoice(null))
     actions.append(back)
   }
-  card.append(actions)
+  const extra = element('details', '', 'next-tools')
+  extra.open = !!get('now-content')?.querySelector('.next-tools[open]')
+  extra.append(element('summary', '複製、朗讀或換站'))
+  const map = actions.querySelector('.map-link')
+  if (map) card.append(map)
+  extra.append(actions)
+  card.append(extra)
   if (nextSaveFailed) card.append(paragraph(':icon(warning): 這個瀏覽器無法儲存手動選擇，重新開啟後會回到依行程表。', 'save-warn'))
   return { card, event }
 }
@@ -15181,7 +15505,7 @@ function renderJourney(day, timestamp, simulated) {
   const taipei = clockAt(timestamp, homeZone)
   const summary = summariesByDate.get(day.date)
   const left = element('div')
-  const label = (simulated ? '模擬' : '現在') + '　' + shortCity(day)
+  const label = (simulated ? '模擬' : '現在') + '　' + (transferCodes(day).length > 1 ? '轉車日' : shortCity(day))
   left.append(element('p', label, 'now-city'), nowBig(local.time, localZone !== homeZone ? '台灣 ' + taipei.time : ''))
   left.append(element('p', dateLabel(day.date, day.weekday) + (localZone === homeZone ? ' · 台灣時間' : ' · 當地時間'), 'now-meta'))
   const headline = [iconTag(summary?.icon), summary?.headline || day.title].filter(Boolean).join(' ')
@@ -15193,7 +15517,7 @@ function renderJourney(day, timestamp, simulated) {
     const line = paragraph('今晚住哪　', 'now-meta now-stay')
     line.append(element('strong', (stay.source === 'chosen' ? '' : iconTag(day.hotel?.nightIcon) + ' ') + stay.name), ' ', stayBadge(stay))
     lodging.append(line)
-    if (stay.source === 'chosen') lodging.append(paragraph('你在「住宿選擇」選定的方案（' + stay.platform + '）；是否已訂好請以訂房確認信為準。', 'now-stay-note'))
+    if (stay.source === 'chosen') lodging.append(paragraph('你在「我的住宿」選定的方案（' + stay.platform + '）；是否已訂好請以訂房確認信為準。', 'now-stay-note'))
     const addrInfo = typeof stayAddress === 'function' ? stayAddress(day) : null
     if (addrInfo?.needsManual) {
       const addrLine = paragraph('地址：請先填入地址（目前僅有大略位置，訂房後填入即可導航） ', 'now-stay-note now-stay-addr-warn')
@@ -15224,7 +15548,7 @@ function renderJourney(day, timestamp, simulated) {
   const plan = element('button', ':icon(clock): 查看今天的時間表', 'now-cta now-checks now-plan')
   plan.type = 'button'
   plan.addEventListener('click', () => get('today-plan')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-  details.append(checks, plan)
+  details.append(checks)
 
   const right = element('div', '', 'next-block')
   const daySlots = slotTimeline.filter(event => event.day === day)
@@ -15235,12 +15559,16 @@ function renderJourney(day, timestamp, simulated) {
     ? '最後一項 ' + timeLabel(current.slot.time) + '　' + slotText(current.slot)
     : current ? slotText(current.slot) : '今日行程尚未開始', 'entry-title'))
   const next = nextCard(day, timestamp, localZone)
-  right.append(currentCard, next.card)
+  const more = element('details', '', 'now-more')
+  more.open = !!get('now-content')?.querySelector('.now-more[open]')
+  more.append(element('summary', '目前行程、提醒與今晚住宿'), currentCard)
+  right.append(next.card)
   const stops = todayStops(day, timestamp, next.event?.day === day ? next.event.key : '')
-  if (stops) right.append(stops)
+  if (stops) more.append(stops)
+  more.append(details)
   const content = grid(left, right)
   content.classList.add('now-journey')
-  content.append(details)
+  content.append(plan, more)
   return content
 }
 
@@ -15578,7 +15906,7 @@ function renderDay(day) {
   const mood = summary?.accentColor || summary?.mood?.match(/#[0-9a-f]{6}/i)?.[0]
   if (validColor(mood)) card.style.setProperty('--mood', mood)
   const toggle = element('summary')
-  toggle.append(cityBanner(day, summary))
+  const banner = cityBanner(day, summary)
   const copy = element('div', '', 'day-summary-copy')
   copy.append(element('h3', summary?.headline || day.title, 'day-headline'))
   if (array(summary?.highlights).length) {
@@ -15598,6 +15926,9 @@ function renderDay(day) {
   const actionText = element('span', '展開時間軸')
   action.append(chevron(), actionText)
   copy.append(action)
+  const daily = element('details', '', 'day-brief')
+  daily.append(element('summary', '行程亮點、住宿與天氣'), banner)
+  for (const part of [...copy.children]) if (!part.matches('.day-headline, .day-toggle')) daily.append(part)
   toggle.append(copy)
   card.addEventListener('toggle', () => {
     actionText.textContent = card.open ? '收合時間軸' : '展開時間軸'
@@ -15615,6 +15946,8 @@ function renderDay(day) {
   const schedule = element('ol', '', 'schedule')
   for (const slot of array(day.slots)) schedule.append(slotItem(slot))
   content.append(lineCopy(day), schedule)
+  if (content.firstElementChild !== schedule) content.prepend(schedule)
+  content.append(daily)
   const notes = element('div', '', 'day-notes')
   for (const [label, value] of [['雨天備案', day.rainPlan], ['必帶／必做', summary?.mustBring], ['提醒', day.tips]]) {
     if (value?.length) notes.append(note(label, value))
@@ -16019,7 +16352,10 @@ function amountPair(total, solo) {
   for (const [label, value] of [['兩人合計', total], ['每人', solo]]) {
     if (value == null || value === '') continue
     const column = element('div')
-    column.append(element('dt', label), element('dd', value))
+    const amount = element('dd')
+    const parts = String(value).split(/\s+[–—-]\s+/)
+    parts.forEach((part, i) => amount.append(element('span', (i ? '– ' : '') + part.replace(/\s*\/\s*人$/, '／人'))))
+    column.append(element('dt', label), amount)
     pair.append(column)
   }
   return pair
@@ -16036,9 +16372,12 @@ function renderBudgetOverview() {
   stack.setAttribute('aria-hidden', 'true')
   const legend = element('ul', '', 'budget-legend')
   const entries = element('div', '', 'info-content')
-  for (const [index, item] of array(budget.items).entries()) {
-    if (!item?.label) continue
-    const share = Math.max(0, Math.min(100, Number.parseFloat(item.pct) || 0))
+  const items = array(budget.items).filter(item => item?.label)
+  const sum = items.every(item => Number.isFinite(item.mid) && item.mid >= 0)
+    ? items.reduce((total, item) => total + item.mid, 0) : 0
+  for (const [index, item] of items.entries()) {
+    const share = sum ? Math.round(1000 * item.mid / sum) / 10
+      : Math.max(0, Math.min(100, Number.parseFloat(item.pct) || 0))
     const color = validColor(item.color) ? item.color : allocationColors[index % allocationColors.length]
     const entry = element('div', '', 'budget-entry overview-surface')
     const head = element('div', '', 'budget-entry-heading')
@@ -16072,6 +16411,7 @@ function renderBudgetOverview() {
     entries.append(entry)
   }
   if (stack.childElementCount) {
+    if (sum) distribution.append(paragraph('依兩人合計金額計算，區間取中間值。', 'tk-muted'))
     distribution.append(stack, legend)
     box.append(distribution)
   }
@@ -16450,7 +16790,8 @@ function renderStayChoice() {
   const finalCard = element('section', '', 'tk-card tk-stack stay-final-summary')
   finalCard.id = 'stay-final-summary'
   finalCard.setAttribute('aria-labelledby', 'stay-final-title')
-  const finalTitle = element('h3', '確認版住宿')
+  const finalTitle = element('h3', '我的住宿')
+  finalTitle.hidden = true
   finalTitle.id = 'stay-final-title'
   const finalLead = paragraph('', 'tk-muted stay-final-lead')
   const finalList = element('div', '', 'tk-stack stay-final-list')
@@ -16633,11 +16974,15 @@ function renderStayChoice() {
     platformBanner.dataset.platform = activePlat
     platformBanner.textContent = '目前：' + activeShort + (activePlat === 'booking' ? '（Booking.com 飯店與公寓）' : activePlat === 'airbnb' ? '（Airbnb 民宿與公寓）' : '（Airbnb 和 Booking 混合）')
     finalLead.textContent = state.isDefault
-      ? array(info.booked).length >= segments.length ? segments.length + ' 段住宿都訂好了，地址也填好了。地址有變時在這裡修改，全站會自動同步。' : '已訂好 ' + array(info.booked).length + ' 段' + (array(info.confirmed).length > array(info.booked).length ? '、已選定待訂 ' + (array(info.confirmed).length - array(info.booked).length) + ' 段' : '') + '，還有 ' + (segments.length - array(info.confirmed).length) + ' 段沒決定（先放暫定建議）。要改選請展開下方「其他方案」；訂房後在這裡填入確切地址，全站會自動同步。'
+      ? array(info.booked).length >= segments.length ? segments.length + ' 段住宿都訂好了。' : '已訂好 ' + array(info.booked).length + ' 段' + (array(info.confirmed).length > array(info.booked).length ? '、已選定待訂 ' + (array(info.confirmed).length - array(info.booked).length) + ' 段' : '') + '，還有 ' + (segments.length - array(info.confirmed).length) + ' 段沒決定（先放暫定建議）。要改選請展開下方「其他方案」；訂房後在這裡填入確切地址，全站會自動同步。'
       : '目前顯示你在此手機自選的 ' + (activePlatObj?.name || activePlat) + ' 方案；按下方按鈕可隨時恢復成行程預設住宿。'
     resetBtn.hidden = !!state.isDefault
     let finalSum = 0
-    const rows = segments.map((seg, idx) => {
+    const ctx = tkContext()
+    const ref = ctx.phase === 'pre' ? tripStart : ctx.day.date
+    const tonight = ctx.phase === 'trip' ? staySegmentOf(ref)?.id : ''
+    const priority = ctx.phase === 'post' ? '' : tonight || staySegmentOf(days.find(day => day.date >= ref && staySegmentOf(day.date))?.date || '')?.id
+    const rows = segments.map(seg => {
       const opt = optionOf(activePlat, seg.id)
       const priceNum = Number(opt?.price) || 0
       finalSum += priceNum
@@ -16651,7 +16996,7 @@ function renderStayChoice() {
       const finalPlatBadge = element('span', stayShort(activePlat, opt, activeShort), 'choice-platform-badge')
       finalPlatBadge.dataset.platform = staySource(activePlat, opt)
       top.append(
-        element('strong', (idx + 1) + '. ' + placeFull(seg.city) + '（' + seg.when + '・' + seg.nights + ' 晚）'),
+        element('strong', placeFull(seg.city) + '（' + seg.when + '・' + seg.nights + ' 晚）'),
         finalPlatBadge,
         element('span', sure ? '已訂好' : stayConfirmed(info, activePlat, seg.id, opt) ? '已選定，尚未訂房' : picked ? '已選，尚未訂房' : '還沒決定（暫定）', 'stay-final-status' + (sure ? ' is-sure' : ''))
       )
@@ -16661,10 +17006,25 @@ function renderStayChoice() {
         : isApprox
           ? '大略位置：' + (opt?.address && opt.address !== '訂房後請填入' ? opt.address : '大略位置，訂房後請填入確切地址')
           : (opt?.address ? '地址：' + opt.address : '')
-      const meta = element('p', [addrDesc, opt?.cancel ? '取消期限：' + opt.cancel : ''].filter(Boolean).join('　·　'), 'tk-muted stay-final-meta')
+      const meta = element('p', addrDesc, 'stay-final-meta')
+      const times = element('p', '入住 ' + (opt?.checkin || '待確認') + '　退房 ' + (opt?.checkout || '待確認'), 'tk-muted stay-times')
+      const address = savedAddr || (!isApprox && opt?.address)
+      const quick = element('div', '', 'app-inline stay-actions')
+      if (address) {
+        const map = link('導航', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address))
+        map.className = 'tk-button tk-button--primary needs-net'
+        const driver = tkButton('給司機看')
+        driver.classList.add('stay-driver')
+        driver.onclick = () => {
+          // 司機在住宿當地，語言跟住宿的國家走，不跟目前選的國家
+          showDriver({ address }, langOf[seg.country])
+        }
+        quick.append(map, driver)
+      }
 
       // 每間提供「填入訂房後地址」欄位，存在這支手機、全站共用
-      const addrForm = element('div', '', 'stay-final-addr')
+      const addrForm = element('details', '', 'stay-final-addr')
+      addrForm.append(element('summary', address ? '改地址' : '填入地址'))
       const addrLabel = element('label', '', 'stay-final-addr-label')
       const addrInput = element('input', '', 'tk-field stay-final-addr-input')
       addrInput.type = 'text'
@@ -16680,7 +17040,10 @@ function renderStayChoice() {
       addrSave.addEventListener('click', () => {
         if (typeof saveManualHotelAddress === 'function') {
           const val = addrInput.value.trim()
-          saveManualHotelAddress(seg.id, val)
+          if (!saveManualHotelAddress(seg.id, val)) {
+            setIconText(status, '無法儲存地址，請檢查手機空間。')
+            return
+          }
           setIconText(status, val
             ? ':icon(save): 已儲存「' + placeFull(seg.city) + '」確切地址，全站已同步'
             : ':icon(check): 已清除「' + placeFull(seg.city) + '」手動地址')
@@ -16705,12 +17068,15 @@ function renderStayChoice() {
         options: [opt], nights: seg.nights,
         where: placeFull(seg.city) + '｜' + seg.when + '・' + seg.nights + ' 晚（' + stayShort(activePlat, opt, activeShort) + '）',
         isPicked: () => true, markOf: o => state.marks[activePlat]?.[seg.id]?.[o.id] || '' }) : null
-      item.append(top, nameRow)
+      if (seg.id === priority) top.prepend(element('strong', tonight ? '今晚' : '下一間', 'stay-priority'))
+      item.append(top, nameRow, meta, times, quick, addrForm)
+      if (opt?.cancel) item.append(paragraph('取消期限：' + opt.cancel, 'tk-muted'))
       if (photos) item.append(photos)
       if (photos && opt.photoNote) item.append(element('p', opt.photoNote, 'tk-muted stay-final-photo-note'))
-      item.append(meta, addrForm, foot)
+      item.append(foot)
       return item
     })
+    rows.sort((a, b) => Number(b.dataset.segment === priority) - Number(a.dataset.segment === priority))
     finalList.replaceChildren(...rows)
     finalTotal.textContent = '合計：' + money(finalSum) + '（' + nights + ' 晚，平均每晚 ' + money(Math.round(finalSum / Math.max(1, nights))) + '）'
     for (const [id, card] of platformCards) {
@@ -16801,13 +17167,14 @@ function renderStayChoice() {
   }
   refresh()
   document.addEventListener('hoteladdr', () => refresh())
+  document.addEventListener('stayview', refresh)
   window.addEventListener('hashchange', () => {
     if (location.hash === '#stay' && window._focusStayAddrSeg) {
       const seg = window._focusStayAddrSeg
       window._focusStayAddrSeg = ''
       setTimeout(() => {
         const inp = get('stay-addr-input-' + seg)
-        if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus() }
+        if (inp) { inp.closest('details').open = true; inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus() }
       }, 80)
     }
   })
@@ -16816,7 +17183,7 @@ function renderStayChoice() {
 
 function renderExtras() {
   const sections = [
-    ['flights', ':icon(plane): 航班'], ['apps', ':icon(mobile): 必裝 APP'], ['lodging', ':icon(bed): 住宿'], ['staychoice', ':icon(building): 住宿選擇（待確認）'], ['bookings', ':icon(ticket): 訂票待辦'],
+    ['flights', ':icon(plane): 航班'], ['apps', ':icon(mobile): 必裝 APP'], ['lodging', ':icon(bed): 住宿'], ['staychoice', ':icon(building): 我的住宿'], ['bookings', ':icon(ticket): 訂票待辦'],
     ['budget', ':icon(card): 預算'], ['cashflow', ':icon(coin): 資金時間軸'], ['entry', ':icon(passport): 入境'], ['guides', ':icon(compass): 攻略連結'], ['sources', ':icon(book): 資料來源']
   ]
   for (const [id, title] of sections) {
@@ -17025,7 +17392,46 @@ function timeText(timestamp) {
 }
 
 // ── 目前是哪一天、在哪一國：模擬 > 旅途中 > 行前（出發日）> 旅後（最後一天） ──
+const countryKey = 'itinerary.country.v1'
+function transferCodes(day) {
+  return [...new Set(array(day?.countries).filter(code => tkCountries.has(code)))]
+}
+function chosenCountry(day) {
+  const code = readJSON(countryKey, {})[day.date]
+  return transferCodes(day).includes(code) ? code : ''
+}
+function countryPicker(ctx) {
+  const codes = transferCodes(ctx.day)
+  if (ctx.phase !== 'trip' || codes.length < 2) return null
+  const selected = chosenCountry(ctx.day)
+  const box = element('section', '', 'country-switch')
+  const title = element('strong', selected ? '現在在' + tkCountries.get(selected).zh : '請選現在在哪一國')
+  const row = element('div', '', 'country-options')
+  for (const code of codes) {
+    const button = tkButton(tkCountries.get(code).zh)
+    button.dataset.country = code
+    button.setAttribute('aria-pressed', String(code === selected))
+    button.onclick = () => {
+      if (!storeJSON(countryKey, { ...readJSON(countryKey, {}), [ctx.day.date]: code })) {
+        title.textContent = '無法儲存，請檢查手機空間'
+        return
+      }
+      phraseLang = nearbyCountry = lostLang = medLang = ''
+      calc.manual = taxCalcManual = false
+      const tool = currentTool
+      renderNow()
+      if (tool && code === ctx.country) showTool(tool, true)
+    }
+    row.append(button)
+  }
+  const stay = staySegmentOf(ctx.day.date)
+  box.append(title, row, element('p', (selected ? '' : '暫用') + langName[langOf[ctx.country]] + ' · ' + currencyName[currencyOf[ctx.country]] + (stay ? '　今晚住' + placeFull(stay.city) : ''), 'country-context'))
+  return box
+}
+
 function tkCountry(day) {
+  const codes = transferCodes(day)
+  if (codes.length > 1) return chosenCountry(day) || codes[0]
   if (currencyOf[day?.country]) return day.country
   const index = days.indexOf(day)
   for (let step = 1; step < days.length; step++) {
@@ -17513,7 +17919,7 @@ function saveManualHotelAddress(key, value) {
   if (clean) map[key] = clean
   else delete map[key]
   const ok = storeJSON(TK.hotelAddr, map)
-  document.dispatchEvent(new CustomEvent('hoteladdr', { detail: { key, value: clean } }))
+  if (ok) document.dispatchEvent(new CustomEvent('hoteladdr', { detail: { key, value: clean } }))
   return ok
 }
 
@@ -17568,6 +17974,32 @@ function companionReminder(day, phase, timestamp) {
 }
 
 let companionWeatherNode = null
+function nextPreparation() {
+  const suffix = trip.id || trip.title || location.pathname
+  const checked = new Set(array(readJSON('itinerary.reminders.' + suffix, [])))
+  const tasks = array(summaries.pretrip).flatMap(plan => array(plan.items)
+    .filter(item => !checked.has(plan.month + ':' + reminderText(item)))
+    .map(item => ({ date: item.remind || plan.month + '-01', text: reminderText(item) })))
+  if (tasks.length) return tasks.sort((a, b) => a.date.localeCompare(b.date))[0]
+  const done = new Set(array(readJSON('itinerary.bookings.' + suffix, [])))
+  return array(data.bookings).find(item => !done.has(String(item.id ?? item.text)))
+}
+
+function homeActions() {
+  const row = element('nav', '', 'trip-actions')
+  row.setAttribute('aria-label', '旅途捷徑')
+  for (const [title, page] of [['今晚地址', 'stay'], ['今天的票', 'tickets'], ['求助', 'emergency']]) {
+    const link = element('a', title, 'tk-button tk-button--secondary')
+    link.href = '#' + page
+    link.onclick = () => {
+      appScroll[page] = 0
+      if (page === 'tickets') ticketFilter = 'all'
+    }
+    row.append(link)
+  }
+  return row
+}
+
 function renderCompanion() {
   const box = get('companion')
   const compactBox = get('companion-home')
@@ -17576,7 +18008,7 @@ function renderCompanion() {
   const { day, timestamp, phase, country, simulated } = ctx
   const localZone = zones(day)
   const local = clockAt(timestamp, localZone)
-  const place = phase === 'trip' ? shortCity(day) : phase === 'pre' ? '出發前' : '旅程結束'
+  const place = phase === 'trip' ? (transferCodes(day).length > 1 ? '轉車日' : shortCity(day)) : phase === 'pre' ? '出發前' : '旅程結束'
   const weather = weatherFor(day)
   const daysLeft = Math.max(0, Math.round((Date.parse(departure) - Date.parse(clockAt(timestamp, homeZone).date)) / calendarDay))
   const greeting = greetingFor(phase, Number(local.time.slice(0, 2)), weather, daysLeft)
@@ -17613,6 +18045,12 @@ function renderCompanion() {
     const nextLine = element('p', '', 'companion-home-next')
     nextLine.append(element('span', '下一站', 'companion-home-tag'), ' ',
       element('strong', (nextShortTime ? nextShortTime + ' ' : '') + nextTitle))
+    if (phase === 'pre') {
+      const task = nextPreparation()
+      title.textContent = '下一件行前待辦'
+      greetEl.textContent = '距離出發還有 ' + daysLeft + ' 天！'
+      nextLine.replaceChildren(element('span', task?.date ? dateLabel(task.date) : '行前待辦', 'companion-home-tag'), ' ', element('strong', task?.text || '行前待辦都完成了！'))
+    }
     const wShort = weather ? (weather.kind === 'forecast' ? weather.text.split('・明天')[0] : weather.place.may.lowC + '–' + weather.place.may.highC + '°C') : ''
     const homeMeta = phase === 'post'
       ? ['旅程回顧 ' + dateLabel(tripStart) + '–' + dateLabel(tripEnd), ':icon(coin): ' + rateLine(currency)].join('　·　')
@@ -17627,6 +18065,17 @@ function renderCompanion() {
       sceneNode = scene
     }
     const parts = phase === 'trip' ? [title, nextLine, sceneNode, metaLine] : [title, sceneNode, nextLine, metaLine]
+    const shortcuts = get('home-actions')
+    if (shortcuts) {
+      shortcuts.hidden = phase !== 'trip'
+      shortcuts.replaceChildren(...(phase === 'trip' ? [homeActions(), countryPicker(ctx)].filter(Boolean) : []))
+    }
+    const switcher = get('today-country')
+    if (switcher) {
+      const picker = countryPicker(ctx)
+      switcher.hidden = !picker
+      switcher.replaceChildren(...(picker ? [picker] : []))
+    }
     if (medDue.length) {
       const medLink = element('a', ':icon(pill): 吃藥時間到：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + ' →', 'companion-med-alert')
       medLink.href = '#medicine'
@@ -17660,10 +18109,6 @@ function renderCompanion() {
   hello.dataset.slot = greeting.slot
   head.append(hello)
 
-  const next = element('div', '', 'companion-next')
-  next.append(element('p', '下一站', 'companion-label tk-muted'), element('p', nextTitle, 'tk-next-title'), element('p', nextTime, 'tk-next-time'))
-  const nextPlace = nextEvent ? stopPlace(nextEvent.slot) : ''
-  if (nextPlace) next.append(element('p', ':icon(pin): ' + nextPlace, 'companion-place tk-muted'))
 
   const facts = element('dl', '', 'companion-facts')
   const fact = (term, value, note) => {
@@ -17700,28 +18145,20 @@ function renderCompanion() {
   }
 
   const actions = element('div', '', 'companion-actions')
-  const map = nextEvent ? mapAnchor(nextEvent.slot) : null
-  if (map) {
-    map.classList.add('tk-button', 'tk-button--primary')
-    actions.append(map)
-  }
   const listen = speechButton(() => [greeting.text, '今日旅伴卡。', dateLabel(day.date, day.weekday) + '，' + place + '。',
     '下一站：' + nextTitle + '，' + nextTime.replace(/ · /g, '，') + '。',
     weather ? '天氣：' + weather.text + '。穿衣：' + weather.wear : '',
     '匯率：' + rateLine(currency) + '。', '提醒：' + reminder].join(''), 'zh-TW', '念給我聽')
   if (listen) actions.append(listen)
-  const open = element('a', '', 'tk-button tk-button--secondary companion-go')
-  open.href = href
-  open.append(tkIcon(iconName), element('span', label))
-  actions.append(open)
-
-  const fullParts = [head, next]
+  const fold = element('details', '', 'companion-fold')
+  fold.open = !!box.querySelector('details[open]')
+  fold.append(element('summary', '天氣與穿衣 · ' + rateLine(currency)), head, facts, actions)
+  const fullParts = [fold]
   if (medDue.length) {
     const medLink = element('a', ':icon(pill): 吃藥提醒：' + medDue.map(a => a.med.name + '（' + a.med.time + '）').join('、') + '，點此打勾 →', 'companion-med-alert')
     medLink.href = '#medicine'
     fullParts.push(medLink)
   }
-  fullParts.push(facts, actions)
   box.replaceChildren(...fullParts)
 }
 
@@ -17751,7 +18188,12 @@ function showTool(id, force = false) {
   currentTool = id
   if (!force && body.childElementCount) return
   body.replaceChildren()
-  tool.render(body, tkContext())
+  const ctx = tkContext()
+  if (['phrase', 'translate', 'rate', 'nearby', 'lost', 'sos', 'emergency'].includes(id)) {
+    const picker = countryPicker(ctx)
+    if (picker) body.append(picker)
+  }
+  tool.render(body, ctx)
 }
 
 function countryChips(selected, onPick) {
@@ -18007,19 +18449,20 @@ function openBig(lines, options = {}) {
   const allText = () => options.allSay
     ? (typeof options.allSay === 'function' ? options.allSay() : options.allSay)
     : lines.map(line => line.say || line.text).join(joinSep)
-  const voiceKeys = !options.allSay && lines.every(line => line.voiceKey)
+  const voiceKeys = options.driver ? [lines[0].voiceKey + '-' + lines[0].lang]
+    : !options.allSay && lines.every(line => line.voiceKey)
     ? lines.map(line => line.voiceKey + '-' + line.lang) : []
-  const listen = lang ? speechButton(allText, lang, '念出來', false, null, voiceKeys) : null
+  const listen = lang ? speechButton(options.driver ? lines[0].text : allText, lang, '念出來', false, null, voiceKeys) : null
   if (listen) {
     listen.className = 'tk-button tk-button--primary tk-speech'
     actions.append(listen)
   }
   const slow = lang ? slowButton(allText, lang, false, voiceKeys) : null
-  if (slow) actions.append(slow)
-  if (listen && lines[0]?.voiceKey && !voiceKeys.length && vpVoice(lines[0].lang) !== 'system') {
+  if (slow && !options.driver) actions.append(slow)
+  if (!options.driver && listen && lines[0]?.voiceKey && !voiceKeys.length && vpVoice(lines[0].lang) !== 'system') {
     actions.append(speechButton(lines[0].text, lang, '只念請求', false, null, lines[0].voiceKey + '-' + lines[0].lang))
   }
-  if (listen && lines[0]?.voiceKey && vpVoice('zh') !== 'system') {
+  if (!options.driver && listen && lines[0]?.voiceKey && vpVoice('zh') !== 'system') {
     const phrases = lines.filter(line => line.voiceKey)
     actions.append(speechButton(phrases.map(line => line.zh).join('。'), 'zh-TW', '念中文意思', false, null, phrases.map(line => line.voiceKey)))
   }
@@ -18028,7 +18471,9 @@ function openBig(lines, options = {}) {
   close.addEventListener('click', () => { playSfx('cancel'); dialog.close() })
   dialog.oncancel = () => playSfx('cancel')
   actions.append(close)
-  layout.append(top, content, actions)
+  if (!options.driver) layout.append(top)
+  else layout.classList.add('driver-layout')
+  layout.append(content, actions)
   dialog.replaceChildren(layout)
   dialog.showModal()
   playSfx('tip')
@@ -18251,7 +18696,21 @@ function phraseText(phrase, lang) {
 }
 
 function autoLangTag(ctx) {
+  if (transferCodes(ctx?.day).length > 1 && !chosenCountry(ctx.day)) return '（暫用）'
   return ctx?.phase === 'trip' ? '（今天）' : '（行程預設）'
+}
+
+function showDriver(stay, lang = langOf[tkContext().country]) {
+  if (!stay?.address) {
+    const go = element('a', '前往我的住宿填入地址', 'tk-button tk-button--primary')
+    go.href = '#stay'
+    go.onclick = () => { window._focusStayAddrSeg = stay?.segId; get('tk-big').close() }
+    openBig([{ text: '請先填入地址' }], { eyebrow: '尚無確切地址', extra: go })
+    return
+  }
+  const phrase = array(toolkit.phrases).find(p => p.id === 'transit-address')
+  const text = phraseText(phrase, lang)
+  openBig([{ text, lang, voiceKey: 'phrase-' + phrase.id }, { text: stay.address }], { lang, driver: true })
 }
 
 function renderPhrases(body, ctx) {
@@ -18270,7 +18729,6 @@ function renderPhrases(body, ctx) {
   }
   body.append(paragraph('點一句，就會用大字全螢幕顯示，拿給對方看。下方小字是中文意思。', 'tk-muted'), chips)
 
-  const stay = stayAddress(ctx.day)
   const cats = [...new Set(array(toolkit.phrases).map(phrase => phrase.cat))]
   for (const cat of cats) {
     const section = element('section', '', 'tk-card tk-stack phrase-group')
@@ -18281,48 +18739,15 @@ function renderPhrases(body, ctx) {
       button.dataset.phrase = phrase.id
       button.append(element('span', phrase.zh, 'phrase-zh'), element('span', phraseText(phrase, lang), 'phrase-local'))
       button.addEventListener('click', () => {
-        const currentStay = stayAddress(ctx.day)
-        const openTransitCard = st => {
-          const lines = [{ text: phraseText(phrase, lang), zh: phrase.zh, lang, voiceKey: 'phrase-' + phrase.id }]
-          if (phrase.id === 'transit-address' && st) {
-            const addrText = st.address || (st.needsManual ? '請先填入地址（訂房後請填入確切地址）' : st.name)
-            lines.push({
-              text: addrText,
-              zh: '今晚住宿：' + st.name + (st.manual ? '（已填入確切地址）' : st.source === 'chosen' ? '（已選方案）' : '（行程預設）') + (st.needsManual ? '・目前僅有大略位置，請在下方輸入或前往住宿頁填入' : ''),
-              lang: '',
-            })
-          }
-          const extra = phrase.id === 'transit-address' && st ? (() => {
-            const box = element('div', '', 'tk-stack big-manual-addr')
-            const field = element('label', '', 'ticket-field')
-            const input = element('input', '', 'tk-field big-manual-addr-input')
-            input.type = 'text'
-            input.value = st.manual || ''
-            input.placeholder = st.address || '手動輸入飯店／民宿確切地址（存在這支手機，全站同步）'
-            field.append(element('span', '手動輸入／修改今晚住宿地址（給司機看）'), input)
-            const save = tkButton(':icon(save): 套用並儲存地址', 'secondary')
-            save.classList.add('big-manual-addr-save')
-            save.addEventListener('click', () => {
-              saveManualHotelAddress(st.key, input.value)
-              const d = get('tk-big')
-              if (d?.open) d.close()
-              openTransitCard(stayAddress(ctx.day))
-            })
-            const goStay = element('a', '前往住宿頁填入全部 5 間地址 →', 'tk-button tk-button--secondary stay-addr-link')
-            goStay.href = '#stay'
-            goStay.addEventListener('click', () => {
-              if (st.segId) window._focusStayAddrSeg = st.segId
-              const d = get('tk-big')
-              if (d?.open) d.close()
-            })
-            box.append(field, save, goStay)
-            return box
-          })() : null
-          openBig(lines, { eyebrow: '請給對方看・' + langName[lang], lang, extra })
-        }
-        openTransitCard(currentStay)
+        if (phrase.id === 'transit-address') return showDriver(stayAddress(ctx.day), lang)
+        openBig([{ text: phraseText(phrase, lang), zh: phrase.zh, lang, voiceKey: 'phrase-' + phrase.id }],
+          { eyebrow: '請給對方看・' + langName[lang], lang })
       })
       section.append(button)
+      if (phrase.id === 'transit-address' && vpVoice('zh') !== 'system') {
+        const chinese = speechButton(phrase.zh, 'zh-TW', '念中文意思', true, null, 'phrase-' + phrase.id)
+        if (chinese) section.append(chinese)
+      }
     }
     body.append(section)
   }
@@ -18423,7 +18848,7 @@ function showWaiter(menu, totals) {
 }
 
 function menuOrder(ctx) {
-  return array(toolkit.menus).map((menu, index) => ({ menu, index, today: array(menu.dates).includes(ctx.day.date), first: array(menu.dates)[0] || '' }))
+  return array(toolkit.menus).map((menu, index) => ({ menu, index, today: ctx.phase === 'trip' && array(menu.dates).includes(ctx.day.date), first: array(menu.dates)[0] || '' }))
     .sort((a, b) => (b.today - a.today) || a.first.localeCompare(b.first))
 }
 
@@ -18456,9 +18881,14 @@ function formatOrderBar(totals, rates) {
 
 function renderMenus(body, ctx) {
   const list = menuOrder(ctx)
-  if (order.menu < 0) order.menu = list[0]?.index ?? 0
-  const picker = element('section', '', 'tk-card tk-stack menu-picker')
-  picker.append(element('h3', '選餐廳'))
+  if (order.day && order.day !== ctx.day.date && !Object.values(order.qty).some(Boolean)) order.menu = -1
+  order.day = ctx.day.date
+  if (order.menu < 0) order.menu = list.find(item => item.today)?.index ?? -1
+  const picker = element('details', '', 'tk-card menu-picker')
+  const selected = array(toolkit.menus)[order.menu]
+  picker.open = !selected
+  picker.append(element('summary', selected ? '換餐廳 · ' + selected.restaurant : '今天沒有預排餐廳，請選餐廳'))
+  const cities = new Map()
   for (const { menu, index, today } of list) {
     const button = element('button', '', 'menu-pick')
     button.type = 'button'
@@ -18471,9 +18901,16 @@ function renderMenus(body, ctx) {
       showTool('menu', true)
       get('menu-items')?.scrollIntoView({ block: 'start' })
     })
-    picker.append(button)
+    if (!cities.has(menu.city)) {
+      const group = element('section', '', 'tk-stack')
+      group.append(element('h3', menu.city))
+      picker.append(group)
+      cities.set(menu.city, group)
+    }
+    cities.get(menu.city).append(button)
   }
-  const menu = array(toolkit.menus)[order.menu]
+  if (!selected) { body.append(picker); return }
+  const menu = selected
   const country = tkCountries.get(menu?.country) || {}
   const { rates } = loadRates()
   const itemsCard = element('section', '', 'tk-card tk-stack menu-items')
@@ -18726,14 +19163,25 @@ function loadTickets() {
   return { fields: value.fields || {}, custom: array(value.custom), error: state === 'error' }
 }
 
+function ticketStatus(ticket, state) {
+  return state.fields[ticket.id]?.buy || ticket.buy || 'todo'
+}
+
+let ticketFilter = ''
+let ticketPhase = ''
+
 function renderTickets(body, ctx) {
   const state = loadTickets()
   const all = [...array(toolkit.tickets), ...state.custom]
     .map(ticket => ({ ...ticket, sortKey: (ticket.date || '9999') + ' ' + (ticket.time || '') }))
     .sort((a, b) => a.sortKey.localeCompare(b.sortKey))
-  const today = all.filter(ticket => ticket.date === ctx.day.date)
-  const rest = all.filter(ticket => ticket.date !== ctx.day.date)
-  body.append(paragraph('機票、車票、門票、訂位都放這裡。填好的資料和照片只存在這支手機，沒網路也打得開。', 'tk-muted'))
+  if (ticketPhase !== ctx.phase) {
+    ticketPhase = ctx.phase
+    ticketFilter = ctx.phase === 'pre' ? 'todo' : 'all'
+  }
+  const isToday = ticket => ctx.phase === 'trip' && ticket.date === ctx.day.date
+  const today = all.filter(isToday)
+  const rest = all.filter(ticket => !isToday(ticket))
   if (state.error) {
     const fail = emptyState('ticket', '讀不到你存的票券資料', '可能是瀏覽器封鎖了儲存空間，或資料已經損壞。行程內建的票券仍然可以看；你自己填的代號和新增的票券暫時顯示不出來。', 'ticket-error')
     const retry = tkButton('重新讀取', 'secondary')
@@ -18755,19 +19203,36 @@ function renderTickets(body, ctx) {
     body.append(empty)
     return
   }
-  body.append(add)
-  if (today.length) {
-    body.append(element('h3', '今天要用的（' + dateLabel(ctx.day.date, ctx.day.weekday) + '）', 'ticket-section'))
-    for (const ticket of today) body.append(ticketCard(ticket, state, true))
-  }
-  let lastDate = ''
-  for (const ticket of rest) {
-    if (ticket.date !== lastDate) {
-      lastDate = ticket.date
-      body.append(element('h3', ticket.date ? dateLabel(ticket.date) : '沒有日期', 'ticket-section'))
+  const controls = element('div', '', 'tk-chips ticket-filters')
+  const pending = tkButton('還沒買')
+  const everything = tkButton('全部')
+  pending.dataset.filter = 'todo'
+  everything.dataset.filter = 'all'
+  controls.append(pending, everything)
+  const empty = paragraph('都買好了。切換到「全部」查看已買的票、現場付和待確認項目。', 'tk-note')
+  const list = element('div', '', 'ticket-list')
+  const cards = new Map()
+  const update = () => {
+    let count = 0
+    for (const [ticket, card] of cards) {
+      const todo = ticketStatus(ticket, state) === 'todo'
+      if (todo) count++
+      card.hidden = ticketFilter === 'todo' && !todo
     }
-    body.append(ticketCard(ticket, state, false))
+    pending.textContent = '還沒買 · 剩 ' + count + ' 張'
+    everything.textContent = '全部 ' + cards.size + ' 張'
+    for (const button of [pending, everything]) button.setAttribute('aria-pressed', String(ticketFilter === button.dataset.filter))
+    empty.hidden = count > 0 || ticketFilter !== 'todo'
   }
+  for (const button of [pending, everything]) button.onclick = () => { ticketFilter = button.dataset.filter; update() }
+  if (ticketFilter === 'todo') rest.sort((a, b) => (a.buyBy || '9999').localeCompare(b.buyBy || '9999'))
+  for (const ticket of [...today, ...rest]) {
+    const card = ticketCard(ticket, state, isToday(ticket), update)
+    cards.set(ticket, card)
+    list.append(card)
+  }
+  update()
+  body.append(controls, empty, list, add)
 }
 
 function saveTickets(state, status) {
@@ -18776,20 +19241,22 @@ function saveTickets(state, status) {
   return ok
 }
 
-function ticketCard(ticket, state, isToday) {
+function ticketCard(ticket, state, isToday, update) {
   const card = element('article', '', 'tk-card tk-ticket' + (isToday ? ' is-today' : ''))
   card.dataset.ticket = ticket.id
   const head = element('div', '', 'ticket-head')
-  head.append(element('span', ticketTypes[ticket.type] || ticketTypes.other, 'ticket-type'))
+  head.append(element('span', [ticket.date && dateLabel(ticket.date), ticket.time].filter(Boolean).join(' ') || '未定日期', 'ticket-type'))
   if (isToday) head.append(element('span', '今天', 'tk-badge ticket-today'))
   card.append(head, element('h4', ticket.title, 'ticket-title'))
   const saved = state.fields[ticket.id] || {}
   if (typeof cuteStamp === 'function' && (saved.code || saved.photo)) cuteStamp(head, '已收好', true)
   const meta = element('div', '', 'tk-ticket-meta')
-  if (ticket.date) meta.append(element('span', ':icon(calendar): ' + dateLabel(ticket.date) + (ticket.time ? ' ' + ticket.time : '')))
+  if (ticket.buyBy && ticketPhase === 'pre') meta.append(element('span', dateLabel(ticket.buyBy) + ' 前預訂', 'ticket-due'))
   if (ticket.from || ticket.to) meta.append(element('span', ':icon(pin): ' + [ticket.from, ticket.to].filter(Boolean).join(' → ')))
   card.append(meta)
-  if (ticket.note) card.append(paragraph(ticket.note, 'tk-muted ticket-note'))
+  const editor = element('div', '', 'tk-stack ticket-editor')
+  editor.hidden = true
+  if (ticket.note) editor.append(paragraph(ticket.note, 'tk-muted ticket-note'))
   const values = state.fields[ticket.id] || {}
   const form = element('div', '', 'ticket-fields')
   const field = (name, label, placeholder) => {
@@ -18810,7 +19277,15 @@ function ticketCard(ticket, state, isToday) {
   const photo = element('img', '', 'ticket-photo')
   photo.alt = ticket.title + ' 的票券照片'
   photo.hidden = true
-  if (values.photo) showMedia(photo, 'ticket:' + ticket.id).then(ok => { photo.hidden = !ok })
+  let hasPhoto = false
+  const loadPhoto = async () => {
+    const ok = await showMedia(photo, 'ticket:' + ticket.id)
+    photo.hidden = !ok
+    hasPhoto = ok
+    if (!ok) setStatus(status, '讀不到照片，請重新附上票券。', true)
+    sync()
+  }
+  if (values.photo) loadPhoto()
   const file = element('input')
   file.type = 'file'
   file.accept = 'image/*'
@@ -18823,10 +19298,8 @@ function ticketCard(ticket, state, isToday) {
     try {
       const blob = await compressImage(picked, 1280)
       await mediaPut('ticket:' + ticket.id, blob)
-      state.fields[ticket.id] = { ...(state.fields[ticket.id] || {}), photo: true }
-      saveTickets(state, status)
-      await showMedia(photo, 'ticket:' + ticket.id)
-      photo.hidden = false
+      if (!commit({ photo: true })) return
+      await loadPhoto()
       removePhoto.hidden = false
     } catch {
       setStatus(status, ':icon(warning): 照片存不進去，請換一張或稍後再試', true)
@@ -18840,40 +19313,78 @@ function ticketCard(ticket, state, isToday) {
   removePhoto.addEventListener('click', async () => {
     playSfx('cancel')
     try { await mediaDelete('ticket:' + ticket.id) } catch {}
-    state.fields[ticket.id] = { ...(state.fields[ticket.id] || {}), photo: false }
-    saveTickets(state, status)
+    hasPhoto = false
+    commit({ photo: false })
     photo.hidden = true
     removePhoto.hidden = true
   })
   const save = tkButton('儲存', 'secondary')
   save.classList.add('ticket-save')
   save.addEventListener('click', () => {
-    state.fields[ticket.id] = { ...(state.fields[ticket.id] || {}), code: code.value.trim(), seat: seat.value.trim(), note: note.value.trim() }
+    if (!commit({ code: code.value.trim(), seat: seat.value.trim(), note: note.value.trim() })) return
     // 儲存成功且有代號或照片：蓋上「已收好」郵戳
-    if (saveTickets(state, status) && typeof cuteStamp === 'function') {
+    if (typeof cuteStamp === 'function') {
       const kept = state.fields[ticket.id]
       cuteStamp(head, '已收好', !!(kept.code || kept.photo), !!(kept.code || kept.photo))
       playSfx(kept.code || kept.photo ? 'stamp' : 'tip')
     }
   })
-  const show = tkButton('出示票券（全螢幕）', 'primary', 'ticket')
+  const edit = tkButton('編輯')
+  edit.classList.add('ticket-edit')
+  const toggle = open => {
+    editor.hidden = !open
+    edit.setAttribute('aria-expanded', String(open))
+    edit.textContent = open ? '收合' : '編輯'
+  }
+  toggle(false)
+  edit.onclick = () => toggle(editor.hidden)
+  const show = tkButton('', 'primary')
+  const buy = tkButton('')
+  buy.classList.add('ticket-buy')
+  const sync = () => {
+    const hotel = ticket.group === 'hotel' || ticket.type === 'hotel'
+    const value = ticketStatus(ticket, state)
+    const label = { booked: hotel ? '已訂' : '已買', todo: hotel ? '未訂' : '還沒買', onsite: '現場付', check: '待確認' }
+    buy.textContent = label[value] || label.todo
+    buy.setAttribute('aria-pressed', String(value === 'booked'))
+    buy.setAttribute('aria-label', buy.textContent + '，點一下改成' + label[value === 'booked' ? 'todo' : 'booked'])
+    show.textContent = hasPhoto ? '出示票券' : state.fields[ticket.id]?.code ? '出示代號' : '補票券'
+    const due = meta.querySelector('.ticket-due')
+    if (due) due.hidden = value !== 'todo'
+  }
+  const commit = patch => {
+    const next = { ...state.fields, [ticket.id]: { ...state.fields[ticket.id], ...patch } }
+    if (state.error || !saveTickets({ ...state, fields: next }, status)) {
+      setStatus(status, '無法儲存，請檢查手機空間或原有資料。', true)
+      toggle(true)
+      return false
+    }
+    state.fields = next
+    sync()
+    return true
+  }
+  buy.onclick = () => {
+    if (commit({ buy: ticketStatus(ticket, state) === 'booked' ? 'todo' : 'booked' })) update()
+  }
+  sync()
   show.classList.add('ticket-show')
   show.addEventListener('click', () => {
     const extra = element('div', '', 'ticket-show-body')
     const current = state.fields[ticket.id] || {}
+    if (!current.code && !hasPhoto) { toggle(true); code.focus(); return }
     if (current.seat) extra.append(element('p', '座位／房號：' + current.seat, 'ticket-show-seat'))
-    if (current.photo) {
+    if (hasPhoto) {
       const img = element('img', '', 'ticket-show-photo')
       img.alt = ticket.title + ' 的 QR 或票券'
-      showMedia(img, 'ticket:' + ticket.id)
+      img.onload = () => extra.append(paragraph(':icon(bulb): 請把螢幕調亮，讓對方比較好掃描。', 'ticket-bright'))
+      img.src = photo.src
       extra.append(img)
     }
-    extra.append(paragraph(':icon(bulb): 請把螢幕調亮，讓對方比較好掃描。', 'ticket-bright'))
     const lines = [{ text: current.code ? '訂位代號 ' + current.code : ticket.title, zh: current.code ? ticket.title : '（還沒填訂位代號）' }]
     openBig(lines, { eyebrow: ticketTypes[ticket.type] || '票券', paper: true, extra, after: () => keepAwake() })
   })
   const actions = element('div', '', 'ticket-actions')
-  actions.append(show, save, attach, removePhoto)
+  actions.append(save, attach, removePhoto)
   if (String(ticket.id).startsWith('custom-')) {
     const remove = tkButton('刪除這張自訂票券', 'secondary')
     remove.addEventListener('click', async () => {
@@ -18881,11 +19392,14 @@ function ticketCard(ticket, state, isToday) {
       state.custom = state.custom.filter(item => item.id !== ticket.id)
       delete state.fields[ticket.id]
       try { await mediaDelete('ticket:' + ticket.id) } catch {}
-      if (saveTickets(state, status)) card.remove()
+      if (saveTickets(state, status)) showTool('tickets', true)
     })
     actions.append(remove)
   }
-  card.append(form, photo, file, actions, status)
+  const row = element('div', '', 'ticket-row')
+  row.append(buy, edit, show)
+  editor.append(form, photo, file, actions, status)
+  card.append(row, editor)
   return card
 }
 
@@ -18926,6 +19440,7 @@ function ticketForm(body) {
     event.preventDefault()
     if (!title.value.trim()) { setStatus(status, '請填票券名稱', true); return }
     const state = loadTickets()
+    if (state.error) { setStatus(status, '無法讀取原有票券，請先檢查資料。', true); return }
     state.custom.push({ id: 'custom-' + Date.now(), type: type.value, title: title.value.trim(), date: date.value, time: time.value, from: from.value.trim(), to: to.value.trim() })
     if (saveTickets(state, status)) { playSfx('tip'); showTool('tickets', true) }
   })
@@ -19174,7 +19689,8 @@ function renderSettings(body) {
     setIconText(sizeStatus, saved ? '' : ':icon(warning): 無法記住這個設定（可能是無痕模式），關掉頁面後會恢復標準字級。')
   }), paragraph('每一頁和設定都會一起放大，文字會自動換行。', 'app-muted'), sizeStatus)
   display.append(look, size)
-  if (typeof renderHomeCardsSettingsPanel === 'function') display.append(renderHomeCardsSettingsPanel(refreshers))
+  const drawer = element('details', '', 'app-panel card-drawer')
+  drawer.append(element('summary', '自訂首頁小卡'), renderHomeCardsSettingsPanel(refreshers))
 
   // 朗讀：語速、自動念
   const voiceGroup = settingsGroup('voice', '朗讀', '「念給我聽」的速度與自動念')
@@ -19301,7 +19817,7 @@ function renderSettings(body) {
   if (sim) tripGroup.append(sim)
 
   // 這支手機：加入主畫面、清除本機資料
-  const device = settingsGroup('device', '這支手機', '安裝到主畫面與本機資料')
+  const device = settingsGroup('device', '這支手機', '備份、還原與清除本機資料')
   const install = settingsPanel('加入主畫面')
   const installStatus = paragraph('', 'app-muted install-status')
   installStatus.id = 'install-status'
@@ -19314,7 +19830,8 @@ function renderSettings(body) {
     installButton,
     paragraph('iPhone 若主畫面圖示沒有更新，請先確認資料正常，刪除舊的主畫面圖示，再重新加入一次。', 'app-muted install-icon-tip')
   )
-  device.append(install, clearDataPanel())
+  display.append(install, drawer)
+  device.append(backupPanel(), clearDataPanel())
 
   body.prepend(display, voiceGroup, tripGroup, device)
   applyTheme(themeMode())
@@ -19483,6 +20000,132 @@ function initToolkit() {
   }
   addEventListener('pagehide', stopSpeech)
   addEventListener('online', () => renderCompanion())
+}
+
+function backupKeys() {
+  const suffix = trip.id || trip.title || location.pathname
+  return [TK.tickets, TK.hotelAddr, STAY_KEY, SK.expenses, SK.packing, SK.lost, CHECK_KEY,
+    'itinerary.bookings.' + suffix, 'itinerary.reminders.' + suffix]
+}
+
+function backupPhotoKeys(values) {
+  return Object.entries(values[TK.tickets]?.fields || {}).filter(([, item]) => item.photo).map(([id]) => 'ticket:' + id)
+}
+
+async function makeBackup() {
+  const values = Object.fromEntries(backupKeys().map(key => [key, JSON.parse(localStorage.getItem(key))]))
+  const photos = {}
+  for (const key of backupPhotoKeys(values)) {
+    const blob = await mediaGet(key)
+    if (!blob) throw Error('找不到已儲存的票券照片，請先重新附上。')
+    photos[key] = await new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result)
+      reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(blob)
+    })
+  }
+  return { format: 'itinerary-backup-v1', trip: trip.id, values, photos }
+}
+
+async function restoreBackup(file) {
+  const { format, trip: id, values, photos } = JSON.parse(await file.text())
+  const keys = backupKeys()
+  const record = v => !!v && typeof v === 'object' && !Array.isArray(v)
+  const invalid = () => { throw Error('備份檔格式錯誤或資料不完整。') }
+  if (format !== 'itinerary-backup-v1' || id !== trip.id || !record(values) || !record(photos)
+      || Object.keys(values).length !== keys.length) invalid()
+  for (const key of keys) {
+    const value = values[key]
+    if (value === null) continue
+    const list = /^itinerary\.(bookings|reminders)\./.test(key)
+    if (list ? !Array.isArray(value) : !record(value)) invalid()
+  }
+  const tickets = values[TK.tickets]
+  if (tickets && (!record(tickets.fields) || !Object.values(tickets.fields).every(record)
+      || !Array.isArray(tickets.custom) || !tickets.custom.every(t => typeof t?.id === 'string' && typeof t.title === 'string'))) invalid()
+  if (values[SK.expenses] && !Array.isArray(values[SK.expenses].items)) invalid()
+  if (values[SK.packing] && !Array.isArray(values[SK.packing].checked)) invalid()
+  if (values[TK.hotelAddr] && !Object.values(values[TK.hotelAddr]).every(address => typeof address === 'string')) invalid()
+  if (values[CHECK_KEY] && !Object.values(values[CHECK_KEY]).every(Array.isArray)) invalid()
+  const images = new Map()
+  for (const key of backupPhotoKeys(values)) {
+    const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/.exec(photos[key])
+    if (!match) invalid()
+    const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0))
+    const blob = new Blob([bytes], { type: match[1] })
+    const probe = new Image()
+    probe.src = URL.createObjectURL(blob)
+    try { await probe.decode() } finally { URL.revokeObjectURL(probe.src) }
+    images.set(key, blob)
+  }
+  if (images.size !== Object.keys(photos).length) invalid()
+  if (!confirm('還原會覆蓋此手機的票夾與票券照片、記帳、住宿選擇與地址、清單勾選和備註。備份中沒有的項目也會清除。確定還原？')) return false
+  const before = keys.map(key => [key, localStorage.getItem(key)])
+  const write = (key, value) => value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value)
+  try {
+    await mediaDo('readwrite', store => {
+      const range = IDBKeyRange.bound('ticket:', 'ticket;', false, true)
+      store.delete(range)
+      for (const [key, image] of images) store.put(image, key)
+      try {
+        for (const key of keys) write(key, values[key] === null ? null : JSON.stringify(values[key]))
+      } catch {
+        store.transaction.abort()
+      }
+    })
+  } catch (error) {
+    for (const key of keys) localStorage.removeItem(key)
+    for (const [key, value] of before) write(key, value)
+    throw error
+  }
+  return true
+}
+
+function backupPanel() {
+  const panel = settingsPanel('備份與還原')
+  const save = tkButton('匯出備份檔', 'primary')
+  const restore = tkButton('從檔案還原')
+  const file = element('input')
+  file.type = 'file'
+  file.accept = '.json,application/json'
+  file.hidden = true
+  const status = tkStatus()
+  save.id = 'backup-export'
+  restore.id = 'backup-import'
+  file.id = 'backup-file'
+  save.onclick = async () => {
+    save.disabled = restore.disabled = true
+    setStatus(status, '正在整理資料與票券照片…')
+    try {
+      const json = JSON.stringify(await makeBackup())
+      const link = element('a')
+      link.download = '捷匈奧備份-' + new Date().toISOString().slice(0, 10) + '.json'
+      link.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
+      panel.append(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+      setStatus(status, '備份檔已產生，請確認已儲存到「檔案」。')
+    } catch { setStatus(status, '無法匯出，請檢查本機資料及票券照片是否完整。', true) }
+    finally { save.disabled = restore.disabled = false }
+  }
+  restore.onclick = () => file.click()
+  file.onchange = async () => {
+    const picked = file.files[0]
+    if (!picked) return
+    save.disabled = restore.disabled = true
+    setStatus(status, '正在檢查備份檔…')
+    try {
+      if (await restoreBackup(picked)) location.reload()
+      else setStatus(status, '已取消還原。')
+    } catch { setStatus(status, '還原失敗，請檢查檔案是否完整及手機剩餘空間。', true) }
+    finally { file.value = ''; save.disabled = restore.disabled = false }
+  }
+  panel.append(paragraph('備份檔含訂位資料，只傳給同行者。', 'tk-note'),
+    paragraph('包含票夾和票券照片、記帳、住宿選擇與地址、打包與待辦清單、遺失步驟和備註。回憶牆、醫療資料與語音包金鑰留在本機。', 'app-muted'),
+    save, restore, file, status)
+  return panel
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -20165,7 +20808,7 @@ function renderEmergency(body, ctx) {
   // 最上方：歐盟 112 與外交部 24 小時專線大按鈕
   const sos = element('section', '', 'tk-card tk-stack sf-sos')
   sos.append(element('h3', ':icon(sos): 緊急撥號（隨時可用）'))
-  const euBtn = element('a', ':icon(sos): 歐盟緊急電話（警察／救護／消防）　' + (em.euEmergency || '112'), 'tk-button tk-button--primary sf-big-call')
+  const euBtn = element('a', ':icon(sos): 撥打 ' + (em.euEmergency || '112'), 'tk-button tk-button--primary sf-big-call')
   euBtn.href = 'tel:' + (em.euEmergency || '112')
   const lostHelpBtn = element('a', ':icon(pin): 我走失了・傳位置與地標到 LINE →', 'tk-button tk-button--secondary sf-goto-sos')
   lostHelpBtn.href = '#sos'
@@ -20174,9 +20817,7 @@ function renderEmergency(body, ctx) {
     const intl = dialNumber(mofa.phoneIntl) || '+886800085095'
     const mofaIntlBtn = element('a', ':icon(phone): ' + (mofa.zh || '外交部緊急聯絡中心') + '（海外撥回）　' + intl, 'tk-button tk-button--secondary sf-call')
     mofaIntlBtn.href = 'tel:' + intl
-    const mofaTwBtn = element('a', ':icon(phone): 台灣境內免付費　' + mofa.phone, 'tk-button tk-button--secondary sf-call')
-    mofaTwBtn.href = 'tel:' + dialNumber(mofa.phone)
-    sos.append(mofaIntlBtn, mofaTwBtn)
+    sos.append(mofaIntlBtn, paragraph('台灣境內免付費 ' + mofa.phone + '，海外請用上方國際電話。', 'tk-note'))
   }
   if (mofa.note) sos.append(paragraph(mofa.note, 'tk-note'))
   const mofaSrc = extLink('看外交部官方說明 :icon(external):', mofa.source)
@@ -20186,14 +20827,14 @@ function renderEmergency(body, ctx) {
   // 三國駐外代表處：當天所在國置頂
   const offices = [...array(em.offices)].sort((a, b) => (b.country === ctx.country) - (a.country === ctx.country))
   const officeWrap = element('section', '', 'tk-stack sf-offices')
-  officeWrap.append(element('h3', ':icon(building): 我國駐外代表處（今天所在國置頂）', 'sf-section-title'))
+  officeWrap.append(element('h3', ':icon(building): 我國駐外代表處', 'sf-section-title'))
   for (const office of offices) {
     const isToday = office.country === ctx.country
     const card = element('article', '', 'tk-card tk-stack sf-office' + (isToday ? ' is-today' : ''))
     card.dataset.country = office.country
     const head = element('div', '', 'sf-row-between')
     head.append(element('h4', flagTag(office.country) + office.name))
-    if (isToday) head.append(element('span', '今天所在國', 'sf-pill sf-pill--primary'))
+    if (isToday) head.append(element('span', ctx.phase !== 'trip' || (transferCodes(ctx.day).length > 1 && !chosenCountry(ctx.day)) ? '行程預設' : '目前所在國', 'sf-pill sf-pill--primary'))
     card.append(head)
     if (office.nameLocal) card.append(paragraph(office.nameLocal, 'tk-muted'))
     card.append(paragraph(':icon(clock): ' + office.hours, 'sf-meta'))
@@ -21879,7 +22520,7 @@ const APP_PAGES = {
   checks: { title: '今日待辦', en: 'CHECKLIST', hint: '今天要帶、要做的事', icon: 'check' },
   days: { title: '19 天行程', en: 'ITINERARY', hint: '全程 19 天（歐洲 17 天 16 夜）', icon: 'list', dated: true },
   route: { title: '環線地圖', en: 'ROUTE', hint: '看三國怎麼走', icon: 'route' },
-  stay: { title: '住宿選擇', en: 'STAYS', hint: '比較這趟住哪裡', icon: 'bed' },
+  stay: { title: '我的住宿', en: 'STAYS', hint: '地址、入住與退房時間', icon: 'bed' },
   info: { title: '航班與旅途資訊', en: 'TRIP INFO', hint: '航班、預算與入境', icon: 'info' },
   nearby: { title: '附近急尋', en: 'NEARBY', hint: '廁所、藥局與超市', icon: 'pin', tool: true },
   guides: { title: '景點導覽', hint: '聽景點故事，找拍照位置', icon: 'sound' },
@@ -22193,7 +22834,8 @@ function appShowPage(next, prev) {
   const name = trip.title || '捷匈奧行程'
   document.title = next.page === 'home' ? name : info.title + '｜' + name
   currentTool = info.tool ? next.page : ''
-  if (next.page === 'home') appRenderHome()
+  if (next.page === 'home') { renderCompanion(); appRenderHome() }
+  if (next.page === 'stay') document.dispatchEvent(new Event('stayview'))
   if (next.page === 'today') { appPlaceChecks('today'); renderTodayPlan(next.date) }
   if (next.page === 'checks') appPlaceChecks('checks')
   if (next.page === 'days') appShowDays(next.date)
@@ -22319,14 +22961,21 @@ function appRenderGuides() {
   const photo = element('div', '', 'app-panel guide-photo')
   photo.append(lens, paragraph('需要網路。開啟 Google App，點搜尋欄的相機圖示，再拍照或選一張照片。', 'app-muted'))
 
-  const today = tkContext().day?.date
+  const ctx = tkContext()
+  const today = ctx.phase === 'trip' ? ctx.day.date : ''
   const groups = new Map()
   for (const guide of [...guideById.values()].sort((a, b) => a.city.localeCompare(b.city, 'zh-Hant'))) {
-    const heading = guide.dates.includes(today) ? '今天' : guide.city
+    const heading = guide.city
     if (!groups.has(heading)) groups.set(heading, [])
     groups.get(heading).push(guide)
   }
-  const orderedHeadings = ['今天', ...[...groups.keys()].filter(city => city !== '今天')]
+  const orderedHeadings = [...groups.keys()]
+  const initial = guideById.get(appState?.guide)?.city || [...guideById.values()].find(g => g.dates.includes(today))?.city || orderedHeadings[0]
+  const picker = element('div', '', 'tk-chips guide-cities')
+  const select = city => {
+    for (const section of sections) section.hidden = section.dataset.city !== city
+    for (const button of picker.children) button.setAttribute('aria-pressed', String(button.dataset.city === city))
+  }
   const orderedGuides = orderedHeadings.flatMap(heading => groups.get(heading) || [])
   const viewerOptions = orderedGuides.map(g => ({ name: g.title, where: g.city, photos: array(g.photos) }))
   const viewerIndexOf = new Map(orderedGuides.map((g, i) => [g.id, i]))
@@ -22337,7 +22986,8 @@ function appRenderGuides() {
     if (!guides?.length) continue
     const cards = element('div', '', 'guide-grid')
     for (const guide of guides) {
-      const card = element('article', '', 'app-panel guide-card')
+      const card = element('details', '', 'app-panel guide-card')
+      card.open = appState?.guide === guide.id
       card.id = 'guide-' + guide.id
       card.tabIndex = -1
       const title = element('h3', guide.title)
@@ -22351,14 +23001,21 @@ function appRenderGuides() {
       source.className = 'app-button guide-source'
       source.setAttribute('aria-label', guide.title + '的資料來源')
       actions.append(source)
-      card.append(frame, title, paragraph(guide.city, 'app-muted'), paragraph(guide.story, 'guide-story'), actions)
+      const summary = element('summary')
+      summary.append(title)
+      card.append(summary, frame, paragraph(guide.story, 'guide-story'), actions)
       cards.append(card)
     }
     const section = element('section', '', 'app-stack guide-group')
+    const button = tkButton(heading)
+    button.dataset.city = section.dataset.city = heading
+    button.onclick = () => select(heading)
+    picker.append(button)
     section.append(element('h2', heading), cards)
     sections.push(section)
   }
-  get('guides-body').replaceChildren(photo, ...sections)
+  select(initial)
+  get('guides-body').replaceChildren(picker, ...sections, photo)
 }
 
 function appInitPhotoCredits() {
@@ -22547,7 +23204,7 @@ function appRenderHomeRoute(force = false) {
   title.id = 'home-route-title'
   const stops = element('ol', '', 'app-route-stops')
   for (const stop of array(trip.route)) if (stop.city) stops.append(element('li', stop.city))
-  const where = ctx.phase === 'trip' ? '今天在：' + shortCity(ctx.day)
+  const where = ctx.phase === 'trip' ? (transferCodes(ctx.day).length > 1 ? '轉車日，今晚住：' : '今天在：') + shortCity(ctx.day)
     : ctx.phase === 'pre' ? '從布拉格進出，三國繞一圈' : '這一圈走完了，歡迎回家'
   // 三國小地圖（沿用環線地圖的國界圖形，只當插圖）
   const ns = 'http://www.w3.org/2000/svg'
@@ -22617,10 +23274,11 @@ function renderTodayPlan(explicit = '') {
   nav.append(button('← 前一天', 'prev', days[index - 1]?.date), button('後一天 →', 'next', days[index + 1]?.date))
   if (date !== base) nav.append(button(words.back, 'base', base, true))
   parts.push(nav)
-  if (typeof lineCopy === 'function') parts.push(lineCopy(day))
+  const copy = typeof lineCopy === 'function' ? lineCopy(day) : null
   const schedule = element('ol', '', 'schedule today-schedule')
   for (const slot of array(day.slots)) schedule.append(slotItem(slot))
   parts.push(schedule)
+  if (copy) parts.push(copy)
   const open = element('a', '', 'app-button today-plan-days')
   open.href = '#days/' + date
   open.append(tkIcon('list'), element('span', '在 19 天行程打開這一天'))
@@ -22864,7 +23522,8 @@ function appAfterNow() {
   if (ctxKey !== appLastCtxKey) {
     appLastCtxKey = ctxKey
     if (appState.page === 'guides' && !appState.guide) appRenderGuides()
-    if (currentTool && typeof showTool === 'function' && ['rate', 'phrase', 'nearby', 'emergency', 'lost', 'medicine', 'tax'].includes(currentTool)) {
+    if (appState.page === 'stay') document.dispatchEvent(new Event('stayview'))
+    if (currentTool && typeof showTool === 'function' && ['rate', 'phrase', 'nearby', 'emergency', 'lost', 'medicine', 'tax', 'translate', 'sos', 'tickets', 'menu'].includes(currentTool)) {
       showTool(currentTool, true)
     }
   }
