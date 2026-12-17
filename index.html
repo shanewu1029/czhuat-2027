@@ -7109,7 +7109,7 @@ html.cute-theme.app-root {
    "id": "hallstatt-rail",
    "when": "2026 年 12 月起（愈早愈便宜）",
    "text": "訂 ÖBB 早鳥火車票（5/25、5/26、5/28）",
-   "detail": "5/25 布達佩斯 → 維也納 11:30；5/26 維也納 → 哈修塔特 06:57、回程 17:03；5/28 維也納 → 布拉格 11:10 直達（別訂 12:10，要換車）。票種選 Sparschiene。",
+   "detail": "5/25 布達佩斯 → 維也納 11:30；5/26 維也納 → 哈修塔特 06:57、回程 17:03；5/28 維也納 → 布拉格 11:10 直達（別訂 12:10，要換車）。票種選 Sparschiene：最早 180 天前開賣，不能退改，只能搭選的那班；座位另加約 €3。付款後 3 分鐘內發現買錯還能取消。",
    "url": "https://www.oebb.at/en/",
    "linkLabel": "ÖBB 奧地利國鐵"
   },
@@ -10603,7 +10603,7 @@ html.cute-theme.app-root {
    "icon": "clock",
    "headline": "抵達布拉格！逛舊城看大時鐘",
    "highlights": [
-    "早上八點半落地，先去布拉格公寓放行李",
+    "早上八點四十五落地，先去公寓放行李",
     "逛舊城廣場，整點看百年天文鐘",
     "晚餐去人氣老酒館喝啤酒吃燉牛肉"
    ],
@@ -14821,6 +14821,8 @@ function initDayNavigation() {
 }
 
 const flags = { CZ: 'flag-cz', HU: 'flag-hu', AT: 'flag-at', TW: 'flag-tw', AIR: 'plane' }
+// 國旗圖示＋空格；flags 存的是圖示代號，不能直接當文字印出來
+const flagTag = country => flags[country] ? ':icon(' + flags[country] + '): ' : ''
 
 function nationBadge(country) {
   const name = countries[country]
@@ -17758,7 +17760,7 @@ function countryChips(selected, onPick) {
   row.setAttribute('aria-label', '選國家')
   for (const code of ['CZ', 'AT', 'HU']) {
     const info = tkCountries.get(code)
-    const chip = element('button', (flags[code] || '') + ' ' + (info?.zh || code), 'tk-chip')
+    const chip = element('button', flagTag(code) + (info?.zh || code), 'tk-chip')
     chip.type = 'button'
     chip.setAttribute('aria-pressed', String(code === selected))
     chip.addEventListener('click', () => onPick(code))
@@ -20190,7 +20192,7 @@ function renderEmergency(body, ctx) {
     const card = element('article', '', 'tk-card tk-stack sf-office' + (isToday ? ' is-today' : ''))
     card.dataset.country = office.country
     const head = element('div', '', 'sf-row-between')
-    head.append(element('h4', (flags[office.country] || '') + ' ' + office.name))
+    head.append(element('h4', flagTag(office.country) + office.name))
     if (isToday) head.append(element('span', '今天所在國', 'sf-pill sf-pill--primary'))
     card.append(head)
     if (office.nameLocal) card.append(paragraph(office.nameLocal, 'tk-muted'))
@@ -21059,7 +21061,7 @@ function renderTax(body, ctx) {
     card.dataset.country = rule.country
     const cName = tkCountries.get(rule.country)?.zh || rule.country
     card.append(
-      element('h3', (flags[rule.country] || '') + ' ' + cName + '退稅規定'),
+      element('h3', flagTag(rule.country) + cName + '退稅規定'),
       element('p', '最低門檻：' + moneyText(rule.minSpend, rule.currency) + '（約 NT$' + fmtMoney(rule.minSpend * rate, 'TWD') + '）', 'tk-amount'),
       paragraph(rule.rateNote, 'sf-meta'),
       paragraph(':icon(pin): 辦理地點：' + rule.where, 'tk-note')
@@ -22686,7 +22688,7 @@ function appInitDaysTools() {
   chips.setAttribute('role', 'group')
   chips.setAttribute('aria-label', '依國家篩選')
   for (const code of ['', ...[...filter.options].map(option => option.value).filter(Boolean)]) {
-    const chip = element('button', code ? (flags[code] ? flags[code] + ' ' : '') + (countries[code] || code) : '全部國家', 'tk-chip')
+    const chip = element('button', code ? flagTag(code) + (countries[code] || code) : '全部國家', 'tk-chip')
     chip.type = 'button'
     chip.dataset.country = code
     chip.addEventListener('click', () => {
