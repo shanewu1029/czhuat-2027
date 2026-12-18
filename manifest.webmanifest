@@ -11,25 +11,25 @@
   "theme_color": "#201c39",
   "icons": [
     {
-      "src": "icons/3aedd4a147fc/icon-192.png",
+      "src": "icons/d37b68bd6277/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/3aedd4a147fc/icon-512.png",
+      "src": "icons/d37b68bd6277/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/3aedd4a147fc/maskable-192.png",
+      "src": "icons/d37b68bd6277/maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/3aedd4a147fc/maskable-512.png",
+      "src": "icons/d37b68bd6277/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -41,7 +41,7 @@
       "url": "./#today",
       "icons": [
         {
-          "src": "icons/3aedd4a147fc/icon-192.png",
+          "src": "icons/d37b68bd6277/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -52,7 +52,7 @@
       "url": "./#days",
       "icons": [
         {
-          "src": "icons/3aedd4a147fc/icon-192.png",
+          "src": "icons/d37b68bd6277/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -63,7 +63,7 @@
       "url": "./#nearby",
       "icons": [
         {
-          "src": "icons/3aedd4a147fc/icon-192.png",
+          "src": "icons/d37b68bd6277/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -74,7 +74,7 @@
       "url": "./#phrase",
       "icons": [
         {
-          "src": "icons/3aedd4a147fc/icon-192.png",
+          "src": "icons/d37b68bd6277/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

@@ -3165,6 +3165,87 @@ html.cute-theme.app-root {
 .translate-result .translate-result-text { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .translate-history .tk-button { justify-content: flex-start; text-align: start; overflow-wrap: anywhere; }
 
+.cute-theme.acg-theme .acg-home-scene .toast-mobile { display: none; }
+@media (min-width: 600px) {
+  .cute-theme.acg-theme #companion-home .acg-home-scene { flex-direction: column; padding: 0; aspect-ratio: auto; }
+  .cute-theme.acg-theme #companion-home .acg-home-scene .companion-home-greet { margin: 10px 12px 0; max-width: calc(100% - 24px); }
+  .cute-theme.acg-theme .acg-home-scene .acg-landscape { position: static; flex: none; display: block; width: 100%; height: auto; }
+}
+@media (max-width: 599.98px) {
+  .cute-theme.acg-theme .acg-home-scene .acg-landscape { display: none; }
+  .cute-theme.acg-theme .acg-home-scene .toast-mobile { display: block; width: 72px; height: auto; }
+}
+
+@media (max-width: 600px) {
+  .cute-theme #companion-home .companion-mascot { inset-block-start: 6px; width: 58px; height: 46px; }
+}
+
+.mode-picker[open] {
+  box-sizing: border-box; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; overflow: auto; overscroll-behavior: contain;
+  padding: max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));
+  display: grid; align-items: safe center; justify-items: center;
+  background: radial-gradient(var(--acg-grid) 1.5px,transparent 1.6px) 0 0 / 18px 18px var(--acg-bg);
+  color: var(--acg-ink); font-size: 18px; line-height: 1.55;
+}
+.mode-panel { display: grid; width: min(100%,520px); gap: 20px; min-width: 0; }
+.mode-panel :is(h1,p) { margin: 0; text-align: center; color: inherit; font-size: 18px; }
+.mode-panel h1 { font-size: 28px; line-height: 1.25; }
+.mode-panel .mode-trip { font-weight: 800; color: var(--acg-hot); letter-spacing: .06em; }
+.mode-panel .mode-choice {
+  width: 100%; padding: 18px 12px; min-height: 135px; display: grid;
+  grid-template-columns: 28% 1fr; align-items: center; gap: 10px;
+  border: 2px solid var(--acg-line); border-radius: 24px; box-shadow: 0 5px var(--acg-shadow);
+  background: var(--acg-panel); color: var(--acg-ink); text-align: start; font: inherit;
+}
+.mode-panel .mode-choice:first-of-type { background: var(--acg-mint); }
+.mode-panel .mode-choice:focus-visible { outline: 3px solid var(--acg-focus); outline-offset: 5px; }
+.mode-choice .cute-art { width: 100%; height: auto; }
+.mode-choice strong { display: block; font-size: 24px; line-height: 1.35; }
+.mode-choice span span { display: block; margin-top: 5px; }
+.mode-choice .mode-tag { color: #38253f; background: #ffda65; padding: 0 10px; border-radius: 20px; width: fit-content; font-weight: bold; }
+[data-mode="simple"] #cute-nav { grid-template-columns: repeat(4,minmax(0,1fr)); }
+[data-mode="simple"] #cute-nav .cute-nav-label { display: inline; font-size: 18px; }
+[data-mode="simple"] #page-home :is(.app-home-heading,#home-route,.app-tile-hint),
+[data-mode="simple"] #page-today :is(#now,#today-side,#companion),
+[data-mode="simple"] .app-heading :is(.app-caption,.app-heading-hint) { display: none; }
+[data-mode="simple"] #page-home .app-hero-grid { grid-template-columns: minmax(0,1fr); }
+[data-mode="simple"] #page-home #offline-status { order: 3; }
+[data-mode="simple"] #companion-home { padding: 8px 12px; gap: 2px; }
+.simple-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.simple-head .cute-art { width: 64px; height: auto; flex: none; }
+[data-mode="simple"] #companion-home .simple-head h2 { margin: 0; font-size: 21px; line-height: 1.3; }
+[data-mode="simple"] #companion-home .simple-fact {
+  display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: center;
+  color: var(--cute-cover-ink); font-size: 18px; min-height: 52px; line-height: 1.4;
+  padding-block: 6px; border-top: 1px dashed var(--cute-cover-accent); text-decoration: none; overflow-wrap: anywhere;
+}
+.simple-fact .companion-home-tag { white-space: nowrap; font-size: 18px; }
+[data-mode="simple"] #home-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+[data-mode="simple"] #home-groups .app-tile { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; padding: 8px 3px; min-height: 88px; }
+[data-mode="simple"] #home-groups .app-tile-head { margin: 0; }
+[data-mode="simple"] #home-groups .app-tile-title { text-align: center; font-size: 18px; line-height: 1.35; }
+[data-mode="simple"] #app-pages .ticket-filters { grid-template-columns: 1.4fr 1fr .85fr; gap: 5px; }
+[data-mode="simple"] #app-pages .ticket-row { grid-template-columns: repeat(auto-fit,minmax(min(100%,105px),1fr)); }
+[data-mode="simple"] :is(.simple-more > summary, .simple-more > a, button, .tk-button) { min-height: 48px; font-size: max(18px,1rem); }
+.simple-more > summary { cursor: pointer; font-weight: bold; padding-block: 10px; }
+.simple-more:not([open]) > :not(summary) { display: none !important; }
+.simple-more > a { display: flex; align-items: center; }
+@media (min-width: 760px) {
+  [data-mode="simple"] #home-groups { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+.simple-city { display: block; text-wrap: balance; }
+.simple-more > summary::after { content: ' ＋'; }
+.simple-more[open] > summary::after { content: ' －'; }
+[data-mode="simple"] #home-groups .app-tile:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; min-height: 62px; }
+@media (min-width: 760px) {
+  [data-mode="simple"] #home-groups .app-tile:last-child:nth-child(odd) { grid-column: auto; flex-direction: column; }
+}
+
+[data-mode="simple"] #home-actions .country-options { grid-template-columns: repeat(auto-fit,minmax(min(100%,72px),1fr)); }
+[data-mode="simple"] #home-actions .country-options button { min-height: 52px; }
+
 .travel-icon {
   --travel-coral: color-mix(in srgb, #e57057 34%, transparent);
   --travel-mint: color-mix(in srgb, #5eb699 36%, transparent);
@@ -3334,73 +3415,16 @@ html.cute-theme.app-root {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="捷匈奧">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="icon" type="image/svg+xml" sizes="any" href="icons/3aedd4a147fc/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/3aedd4a147fc/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/3aedd4a147fc/apple-touch-icon-180.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="icons/d37b68bd6277/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/d37b68bd6277/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/d37b68bd6277/apple-touch-icon-180.png">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" class="cute-art-library" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
 <defs>
-<symbol id="cute-acg-express" viewBox="0 0 520 236"><g stroke="#56426a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="399" cy="80" r="57" fill="#ffe58c" stroke="#fff7bf" stroke-width="6"/>
-<path d="M51 90h130q0-17-25-15c-7-35-58-40-66-4Q52 63 51 90ZM365 63h135q-2-23-30-19c0-35-54-40-60 2q-34-8-45 17Z" fill="#fffbeb" stroke="none"/>
-<path d="M0 184Q85 97 190 146T365 142Q449 85 520 105V210H0Z" fill="#94cecb" stroke="none"/>
-<g transform="translate(108 104) scale(0.8)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(155 91) scale(1)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(448 89) scale(0.95)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g><g transform="translate(487 108) scale(0.71)"><path fill="#ffe5ad" d="M-16 0h32v118h-32Z"/><path fill="#4963a0" d="M-22 0 0-49 22 0Z"/><path d="M0-60v13M-7 13v10M7 13v10M0 41v10"/><circle cy="-59" r="4" fill="#ffca58"/></g>
-<g transform="translate(4 156)"><path fill="#ffafa3" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(56 137)"><path fill="#ffe5a6" d="M0 0h46v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h28L50 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(103 149)"><path fill="#ffc0da" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(156 124)"><path fill="#ffdfac" d="M0 0h56v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h38L60 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(210 146)"><path fill="#ff9d88" d="M0 0h48v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h30L52 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(366 126)"><path fill="#ffb58d" d="M0 0h50v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h32L54 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(422 144)"><path fill="#ffdc8a" d="M0 0h45v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h27L49 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g><g transform="translate(468 138)"><path fill="#ffa09a" d="M0 0h52v80H0Z"/><path fill="#ed7b68" d="M-4 0 9-17h34L56 0Z"/><path d="M10 10v6m11-6v6m10-6v6M10 27v6m11-6v6m10-6v6"/></g>
-<path d="M0 163h520v64H0" fill="#95dcef"/><path d="M15 189h27m-5-8h48m74 8h18m262-6h22m14-9h40" stroke="#fff"/>
-<path fill="#ffe1b5" d="M0 154h235v41h-15q-29-63-58 0h-14q-29-63-58 0h-14q-29-63-58 0h-14H0Z"/>
-<path d="M0 197h520v39H0" fill="#87c989" stroke="none"/>
-<path d="M0 207h520M0 216h520" stroke-width="5"/>
-<path d="M0 212h520" stroke="#ffe5b7" stroke-width="4" stroke-dasharray="13 9"/>
-<path d="M4 236v-16q6-31 31-13 11-45 52-15 26-12 34 19 29-11 46 25M395 236q5-27 34-18 1-29 32-21 18-47 59-17v56" fill="#69c591"/>
-<path d="M21 225h9m28-13h8m18 14h9m381-14h8m14-15h9" stroke="#fff4ab" stroke-width="7"/>
-</g>
-<g transform="translate(210 4) rotate(-5 110 112) scale(.86)">
-<path d="m38 120-34-23m210 29 35-31" stroke="#41263d" stroke-width="10" stroke-linecap="round"/>
-<g stroke="#41263d" stroke-width="6" fill="#fff7e2"><circle cy="96" cx="2" r="14"/><circle cy="94" cx="248" r="14"/></g>
-<g stroke="#41263d" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
- <path d="M88 67l40-43 40 43M92 23h72" fill="none"/>
- <rect x="57" y="199" width="34" height="35" rx="12" fill="#69465b"/>
- <rect x="165" y="199" width="34" height="35" rx="12" fill="#69465b"/>
- <rect x="28" y="53" width="200" height="164" rx="49" fill="#f64a53"/>
- <path d="M48 83Q57 65 82 65h77" fill="none" stroke="#ffaba0" stroke-width="7"/>
- <path d="M33 168h190q0 44-44 44H77q-44 0-44-44Z" fill="#d62d50" stroke="none"/>
- <rect x="46" y="80" width="164" height="88" rx="31" fill="#fff2d6" stroke-width="7"/>
- <path d="M66 101q4-8 17-8h8" stroke="#fff" stroke-width="7" fill="none"/>
- <g fill="#ff9692" stroke="none"><ellipse cx="73" cy="141" rx="13" ry="7"/><ellipse cx="183" cy="141" rx="13" ry="7"/></g>
- <g fill="#41263d" stroke="none"><rect x="81" y="109" width="18" height="27" rx="9"/><rect x="157" y="109" width="18" height="27" rx="9"/></g>
- <g fill="white" stroke="none"><circle cx="88" cy="115" r="3.5"/><circle cx="164" cy="115" r="3.5"/></g>
- <path d="M115 135q13 20 26 0" fill="none" stroke-width="7"/>
- <g stroke-width="6" fill="#ffdf70"><circle cx="67" cy="191" r="13"/><circle cx="189" cy="191" r="13"/></g>
- <path d="M111 191h34" stroke="#ffefcd" stroke-width="8"/>
- <path d="m128 39 8 13 16 3-11 12 1 15-14-6-14 6 1-15-11-12 16-3Z" stroke-width="6" fill="#ffdc58"/>
-</g></g>
-<g transform="translate(144 153) rotate(-10)" stroke="#41263d" stroke-width="4"><path d="M24 7v-12h18V7" fill="none"/><rect width="66" height="55" rx="9" fill="#ffd465"/><path d="M13 1v52M53 1v52"/><path d="M24 25l17-4 2 11-17 4Z" fill="#fff2da"/></g>
-<g transform="translate(189 40)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(414 84)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(76 110)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g><g transform="translate(388 25)"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffdd58" stroke="#48294b" stroke-width="2.8"/></g></symbol>
-<symbol id="cute-acg-medal" viewBox="0 0 112 112"><g stroke="#41263d" stroke-width="4" stroke-linejoin="round">
-<path d="m33 58-13 46 19-8 11 12 6-42 9 42 11-12 17 8-12-49Z" fill="#f26989"/>
-<path d="M56 89L66 82L78 83L82 72L93 68L92 56L99 46L92 36L93 25L82 20L78 9L66 10L56 3L46 10L35 9L30 20L19 24L20 36L13 46L20 56L19 68L30 72L34 83L46 82Z" fill="#ffb037"/>
-<circle cx="56" cy="46" r="31" fill="#ffde66"/>
-<path d="m56 20 8 16 18 3-13 13 3 17-16-8-16 8 3-17-13-13 18-3Z" fill="#fffae0" stroke-width="3"/>
-<path d="M50 43v3m12-3v3" stroke-linecap="round"/>
-</g></symbol>
 <symbol id="cute-decor-tape" viewBox="0 0 96 30"><path d="m2 2 92 1-4 4 3 4-3 4 3 5-3 4 3 4-91-1 4-4-3-4 3-4-3-4 3-4Z" fill="currentColor"/><path d="M10 8h76m-76 5h76m-76 5h76m-76 5h76" fill="none" stroke="#fff4dc" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7"/></symbol>
 <symbol id="cute-decor-stamp" viewBox="0 0 80 80"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="36" stroke-dasharray="2 2"/><circle cx="40" cy="40" r="29"/><path d="m27 40 9 9 17-19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
 <symbol id="cute-decor-polaroid" viewBox="0 0 106 126"><path d="M3 3h100v120H3Z" fill="#fff7e7" stroke="currentColor" stroke-width="2"/><path d="M12 12h82v80H12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M34 108h38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="cute-empty-tickets" viewBox="0 0 260 184"><path d="M29 127Q14 77 55 48c42-31 94-14 121-5 36 12 58 45 48 73-15 42-167 64-195 11Z" fill="#ebdbb9"/><path d="M31 68q-8-17 12-24m171 82q12-10 17-24" fill="none" stroke="#876b45" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 6"/><g transform="translate(29 2)"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
-  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
-  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
-  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
-  <path d="M67 130v10m55-10v10" stroke-width="10"/>
-  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
-  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
-  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
-  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
-  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
-  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
-  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
-</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.6" stroke-linejoin="round"><path d="m119 107 21-5 14 6 19-6 4 33-19 7-16-7-19 6Z" fill="#e4e7bd"/><path d="m140 102 2 33m12-27 4 34" fill="none"/><path d="m128 127 9-7 9 5 8-8 13 5" fill="none" stroke="#9c3e33" stroke-dasharray="3 3"/></g></g><g transform="translate(188 104) rotate(13)" stroke="#54392c" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0h47v8a4 4 0 0 0 0 8v8H0v-8a4 4 0 0 0 0-8Z" fill="#fff3d2"/><path d="M31 1v22" stroke-dasharray="2 3"/><path d="M9 8h14m-14 7h10" stroke-linecap="round"/></g></symbol>
 <symbol id="cute-nav-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 21v-6h4v6"/></g></symbol>
 <symbol id="cute-nav-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></symbol>
 <symbol id="cute-nav-trip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zm6-2v14m6-12v14"/></g></symbol>
@@ -3437,67 +3461,180 @@ html.cute-theme.app-root {
 <g fill="#fff6df" stroke="#783c2b" stroke-width="3"><circle cx="64" cy="54" r="8"/><circle cx="202" cy="119" r="8"/><circle cx="349" cy="116" r="8"/></g>
 <g fill="#382e23" font-family="system-ui,sans-serif" font-weight="800" font-size="21"><text x="38" y="35">布拉格</text><text x="160" y="149">布達佩斯</text><text x="322" y="152">維也納</text></g>
 <g transform="translate(377 26)" stroke="#635237" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle r="17" stroke-dasharray="2 3"/><path d="M0-12l5 12-5 12-5-12z"/><path d="M0-12v24m-12-12h24"/></g></symbol>
-<symbol id="cute-tram-cheer" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
-  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
-  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
-  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
-  <path d="M67 130v10m55-10v10" stroke-width="10"/>
-  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
-  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
-  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
-  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
-  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
-  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
-  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
-</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M75 89l4-4 4 4m19 0 4-4 4 4m-22 4q5 9 10 0z" fill="#422820"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m31 133-5-52" fill="none"/><path d="m26 82 29-5-8 13 10 7-29 5Z" fill="#e7b95b"/><path d="m152 111 19-16" fill="none" stroke-width="6"/></g><path d="M181 72v14m-7-7h14" stroke="#744f25" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="cute-tram-happy" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
-  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
-  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
-  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
-  <path d="M67 130v10m55-10v10" stroke-width="10"/>
-  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
-  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
-  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
-  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
-  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
-  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
-  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
-</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M29 121v-5h12v5" fill="none"/><rect x="21" y="122" width="29" height="24" rx="5" fill="#e7b95b"/><path d="M28 124v19m15-19v19" stroke="#9c5e34"/><path d="m32 132 7-2 1 5-7 2Z" fill="#fff0d0" stroke-width="1.2"/></g><g fill="none" stroke="#744f25" stroke-width="2.6" stroke-linecap="round"><path d="M177 68v13m-6.5-6.5h13M35 62v8m-4-4h8"/></g></symbol>
-<symbol id="cute-tram-map" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
-  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
-  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
-  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
-  <path d="M67 130v10m55-10v10" stroke-width="10"/>
-  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
-  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
-  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
-  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
-  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
-  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
-  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
-</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M79 86v3m27-3v3m-18 4q5 7 10 0"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><g stroke="#422820" stroke-width="2.6" stroke-linejoin="round"><path d="m119 107 21-5 14 6 19-6 4 33-19 7-16-7-19 6Z" fill="#e4e7bd"/><path d="m140 102 2 33m12-27 4 34" fill="none"/><path d="m128 127 9-7 9 5 8-8 13 5" fill="none" stroke="#9c3e33" stroke-dasharray="3 3"/></g></symbol>
-<symbol id="cute-tram-sleep" viewBox="0 0 200 160"><ellipse cx="98" cy="148" rx="74" ry="7" fill="#422820" opacity=".13"/><g stroke="#422820" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 57l13-17 18 17m-20-18h32" fill="none"/>
-  <path d="M55 110 31 132m113-22 24 21" stroke-width="6"/>
-  <path d="M123 67h19q14 0 14 15v34q0 10-11 12l-22 2Z" fill="#9c3e33"/>
-  <path d="m135 71 10 4q6 2 6 10v12l-16-3Z" fill="#f2c992"/>
-  <path d="M67 130v10m55-10v10" stroke-width="10"/>
-  <rect x="48" y="56" width="89" height="77" rx="20" fill="#be5846"/>
-  <path d="M48 104h89v12a17 17 0 0 1-17 17H65a17 17 0 0 1-17-17Z" fill="#e99671"/>
-  <rect x="58" y="67" width="69" height="37" rx="12" fill="#fff0d0"/>
-  <path d="M68 74h9m-13 6h5" stroke="#d3b28d" stroke-width="2"/>
-  <circle cx="62" cy="116" r="4.5" fill="#ffe288"/>
-  <circle cx="123" cy="116" r="4.5" fill="#ffe288"/>
-  <path d="M84 120h18m-12 5h6" fill="none" stroke-width="2"/>
-</g><g fill="none" stroke="#422820" stroke-width="2.4" stroke-linecap="round"><path d="M75 87q4 5 8 0m19 0q4 5 8 0m-19 7h4"/></g><g fill="#e89477"><ellipse cx="72" cy="94" rx="4" ry="2.2"/><ellipse cx="113" cy="94" rx="4" ry="2.2"/></g><path d="M57 133q33-25 68-4l16 16q-43 13-84-2Z" fill="#79917d" stroke="#422820" stroke-width="3"/><path d="M67 139q27-16 56-5" fill="none" stroke="#dce4cb" stroke-width="3" stroke-dasharray="4 5"/><path d="M159 47h10l-10 10h10m7-23h12l-12 11h12" fill="none" stroke="#744f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cute-toast-cheer" viewBox="0 0 200 160"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<ellipse cx="100" cy="145" rx="73" ry="8" fill="#a66941" opacity=".25"/><path d="M80 104Q73 135 55 124m57-14q15 25 29 10" stroke-width="5"/>
+<path d="M54 123l-3-2m90-1 3-3" stroke-width="10"/>
+<g transform="translate(1 -9) rotate(6 100 80)"><defs>
+<linearGradient id="yay-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="yay-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="yay-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#yay-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#yay-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#yay-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#yay-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M72 74q5-9 11-1m21 0q6-8 11 1"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/>
+<path d="M60 90Q31 87 23 59M137 87Q169 84 174 48"/><path d="M23 58v-2m151-8v-2" stroke-width="12"/></g>
+<g transform="translate(22 24)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g><g transform="translate(178 26) scale(.8)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g>
+<path d="M23 109l-9 6m160-20 8 6" stroke="#ed7663" stroke-width="6"/>
+<path d="M35 95l-8 3m138 16 1 9" stroke="#52b8ac" stroke-width="5"/>
+</g></symbol>
+<symbol id="cute-toast-happy" viewBox="0 0 200 160"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<ellipse cx="100" cy="145" rx="73" ry="8" fill="#a66941" opacity=".25"/><path d="M78 117q0 19-11 22m50-22q3 20 14 21" stroke-width="5"/><path d="M64 140l6-2m58 1 6 1" stroke-width="10"/><g transform="translate(144 93) rotate(-9)" stroke-width="3">
+<path d="M10 8V-9q0-5 5-5h8q5 0 5 5V9M9 45v4m21-4v4"/>
+<rect y="4" width="39" height="41" rx="8" fill="#63beb1"/>
+<path d="M8 9v30M30 9v30" stroke="#297e7b"/><path d="M14 17l12-3 2 9-12 3z" fill="#fff4cf" stroke-width="2"/>
+<circle cx="24" cy="32" r="4" fill="#ffae56" stroke-width="2"/></g><g transform="rotate(-5 94 83)">
+<defs>
+<linearGradient id="wave-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="wave-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="wave-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#wave-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#wave-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#wave-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#wave-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M77 73l1.5-1m31-1 1.5 1" stroke="#703723" stroke-width="7"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/>
+<path d="M60 88Q32 93 27 64M137 86Q144 79 158 85"/>
+<path stroke-width="11" d="M27 63v-1m131 23h1"/>
+<path stroke="#e68d43" d="M15 48l-6-5m18 1-1-9m11 10 4-6"/></g><g transform="translate(171 34)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g>
+</g></symbol>
+<symbol id="cute-toast-journey" viewBox="0 0 520 236"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<circle cx="167" cy="71" r="51" fill="#ffd374" stroke="#fff2b0" stroke-width="7"/>
+<path d="M9 69q0-15 21-15 12-34 41-7 27-4 28 22Zm322-15q4-17 24-15 17-38 47-8 25-2 33 23Z" fill="#fffbee" stroke="none"/>
+<path d="M0 158Q84 91 221 138T520 102V216H0Z" fill="#90cdb7" stroke="none"/>
+<g stroke="#724337" stroke-width="2.8"><g transform="translate(14 132)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#ef9976"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(65 93)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#578394"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(108 113)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#ee8463"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(157 137)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#ef9976"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(406 105)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#61aba7"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(454 121)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#ed9167"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g><g transform="translate(499 92)"><path d="M-19 0h38v86h-38Z" fill="#ffe4b4"/>
+<path d="M-24 1 0 -37 24 1Z" fill="#578394"/><path d="M0-37v-9M-9 13v9M7 13v9m-16 15v9M7 37v9"/></g></g>
+<path d="M0 170h520v60H0" fill="#93ceec" stroke="none"/>
+<path d="M0 171Q186 147 520 168v33H486a31 25 0 0 0-62 0H105a30 25 0 0 0-60 0H0Z" fill="#d89d81"/>
+<path d="M0 210q261-27 520 0v26H0" fill="#ffe2ad"/>
+<ellipse cx="320" cy="220" rx="134" ry="10" fill="#be774e" opacity=".45"/>
+<path d="M38 215h45m36 9h31m302-4h29M117 49q9-9 17 1 6-10 16-8" stroke="#824c3c"/><g transform="translate(177 12) scale(1.44)"><path d="M78 117q0 19-11 22m50-22q3 20 14 21" stroke-width="5"/><path d="M64 140l6-2m58 1 6 1" stroke-width="10"/><g transform="translate(144 93) rotate(-9)" stroke-width="3">
+<path d="M10 8V-9q0-5 5-5h8q5 0 5 5V9M9 45v4m21-4v4"/>
+<rect y="4" width="39" height="41" rx="8" fill="#63beb1"/>
+<path d="M8 9v30M30 9v30" stroke="#297e7b"/><path d="M14 17l12-3 2 9-12 3z" fill="#fff4cf" stroke-width="2"/>
+<circle cx="24" cy="32" r="4" fill="#ffae56" stroke-width="2"/></g><g transform="rotate(-5 94 83)">
+<defs>
+<linearGradient id="trip-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="trip-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="trip-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#trip-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#trip-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#trip-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#trip-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M77 73l1.5-1m31-1 1.5 1" stroke="#703723" stroke-width="7"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/>
+<path d="M60 88Q32 93 27 64M137 86Q144 79 158 85"/>
+<path stroke-width="11" d="M27 63v-1m131 23h1"/>
+<path stroke="#e68d43" d="M15 48l-6-5m18 1-1-9m11 10 4-6"/></g></g>
+</g></symbol>
+<symbol id="cute-toast-map" viewBox="0 0 200 160"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<ellipse cx="100" cy="145" rx="73" ry="8" fill="#a66941" opacity=".25"/><path d="M78 117q0 19-11 22m50-22q3 20 14 21" stroke-width="5"/><path d="M64 140l6-2m58 1 6 1" stroke-width="10"/><defs>
+<linearGradient id="map-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="map-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="map-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#map-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#map-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#map-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#map-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M77 73l1.5-1m31-1 1.5 1" stroke="#703723" stroke-width="7"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/><path fill="#fff5ce" d="M39 90l38 9 36-7 39 8-7 38-35-9-35 7-34-9Z"/>
+<path stroke="#7ead88" stroke-width="2" d="M77 100l-2 35m38-42-3 36"/><path stroke="#78bfd5" stroke-width="6" d="M45 110q23-13 38 4t32 2 28-3"/>
+<path d="M59 118Q76 94 93 115T129 114" stroke="#98451f" stroke-dasharray="2 5" stroke-width="2.5"/>
+<path d="M129 114q-17-20 0-20t0 20Z" fill="#ff7754" stroke-width="2"/><circle cx="129" cy="102" r="3" fill="#fff" stroke="none"/>
+<path d="M54 86Q19 112 46 113m93-26q31 23 7 29"/><path stroke-width="12" d="M46 113h2"/>
+<path d="M145 116h-2" stroke-width="12"/>
+</g></symbol>
+<symbol id="cute-toast-medal" viewBox="0 0 112 112"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<path d="M35 65l-16 40 18-6 10 10 10-34 11 34 10-11 16 5-19-41" fill="#ff7e67"/>
+<circle cx="56" cy="46" r="43" fill="#ffcd5c"/><circle cx="56" cy="46" r="36" fill="#fff1b1" stroke="#e69128"/>
+<g transform="translate(1 6) scale(.55)"><defs>
+<linearGradient id="gold-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="gold-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="gold-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#gold-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#gold-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#gold-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#gold-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M72 74q5-9 11-1m21 0q6-8 11 1"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/></g>
+<g transform="translate(94 24) scale(.76)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g><g transform="translate(19 65) scale(.72)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g>
+</g></symbol>
+<symbol id="cute-toast-sleep" viewBox="0 0 200 160"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<ellipse cx="100" cy="145" rx="73" ry="8" fill="#a66941" opacity=".25"/><g transform="rotate(-12 98 85) translate(0 6)"><defs>
+<linearGradient id="nap-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="nap-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="nap-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#nap-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#nap-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#nap-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#nap-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M72 72q5 6 11 0m21 0q5 6 11 0"/><ellipse cx="94" cy="82" rx="2.5" ry="3" fill="#9d5038" stroke="none"/></g>
+<path d="M32 106Q62 93 88 104T166 102Q184 110 172 127Q182 149 153 144Q119 139 75 145T25 131Q12 107 32 106Z" fill="#afc1ef"/>
+<path d="M37 119q48-13 68 5m24-4 25-4" stroke="#e3edff" stroke-width="5"/>
+<path d="M61 97q2 12 12 12m69-19q-1 16-14 17"/><path d="M73 109h2m53-2h-2" stroke-width="11"/>
+<path d="M167 14q-9 25 17 26-12 18-27 3t10-29Z" fill="#ffdb77" stroke-width="2.5"/>
+<g transform="translate(30 49) scale(.72)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g>
+</g></symbol>
+<symbol id="cute-toast-tickets" viewBox="0 0 260 184"><g fill="none" stroke="#632f20" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<ellipse cx="129" cy="166" rx="106" ry="9" fill="#99552d" opacity=".2"/>
+<rect x="35" y="63" width="193" height="98" rx="17" fill="#54a39e"/>
+<g transform="translate(29 -3)"><defs>
+<linearGradient id="ticket-edge" x2="0" y2="1"><stop stop-color="#ffbf63"/><stop offset=".52" stop-color="#e37c28"/><stop offset="1" stop-color="#b9531e"/></linearGradient>
+<linearGradient id="ticket-crumb" x2=".15" y2="1"><stop stop-color="#fffdf6"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient>
+<radialGradient id="ticket-pink"><stop stop-color="#ff9186" stop-opacity=".9"/><stop offset="1" stop-color="#ff9186" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#893e17" stroke-width="3.2">
+<path fill="url(#ticket-edge)" d="M84 20l48 1c24 0 30 29 18 43l-3 47q-1 13-15 13l-35-2Z"/>
+<path d="M54 65C39 55 42 21 67 20Q95 18 122 20C147 21 150 51 139 64L137 111Q136 124 123 124L70 123Q57 123 57 110Z" fill="url(#ticket-edge)"/>
+<path d="M62 61C51 53 51 30 69 29Q84 27 119 29C138 29 139 51 131 60L129 108Q129 116 120 116L72 115Q65 114 65 106Z" fill="url(#ticket-crumb)" stroke="#ffcf8e" stroke-width="2.4"/>
+<path stroke="#ffe6ab" stroke-width="2" d="M52 42q1-12 14-16m7-1 5-.3M140 27q9 4 10 14"/>
+</g>
+<g fill="url(#ticket-pink)" stroke="none"><ellipse cx="70" cy="84" rx="17" ry="14"/><ellipse cx="119" cy="84" rx="17" ry="14"/></g>
+<path d="M66 82v3m4-3 .5 3m46-3 .5 3m4-3 .8 3" stroke="#b96548" stroke-width="2"/>
+<path d="M77 73l1.5-1m31-1 1.5 1" stroke="#703723" stroke-width="7"/><path d="M89 80l10-1q0 6-4 7-4 0-6-6Z" stroke="#9a3d24" fill="#ffae93" stroke-width="2.8"/></g>
+<path d="M30 92l82 17q18 3 32-4l83-14v59q0 15-16 15H46q-16 0-16-16Z" fill="#7ad4bf"/>
+<path d="M68 87q-25 15-6 21m119-22q22 14 12 22"/><path d="M62 108h2m129 0h-2" stroke-width="12"/>
+<g transform="translate(87 111) rotate(5)"><path d="M0 0h86v14q-10 5 0 10v14H0V24q9-6 0-10Z" fill="#ffe19e"/>
+<path d="M62 4v30" stroke-dasharray="3 5"/><path d="M11 19h37m-21-9 10 9-10 9"/></g>
+<g transform="translate(34 39)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g><g transform="translate(224 57)"><path fill="#ffd263" stroke="#99532d" stroke-width="2" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/></g>
+</g></symbol>
 <symbol id="travel-tram" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path fill="var(--travel-coral)" d="M8 6l4-3 4 3M4 10q0-4 4-4h8q4 0 4 4v5q0 4-4 4H8q-4 0-4-4Z"/>
+      <path fill="#69bdb5" d="M8 6l4-3 4 3M4 10q0-4 4-4h8q4 0 4 4v5q0 4-4 4H8q-4 0-4-4Z"/>
       <path fill="#fff1ce" stroke="#532f22" stroke-width="1.3" d="M6 10q0-2 2-2h8q2 0 2 2v3H6Z"/>
-      <path stroke="#532f22" stroke-width="1.5" d="M9 10h.1m5.8 0h.1m-4.3.7q1.3 1.6 2.6 0"/>
+      <path stroke="#532f22" stroke-width="1.5" d="M12 8v5"/>
       <path d="M8 16h.1m8 0h.1M8 19l-2 3m10-3 2 3M7 21h10"/>
     </g>
   </symbol>
@@ -15858,7 +15995,16 @@ function slotItem(slot) {
   }
   const listen = typeof speechButton === 'function' ? speechButton(() => slotSpeech(slot), 'zh-TW', '念這段', true) : null
   if (listen) actions.append(listen)
-  if (actions.childElementCount) item.append(actions)
+  if (simpleMode()) {
+    const more = element('details', '', 'simple-more')
+    more.append(element('summary', '看更多'))
+    const typeLabel = line.querySelector('.slot-type')
+    if (typeLabel) more.append(typeLabel)
+    more.append(...Array.from(item.children).slice(2))
+    for (const child of [...actions.children]) if (child !== map && child !== listen) more.append(child)
+    if (actions.childElementCount) item.append(actions)
+    if (more.childElementCount > 1) item.append(more)
+  } else if (actions.childElementCount) item.append(actions)
   return item
 }
 
@@ -16007,7 +16153,7 @@ function renderBookings(body, progress) {
   const cheer = element('div', '', 'acg-badge todo-cheer')
   cheer.setAttribute('role', 'status')
   cheer.hidden = true
-  if (typeof cuteSvg === 'function') cheer.append(cuteSvg('cute-acg-medal', 'acg-medal', '0 0 112 112'))
+  if (typeof cuteSvg === 'function') cheer.append(cuteSvg('cute-toast-medal', 'acg-medal', '0 0 112 112'))
   const cheerCopy = element('div', '')
   cheerCopy.append(element('strong', '行前待辦全部完成！'), element('span', '訂票與準備都搞定了，安心期待出發吧。'))
   cheer.append(cheerCopy)
@@ -17424,6 +17570,10 @@ function countryPicker(ctx) {
     }
     row.append(button)
   }
+  if (simpleMode()) {
+    box.append(title, row)
+    return box
+  }
   const stay = staySegmentOf(ctx.day.date)
   box.append(title, row, element('p', (selected ? '' : '暫用') + langName[langOf[ctx.country]] + ' · ' + currencyName[currencyOf[ctx.country]] + (stay ? '　今晚住' + placeFull(stay.city) : ''), 'country-context'))
   return box
@@ -18000,6 +18150,38 @@ function homeActions() {
   return row
 }
 
+function simpleTodayCard(box, ctx, event, nextTitle, daysLeft) {
+  const { phase, day } = ctx
+  const title = phase === 'pre' ? (daysLeft ? '還有 ' + daysLeft + ' 天出發' : '今天出發')
+    : phase === 'post' ? '旅程結束，歡迎回家' : dateLabel(day.date, day.weekday)
+  const heading = element('h2', title, 'companion-home-title')
+  heading.id = 'companion-home-title'
+  if (phase === 'trip') heading.append(element('span', transferCodes(day).length > 1 ? day.title.split('｜')[0] : shortCity(day), 'simple-city'))
+  const top = element('div', '', 'simple-head')
+  top.append(heading, cuteArt('toast-happy'))
+  const row = (label, text, href) => {
+    const link = element('a', '', 'simple-fact')
+    link.href = href
+    link.append(element('span', label, 'companion-home-tag'), element('strong', text))
+    return link
+  }
+  const items = [top]
+  if (phase !== 'post') {
+    const date = event && (phase === 'pre' || day.date !== event.day.date) ? dateLabel(event.day.date) : ''
+    const what = [date, event && timeLabel(event.slot.time), nextTitle].filter(Boolean).join(' ')
+    items.push(row(phase === 'pre' ? '出發' : '下一站', what, event ? '#today/' + event.day.date : '#today'))
+    const night = phase === 'pre' ? days.find(d => staySegmentOf(d.date)) : day
+    const stay = night && tonightStay(night)
+    if (stay) items.push(row(phase === 'pre' ? '首晚住' : '今晚住', stay.name, '#stay'))
+  } else items.push(row('回顧', '查看 19 天行程', '#days'))
+  box.replaceChildren(...items)
+  const actions = get('home-actions')
+  if (actions.previousElementSibling !== box.parentElement) box.parentElement.after(actions)
+  const picker = countryPicker(ctx)
+  actions.hidden = !picker
+  actions.replaceChildren(...(picker ? [picker] : []))
+}
+
 function renderCompanion() {
   const box = get('companion')
   const compactBox = get('companion-home')
@@ -18009,7 +18191,7 @@ function renderCompanion() {
   const localZone = zones(day)
   const local = clockAt(timestamp, localZone)
   const place = phase === 'trip' ? (transferCodes(day).length > 1 ? '轉車日' : shortCity(day)) : phase === 'pre' ? '出發前' : '旅程結束'
-  const weather = weatherFor(day)
+  const weather = simpleMode() ? null : weatherFor(day)
   const daysLeft = Math.max(0, Math.round((Date.parse(departure) - Date.parse(clockAt(timestamp, homeZone).date)) / calendarDay))
   const greeting = greetingFor(phase, Number(local.time.slice(0, 2)), weather, daysLeft)
 
@@ -18027,6 +18209,10 @@ function renderCompanion() {
     nextEvent = manualNext(day) || autoNext(day, timestamp)
     nextTitle = nextEvent ? slotText(nextEvent.slot) : '接下來沒有行程'
     nextTime = nextEvent ? nextWhen(nextEvent, day, timestamp, localZone) + (manualNext(day) ? '（手動選定）' : '') : '可以到「行程」看明天的安排'
+  }
+  if (simpleMode()) {
+    if (compactBox) simpleTodayCard(compactBox, ctx, nextEvent, nextTitle, daysLeft)
+    return
   }
   const currency = currencyOf[country]
   const { savedAt, edited } = loadRates()
@@ -18058,10 +18244,10 @@ function renderCompanion() {
     const metaLine = element('p', homeMeta, 'companion-home-meta')
     // ACG 城市電車對話場景（旅途中「下一站」置頂，避免把行程推到首屏外）
     let sceneNode = greetEl
-    if (typeof cuteSvg === 'function' && typeof cuteHas === 'function' && cuteHas('cute-acg-express')) {
+    if (typeof cuteSvg === 'function' && typeof cuteHas === 'function' && cuteHas('cute-toast-journey')) {
       const scene = element('div', '', 'acg-scene acg-home-scene')
-      const landscape = cuteSvg('cute-acg-express', 'acg-landscape', '0 0 520 236')
-      scene.append(greetEl, landscape)
+      const landscape = cuteSvg('cute-toast-journey', 'acg-landscape', '0 0 520 236')
+      scene.append(greetEl, landscape, cuteArt('toast-map', 'toast-mobile'))
       sceneNode = scene
     }
     const parts = phase === 'trip' ? [title, nextLine, sceneNode, metaLine] : [title, sceneNode, nextLine, metaLine]
@@ -18087,10 +18273,11 @@ function renderCompanion() {
     parts.push(cta)
     if (typeof cuteArt === 'function') {
       // 吉祥物：深夜問候用睡覺版，其他時候提行李的開心版（裝飾，旁邊有問候文字）
-      const pose = greeting.slot === 'night' ? 'tram-sleep' : phase === 'post' ? 'tram-cheer' : 'tram-happy'
+      const pose = greeting.slot === 'night' ? 'toast-sleep' : phase === 'post' ? 'toast-cheer' : 'toast-happy'
       const mascot = cuteArt(pose, 'cute-mascot companion-mascot')
       mascot.dataset.pose = pose
-      parts.unshift(cuteTape(), mascot)
+      if (phase === 'trip') parts.unshift(mascot)
+      parts.unshift(cuteTape())
       compactBox.classList.add('cute-taped')
     }
     compactBox.replaceChildren(...parts)
@@ -18481,7 +18668,7 @@ function openBig(lines, options = {}) {
   content.focus()
   options.after?.(dialog)
   // 設定裡開了「打開大字卡後自動念」才念（預設關閉）
-  if (speechAuto && listen && lang) listen.click()
+  if (!simpleMode() && speechAuto && listen && lang) listen.click()
   return dialog
 }
 
@@ -19150,7 +19337,7 @@ function readStored(key, fallback) {
 
 // 空白狀態與讀取失敗：置中的圖示、一句說明、下一步主按鈕
 // 第 8 輪：空白狀態改用小紅電車插圖（讀取失敗仍用原本的線條圖示，避免看起來像沒事）
-const CUTE_EMPTY_ART = { ticket: 'empty-tickets', memory: 'tram-happy', pill: 'tram-cheer', wallet: 'tram-map' }
+const CUTE_EMPTY_ART = { ticket: 'toast-tickets', memory: 'toast-happy', pill: 'toast-cheer', wallet: 'toast-map' }
 function emptyState(iconName, title, text, className = '') {
   const box = element('div', '', 'tk-empty app-empty-state ' + className)
   const art = !/-error\b/.test(className) && CUTE_EMPTY_ART[iconName] && typeof cuteArt === 'function'
@@ -19208,23 +19395,34 @@ function renderTickets(body, ctx) {
   const everything = tkButton('全部')
   pending.dataset.filter = 'todo'
   everything.dataset.filter = 'all'
-  controls.append(pending, everything)
+  const booked = tkButton('已買')
+  booked.dataset.filter = 'booked'
+  const filters = simpleMode() ? [pending, booked, everything] : [pending, everything]
+  controls.append(...filters)
   const empty = paragraph('都買好了。切換到「全部」查看已買的票、現場付和待確認項目。', 'tk-note')
   const list = element('div', '', 'ticket-list')
   const cards = new Map()
   const update = () => {
-    let count = 0
+    let count = 0, bought = 0
     for (const [ticket, card] of cards) {
       const todo = ticketStatus(ticket, state) === 'todo'
       if (todo) count++
-      card.hidden = ticketFilter === 'todo' && !todo
+      const paid = ticketStatus(ticket, state) === 'booked'
+      if (paid) bought++
+      card.hidden = ticketFilter === 'booked' ? !paid : ticketFilter === 'todo' && !todo
     }
     pending.textContent = '還沒買 · 剩 ' + count + ' 張'
     everything.textContent = '全部 ' + cards.size + ' 張'
-    for (const button of [pending, everything]) button.setAttribute('aria-pressed', String(ticketFilter === button.dataset.filter))
-    empty.hidden = count > 0 || ticketFilter !== 'todo'
+    if (simpleMode()) {
+      pending.textContent = '還沒買 ' + count
+      booked.textContent = '已買 ' + bought
+      everything.textContent = '全部'
+    }
+    for (const button of filters) button.setAttribute('aria-pressed', String(ticketFilter === button.dataset.filter))
+    empty.hidden = ticketFilter === 'booked' ? bought > 0 : count > 0 || ticketFilter !== 'todo'
+    if (simpleMode()) empty.textContent = ticketFilter === 'booked' ? '還沒有已買的票。' : '都買好了。按「全部」也能看現場付和待確認的票。'
   }
-  for (const button of [pending, everything]) button.onclick = () => { ticketFilter = button.dataset.filter; update() }
+  for (const button of filters) button.onclick = () => { ticketFilter = button.dataset.filter; update() }
   if (ticketFilter === 'todo') rest.sort((a, b) => (a.buyBy || '9999').localeCompare(b.buyBy || '9999'))
   for (const ticket of [...today, ...rest]) {
     const card = ticketCard(ticket, state, isToday(ticket), update)
@@ -19232,7 +19430,12 @@ function renderTickets(body, ctx) {
     list.append(card)
   }
   update()
-  body.append(controls, empty, list, add)
+  body.append(controls, empty, list)
+  if (simpleMode()) {
+    const extra = element('details', '', 'simple-more')
+    extra.append(element('summary', '管理票夾'), add)
+    body.append(extra)
+  } else body.append(add)
 }
 
 function saveTickets(state, status) {
@@ -19332,6 +19535,7 @@ function ticketCard(ticket, state, isToday, update) {
   const edit = tkButton('編輯')
   edit.classList.add('ticket-edit')
   const toggle = open => {
+    if (simpleMode() && editor.parentElement) editor.parentElement.open = open
     editor.hidden = !open
     edit.setAttribute('aria-expanded', String(open))
     edit.textContent = open ? '收合' : '編輯'
@@ -19349,6 +19553,13 @@ function ticketCard(ticket, state, isToday, update) {
     buy.setAttribute('aria-pressed', String(value === 'booked'))
     buy.setAttribute('aria-label', buy.textContent + '，點一下改成' + label[value === 'booked' ? 'todo' : 'booked'])
     show.textContent = hasPhoto ? '出示票券' : state.fields[ticket.id]?.code ? '出示代號' : '補票券'
+    if (simpleMode()) {
+      show.hidden = !hasPhoto && !state.fields[ticket.id]?.code
+      if (value === 'booked' || value === 'todo') {
+        buy.textContent = value === 'booked' ? '已買' : '還沒買'
+        buy.setAttribute('aria-label', buy.textContent + '，點一下改成' + (value === 'booked' ? '還沒買' : '已買'))
+      }
+    }
     const due = meta.querySelector('.ticket-due')
     if (due) due.hidden = value !== 'todo'
   }
@@ -19397,9 +19608,17 @@ function ticketCard(ticket, state, isToday, update) {
     actions.append(remove)
   }
   const row = element('div', '', 'ticket-row')
-  row.append(buy, edit, show)
   editor.append(form, photo, file, actions, status)
-  card.append(row, editor)
+  if (simpleMode()) {
+    row.append(buy, show)
+    const more = element('details', '', 'simple-more')
+    more.append(element('summary', '編輯或補票券'), editor)
+    editor.hidden = false
+    card.append(row, more)
+  } else {
+    row.append(buy, edit, show)
+    card.append(row, editor)
+  }
   return card
 }
 
@@ -19830,10 +20049,15 @@ function renderSettings(body) {
     installButton,
     paragraph('iPhone 若主畫面圖示沒有更新，請先確認資料正常，刪除舊的主畫面圖示，再重新加入一次。', 'app-muted install-icon-tip')
   )
-  display.append(install, drawer)
-  device.append(backupPanel(), clearDataPanel())
-
-  body.prepend(display, voiceGroup, tripGroup, device)
+  if (simpleMode()) {
+    display.append(install)
+    sim.hidden = true
+    body.prepend(modePanel(), display, backupPanel(), sim)
+  } else {
+    display.append(install, drawer)
+    device.append(backupPanel(), clearDataPanel())
+    body.prepend(modePanel(), display, voiceGroup, tripGroup, device)
+  }
   applyTheme(themeMode())
   if (typeof applyFontSize === 'function') applyFontSize(document.documentElement.dataset.fontSize || '18')
 }
@@ -20160,7 +20384,7 @@ function vpLoadPrefs() {
   return {
     zhVoice: ['ganyu', 'kazuha', 'system'].includes(saved?.zhVoice) ? saved.zhVoice : VP_DEFAULT_PREFS.zhVoice,
     foreignMode: ['system', 'anime'].includes(saved?.foreignMode) ? saved.foreignMode : VP_DEFAULT_PREFS.foreignMode,
-    sfx: typeof saved?.sfx === 'boolean' ? saved.sfx : VP_DEFAULT_PREFS.sfx,
+    sfx: !simpleMode() && (typeof saved?.sfx === 'boolean' ? saved.sfx : VP_DEFAULT_PREFS.sfx),
   }
 }
 
@@ -20585,7 +20809,7 @@ function mountVoicePackSettings(voicePanel, refreshers) {
     vpSavePrefs({ sfx: sfxCheck.checked })
     if (sfxCheck.checked) playSfx('bell')
   })
-  sfxLabel.append(sfxCheck, element('span', ':icon(tram): 小紅電車可愛音效（電車鈴、蓋章、提示音）'))
+  sfxLabel.append(sfxCheck, element('span', '小吐司可愛音效（電車鈴、蓋章、提示音）'))
   const sfxTest = element('button', '試聽電車鈴', 'app-button vp-sfx-test')
   sfxTest.type = 'button'
   sfxTest.addEventListener('click', () => playSfx('bell'))
@@ -22569,7 +22793,70 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 const appMotion = () => reducedMotion() ? 0 : 200
 
 // ── 字級 A+：18／22／26px，存在這支手機 ──
-const FONT_KEY = 'itinerary.fontSize.v1'
+const MODE_KEY = 'itinerary.mode.v1'
+const SIMPLE_PAGES = ['today', 'days', 'stay', 'tickets', 'guides', 'menu', 'phrase', 'sos', 'emergency']
+const MODES = [['simple', '簡單版'], ['full', '完整版']]
+let appMode = ''
+try {
+  const saved = localStorage.getItem(MODE_KEY)
+  if (MODES.some(([id]) => id === saved)) appMode = saved
+} catch {}
+const simpleMode = () => appMode === 'simple'
+const fontKey = () => simpleMode() ? 'itinerary.simpleFont.v1' : 'itinerary.fontSize.v1'
+
+function startTravelApp() {
+  document.documentElement.dataset.mode = appMode
+  if (appMode) { init(); return }
+  applyTheme(themeMode())
+  const dialog = element('dialog', '', 'mode-picker')
+  dialog.setAttribute('aria-labelledby', 'mode-title')
+  const panel = element('div', '', 'mode-panel')
+  const title = element('h1', '想用哪個版本？')
+  title.id = 'mode-title'
+  panel.append(element('p', '2027　捷匈奧手帳', 'mode-trip'), title)
+  for (const [id, name] of MODES) {
+    const simple = id === 'simple'
+    const button = element('button', '', 'mode-choice')
+    button.type = 'button'
+    button.dataset.chooseMode = id
+    const words = element('span')
+    words.append(element('strong', name))
+    if (simple) words.append(element('span', '推薦長輩', 'mode-tag'))
+    words.append(element('span', simple ? '用大字看行程、找住宿、出示票券和求助。' : '也能安排待辦、打包、查匯率和記帳。'))
+    button.append(cuteArt(simple ? 'toast-happy' : 'toast-map'), words)
+    button.onclick = () => {
+      try { localStorage.setItem(MODE_KEY, id) } catch {}
+      appMode = id
+      dialog.close()
+      dialog.remove()
+      startTravelApp()
+    }
+    panel.append(button)
+  }
+  panel.append(element('p', '以後可按右上角的齒輪切換，兩版共用同一份資料。'))
+  dialog.append(panel)
+  dialog.oncancel = event => event.preventDefault()
+  document.body.append(dialog)
+  dialog.showModal()
+}
+
+function modePanel() {
+  const panel = settingsPanel('使用版本')
+  const note = paragraph('切換後回到首頁，已儲存的資料都會保留。', 'app-muted')
+  note.setAttribute('role', 'status')
+  const row = optionButtons('使用版本', MODES, 'switchMode', id => {
+    if (id === appMode) return
+    try { localStorage.setItem(MODE_KEY, id) } catch {
+      note.textContent = '手機無法儲存版本，請檢查瀏覽器的儲存空間。'
+      return
+    }
+    history.replaceState(null, '', appUrl('#home'))
+    location.reload()
+  })
+  for (const button of row.children) button.setAttribute('aria-pressed', String(button.dataset.switchMode === appMode))
+  panel.append(row, note)
+  return panel
+}
 const FONT_SIZES = [['18', '標準'], ['22', '大'], ['26', '特大']]
 const HOME_CARDS_KEY = 'itinerary.homeCards.v1'
 
@@ -22600,7 +22887,7 @@ function isHomeCardHidden(id) {
 
 function appSyncCompanionCard() {
   const comp = get('companion-home')
-  if (comp) comp.hidden = isHomeCardHidden('companion')
+  if (comp) comp.hidden = !simpleMode() && isHomeCardHidden('companion')
 }
 
 function setHomeCardHidden(id, hide) {
@@ -22700,8 +22987,8 @@ function renderHomeCardsSettingsPanel(refreshers = []) {
 }
 function fontSizeSetting() {
   try {
-    const value = localStorage.getItem(FONT_KEY)
-    return value === '22' || value === '26' ? value : '18'
+    const value = localStorage.getItem(fontKey())
+    return FONT_SIZES.some(([id]) => id === value) ? value : simpleMode() ? '22' : '18'
   } catch {
     return '18'
   }
@@ -22712,7 +22999,7 @@ function applyFontSize(value) {
 }
 function setFontSize(value) {
   let saved = true
-  try { localStorage.setItem(FONT_KEY, value) } catch { saved = false }
+  try { localStorage.setItem(fontKey(), value) } catch { saved = false }
   applyFontSize(value)
   return saved
 }
@@ -22909,7 +23196,7 @@ function guidePhotoFrame(guide, viewerOptions, viewerIndex) {
     img.height = p.h || 640
     const fallback = element('div', '', 'guide-photo-fallback')
     fallback.hidden = true
-    if (typeof cuteArt === 'function') fallback.append(cuteArt('tram-map', 'guide-fallback-art'))
+    if (typeof cuteArt === 'function') fallback.append(cuteArt('toast-map', 'guide-fallback-art'))
     fallback.append(element('span', '實景照片尚未離線存好，連網後會自動補齊', 'guide-fallback-text'))
     img.addEventListener('error', () => {
       img.hidden = true
@@ -23122,6 +23409,11 @@ function appRenderHome(force = false) {
   homePhase = phase
   const box = get('home-groups')
   box.dataset.phase = phase
+  if (simpleMode()) {
+    box.replaceChildren(...SIMPLE_PAGES.map(appTile))
+    appRenderRail(phase)
+    return
+  }
   const hidden = homeCardsHiddenSet()
   const sections = appGroupsFor(phase).map(group => {
     const ids = group.pages.filter(id => APP_PAGES[id] && !hidden.has(id))
@@ -23182,6 +23474,11 @@ function appRenderRail(phase) {
     return anchor
   }
   const items = [link('home')]
+  if (simpleMode()) {
+    nav.replaceChildren(...items, ...SIMPLE_PAGES.map(link))
+    appMarkCurrent()
+    return
+  }
   for (const group of appGroupsFor(phase)) {
     const ids = group.pages.filter(id => APP_PAGES[id] && !hidden.has(id))
     if (!ids.length) continue
@@ -23195,6 +23492,7 @@ function appRenderRail(phase) {
 // 首頁的環線小卡（平板、電腦顯示在旅伴卡旁；手機由方塊進入地圖頁）
 let homeRouteDate = ''
 function appRenderHomeRoute(force = false) {
+  if (simpleMode()) return
   const box = get('home-route')
   if (!box) return
   const ctx = tkContext()
@@ -23306,7 +23604,7 @@ function appRefreshChecksEmpty() {
     trip: ['今天沒有特別要帶的東西', '可以看看今天的時間表，確認下一站。', '看今天行程', '#today'],
     post: ['旅程已結束，沒有今天的清單了', '想念的時候，可以到回憶牆看看這一趟。', '看回憶牆', '#memory'],
   }[phase] || []
-  const icon = cuteArt(phase === 'post' ? 'tram-happy' : phase === 'pre' ? 'tram-map' : 'tram-cheer', 'cute-empty-art')
+  const icon = cuteArt(phase === 'post' ? 'toast-happy' : phase === 'pre' ? 'toast-map' : 'toast-cheer', 'cute-empty-art')
   const action = element('a', '', 'app-button app-button--primary')
   action.href = text[3]
   action.textContent = text[2]
@@ -23432,7 +23730,7 @@ function appInitStay() {
   const hasChoice = !!get('staychoice')
   empty.hidden = hasChoice
   if (hasChoice) return
-  const icon = cuteArt('tram-sleep', 'cute-empty-art')
+  const icon = cuteArt('toast-sleep', 'cute-empty-art')
   const action = element('a', '', 'app-button app-button--primary')
   action.href = '#info'
   action.textContent = '看目前的住宿安排'
@@ -23593,7 +23891,7 @@ function cutePageIcon(id) {
   return cuteHas('cute-' + name) ? cuteIcon(name) : tkIcon(APP_PAGES[id]?.icon || 'info')
 }
 // 吉祥物四種姿勢＋票夾空白插圖；裝飾用（旁邊都有狀態文字）
-const CUTE_ART_BOX = { 'cute-empty-tickets': '0 0 260 184' }
+const CUTE_ART_BOX = { 'cute-toast-tickets': '0 0 260 184' }
 function cuteArt(name, className = '') {
   const symbol = 'cute-' + name
   return cuteSvg(symbol, ('cute-art ' + className).trim(), CUTE_ART_BOX[symbol] || '0 0 200 160')
@@ -23608,6 +23906,12 @@ const cuteTone = id => CUTE_TONES[cuteGroupOf(id)?.id] || 'leaf'
 // ── 底部五欄導覽（1024px 以下顯示；電腦用左側清單） ──
 // 「今天」＝每天要看的今天行程；「全程」＝19 天總覽（長輩實測建議：名稱要能分開）
 function cuteNavItems() {
+  if (simpleMode()) return [
+    { id: 'home', label: '首頁', name: '首頁', icon: 'nav-home', pages: ['home'] },
+    { id: 'today', label: '今天', name: '今天行程', icon: 'nav-today', pages: ['today','days'] },
+    { id: 'stay', label: '住宿', name: '我的住宿', icon: 'stay', pages: ['stay'] },
+    { id: 'sos', label: '求助', name: '我走失了', icon: 'nav-safe', pages: ['sos','emergency'] },
+  ]
   const pagesOf = groupId => APP_GROUPS.find(group => group.id === groupId)?.pages || []
   const items = [
     { id: 'today', label: '今天', name: '今天行程', icon: 'nav-today', pages: ['today', ...pagesOf('now')] },
@@ -23779,10 +24083,10 @@ function cuteSyncPackCheer() {
   const copy = element('div', '', 'cute-pack-cheer-copy')
   if (allDone) {
     if (!packPrevAllDone) cheer.classList.add('acg-twinkle')
-    cheer.append(cuteHas('cute-acg-medal') ? cuteSvg('cute-acg-medal', 'acg-medal', '0 0 112 112') : cuteArt('tram-cheer', 'cute-mascot'))
-    copy.append(element('strong', '全部打包好了！'), element('p', '小電車幫你加油，安心出發吧。', 'cute-pack-cheer-text'))
+    cheer.append(cuteHas('cute-toast-medal') ? cuteSvg('cute-toast-medal', 'acg-medal', '0 0 112 112') : cuteArt('toast-cheer', 'cute-mascot'))
+    copy.append(element('strong', '全部打包好了！'), element('p', '小吐司幫你加油，安心出發吧。', 'cute-pack-cheer-text'))
   } else {
-    cheer.append(cuteArt('tram-happy', 'cute-mascot'))
+    cheer.append(cuteArt('toast-happy', 'cute-mascot'))
     copy.append(element('strong', '這一類收好了！'), element('p', '「' + cat + '」已全部勾完，切回「全部」繼續打包。', 'cute-pack-cheer-text'))
   }
   cheer.append(copy)
@@ -23807,15 +24111,15 @@ function cuteTileClick(event) {
 
 // ── 組頁：「工具」＝當地好幫手、「安心」＝安心與緊急，列出整組功能方塊 ──
 const CUTE_GROUP_ART = {
-  local: ['tram-map', '小電車拿著地圖陪你找：廁所、藥局、看不懂的菜單和匯率，都在這裡。'],
-  safety: ['tram-happy', '遇到狀況先別慌，照著卡片一步一步來，小電車陪著你。'],
+  local: ['toast-map', '小吐司拿著地圖陪你找：廁所、藥局、看不懂的菜單和匯率，都在這裡。'],
+  safety: ['toast-happy', '遇到狀況先別慌，照著卡片一步一步來，小吐司陪著你。'],
 }
 const groupReturn = {}
 function cuteRenderGroupPage(id) {
   const box = get('group-body-' + id)
   const group = APP_GROUPS.find(item => item.id === APP_PAGES[id]?.group)
   if (!box || !group) return
-  const [pose, words] = CUTE_GROUP_ART[id] || ['tram-happy', group.note]
+  const [pose, words] = CUTE_GROUP_ART[id] || ['toast-happy', group.note]
   const intro = element('div', '', 'cute-paper cute-taped cute-group-intro')
   intro.append(cuteTape(), cuteArt(pose, 'cute-mascot'), element('p', words, 'cute-group-words acg-bubble'))
   const grid = element('div', '', 'app-grid cute-group-grid')
@@ -23898,7 +24202,7 @@ function initCute() {
 }
 
 
-init()
+startTravelApp()
 </script>
 
 <script>
