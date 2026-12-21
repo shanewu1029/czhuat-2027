@@ -851,6 +851,16 @@
   .budget-entry { display: grid; gap: 7px; min-width: 0; padding: 10px; }
   .budget-entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 18px; }
   .budget-entry-heading span { color: var(--muted); }
+  .spend-meter { display: flex; height: 16px; border-radius: 99px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+  .spend-meter > span { height: 100%; background: var(--accent); }
+  .spend-group { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .spend-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; font-size: 18px; font-weight: 700; }
+  .spend-group > summary .spend-num { margin-left: auto; }
+  .spend-list { list-style: none; margin: 0; padding: 0 12px 10px; display: grid; gap: 8px; }
+  .spend-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 18px; }
+  .spend-row .spend-meta { grid-column: 1 / -1; color: var(--muted); font-size: 18px; }
+  .spend-num { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; font-weight: 700; }
+  .spend-note { font-size: 18px; }
   .cashflow { list-style: none; padding: 0 2px; }
   .cashflow li { position: relative; border-left: 2px solid var(--line); padding: 0 0 14px 17px; }
   .cashflow li::before {
@@ -9762,7 +9772,10 @@ html.cute-theme.app-root {
    "to": "布拉格一航廈 PRG T1",
    "note": "5/12 21:00 到桃園二航廈星宇櫃檯出示護照報到（5/10 23:40 線上報到搶 33J/K）。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 61312,
+   "paid": true,
+   "costLabel": "星宇來回機票（JX101／JX102）"
   },
   {
    "id": "hotel-stay-1",
@@ -9774,7 +9787,10 @@ html.cute-theme.app-root {
    "to": "布拉格",
    "note": "Sokolovská 231/35，1st floor，Praha 8。房東 14:00–22:00 接待；要提早寄放行李，先跟房東約時間。",
    "group": "hotel",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 13158,
+   "paid": false,
+   "costLabel": "布拉格公寓（4 晚）"
   },
   {
    "id": "meal-lokal",
@@ -9863,7 +9879,10 @@ html.cute-theme.app-root {
    "to": "庫倫洛夫",
    "note": "已訂好（Booking，Špičák 133），14:30 後自助入住；請把確認信與入住密碼存進手機。",
    "group": "hotel",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 6701,
+   "paid": false,
+   "costLabel": "庫倫洛夫 Apartmány U zámku（2 晚）"
   },
   {
    "id": "meal-papas",
@@ -9901,7 +9920,11 @@ html.cute-theme.app-root {
    "to": "Linz Wissensturm（火車站旁）",
    "note": "已買（2 人 €16.37）。13:00 到，下車走約 5 分到 Linz Hbf 換 14:13 火車。上車出示 FlixBus App 車票和護照；每人 1 大（20 公斤）1 小（7 公斤）行李；小包要軟包或後背包（42×30×18 cm 內）。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 584,
+   "paid": true,
+   "costLabel": "FlixBus 庫倫洛夫 ➔ Linz",
+   "costText": "€16.37"
   },
   {
    "id": "rail-linz-budapest",
@@ -9913,7 +9936,11 @@ html.cute-theme.app-root {
    "to": "Budapest-Keleti",
    "note": "已買 Sparschiene Komfort（2 人 €95.40），第 23 車廂 71、73 號。直達，18:29 到。車上出示 ÖBB App 車票。5/4 前可免費退，之後到 5/19 退一半；ÖBB 說取成 PDF 後退票條件可能不同，所以 5/4 前先別下載 PDF。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 3405,
+   "paid": true,
+   "costLabel": "火車 Linz ➔ 布達佩斯（Komfort）",
+   "costText": "€95.40"
   },
   {
    "id": "hotel-stay-3",
@@ -9925,7 +9952,10 @@ html.cute-theme.app-root {
    "to": "布達佩斯",
    "note": "Booking 訂房，自助入住（Kisfaludy utca 18-20, 1082 Budapest）；請把入住方式與確認信存進手機。",
    "group": "hotel",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 14984,
+   "paid": false,
+   "costLabel": "布達佩斯 ELIZA Rooms（6 晚）"
   },
   {
    "id": "museum-szechenyi",
@@ -10015,7 +10045,11 @@ html.cute-theme.app-root {
    "to": "Wien Hauptbahnhof",
    "note": "已買（2 人 €39.80）：RJX 1164，第 22 車廂 71、73 號，14:20 到維也納。早鳥票只能搭這班；出示 ÖBB App 車票與護照。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 1420,
+   "paid": true,
+   "costLabel": "火車 布達佩斯 ➔ 維也納",
+   "costText": "€39.80"
   },
   {
    "id": "hotel-stay-4",
@@ -10027,7 +10061,10 @@ html.cute-theme.app-root {
    "to": "維也納",
    "note": "Booking 訂房，24 小時大廳櫃台（Bruno-Marek-Allee 26, 1020 Wien）；從中央車站搭 O 線電車約 25 分。",
    "group": "hotel",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 11625,
+   "paid": false,
+   "costLabel": "維也納 Habyt（3 晚）"
   },
   {
    "id": "meal-figlmueller",
@@ -10052,7 +10089,11 @@ html.cute-theme.app-root {
    "to": "Hallstatt Bahnhof",
    "note": "已買（2 人：去 €45.80、回 €60.80）。去程 06:57 IC 542（座位看車票），在 Attnang 換 REX 70（不劃位），10:24 到；回程 17:03 IC 1119（座位看車票，搭 16:45 渡輪銜接），在 Linz 換 RJX 13165（第 23 車廂 71、73 號），20:32 到 Wien Hbf。早鳥票只能搭票面班次。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 3805,
+   "paid": true,
+   "costLabel": "火車 維也納 ⇄ 哈修塔特（來回）",
+   "costText": "€106.60"
   },
   {
    "id": "boat-hallstatt",
@@ -10126,7 +10167,11 @@ html.cute-theme.app-root {
    "to": "Praha hlavní nádraží",
    "note": "已買（2 人 €39.80）：rj 252 直達，第 24 車廂 71、73 號，15:23 到。車上出示 ÖBB App 車票與護照。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 1420,
+   "paid": true,
+   "costLabel": "火車 維也納 ➔ 布拉格",
+   "costText": "€39.80"
   },
   {
    "id": "hotel-stay-5",
@@ -10138,7 +10183,10 @@ html.cute-theme.app-root {
    "to": "布拉格",
    "note": "Ovenecká 32，Praha 7。16:00 後入住，先跟屋主約時間；主車站搭 26 號電車直達，晚上填妥退稅單。",
    "group": "hotel",
-   "buy": "booked"
+   "buy": "booked",
+   "cost": 3568,
+   "paid": false,
+   "costLabel": "布拉格末晚 ESMOA（1 晚）"
   },
   {
    "id": "flight-jx102",
@@ -10150,7 +10198,8 @@ html.cute-theme.app-root {
    "to": "桃園二航廈 TPE T2",
    "note": "07:15 出門、08:20 抵一航廈先報到貼行李條➔海關蓋退稅章➔託運（5/27 當地 11:30 先線上搶 33A/B）。超值票每人可托運 2 件、每件 23 公斤內（以電子機票為準）。",
    "group": "transport",
-   "buy": "booked"
+   "buy": "booked",
+   "costIncludedIn": "flight-jx101"
   }
  ],
  "sources": [
@@ -16305,6 +16354,88 @@ function renderBudgetOverview() {
   return box
 }
 
+// 已確認花費：從票夾資料裡「已訂（buy=booked）且有 cost」的票卡加總（cost＝兩人台幣）
+const spendGroups = [
+  ['機票', ['flight']], ['住宿', ['hotel']], ['交通', ['train', 'bus', 'boat']], ['門票與其他', null]
+]
+const ntd = value => 'NT$ ' + Math.round(value).toLocaleString('en-US')
+
+function spendLedgerTotal(rates) {
+  try {
+    const items = array(JSON.parse(localStorage.getItem('itinerary.expenses.v1') || '{}')?.items)
+    let total = 0
+    for (const item of items) {
+      const num = Number(item?.amount)
+      if (!Number.isFinite(num)) continue
+      total += item.currency === 'TWD' ? num : num * (rates[item.currency] || 0)
+    }
+    return { count: items.length, total }
+  } catch {
+    return { count: 0, total: 0 }
+  }
+}
+
+function renderConfirmedSpend() {
+  const kit = parse('toolkit-data')
+  const tickets = array(kit.tickets).filter(ticket => ticket?.buy === 'booked')
+  const counted = tickets.filter(ticket => Number.isFinite(ticket.cost) && ticket.cost > 0)
+  const missing = tickets.filter(ticket => !(Number.isFinite(ticket.cost) && ticket.cost > 0) && !ticket.costIncludedIn)
+  const box = element('div', '', 'info-content budget-summary')
+  if (!counted.length) {
+    box.append(paragraph('還沒有已確認的花費。', 'empty'))
+    return box
+  }
+  const total = counted.reduce((sum, ticket) => sum + ticket.cost, 0)
+  box.append(amountPair(ntd(total), ntd(total / 2) + ' / 人'))
+  const budgetItems = array(overview.budget?.items)
+  const mid = budgetItems.every(item => Number.isFinite(item?.mid)) ? budgetItems.reduce((sum, item) => sum + item.mid, 0) : 0
+  if (mid > 0) {
+    const share = Math.min(100, Math.round(1000 * total / mid) / 10)
+    const meter = element('div', '', 'spend-meter')
+    meter.setAttribute('aria-hidden', 'true')
+    const fill = element('span')
+    fill.style.width = share + '%'
+    meter.append(fill)
+    box.append(paragraph('已確認約占總預算（中間值 ' + ntd(mid) + '）的 ' + share + '％', 'spend-note'), meter)
+  }
+  const bounds = String(overview.budget?.total || '').match(/[\d,]{4,}/g)?.map(text => Number(text.replace(/,/g, '')))
+  if (bounds?.length === 2 && bounds.every(Number.isFinite)) {
+    const low = Math.max(0, bounds[0] - total)
+    const high = Math.max(0, bounds[1] - total)
+    box.append(paragraph('還沒確認（照預算估）：約 ' + ntd(low) + ' – ' + ntd(high).replace('NT$ ', ''), 'spend-note'))
+  }
+  const used = new Set()
+  for (const [label, types] of spendGroups) {
+    const rows = counted.filter(ticket => !used.has(ticket) && (!types || types.includes(ticket.type)))
+    if (!rows.length) continue
+    rows.forEach(ticket => used.add(ticket))
+    const group = element('details', '', 'spend-group')
+    const head = element('summary')
+    head.append(element('span', label + '（' + rows.length + ' 筆）'), element('span', ntd(rows.reduce((sum, ticket) => sum + ticket.cost, 0)), 'spend-num'))
+    const list = element('ul', '', 'spend-list')
+    for (const ticket of rows.sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
+      const row = element('li', '', 'spend-row')
+      const when = String(ticket.date || '').slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/')
+      row.append(element('span', ticket.costLabel || ticket.title), element('span', ntd(ticket.cost), 'spend-num'))
+      const meta = [when, ticket.costText, ticket.paid ? '已付' : '已訂・付款看確認信'].filter(Boolean).join('｜')
+      row.append(element('span', meta, 'spend-meta'))
+      list.append(row)
+    }
+    group.append(head, list)
+    box.append(group)
+  }
+  if (missing.length) box.append(paragraph('已訂但還沒填金額：' + missing.map(ticket => ticket.title).join('、'), 'spend-note'))
+  const rates = { ...(kit.rates?.toTWD || {}) }
+  try {
+    const saved = JSON.parse(localStorage.getItem('itinerary.rates.v1') || 'null')
+    for (const [code, value] of Object.entries(saved?.toTWD || {})) if (code in rates && Number(value) > 0) rates[code] = Number(value)
+  } catch {}
+  const ledger = spendLedgerTotal(rates)
+  if (ledger.count) box.append(paragraph('這支手機的旅途記帳另計：' + ledger.count + ' 筆，約 ' + ntd(ledger.total) + '（不含在上面）', 'spend-note'))
+  box.append(paragraph('金額是兩人合計台幣，外幣照實刷換算。住宿付款日以訂房確認信為準。', 'tk-muted'))
+  return box
+}
+
 function renderCashflow() {
   const content = element('div', '', 'info-content')
   const steps = element('ol', '', 'cashflow')
@@ -17068,7 +17199,7 @@ function renderStayChoice() {
 function renderExtras() {
   const sections = [
     ['flights', ':icon(plane): 航班'], ['apps', ':icon(mobile): 必裝 APP'], ['lodging', ':icon(bed): 住宿'], ['staychoice', ':icon(building): 我的住宿'], ['bookings', ':icon(ticket): 訂票待辦'],
-    ['budget', ':icon(card): 預算'], ['cashflow', ':icon(coin): 資金時間軸'], ['entry', ':icon(passport): 入境'], ['guides', ':icon(compass): 攻略連結'], ['sources', ':icon(book): 資料來源']
+    ['spend', ':icon(check): 已確認花費'], ['budget', ':icon(card): 預算'], ['cashflow', ':icon(coin): 資金時間軸'], ['entry', ':icon(passport): 入境'], ['guides', ':icon(compass): 攻略連結'], ['sources', ':icon(book): 資料來源']
   ]
   for (const [id, title] of sections) {
     if (id === 'cashflow' && !array(overview.cashflow).length && !array(overview.cardTips).length) continue
@@ -17086,6 +17217,7 @@ function renderExtras() {
     const body = element('div', '', 'extra-body')
     if (id === 'bookings') renderBookings(body, progress)
     else if (id === 'flights') body.append(renderFlights())
+    else if (id === 'spend') body.append(renderConfirmedSpend())
     else if (id === 'budget') body.append(renderBudgetOverview())
     else if (id === 'cashflow') body.append(renderCashflow())
     else if (id === 'apps') body.append(renderApps())
