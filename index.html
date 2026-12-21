@@ -856,6 +856,11 @@
   .spend-group { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
   .spend-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer; font-size: 18px; font-weight: 700; }
   .spend-group > summary .spend-num { margin-left: auto; }
+  .spend-group > summary .chevron { color: var(--accent); flex: none; }
+  .spend-simple { margin-bottom: 12px; }
+  .spend-simple > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .spend-simple > summary .spend-num { margin-left: auto; color: var(--accent); }
+  .spend-simple > .budget-summary { padding: 0 12px 12px; }
   .spend-list { list-style: none; margin: 0; padding: 0 12px 10px; display: grid; gap: 8px; }
   .spend-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 18px; }
   .spend-row .spend-meta { grid-column: 1 / -1; color: var(--muted); font-size: 18px; }
@@ -16411,7 +16416,7 @@ function renderConfirmedSpend() {
     rows.forEach(ticket => used.add(ticket))
     const group = element('details', '', 'spend-group')
     const head = element('summary')
-    head.append(element('span', label + '（' + rows.length + ' 筆）'), element('span', ntd(rows.reduce((sum, ticket) => sum + ticket.cost, 0)), 'spend-num'))
+    head.append(element('span', label + '（' + rows.length + ' 筆）'), element('span', ntd(rows.reduce((sum, ticket) => sum + ticket.cost, 0)), 'spend-num'), chevron())
     const list = element('ul', '', 'spend-list')
     for (const ticket of rows.sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
       const row = element('li', '', 'spend-row')
@@ -19245,6 +19250,18 @@ function renderTickets(body, ctx) {
     retry.addEventListener('click', () => showTool('tickets', true))
     fail.append(retry)
     body.append(fail)
+  }
+  // 簡單版沒有「旅途資訊」頁：在票夾最上面放一張可展開的「已確認花費」
+  if (simpleMode() && typeof renderConfirmedSpend === 'function') {
+    const spendTotal = array(toolkit.tickets).filter(ticket => ticket?.buy === 'booked' && Number.isFinite(ticket.cost) && ticket.cost > 0)
+      .reduce((sum, ticket) => sum + ticket.cost, 0)
+    if (spendTotal > 0) {
+      const spend = element('details', '', 'spend-simple spend-group')
+      const head = element('summary')
+      head.append(element('span', '已確認花費（兩人）'), element('span', 'NT$ ' + spendTotal.toLocaleString('en-US'), 'spend-num'), chevron())
+      spend.append(head, renderConfirmedSpend())
+      body.append(spend)
+    }
   }
   const add = tkButton(all.length ? '新增自訂票券' : '新增第一張票券', 'primary', 'add')
   add.classList.add('ticket-add')
