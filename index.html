@@ -23676,6 +23676,7 @@ function cuteNavItems() {
 }
 
 let cuteNavList = []
+let cuteNavTap = { id: '', at: 0 }
 function cuteNavOwner(page) {
   return cuteNavList.find(item => item.pages.includes(page))?.id || 'home'
 }
@@ -23697,6 +23698,18 @@ function cuteBuildNav() {
     const link = event.target.closest('a.cute-nav-link')
     if (!link) return
     if (link.dataset.nav !== appState?.page || appState.date) playSfx('bell')
+    // T-004：在目前所在的分類上連點兩下＝回到頁面最上面（點一下不動，也不讓瀏覽器跳錨點）
+    const now = Date.now()
+    const twice = cuteNavTap.id === link.dataset.nav && now - cuteNavTap.at < 450
+    cuteNavTap = twice ? { id: '', at: 0 } : { id: link.dataset.nav, at: now }
+    if (link.dataset.nav === appState?.page && !appState.date) {
+      event.preventDefault()
+      if (twice) {
+        appScroll[appKey(appState)] = 0
+        scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' })
+      }
+      return
+    }
     if (link.dataset.nav !== 'home') return
     if (appState && appState.page !== 'home' && history.state?.from === 'home' && !history.state?.settingsEntry) {
       event.preventDefault()
