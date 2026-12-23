@@ -1981,6 +1981,12 @@ select.tk-field { min-height: 52px; }
   #page-today .now-journey { grid-template-columns:minmax(0,1fr); }
 }
 
+/* 網站有新版時的提醒條 */
+.app-update { position: fixed; z-index: 60; inset: calc(10px + env(safe-area-inset-top)) 0 auto; width: min(94vw, 520px); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 16px; font-size: max(18px, 1rem); color: var(--text); background: var(--panel); border: 2px solid var(--tk-primary); box-shadow: 0 6px 20px #0006; }
+.app-update strong { flex: 1 1 auto; }
+.app-update .tk-button { min-height: 48px; width: auto; margin: 0; }
+.companion-home-food { margin-top: 10px; }
+
 .app-root {
   color-scheme: dark;
   --app-safe-top: env(safe-area-inset-top, 0px);
@@ -20388,6 +20394,20 @@ function renderOfflineStatus() {
   node.className = 'shell offline-status' + (offlineState.core ? ' is-ready' : ' is-warn')
 }
 
+// PWA 外殼呼叫：網站有新版、這一頁還是舊的。不自動重新載入，免得打到一半的內容不見。
+window.itineraryUpdate = () => {
+  if (document.querySelector('.app-update')) return
+  const box = element('div', '', 'app-update')
+  box.setAttribute('role', 'status')
+  const now = element('button', '更新畫面', 'tk-button tk-button--primary')
+  const later = element('button', '稍後', 'tk-button tk-button--secondary')
+  now.type = later.type = 'button'
+  now.addEventListener('click', () => location.reload())
+  later.addEventListener('click', () => box.remove())
+  box.append(element('strong', '有新版內容'), now, later)
+  document.body.append(box)
+}
+
 // PWA 外殼呼叫：window.itineraryOffline({ core, photos, total })
 window.itineraryOffline = status => {
   if (!status || typeof status !== 'object') return
@@ -22865,6 +22885,14 @@ function renderCompanion() {
     cta.href = href
     cta.append(tkIcon(iconName), element('span', label))
     parts.push(cta)
+    // 出發前還沒挑完餐廳：首屏就給入口
+    const picked = foodSlots.filter(({ meal }) => foodPick(meal.id)).length
+    if (phase === 'pre' && picked < foodSlots.length) {
+      const food = element('a', '', 'tk-button tk-button--secondary acg-button companion-home-food')
+      food.href = '#food'
+      food.append(travelSymbol('pretzel'), element('span', picked ? '繼續選餐廳（' + picked + '／' + foodSlots.length + ' 餐）' : '看照片選餐廳'))
+      parts.push(food)
+    }
     if (typeof cuteArt === 'function') {
       // 吉祥物：深夜問候用睡覺版，其他時候提行李的開心版（裝飾，旁邊有問候文字）
       const pose = greeting.slot === 'night' ? 'toast-sleep' : phase === 'post' ? 'toast-cheer' : 'toast-happy'
@@ -29231,16 +29259,32 @@ startTravelApp()
   if (!secure || !('serviceWorker' in navigator)) return
   // service worker 回報離線狀態，顯示在首頁旅伴卡下方
   const report = status => { if (window.itineraryOffline) window.itineraryOffline(status) }
+  // 這一頁的版本；網站更新後，新的 service worker 接手時版本會不同，就請使用者更新畫面
+  const version = '2a5fe489fc'
+  let switched = false
+  let registration = null
+  let checkedAt = Date.now()
   navigator.serviceWorker.addEventListener('message', event => {
-    if (event.data && event.data.type === 'offline-status') report(event.data)
+    if (!event.data || event.data.type !== 'offline-status') return
+    report(event.data)
+    if (switched && event.data.version !== version && window.itineraryUpdate) window.itineraryUpdate()
   })
   const ask = () => navigator.serviceWorker.ready
     .then(registration => registration.active && registration.active.postMessage({ type: 'offline-status?' }))
     .catch(() => {})
+  navigator.serviceWorker.addEventListener('controllerchange', () => { switched = true; ask() })
   addEventListener('load', () => {
     if (!navigator.serviceWorker.controller) report({ core: false, photos: 0, total: 0 })
-    navigator.serviceWorker.register('sw.js').then(ask).catch(() => {})
+    navigator.serviceWorker.register('sw.js').then(found => { registration = found; ask() }).catch(() => {})
   })
+  // 從背景切回來（手機桌面版常常不會重新載入）：每分鐘最多檢查一次有沒有新版
+  const check = () => {
+    if (document.visibilityState !== 'visible' || !registration || Date.now() - checkedAt < 60000) return
+    checkedAt = Date.now()
+    registration.update().catch(() => {})
+  }
+  document.addEventListener('visibilitychange', check)
+  addEventListener('online', check)
 })()
 </script>
 </body>
